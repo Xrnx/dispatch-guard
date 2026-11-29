@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"missing Efficiency/Leap lines make up 44% of the top fails\" contradicts the evidence, which says \"footers 44%\" (computed as 44). Efficiency-line (28) and leap-line (24) are separate counts. Fix: attribute 44% to missing footers, or give the efficiency and leap counts."]}, "ms": 9103, "tok": 6017}

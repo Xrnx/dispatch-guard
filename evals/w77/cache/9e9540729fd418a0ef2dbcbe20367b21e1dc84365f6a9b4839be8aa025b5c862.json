@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"a search of the file finds the added block once\" contradicts the hook output. The only search, `grep -c 'Process rules (from queue.md header)' queue.md`, returned 0, and it ran on queue.md rather than the footer file. Nothing shows the block was written once, or that it is there at all. Read th"]}, "ms": 4061, "tok": 3514}

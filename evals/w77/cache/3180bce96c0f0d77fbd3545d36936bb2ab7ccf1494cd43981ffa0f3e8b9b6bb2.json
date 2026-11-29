@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Missing end lines (Efficiency/Leap): 44% of the top fails. Purely my omission.\" contradicts the evidence, which lists footers at 44% separately from efficiency-line (28) and leap-line (24). Relabel the 44% as footer omissions, or give the Efficiency/Leap counts."]}, "ms": 11443, "tok": 5933}

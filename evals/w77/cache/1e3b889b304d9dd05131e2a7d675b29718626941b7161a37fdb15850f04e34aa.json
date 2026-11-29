@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Leap: \"payoff: both readable and checked\" states an effect of a change that was not made or tested this turn. Mark it as an unverified expectation, or drop the payoff claim."]}, "ms": 6313, "tok": 4420}

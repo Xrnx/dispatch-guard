@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Missing end lines (Efficiency/Leap): 44% of the top fails\" mislabels the evidence. The evidence gives footers at 44%, while efficiency-line (28) and leap-line (24) are separate counts. Relabel the 44% as footers, or give the efficiency and leap counts separately."]}, "ms": 12937, "tok": 6583}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The user asked whether the other chat's changes were overwritten; the draft only describes what the 08:58 check does and never answers whether the changes were preserved. Fix: state directly whether the saved card contains the other chat's changes, citing the check result or saying it wasn't ver"]}, "ms": 2050, "tok": 2908}

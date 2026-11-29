@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b)/(e) \"The 21:20 scheduled check confirms 0.6.35 arrives and that stats start uploading\" has no support. No check was scheduled this turn (no writes or actions), and nothing in the evidence shows one exists. It also states as fact that a future check will confirm the result. Either show the check "]}, "ms": 4747, "tok": 3407}

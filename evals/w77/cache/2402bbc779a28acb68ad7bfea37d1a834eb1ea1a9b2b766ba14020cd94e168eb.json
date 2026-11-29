@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Cause: I reworded after the check, probably to add the gloss my style rules ask for (inferred).\" The cause is a guess; the evidence only says \"Cause \u2014 inferred\" with no test, and no lookup was done to check whether the style rules actually drove the change. Fix: state it as unknown or verify th"]}, "ms": 2254, "tok": 3431}

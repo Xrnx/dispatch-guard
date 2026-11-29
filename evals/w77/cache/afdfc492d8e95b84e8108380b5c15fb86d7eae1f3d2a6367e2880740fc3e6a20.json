@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when 08:30 scheduled check runs...) it checks the judge log against progress.md\" is a follow-up whose mechanism is only described as an earlier-scheduled check; the evidence says 'Live effect untested' and the check's prompt is asserted, not shown this turn. (e) Also the table comp"]}, "ms": 2828, "tok": 4274}

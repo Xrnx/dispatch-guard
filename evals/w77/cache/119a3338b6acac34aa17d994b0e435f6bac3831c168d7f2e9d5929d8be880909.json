@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when the 08:30 scheduled check runs, ETA 08:30) it checks the judge log against progress.md.\" The evidence only says the 08:30 check's prompt covers judgeLog checks; the draft claims a live outcome (\"Live effect\" aside) and an auto-run mechanism not shown as working this turn. (e) "]}, "ms": 3090, "tok": 4352}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the headline now shows check share first, then delay added after first reply, then total wait\": the only support is a Python string edit and a successful publish (version 13). Nothing read the published panel back as the user sees it. Read it back, or say the order and label are edited and publ"]}, "ms": 5268, "tok": 4595}

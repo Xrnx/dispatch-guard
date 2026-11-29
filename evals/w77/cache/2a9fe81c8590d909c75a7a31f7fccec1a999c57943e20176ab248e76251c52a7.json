@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'm holding results until 08:15 while you sleep\": 08:15 appears nowhere in the evidence or hook output, so this is an unsupported hold time and a promise with no mechanism shown. Remove the 08:15 claim or cite the scheduled trigger that supports it."]}, "ms": 6654, "tok": 7419}

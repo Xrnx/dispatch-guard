@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"as of 09:37 SGT\" is after the hook's current time of 09:36, so the stated push time cannot be right. Hook evidence shows no tool results, so the push and the `50bc6da` hash rest only on the assistant's own summary. Read back `origin/main` and report its actual time and hash."]}, "ms": 6187, "tok": 4013}

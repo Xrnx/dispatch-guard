@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the headline now shows check share first, then delay added after first reply, then total wait\" says the panel looks this way to the user. The evidence is only a Python string edit and a publish to version 13, with no read-back of the rendered panel. Read the published panel back, or word the li"]}, "ms": 4877, "tok": 4543}

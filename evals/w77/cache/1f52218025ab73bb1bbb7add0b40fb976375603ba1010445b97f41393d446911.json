@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'll obey it\" is a promise to follow an instruction with no change behind it, and the evidence shows 6 reworded sends this session despite the same hook instruction. W24 is unbuilt. Drop the promise, or say plainly that nothing yet stops the rewrite and that the earlier misses show the instruct"]}, "ms": 4494, "tok": 3719}

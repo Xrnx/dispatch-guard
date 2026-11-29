@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the draft asserts \"its edits no longer match the live text\" but the evidence only shows the live md5 equals the tested round-1 card and that the 07:58 edits are in the live file; the md5 check does not show the unsaved card's state, so the user's question of whether this specific unsaved card sh"]}, "ms": 2428, "tok": 3253}

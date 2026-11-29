@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"a search of the file finds the added block once\": the only search run (`grep -c 'Process rules (from queue.md header)' queue.md`) returned 0. Either re-check where the footer lives and read the block back, or drop the claim that it was found."]}, "ms": 3547, "tok": 3456}

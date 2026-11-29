@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention: saved: the deploy-watch hook in register.ts must read build.log...\" names the specific file and project instead of a general principle; also the rule was saved but the hook itself was not changed or checked to enforce it, so the claim that it prevents recurrence is not shown. (g) Co"]}, "ms": 3182, "tok": 3272}

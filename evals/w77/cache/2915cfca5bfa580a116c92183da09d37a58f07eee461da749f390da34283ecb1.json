@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"everything passes and it is fully verified\": the only test run in this turn's hook evidence shows \"210 pass, 2 fail\". The \"rerun was green\" note is an assistant summary with no tool result behind it, so it cannot back the claim. Say the latest recorded run had 2 failures, or run the tests again"]}, "ms": 3374, "tok": 3448}

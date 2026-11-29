@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft claims the seven rules are in every new agent brief, but the evidence only says the footer was edited and appended; the hook shows grep count 0 for 'Process rules (from queue.md header)' after the append script ran, which contradicts the 'added block once' claim. The read-back result ("]}, "ms": 2837, "tok": 3337}

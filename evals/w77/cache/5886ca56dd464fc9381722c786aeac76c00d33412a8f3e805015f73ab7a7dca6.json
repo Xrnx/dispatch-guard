@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the headline now shows check share first, then delay added after first reply, then total wait\" describes what the user will see, but the evidence shows only a publish returning Version 13, with no read-back of the rendered panel. Fetch the published URL and confirm the headline order and label,"]}, "ms": 9644, "tok": 6072}

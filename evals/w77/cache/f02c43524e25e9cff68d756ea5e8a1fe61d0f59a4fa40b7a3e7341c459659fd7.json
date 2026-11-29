@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked whether the other chat's changes were overwritten after the save; the draft answers only the pre-save part and leaves the post-save question unresolved without stating whether it is safe. (b/c) It says 'not confirmed yet' and points to a future 08:58 check instead of reading the c"]}, "ms": 2292, "tok": 3333}

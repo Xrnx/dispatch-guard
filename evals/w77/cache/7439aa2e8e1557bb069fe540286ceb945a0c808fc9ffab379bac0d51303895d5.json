@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a)/(e) \"reverts only the guilty change and keeps the rest of tonight's work\" is contradicted by the trigger prompt, which says \"revert tonight's changes\" (all of them), and nothing shows it can identify the guilty change. Also, the rollback only runs if the test suite fails; it doesn't cover breaka"]}, "ms": 2561, "tok": 3189}

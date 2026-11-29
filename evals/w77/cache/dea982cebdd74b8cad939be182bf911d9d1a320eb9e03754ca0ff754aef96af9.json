@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"**Noted:** you recall fewer queued corrections since the guard changes\" states the guard changes helped as a fact-like conclusion; the user only said they don't recall queueing 4 messages, and the draft's \"Noted\" framing and \"fewer\" restatement go beyond that. Fix: restate only what the user sa"]}, "ms": 2603, "tok": 3250}

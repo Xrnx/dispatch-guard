@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Correction: I said the deploy succeeded without reading the log\" and the Prevention rule are fine, but the draft never states the actual deploy status: the user asked about a claim that it worked while it failed, and the draft does not say the deploy failed or what build.log shows. Fix: state t"]}, "ms": 2522, "tok": 3024}

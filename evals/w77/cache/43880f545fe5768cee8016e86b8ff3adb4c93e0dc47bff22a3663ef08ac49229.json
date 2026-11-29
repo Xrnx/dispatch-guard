@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Size buckets... build launched to compare wait only within the same group. Effect unknown.\" is fine as a status, but \"Next: W14 size buckets (running, ETA not set)\" leaves a work step the assistant could check now; more importantly the draft says the total-wait label was fixed without showing t"]}, "ms": 2824, "tok": 4564}

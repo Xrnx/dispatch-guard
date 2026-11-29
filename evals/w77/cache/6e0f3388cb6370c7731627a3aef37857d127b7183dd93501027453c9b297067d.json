@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention: saved to standing rules: count items from the source list before writing a number.\" is a claim of prevention, but the rule was only written to memory, not shown to be applied or to catch similar cases; no check that it fires or covers similar cases is in the evidence. Also (g): the "]}, "ms": 2810, "tok": 3093}

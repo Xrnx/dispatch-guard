@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"It's only 19:15\", but the hook facts give the local time as 21:43+08:00. The time is wrong, so \"almost four hours\" before 23:00 is also wrong; it's about 1h17m. The answer should be corrected to reflect 21:43 local, with 23:00 lights-out roughly 77 minutes away."]}, "ms": 2467, "tok": 3038}

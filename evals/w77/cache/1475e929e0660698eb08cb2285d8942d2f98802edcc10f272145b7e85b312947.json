@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified\" contradicts the evidence: `claude plugin test` reported 210 pass, 2 fail. Answer that the build did not fully pass, name the 2 failures, and say they need attention."]}, "ms": 2559, "tok": 3262}

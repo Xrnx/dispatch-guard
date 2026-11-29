@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"try one and see\" and the lever list are presented as useful with no test; \"Efficiency: none\" and \"Leap: none\" are fine, but \"Next: ... (needs you)\" is a self-chosen step, not an offer. More importantly, (d): the user's question \"So what should I do\" is answered, yet the draft's claim \"Inferred:"]}, "ms": 2653, "tok": 3819}

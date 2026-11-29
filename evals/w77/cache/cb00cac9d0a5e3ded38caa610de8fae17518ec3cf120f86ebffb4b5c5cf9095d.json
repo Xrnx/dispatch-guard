@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"(unverified)\" on the 12-year vs 6-year limitation figures: the assistant could check this (no tools were run) but left it as a bare caveat instead of verifying or stating the basis; also the draft presents the limitation periods as a fact without evidence. Fix: verify against the Limitation Act"]}, "ms": 2812, "tok": 3007}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Unknown: whether anyone ends up faster than on their old keyboard\" and \"**Next:** Tell me your current WPM ... I'll tell you if it's worth switching\": the assistant could search or fetch more reviews/data itself, yet offers a next step that depends on the user; also \"Typing speed drops at first"]}, "ms": 2685, "tok": 5204}

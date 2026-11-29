@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"ETA ~23:15 (estimate)\" and \"Progress saves to a file, so a token cutoff won't lose it\" are claims not shown by the hook evidence; the agent was launched at 22:13 with no timing basis shown, and resumability is asserted without a test. (c) \"Close the screens soon.\" is an instruction the user did"]}, "ms": 3112, "tok": 4564}

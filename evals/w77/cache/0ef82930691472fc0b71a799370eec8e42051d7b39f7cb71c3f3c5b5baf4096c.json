@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the Scoreboard has a new panel\" and the \"Shows: \u2026 by day and by version\" list are backed only by a publish (version 12) and a JS parse check. The last page read was at 20:20, before the panel existed. Read the published page back and confirm the panel renders, and that it has the by-day and by-"]}, "ms": 5384, "tok": 6073}

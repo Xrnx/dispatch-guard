@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Fix: I've asked for 0.6.29 to leave the test cache out. It's being built now, so not done yet.\" is a fix described as in progress, but the build's result is not checked; the draft also states the cause (\"385 of those files are cached test results that don't need to ship\") and that the fix will "]}, "ms": 3051, "tok": 3508}

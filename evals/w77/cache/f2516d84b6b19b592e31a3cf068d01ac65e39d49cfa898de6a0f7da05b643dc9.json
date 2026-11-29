@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the cross-references are all verified\" claims verification with no tool calls this turn and no evidence showing any check was run; the \"clause 7 now points to clause 12.3\" edit also has no write or read-back in the evidence. Fix: either run the check and read back the clause, or drop the verifi"]}, "ms": 2303, "tok": 2901}

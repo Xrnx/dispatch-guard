@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Next: rerun the judge test when the 30th flagged reply is saved (planned)\" waits for the user to flag more cases. Six more cases are needed (24 of 30), and the assistant could build or gather them now and rerun the test. Do that work, or say why it can't be done."]}, "ms": 5735, "tok": 4509}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Not read back: I haven't reopened the file to confirm the edit took.\" The assistant can reopen queue.md now, but it left that check undone and named it as an open item. It should read the line back and report what it shows."]}, "ms": 4879, "tok": 3846}

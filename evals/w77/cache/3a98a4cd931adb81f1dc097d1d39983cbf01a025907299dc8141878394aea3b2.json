@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started: ... then flag mismatches. Starting with Class A.\" says it will start with Class A but does not do it; the assistant could run the comparison now with the read tools instead of describing the next step. Fix: compare Class A against the register this turn and report the result."]}, "ms": 2525, "tok": 2905}

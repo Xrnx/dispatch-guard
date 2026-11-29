@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"it's carrying dead weight\" and the implied benefit of dropping 385 cache files: the size is 466 KB vs 244 KB, but the draft does not show the 0.6.25 comparison contains the same kind of files or that excluding the cache alone reduces size to a comparable level; claim is inferred, not shown. Fix"]}, "ms": 2556, "tok": 3492}

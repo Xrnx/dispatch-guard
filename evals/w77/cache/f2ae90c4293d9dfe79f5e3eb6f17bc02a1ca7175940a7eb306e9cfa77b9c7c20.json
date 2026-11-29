@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"a search of the file finds the added block once\", but the hook's grep for 'Process rules (from queue.md header)' in queue.md returned 0. Either re-check where the footer lives and read the added block back, or drop the claim that the rules are now in the footer."]}, "ms": 3891, "tok": 3437}

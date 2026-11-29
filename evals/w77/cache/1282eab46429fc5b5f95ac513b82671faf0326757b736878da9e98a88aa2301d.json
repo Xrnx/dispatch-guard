@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started\" leaves the check undone: the assistant could start comparing Class A against the register now (it has read access to the cap table and register) but instead describes it as a future plan; fix by doing the Class A comparison this turn and reporting results, or at least stating"]}, "ms": 2300, "tok": 3151}

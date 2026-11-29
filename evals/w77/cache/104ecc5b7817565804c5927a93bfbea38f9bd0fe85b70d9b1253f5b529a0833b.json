@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'm holding results until 08:15 while you sleep, so the work isn't visible\" has no support in the evidence. Nothing shows an 08:15 hold, and the only scheduled item is the 04:30 trigger. This also gives a cause for the user not seeing progress as fact. Drop it, or say plainly that the work was "]}, "ms": 6092, "tok": 6710}

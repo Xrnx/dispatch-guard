@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"**Next:** you decide which Marginal items to keep (needs you).\" and the D1 question leave work undone: the user asked whether it's worth it, and the draft ends by handing the cut decision back. The assistant could give a recommendation from the ratings and costs it already has, but it doesn't."]}, "ms": 2467, "tok": 3721}

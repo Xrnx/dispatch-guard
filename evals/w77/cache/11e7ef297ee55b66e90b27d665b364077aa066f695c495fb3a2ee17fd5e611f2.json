@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"After it, not confirmed yet... The 08:58 check compares the synced card with the tested one\" defers the post-save check to a later run. The assistant already ran md5sum this turn and could compare the current copy with the tested card now, instead of waiting. Run that comparison and report the "]}, "ms": 5204, "tok": 3924}

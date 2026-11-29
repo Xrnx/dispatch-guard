@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Missing end lines (Efficiency/Leap): 44% of the top fails\" contradicts the evidence, which gives \"footers 44%\" (the footer skeleton, 11/20 denials), not Efficiency/Leap lines (28 and 24). Relabel it as missing footers and drop the \"Efficiency/Leap\" attribution."]}, "ms": 7522, "tok": 5427}

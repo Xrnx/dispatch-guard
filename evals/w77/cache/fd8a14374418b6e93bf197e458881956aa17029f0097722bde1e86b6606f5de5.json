@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I logged an exception that keeps **0.6.38** at 494 words\" and \"Other versions: they still follow the size rule\" are claims about the file's effect and the other versions' status with no read-back; the hook shows only the edit succeeded. Either read back queue.md to confirm, or drop the unverifi"]}, "ms": 2572, "tok": 3248}

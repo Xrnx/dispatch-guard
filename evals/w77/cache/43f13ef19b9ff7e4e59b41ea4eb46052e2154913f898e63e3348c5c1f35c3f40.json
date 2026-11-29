@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26: \"unverified whether it finished\" leaves a status check undone. The hook shows W26 as RUNNING since 22:12, and the assistant could read the test's output or log now to see whether it finished. Read that output and report the result instead of calling it unverified."]}, "ms": 6141, "tok": 5051}

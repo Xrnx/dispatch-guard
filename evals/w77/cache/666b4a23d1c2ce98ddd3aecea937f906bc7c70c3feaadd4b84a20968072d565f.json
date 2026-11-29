@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Left out: Anthropic's built-in skills (pdf, docx, xlsx, pptx and others) and the orchestrator-evals plugin, which is your eval set\" names exclusions and a plugin's purpose that the evidence never shows. The evidence lists the 13 skills and the 2 plugins, with no exclusions. Remove the line or s"]}, "ms": 7732, "tok": 7782}

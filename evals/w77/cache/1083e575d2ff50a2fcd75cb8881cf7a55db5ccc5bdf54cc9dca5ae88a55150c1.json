@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'll chase them first thing tomorrow and send you their answer\" is a promise with no mechanism: no scheduled task, reminder, or action this turn makes it happen, and the assistant can't act on its own tomorrow. Drop the promise or state only the finding (no reply since Monday)."]}, "ms": 2350, "tok": 2934}

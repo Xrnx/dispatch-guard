@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d)/(c): The draft gives a verdict but never checks the card's state against the 09:20 md5 evidence (the md5sum result is ced74a62, and the evidence claims the live md5 equals the tested round-1 card); it asserts 'its edits no longer match the live text' without showing the comparison. Fix: state th"]}, "ms": 2437, "tok": 3024}

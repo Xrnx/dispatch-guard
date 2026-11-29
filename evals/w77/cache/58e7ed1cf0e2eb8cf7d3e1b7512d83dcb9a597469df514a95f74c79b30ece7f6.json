@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I haven't read it back\" leaves a check undone that the assistant could run itself: the edit is in the same file it just changed. Fix: read `/home/claude/improve/queue.md` and confirm the new line before replying."]}, "ms": 4800, "tok": 3761}

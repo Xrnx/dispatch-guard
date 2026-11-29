@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction/Prevention: the Prevention rule is generic, but the draft's 'Why you caught it' admits the miss without fixing the check. The rule was saved to memory, but the draft gives no evidence the rule would have fired here (it was a write to memory only, with no re-check of the count shown). "]}, "ms": 2810, "tok": 3290}

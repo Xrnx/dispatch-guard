@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"not improving yet. Today 2.62 check rounds per reply and 24% of first drafts passing, versus 2.44 and 49% yesterday\": the two days are compared raw, with no check that their ask mix or size is alike, and that confound is not named. Fix: say the comparison is unadjusted for mix or size, or compa"]}, "ms": 13071, "tok": 7137}

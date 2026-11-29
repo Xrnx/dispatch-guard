@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I haven't read it back\": the assistant can read queue.md now to confirm the edit instead of leaving the check undone. It should read the file back before reporting the change."]}, "ms": 3811, "tok": 3811}

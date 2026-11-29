@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, it's built... has been sent to you\" is backed by the SendUserFile result, but \"Install\" step 2 \"Copy the skills into your local skills folder\" and the \"start a new local chat to check that dispatch-guard loads the orchestrator card (needs you)\" next step are fine; the real issue: \"**Privac"]}, "ms": 3511, "tok": 6637}

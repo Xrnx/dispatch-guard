@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Scheduled check: now pushes automatically after each upload.\" Stated as working, but the draft admits it hasn't run; the evidence only shows the rule was added via update_trigger, not that it fires correctly. Reword as added, not verified to work."]}, "ms": 2168, "tok": 3277}

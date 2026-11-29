@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(f) Prevention names the tool, file and product (\"the deploy-watch hook in register.ts\", \"build.log\", \"Project X\") instead of a general principle. Restate it as a general rule, e.g. \"Before reporting a deploy as successful, read its build log and confirm the success marker\", and keep the specific na"]}, "ms": 4112, "tok": 3446}

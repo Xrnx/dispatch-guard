@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the Scoreboard has a new panel\" and the \"Shows: average and longest wait, time to my first reply, and time spent in checks, by day and by version\" line rest on a publish (version 12) and a JS parse check. The only page read-back was at 20:20, before the panel existed. Read the published page ba"]}, "ms": 5801, "tok": 6111}

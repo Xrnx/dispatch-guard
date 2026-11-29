@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Done in the Scoreboard: the per-message figure is now there\" and \"the day table now has a 'corrections per message' column\" rest only on a Bash edit and a publish (version 14). Nothing reads the published page back to confirm the column shows. Read the artifact back, or say the column was publi"]}, "ms": 6408, "tok": 5151}

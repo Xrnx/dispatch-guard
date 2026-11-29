@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Sent the revised schedule to the buyer's counsel.\" \u2014 no tools ran this turn and no writes/actions were recorded, and the evidence is empty, so the claim that the email was sent has no support; the draft should say it has not been sent (or that sending is pending) rather than claim completion."]}, "ms": 2165, "tok": 2876}

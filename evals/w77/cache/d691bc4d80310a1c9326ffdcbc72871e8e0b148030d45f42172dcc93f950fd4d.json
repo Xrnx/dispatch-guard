@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked when the Outlook outage will be restored, and the draft never answers it. It replies to the earlier 'Are you done with all fixes?' question instead. Address the outage question, or say plainly that there is no restoration estimate in the evidence and why."]}, "ms": 2635, "tok": 3178}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction/Prevention: the Prevention line is a general rule, fine, but the Correction says 'I did not re-read the list after drafting' as the reason the user caught it, which is not the reason: the user asked, so the assistant did not catch it itself. Also, the rule was saved to standing rules "]}, "ms": 2619, "tok": 3081}

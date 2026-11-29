@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Ready to upload\" is a claim beyond the tests: the evidence shows only test and scan results, not that the build artifact is complete or uploadable. Fix: state only that the tests and scan passed, or check the artifact before calling it ready."]}, "ms": 2095, "tok": 3183}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when 08:30 scheduled check runs, ETA 15 Nov 08:30) it checks the judge log against progress.md\" \u2014 the evidence only shows a scheduled check exists with an update_trigger; the claim that it will check the judge log is stated as a future mechanism with no read-back of the schedule in"]}, "ms": 2350, "tok": 4163}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d)/(b): The draft asserts the 07:58 card's changes are 'already in the live card' and that saving 'adds nothing', but the evidence only shows the live md5 matches the tested round-1 card and that the 07:58 edits are in the live file. The md5 from the hook (ced74a62) is not compared to anything in e"]}, "ms": 2571, "tok": 3069}

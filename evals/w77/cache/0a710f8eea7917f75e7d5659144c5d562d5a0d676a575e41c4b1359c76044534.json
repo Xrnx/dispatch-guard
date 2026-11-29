@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"0.6.50 makes the scoreboard writes work again\" states a verified effect, but the evidence only lists a \"0.6.50 scoreboard write fix\" shipped. Say it was shipped and not yet confirmed, or show a write test that passed."]}, "ms": 6974, "tok": 5084}

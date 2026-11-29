@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Doesn't carry over: memory, the Scoreboard and scheduled tasks only work on claude.ai\" and the 13-skills/2-plugins contents are fine, but \"Yes, it's built... has been sent\" is backed; the real issue: \"Privacy: ... a search for your email found nothing\" is supported only by a grep for @gmail/vex"]}, "ms": 3401, "tok": 6618}

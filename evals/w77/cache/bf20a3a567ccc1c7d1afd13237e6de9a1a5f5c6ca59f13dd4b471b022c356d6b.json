@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"all three folders carry the same plugin ID, so the older folders are leftover local copies (inferred)\" \u2014 the evidence shows the same server_plugin_id, which does not establish that the folders are leftover copies or that older copies are not installed; the user asked whether older copies are in"]}, "ms": 2580, "tok": 3330}

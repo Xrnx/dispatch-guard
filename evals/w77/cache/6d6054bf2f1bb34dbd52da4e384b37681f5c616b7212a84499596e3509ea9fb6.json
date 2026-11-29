@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Two jobs are running now, and nothing else is running\" contradicts the evidence: three agents are listed, including the 0.6.25 build agent \"still running (launched 00:09)\". Say three jobs are running and name the build agent."]}, "ms": 3222, "tok": 3511}

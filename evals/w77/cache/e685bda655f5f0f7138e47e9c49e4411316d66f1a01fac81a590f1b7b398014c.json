@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, it's queued\" and \"nothing else is running\" overstate the evidence: only two agents were launched and a third (0.6.25 build agent) is still running, so \"nothing else is running\" is contradicted; also 8 hours of queued work is not evidenced. Fix: say two agents launched and the 0.6.25 build "]}, "ms": 2628, "tok": 3046}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'm holding results until 08:15 while you sleep, so the work isn't visible\" gives a reason and a time with no support in the evidence or hook output. Nothing shows a hold rule or an 08:15 report time. Drop the claim, or state the actual cause, such as the judge test failing and the variant sear"]}, "ms": 5609, "tok": 6835}

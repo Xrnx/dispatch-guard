@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Yes, the footer is fixed and verified.\" claims the fix is done and verified, but no tools ran this turn and the evidence is empty; nothing backs it. Fix: say whether a prior turn actually changed and read back the footer, or check it now by reading the footer/file before claiming it is fixed."]}, "ms": 2416, "tok": 2875}

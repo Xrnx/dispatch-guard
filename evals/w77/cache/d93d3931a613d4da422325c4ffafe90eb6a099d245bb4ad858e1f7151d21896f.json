@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Spell it out only in that case\" leaves a work item undone: the assistant could just write the clarified wording now, or offer nothing, instead of deferring a conditional fix to the user."]}, "ms": 2082, "tok": 3247}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"That confirms the guard is running.\": the evidence shows only that the zip was built and the guard version is in it, not that a loaded orchestrator card shows the guard is active. Say the card load shows the rules loaded, and that the guard's own status is unverified."]}, "ms": 6976, "tok": 7709}

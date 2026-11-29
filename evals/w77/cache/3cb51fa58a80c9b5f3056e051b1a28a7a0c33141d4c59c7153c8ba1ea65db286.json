@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"end-of-turn re-checks found footer gaps, no wrong facts\": the evidence only says the 21:56 re-check found \"footer-line gaps only\". The 21:41 re-check \"failed judge points\" that are not described, and the lines added at 21:41 were never checked. Say only that the 21:56 check found footer gaps, o"]}, "ms": 6446, "tok": 3712}

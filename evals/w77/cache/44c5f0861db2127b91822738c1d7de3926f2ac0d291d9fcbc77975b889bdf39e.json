@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"War Robots: test WARD on Loki in stealth, and check Scourveil's damage per shot. Only you can.\" \u2014 these are checks the assistant could describe but the draft hands them to the user without doing them; the assistant should either run the check or state why it cannot. Also, \"Only you can\" is asse"]}, "ms": 2342, "tok": 3188}

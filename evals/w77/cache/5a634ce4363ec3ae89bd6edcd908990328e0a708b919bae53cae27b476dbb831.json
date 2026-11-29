@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Whether local Claude Code already has them is unverified\" leaves a check undone: the assistant has the bundled-skills directory and could list which built-ins ship with this version. Also, the names \"pdf, docx, xlsx, pptx, docs\" appear nowhere in the evidence. Check the bundled list and name on"]}, "ms": 10487, "tok": 8423}

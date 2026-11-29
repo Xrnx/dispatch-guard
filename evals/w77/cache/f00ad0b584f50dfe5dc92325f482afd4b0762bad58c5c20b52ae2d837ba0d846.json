@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" and \"the slow part: scoring each change by replaying your past messages\" are causal claims beyond the evidence: the evidence gives durations and restarts, not a breakdown showing scoring as the main cause of the long upgrade time. The"]}, "ms": 2953, "tok": 3656}

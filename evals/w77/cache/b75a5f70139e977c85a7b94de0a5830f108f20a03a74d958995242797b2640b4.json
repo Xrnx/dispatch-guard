@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better\" is stated as fact. The evidence only compares a 364-word and a 494-word version (0/23 vs 14/24), and no same-size rewrite was tested. The new rule's own test is \"a gain the same-size version can't match\", so this result doesn't show that size caused the gain. The evi"]}, "ms": 7572, "tok": 4621}

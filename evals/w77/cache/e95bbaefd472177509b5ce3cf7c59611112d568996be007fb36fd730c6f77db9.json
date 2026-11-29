@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"all three defined terms are used in the body\", but evidence shows Escrow Agent has 0 uses (hook: \"Escrow Agent: 0 uses\"), so not all terms are used. Fix: answer that Escrow Agent is unused and name it."]}, "ms": 3068, "tok": 3138}

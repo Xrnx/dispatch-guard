@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Panel v13 published: the headline now shows check share first, then delay added after first reply, then total wait\" and the label text are backed only by a file edit and a publish. Nothing reads the published panel back as the user sees it. Open or fetch the published version and confirm the or"]}, "ms": 4753, "tok": 4559}

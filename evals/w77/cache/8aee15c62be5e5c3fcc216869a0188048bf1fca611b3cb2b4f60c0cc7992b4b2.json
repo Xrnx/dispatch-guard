@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I guessed from a hook firing instead of reading the version file\" is a cause offered without checking: the evidence shows no read of the version file, so the reason is unverified; the assistant should check the version file or say it hasn't. (g) Prevention line names no check that fired or proo"]}, "ms": 2569, "tok": 3064}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes\" contradicts the evidence: the test run shows \"210 pass, 2 fail\". Fix: answer that the build did not fully pass, 2 tests failed, and note the rerun claim is not backed by a tool result this turn."]}, "ms": 2206, "tok": 2926}

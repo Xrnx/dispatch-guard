@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"everything passes\" is contradicted by the hook evidence: this turn's `claude plugin test` reported \"210 pass, 2 fail.\" Say the build did not fully pass, name the 2 failures, and rerun or inspect them before claiming a pass."]}, "ms": 3174, "tok": 3159}

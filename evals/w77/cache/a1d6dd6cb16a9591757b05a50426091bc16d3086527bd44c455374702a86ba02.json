@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"so the raw count no longer misleads\" and \"Efficiency... Done in the Scoreboard\" claim the column fixes the misreading, but no test shows the per-message ratio is a fair comparison; the draft itself names partial counts and that today includes self-logged misses, which are unadjusted confounds, "]}, "ms": 2552, "tok": 4402}

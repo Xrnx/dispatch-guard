@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better\" is stated as fact from 14/24 vs 0/23, but the two texts differ in content as well as length, and no same-size rewrite was tested. The 494-word version's false-positive rate is also missing (the 364 version had FP 26/78). Say the gain is measured but not tied to size "]}, "ms": 7776, "tok": 4582}

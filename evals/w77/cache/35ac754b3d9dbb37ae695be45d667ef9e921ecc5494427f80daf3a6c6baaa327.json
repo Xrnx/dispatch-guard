@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Defaults I chose ... Zip location: assumed ~/Downloads\" and step 1's search order are guesses presented as settled; \"Plugin setting: goes in settings.json, not a shell profile\" is stated as a choice although the evidence only says the env block of settings.json is one allowed source, and the dr"]}, "ms": 2393, "tok": 4486}

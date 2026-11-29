@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b/c) Draft says 'Probably not, though I haven't checked' and offers a question to ask local Claude, but the assistant itself has the ArtifactData tool in this session and could check its own capabilities; (e) 'artifact edits stay in cloud chats like this one' and 'Artifacts will keep till morning' "]}, "ms": 2441, "tok": 3543}

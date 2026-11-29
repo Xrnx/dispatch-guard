@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"inferred\" label does not stop a guess stated as fact: \"the older folders are leftover local copies\" is not tested; the evidence only shows all three meta.json files share plugin_X, not what is installed or that older copies are inert. Fix: say the older folders share the same ID and that whethe"]}, "ms": 2520, "tok": 3035}

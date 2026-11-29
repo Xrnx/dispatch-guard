@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"open a chat and check the orchestrator card loads at the start. That confirms the guard is running.\" Nothing in the evidence shows the orchestrator card is a signal that dispatch-guard is active locally. The install was untested, and the card is described as a claude.ai hook-loaded item. Drop t"]}, "ms": 5236, "tok": 7026}

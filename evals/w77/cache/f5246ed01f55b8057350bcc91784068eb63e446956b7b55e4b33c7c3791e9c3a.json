@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26: \"marked RUNNING since 22:12. The queue doesn't show a result.\" The test started almost 7 hours ago, and the assistant could look for its output or process state this turn. Check that and report whether it finished, instead of only saying the queue has no result."]}, "ms": 6140, "tok": 4645}

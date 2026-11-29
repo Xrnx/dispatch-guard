@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"vs today's baseline\" contradicts queue.md, which sets the baseline as 13 Nov (\"baseline = 13 Nov\"). Change it to \"vs the 13 Nov baseline\"."]}, "ms": 4863, "tok": 4412}

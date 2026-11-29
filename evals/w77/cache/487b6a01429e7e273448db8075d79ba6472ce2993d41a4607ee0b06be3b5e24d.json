@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Gap: I haven't seen ACRA guidance on deferred effective dates\" is a check the assistant could do itself (it has web access via the proxy and the ACRA guidance was never opened per the evidence); it is left undone and presented as an unchecked gap, which is (c). Fix: fetch the ACRA guidance on l"]}, "ms": 2388, "tok": 3859}

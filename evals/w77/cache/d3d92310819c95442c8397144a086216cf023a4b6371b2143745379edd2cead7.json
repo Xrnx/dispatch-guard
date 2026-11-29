@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Defaults I chose\" and step 1's \"assumed ~/Downloads\" are guesses presented as settled, but the plan does handle the fallback; more importantly, the draft says \"Plugin setting: verified\" for the env-block placement while evidence only shows a reference doc, not that Claude Code reads CLAUDE_CODE"]}, "ms": 2473, "tok": 4738}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Verified: no.\" and \"Shipped: v0.6.40 ... the hook has synced 0.6.40\" are supported by evidence, but \"Next: (auto, when the 08:30 scheduled check runs, ETA 08:30)\" promises a future check and \"Leap: none\"/\"Efficiency: none\" are fine; the real issue is (b): \"Your report is due Fri 20 Nov\" is a st"]}, "ms": 2926, "tok": 4094}

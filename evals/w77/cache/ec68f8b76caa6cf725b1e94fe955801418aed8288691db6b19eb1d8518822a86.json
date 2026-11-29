@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Efficiency line admits a miss (\"My first draft left out the source for the total-wait label\") but gives no reason the user caught it and no rule saved for future replies. Add why it was caught and the check that now prevents omitting sources."]}, "ms": 8194, "tok": 5559}

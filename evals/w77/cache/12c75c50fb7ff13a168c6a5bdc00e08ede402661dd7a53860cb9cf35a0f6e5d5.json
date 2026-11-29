@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is not backed by the tool evidence. The only tool result is a bare `md5sum SKILL.md`, with no diff or comparison against the 07:58 card or the round-1 card. The rest comes from the assistant's own summary, which doesn't count. Compare the c"]}, "ms": 6059, "tok": 3348}

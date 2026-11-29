@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Shipped: v0.6.40 = 4e55eb1 (15 Nov 00:57). The hook is synced to 0.6.40.\" is presented as the upgrade status, but the evidence only shows a tag ref and a hook sync; the \"Verified: no\" framing rests on the queue, so the shipped line is fine only if labelled as a tag ref, not a deployed upgrade."]}, "ms": 2839, "tok": 4020}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 21:20 scheduled check confirms 0.6.35 arrives and that stats start uploading.\" No evidence shows a scheduled check exists or that it confirms anything; the claim that stats will upload is unsupported. Remove the claim or state it as expected, not confirmed."]}, "ms": 2294, "tok": 3113}

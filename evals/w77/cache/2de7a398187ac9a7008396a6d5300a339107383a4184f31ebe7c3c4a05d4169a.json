@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Here's a paste-ready prompt that installs the portable kit.\" and the prompt's step 2 and 5 assert install steps and verification the kit has not been read or tested for; the draft says INSTALL.md was not read yet still presents the install flow as ready. (c) \"INSTALL.md steps: I didn't read the"]}, "ms": 2957, "tok": 4408}

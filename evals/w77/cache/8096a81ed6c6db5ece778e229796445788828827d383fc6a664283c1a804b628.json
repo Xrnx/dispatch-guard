@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction missing: \"My first draft left out the source for the total-wait label. It's added above.\" admits a miss but does not say why the user caught it or what fix now applies to all future work. Add both, or drop the line if it isn't needed."]}, "ms": 7495, "tok": 5292}

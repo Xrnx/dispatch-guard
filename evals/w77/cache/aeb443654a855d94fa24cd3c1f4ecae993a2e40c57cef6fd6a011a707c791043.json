@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The rollback reverts only the guilty change and keeps the rest of tonight's work\" is a stated effect not shown in evidence: the trigger prompt only says \"revert tonight's changes\", which reverts all of them, not only the guilty one. The draft contradicts the recorded prompt; fix by saying the r"]}, "ms": 2298, "tok": 3219}

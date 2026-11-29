@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The answer \"Yes\" doesn't match the evidence. It's 21:42 and the user's bedtime is 23:00, about 78 minutes away, so \"sleep now?\" is more like \"not yet.\" The draft also says \"lights out by 23:00,\" which contradicts its own \"Yes.\" Fix: say it's not bedtime yet, suggest winding down, and give 23:00 "]}, "ms": 5661, "tok": 3482}

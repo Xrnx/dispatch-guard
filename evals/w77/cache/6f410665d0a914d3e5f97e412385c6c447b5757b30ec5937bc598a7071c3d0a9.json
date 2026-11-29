@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better\" rests on catch rate alone. The evidence gives false positives only for the 364-word version (26/78) and none for the 494-word one. It also doesn't show that length, rather than different content, caused 0/23 vs 14/24. Name the 494-word false-positive rate (read haiku"]}, "ms": 7153, "tok": 4707}

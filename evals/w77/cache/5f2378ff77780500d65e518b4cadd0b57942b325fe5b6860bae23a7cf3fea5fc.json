@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: paste the prompt into Claude Code on the target machine (needs you)\" is fine, but step 6 and the \"Versions\" note say the expected versions are 0.6.40 and 0.3.3 while the draft also says which plugin owns which version is unverified; more importantly the \"Zip: verified\" claim rests on the "]}, "ms": 3232, "tok": 4859}

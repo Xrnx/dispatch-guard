@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The review will be ready by 15:00 SGT.\" states a completion time that the evidence does not support: the only evidence gives an ETA of 16:30 SGT. Fix: report the 16:30 SGT ETA from the evidence instead of 15:00."]}, "ms": 2325, "tok": 2953}

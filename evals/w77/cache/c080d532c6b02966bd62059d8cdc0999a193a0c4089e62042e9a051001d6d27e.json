@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"this is a guess (inferred): the limit may only block new messages after a short lag, or extra usage may have kicked in\" is a speculative cause offered without checking anything in the evidence; no tool was run to test it. (d) The user's question about why responses still work while the usage pa"]}, "ms": 2951, "tok": 3133}

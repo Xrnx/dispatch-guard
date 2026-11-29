@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Growth is now allowed when a test shows a gain that a same-size version can't match. Done in /home/claude/improve/queue.md.\" The new clause sets no size or token-cost limit on the growth it permits, and the draft does not weigh that cost. The grep only shows the text is in the file, not that th"]}, "ms": 12844, "tok": 6748}

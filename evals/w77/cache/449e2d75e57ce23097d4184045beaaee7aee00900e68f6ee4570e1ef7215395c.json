@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Versions: ... I expect 0.6.40 and 0.3.3\" and the step 6 expectation are fine, but the draft says the plugin setting is \"verified\" from a reference doc without showing the env-block behavior was tested; more concretely, \"Plugin setting: verified\" overstates what was checked (a doc read, not a te"]}, "ms": 2567, "tok": 4486}

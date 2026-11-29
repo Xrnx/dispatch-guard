@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" is a broader claim than the test shows. The 494-word result is 14/24 and the 364-word result is 0/23, on different denominators, and the evidence gives false-positive numbers only for the 364-word version (26/78). The bigger version's false-positive rate is not in t"]}, "ms": 9215, "tok": 5814}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is not backed. The only tool result is `md5sum SKILL.md` giving `ced74a62`, with no comparison against the 07:58 card or the round-1 card. The match is asserted only in the assistant's own evidence summary. Run the comparison (diff or md5 o"]}, "ms": 5382, "tok": 3359}

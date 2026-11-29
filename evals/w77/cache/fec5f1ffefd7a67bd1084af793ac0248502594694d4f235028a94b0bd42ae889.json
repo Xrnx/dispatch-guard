@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26: \"unverified whether it finished\" is a status the assistant could check with a read of the test run output or the queue entry, but it is left unchecked. Read the result and report whether the run finished."]}, "ms": 5941, "tok": 4816}

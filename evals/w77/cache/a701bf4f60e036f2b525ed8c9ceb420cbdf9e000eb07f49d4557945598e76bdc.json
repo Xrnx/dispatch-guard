@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"W26 ... unverified whether it finished\": a claim called unchecked that the assistant could look up. The fix is to read the W26 test's result or status before answering, not to leave it as unknown."]}, "ms": 7272, "tok": 5425}

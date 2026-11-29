@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention (done now): added a gate to the next build\" \u2014 the evidence shows only a plan-file memory edit listing the gate as a future item; no gate was built or shipped, so \"done\" and \"added a gate\" are unsupported. Fix: say the gate is planned, not added, or build it and show it works."]}, "ms": 2182, "tok": 3204}

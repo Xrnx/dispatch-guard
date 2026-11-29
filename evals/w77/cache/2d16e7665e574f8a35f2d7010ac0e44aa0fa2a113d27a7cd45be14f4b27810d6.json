@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the user asked whether to save the orchestrator card; the draft answers 'Don't save it' but gives no basis for that about the unsaved card itself: the evidence only says the 07:58 edits are in the live file, and the md5 check does not show the card's state or whether it is the unsaved one. Answe"]}, "ms": 2360, "tok": 3244}

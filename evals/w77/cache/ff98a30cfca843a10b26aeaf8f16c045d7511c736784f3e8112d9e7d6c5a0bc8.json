@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"closes the board row when they match\" claims the board row was closed with no evidence of that step; the evidence only shows the 08:58 check compares the synced card to the tested one. Also, the user asked whether the other chat's changes were overwritten, and the draft does not answer that: it"]}, "ms": 3410, "tok": 2932}

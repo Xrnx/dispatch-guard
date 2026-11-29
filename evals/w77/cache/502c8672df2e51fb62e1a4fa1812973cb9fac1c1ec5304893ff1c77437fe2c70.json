@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Screens off now; fonts can wait.\" asserts the user's current state with no evidence behind it. The evidence shows only a sleep-log write (last_evening 01:35), not that the user has put their screen away. Remove the line, or make it a question."]}, "ms": 5990, "tok": 4200}

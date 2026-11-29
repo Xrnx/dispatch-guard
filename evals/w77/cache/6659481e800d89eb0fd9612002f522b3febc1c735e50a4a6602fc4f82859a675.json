@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says the artifact was \"read 23:17 and 23:22\", but the hook gives the current time as 23:21:00, so a 23:22 read is impossible. Cite only read times that fit the record, e.g. the 23:17 read, or drop the timestamp."]}, "ms": 7864, "tok": 5111}

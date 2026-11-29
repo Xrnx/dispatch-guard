@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a)/(e) \"reverts only the guilty change and keeps the rest of tonight's work\" is contradicted by the prompt, which says to revert \"tonight's changes\" (all of them) if the suite fails. Nothing shows per-change isolation. Also, the rollback only triggers on test failure, so it won't undo breakage the "]}, "ms": 2916, "tok": 2959}

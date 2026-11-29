@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"check the orchestrator card loads at the start. That confirms the guard is running.\" Nothing in the evidence shows the orchestrator card loads in a local install, or that it indicates the dispatch guard is active. Either drop the claim or word it as a guess, for example \"may show the setup load"]}, "ms": 5264, "tok": 6736}

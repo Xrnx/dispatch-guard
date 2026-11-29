@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a)/(e) \"the VIMA chat shows it because its last update was over 2 h ago\": the VIMA row's `updated` is 2026-11-13, about 14 days before now, so \"over 2 h\" contradicts the evidence. Nothing in the evidence shows what drives the \"Stale\" label or that it clears when the row closes. Read the page or its"]}, "ms": 5574, "tok": 5374}

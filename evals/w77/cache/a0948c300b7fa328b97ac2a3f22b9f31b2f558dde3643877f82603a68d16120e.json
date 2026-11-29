@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Sent the revised schedule to the buyer's counsel.\" \u2014 no tool ran this turn and no writes or actions are recorded in hook evidence or session evidence, so the send is not backed by anything; a read-back of the sent message (e.g., checking the outbox or thread) is needed before claiming it was se"]}, "ms": 2182, "tok": 3117}

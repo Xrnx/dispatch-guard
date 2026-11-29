@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Prevention (done now): added a gate to the next build\" \u2014 evidence shows only a plan-file note, not a gate built or shipped; \"done now\" is unsupported. (e) \"It rejects a first draft written before any lookup\" states an effect of a gate that was never built or tested. Fix: say the gate is a plann"]}, "ms": 2428, "tok": 3221}

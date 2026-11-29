@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the Scoreboard has a new panel\" and the list of what it shows (by day and by version, first reply, checks) rest only on a publish (version 12) and a JS parse check. Nothing read the published page back as the user sees it. Re-read the artifact after publishing and confirm the panel and its numb"]}, "ms": 4670, "tok": 6160}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Leap line: \"payoff: both readable and checked\" states an outcome for an untested proposal with no evidence that a plain-version pass would still be checked by the guard. Drop the payoff claim or say it is untested."]}, "ms": 6084, "tok": 4504}

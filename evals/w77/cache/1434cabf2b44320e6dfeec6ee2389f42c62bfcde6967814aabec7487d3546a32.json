@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"the cross-references are all verified\" claims verification with no tool run this turn and no evidence of any check; no read-back or lookup supports it. Fix: either run the checks and show results, or drop the \"verified\" claim and state only what was changed."]}, "ms": 2375, "tok": 3107}

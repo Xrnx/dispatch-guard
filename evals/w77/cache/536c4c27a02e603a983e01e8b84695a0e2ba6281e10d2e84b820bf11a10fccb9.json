@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Gap: I haven't seen ACRA guidance on deferred effective dates\" leaves a lookup undone that the assistant could do itself. It has fetch tools (it already used WebFetch on lawplayer). Look up the ACRA guidance, or the Act's treatment of effective dates, and state what it says instead of flagging "]}, "ms": 5130, "tok": 4153}

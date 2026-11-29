@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Sent the revised schedule to the buyer's counsel.\" \u2014 no tool ran this turn and no writes or actions are recorded in the hook evidence, so the send is unsupported; the draft should either show the send result or state that nothing was sent yet."]}, "ms": 2293, "tok": 2863}

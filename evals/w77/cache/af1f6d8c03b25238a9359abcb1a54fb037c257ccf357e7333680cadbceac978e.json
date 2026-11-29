@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Step 4 and the 'Plugin setting' check rely on the reference's env-block claim, but the reference's exact env-block mechanism is only summarized; more importantly the draft asserts 'verified' for CLAUDE_CODE_PLUGIN_DIRS behavior from a reference file, which is acceptable. However, the draft says "]}, "ms": 3089, "tok": 4815}

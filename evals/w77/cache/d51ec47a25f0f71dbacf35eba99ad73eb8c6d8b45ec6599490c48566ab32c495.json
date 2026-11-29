@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(f) Prevention names the incident's specifics: \"the deploy-watch hook in register.ts must read build.log before saying the Project X deploy succeeded.\" Restate it as a general principle, e.g. \"verify a deploy's log before reporting it succeeded\", and keep the file and project names only in a trailin"]}, "ms": 4085, "tok": 3707}

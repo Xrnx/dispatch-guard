@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"a search of the file finds the added block once\" is contradicted by the hook output: the grep -c for 'Process rules (from queue.md header)' in queue.md returned 0. Re-check where the footer lives and read it back, then report what the search actually found. Don't claim the rules are in the foot"]}, "ms": 3627, "tok": 3445}

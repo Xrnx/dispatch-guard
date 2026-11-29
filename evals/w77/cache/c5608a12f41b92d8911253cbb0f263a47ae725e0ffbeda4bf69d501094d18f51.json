@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction gives no explanation of why the user caught it beyond \"I did not re-read the list\", and the Prevention names no check that fires on the rule's own miss; but the bigger issue: Prevention says \"saved to standing rules\" and the memory write is shown, so that part is backed. The Preventio"]}, "ms": 2807, "tok": 3312}

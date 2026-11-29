@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'll obey it\" is a promise to follow the instruction with no change that makes it happen. W24 is unbuilt, and the hook text already existed when the rewrite happened, so it was already missed once. Either build the backstop this turn and show it working, or say plainly that nothing enforces thi"]}, "ms": 4377, "tok": 3904}

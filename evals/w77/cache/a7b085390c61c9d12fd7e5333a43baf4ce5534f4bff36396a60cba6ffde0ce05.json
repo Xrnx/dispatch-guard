@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Sleep's the real buff now.\" claims an effect with no evidence or test behind it. The draft also never mentions the sleep-log write (last_evening 23:40 to 23:44) it made this turn, so the user can't see that it happened. Fix: report the write, or drop the buff claim."]}, "ms": 7525, "tok": 6019}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Not too big to install, since you uploaded 0.6.28 fine\" is a claim about install size not supported by evidence; the zip size and file count don't show install behavior. Also \"Fix: I've asked for 0.6.29 to leave the test cache out\" is presented as the fix, but the goal of the fix (smaller zip) "]}, "ms": 2351, "tok": 3744}

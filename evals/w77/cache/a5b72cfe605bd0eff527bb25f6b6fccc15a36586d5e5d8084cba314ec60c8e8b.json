@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, it's queued\" is not supported: the evidence shows three agents launched or still running, not a queue of 8 hours of work; the draft also doesn't say what the 8 hours of work consists of or how long it will run, so the claim that it's queued for 8 hours is unbacked. Fix: state the actual qu"]}, "ms": 2488, "tok": 3268}

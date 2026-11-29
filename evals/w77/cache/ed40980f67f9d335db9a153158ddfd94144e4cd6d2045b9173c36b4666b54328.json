@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'm holding results until 08:15 while you sleep, so the work isn't visible.\" Nothing in the evidence shows a 08:15 hold or any such decision. This invents the reason the user saw nothing. Remove it, or state only what the evidence supports: the agent reports landed at 00:37\u201300:46 and weren't re"]}, "ms": 5790, "tok": 6830}

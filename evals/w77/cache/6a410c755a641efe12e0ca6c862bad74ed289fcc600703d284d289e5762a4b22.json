@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" The two tests show 494 words catching 14/24 and 364 words catching 0/23. They do not show that the length caused the gain, because the 494 version also has different content. No same-size rewrite was tested. The false-positive rate for the 494 version is also not gi"]}, "ms": 6493, "tok": 4510}

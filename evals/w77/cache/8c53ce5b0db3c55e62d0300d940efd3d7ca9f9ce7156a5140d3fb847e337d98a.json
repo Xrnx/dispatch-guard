@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26: \"The queue doesn't show a result\" rests on a grep cut to 90 characters, and the test has been RUNNING since 22:12. Read the full W26 line and the test output, then report whether it finished. Do the same for W27, which is listed as open with no status check."]}, "ms": 6441, "tok": 4684}

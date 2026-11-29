@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"**No restart needed**\" contradicts the evidence: `claude plugin update --help` says \"restart required to apply\". The only support for `/reload-plugins` is that the string appears in the binary, and the draft's own caveat admits the user's version is unchecked. Fix: state that the CLI help says "]}, "ms": 6390, "tok": 4548}

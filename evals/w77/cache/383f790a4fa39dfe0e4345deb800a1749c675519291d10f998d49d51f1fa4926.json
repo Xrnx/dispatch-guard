@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Zip: verified. It has one top folder... holding INSTALL.md, CLAUDE.md and both plugin.json files\" \u2014 the hook evidence shows only the grep-filtered listing; that supports the four files, so this is fine, but \"Defaults I chose\" and the unchecked INSTALL.md step are acceptable. However, step 6 cla"]}, "ms": 3147, "tok": 4808}

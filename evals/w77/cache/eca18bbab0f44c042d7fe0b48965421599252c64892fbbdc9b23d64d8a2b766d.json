@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"check the orchestrator card loads at the start. That confirms the guard is running.\" Nothing in the evidence shows that the card loading proves the dispatch-guard plugin is active. The card comes from CLAUDE.md or a skill, and the guard is a separate plugin. Drop the \"confirms\" claim, or name a"]}, "ms": 5662, "tok": 7044}

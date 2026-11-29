@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"ETA ~23:15 (estimate)\" and \"Progress saves to a file, so a token cutoff won't lose it\" are claims not shown by the evidence; the hook only shows the agent launched at 22:13 with a resume file path, not a schedule or a verified checkpoint mechanism. \"Half the cases are held back to test the rule"]}, "ms": 2368, "tok": 4475}

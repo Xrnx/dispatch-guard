@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"It's only 19:15, so you have almost four hours\": the hook gives the current time as 21:43 (UTC+8), so it is about 1h17m to the 23:00 bedtime, not almost four hours. Replace the time and the remaining gap with 21:43 and roughly 1h15m."]}, "ms": 3463, "tok": 3429}

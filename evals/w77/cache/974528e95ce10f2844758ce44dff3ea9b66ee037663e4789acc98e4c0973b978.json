@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Next: (needs you) send a screenshot\" and \"D1: Can you paste or screenshot the usage page\" ask the user for information rather than checking; the assistant has no tools run this turn, so it could not check, but the draft's own causes list (e.g., API billing vs plan) is unverified and not tested."]}, "ms": 3015, "tok": 3548}

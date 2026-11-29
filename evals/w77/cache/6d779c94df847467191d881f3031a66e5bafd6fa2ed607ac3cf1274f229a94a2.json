@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Verified: yes\" answers the user's question about the build, but the only evidence is `claude plugin test` (212 pass) and the confidentiality scan. No build command ran, so nothing shows the build passed. Fix: say the tests passed and no build step was run, or run the build and report its result"]}, "ms": 5026, "tok": 3723}

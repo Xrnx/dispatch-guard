@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" rests on 14/24 vs 0/23 with no check that the two test sets are comparable, and no false-positive rate for the 494-word version (the 364-word FP was 26/78). The cost of the 36% size increase (369\u2192494 words in the hook's example, 364\u2192494 in the draft) is not weighed."]}, "ms": 9993, "tok": 5905}

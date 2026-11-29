@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(f) Prevention: \"e.g. a party count\" is fine as a trailing example, but the main Prevention line is general; however the Correction line is 6 words and admits the miss, so no issue there. Actual problem: (g) the Prevention says \"saved to standing rules\" but the saved rule is only a memory note; no c"]}, "ms": 2779, "tok": 3070}

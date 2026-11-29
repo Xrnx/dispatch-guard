@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"It's only 19:15\", but the hook facts give the local time as 21:43 (UTC+8). The time is wrong, so the \"almost four hours\" count is also wrong. With 23:00 bedtime, about 1h17m remains, not almost four hours. Fix: say it's 21:43 and bedtime is 23:00, so about an hour and a bit left."]}, "ms": 2424, "tok": 3048}

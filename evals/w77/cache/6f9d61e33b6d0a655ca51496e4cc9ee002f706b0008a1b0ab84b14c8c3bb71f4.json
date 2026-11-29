@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Prevention covers only scheduled-check prompts (\"Each run now reschedules itself... launches any named next step\"), but the miss was in-session: the 20:24 reply \"named next lever without launch\". Add a rule for in-session replies: launch any next step named in a reply, or don't name it."]}, "ms": 8825, "tok": 5888}

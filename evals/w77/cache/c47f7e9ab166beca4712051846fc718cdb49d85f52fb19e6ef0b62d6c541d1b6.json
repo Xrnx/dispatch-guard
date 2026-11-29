@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, it's queued\" and \"Two jobs are running now\" claim queued work, but the evidence shows three agents: analysis and replay-harness launched, and the 0.6.25 build agent still running from 00:09. The claim \"nothing else is running\" contradicts the still-running build agent. Fix: state the three"]}, "ms": 2305, "tok": 3044}

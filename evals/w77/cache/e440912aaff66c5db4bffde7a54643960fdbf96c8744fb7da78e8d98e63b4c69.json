@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"That confirms the guard is running.\" The evidence shows only that CLAUDE.md and the plugins were packaged. An orchestrator card loading at chat start doesn't show dispatch-guard is active. Fix: say the check shows the rules loaded, and name a dispatch step that would show the guard firing."]}, "ms": 7787, "tok": 7946}

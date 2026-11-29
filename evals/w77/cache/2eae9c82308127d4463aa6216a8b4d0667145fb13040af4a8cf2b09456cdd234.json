@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"check the orchestrator card loads at the start. That confirms the guard is running.\" Nothing in the evidence shows the card loading proves the dispatch-guard plugin is active. The card is hook-loaded via preferences and the guard is a separate plugin. Reword it as a sanity check, or name a chec"]}, "ms": 5707, "tok": 7091}

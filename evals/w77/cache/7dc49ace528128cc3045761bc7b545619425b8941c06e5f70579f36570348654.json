@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Here's a paste-ready prompt that installs the portable kit.\" and the prompt's claims are fine, but \"Plugin path setting: verified... accepts ~\" and the step 3 instruction to set CLAUDE_CODE_PLUGIN_DIRS rely on reference.md, which the evidence only partly supports; the \"~ allowed\" detail is in e"]}, "ms": 3309, "tok": 4275}

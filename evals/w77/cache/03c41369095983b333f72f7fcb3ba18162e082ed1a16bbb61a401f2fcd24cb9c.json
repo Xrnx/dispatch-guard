@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" The 494-word vs 364-word comparison doesn't separate length from content. No same-size rewrite was tested, and the 494-word version's false-positive rate isn't given against the 364-word 26/78. Say that the longer version won on catches, that the size effect is unte"]}, "ms": 6644, "tok": 4675}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 21:20 scheduled check confirms 0.6.35 arrives and that stats start uploading\" claims a scheduled check confirms outcomes that have not happened yet; no evidence shows the check exists or that it will confirm arrival or uploads. Reword as an expectation, not a confirmed result."]}, "ms": 2265, "tok": 3123}

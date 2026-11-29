@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" rests only on an md5sum of the live file (ced74a62). Nothing in the evidence compares that hash to the tested card or the 07:58 card, or diffs their contents. Run the comparison before saying saving adds nothing. Also, \"its edits no longer "]}, "ms": 5634, "tok": 3351}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the user asked whether to save the unsaved card, and the draft answers \"Don't save it\" without showing the 07:58 card's edits are the ones already live; the md5 result only shows the live file's hash, and the evidence never compares it to the 07:58 card, so the reasoning is unsupported. Fix: com"]}, "ms": 2315, "tok": 3245}

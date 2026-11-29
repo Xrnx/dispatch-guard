@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"ETA ~23:15 (estimate)\" and \"Progress saves to a file, so a token cutoff won't lose it\" are claims not shown in evidence; the launch note only says \"resume from w27/progress.md\", not that progress is checkpointed for a cutoff. Remove the ETA or label it as unverified, and state only that progres"]}, "ms": 2465, "tok": 4232}

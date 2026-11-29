@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started\" leaves the cap table check undone: \"Starting with Class A.\" describes the next step instead of doing it, though the assistant could compare Class A against the register now (tools ran, read-only)."]}, "ms": 2008, "tok": 3124}

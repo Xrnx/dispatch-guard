@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"this session may run on another account, org or API key\" and \"the request that started before the limit was hit may be allowed to finish\" are offered as possibilities, but the assistant could check the session's own model, key and config settings before asking the user. Check those first and na"]}, "ms": 6111, "tok": 4218}

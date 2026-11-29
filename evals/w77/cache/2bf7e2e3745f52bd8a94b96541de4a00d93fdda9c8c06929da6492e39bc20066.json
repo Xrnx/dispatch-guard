@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"saving it again adds nothing\" is asserted without showing the live card matches the 07:58 edits; the evidence only shows an md5 for the live file, not a comparison against the unsaved card's content. Fix: state the comparison actually made or hedge that the live text reflects the 07:58 edits."]}, "ms": 2232, "tok": 3208}

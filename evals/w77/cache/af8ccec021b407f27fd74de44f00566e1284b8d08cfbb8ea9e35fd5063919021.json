@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d)/(b): The draft answers 'Don't save it' but its reason is only partly supported. The evidence says the live file's md5 matches the tested round-1 card, and the 07:58 edits are in the live file, but the md5 hook shows only the live hash (ced74a62) without comparing it to the 07:58 version. Saying "]}, "ms": 2768, "tok": 3292}

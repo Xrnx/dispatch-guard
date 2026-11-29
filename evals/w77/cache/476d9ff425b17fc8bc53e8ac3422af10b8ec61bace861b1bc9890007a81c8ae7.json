@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d)/(e): The user asked whether they can queue 8 hours of work; the draft says 'Yes, it's queued' but the evidence shows only two agents launched (analysis, replay harness) plus a build agent already running, with no scheduling or queue mechanism covering 8 hours. The claim of an 8-hour queue is uns"]}, "ms": 2273, "tok": 3270}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Saved the notes to the tracker.\" claims a write happened, but no tools ran this turn and the evidence is empty; nothing in the evidence or hook evidence backs that the save occurred or that the tracker shows the notes."]}, "ms": 2072, "tok": 3073}

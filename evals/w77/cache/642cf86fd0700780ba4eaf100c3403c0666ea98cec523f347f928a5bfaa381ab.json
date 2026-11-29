@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Leap: ... payoff: both readable and checked\" presents an untested proposal as having a benefit. Nothing in the evidence shows the guard would still catch problems if the tidy-up came first. Mark it as an unverified idea or drop the payoff claim."]}, "ms": 5399, "tok": 4197}

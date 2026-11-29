@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Pushed: 0.6.47 is on GitHub as `origin/main` commit `50bc6da` (09:37 SGT)\": the hook says no tools ran this turn, and the push and diff exist only in the assistant's own evidence summary. The stated 09:37 is also after the hook's current time of 09:36. Run `git ls-remote` or `git fetch` and rea"]}, "ms": 5384, "tok": 3653}

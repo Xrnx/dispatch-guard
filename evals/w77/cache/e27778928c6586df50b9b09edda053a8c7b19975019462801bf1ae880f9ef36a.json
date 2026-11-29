@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Pushed: 0.6.47 is on GitHub as `origin/main` commit `50bc6da` (09:37 SGT)\" has no tool result behind it. The hook shows no tool output and \"tools run this turn: no\". The push, diff, memory write and trigger update appear only in the assistant's own summary. The stated 09:37 is also later than t"]}, "ms": 6060, "tok": 3697}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Not too big to install, since you uploaded 0.6.28 fine\" asserts installability from the upload, not from a test; the user only asked about filesize, so either cite evidence or drop the claim. Also \"Why: 385 of those files are cached test results\" is stated as the cause of the size gap; the evid"]}, "ms": 2918, "tok": 3536}

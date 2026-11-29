@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" is a causal claim about the whole upgrade cycle, but the evidence only shows one 0.6.26 build (~5 min) and one 0.6.28 scoring window; no comparison of build versus testing across upgrades supports \"the builds themselves are quick.\" Fi"]}, "ms": 2656, "tok": 3399}

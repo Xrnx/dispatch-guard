@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c)/(e) \"Prevention (done now): added a gate to the next build.\" The evidence only shows a memory edit writing a plan item saying 'Ship in the next build: a gate...'; no gate was built or tested, so 'done' and 'added a gate' are unsupported. Fix: say the gate is planned, not added. (g) The Correctio"]}, "ms": 2531, "tok": 3068}

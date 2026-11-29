@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The user asked \"did the build pass?\" but the evidence shows \"claude plugin test\" and a confidentiality scan, not a build; the draft answers 'Verified: yes' to a build question without the evidence naming a build step. Fix: say the tests passed and note no build step was run or confirmed, or run/"]}, "ms": 2273, "tok": 2974}

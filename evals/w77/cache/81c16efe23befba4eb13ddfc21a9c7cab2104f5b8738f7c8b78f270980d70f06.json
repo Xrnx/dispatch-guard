@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) guess worded as fact: \"Upside: reworded versions read plainer.\" The evidence only infers a readability gain, and the header's \"Inferred\" label does not cover this line. Reword it as a guess, e.g. \"Possible upside, not tested: the rewording may read plainer.\""]}, "ms": 5301, "tok": 3972}

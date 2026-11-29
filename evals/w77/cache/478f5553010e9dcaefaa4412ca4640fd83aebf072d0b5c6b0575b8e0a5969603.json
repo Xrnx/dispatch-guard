@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Prevention line names no general principle beyond the same rule that already missed; the check that fired is a rule the assistant already had and failed to apply, and the reply does not say why the existing rule did not prevent this, nor cover similar cases (e.g. other counts or lists). Correcti"]}, "ms": 3234, "tok": 3281}

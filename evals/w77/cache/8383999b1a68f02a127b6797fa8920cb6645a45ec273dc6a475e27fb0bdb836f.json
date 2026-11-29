@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction admits a miss (\"I answered from memory instead of reading the version file\") but gives no fix saved for future work and no check for similar cases. \"Prevention: none yet\" leaves that undone. Either state a general rule now (e.g., read the live value before quoting a version) or drop t"]}, "ms": 6685, "tok": 3905}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Which clause is it in?\" asks the user for something the assistant can check itself: the draft is at /work/spa.docx and tools are available, so it should open the file and find the purchase price. (d) The user's question, \"what is the purchase price in the draft?\", is not answered."]}, "ms": 2342, "tok": 3218}

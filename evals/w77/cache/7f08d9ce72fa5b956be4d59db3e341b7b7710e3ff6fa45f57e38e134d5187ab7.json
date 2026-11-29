@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the Scoreboard has a new panel\" and the list of what it shows (\"by day and by version\") rest only on the publish of version 12 and a JS parse check. Nothing read the published page back as the user sees it, and a publish alone doesn't show the panel is there or what it displays. Re-read the liv"]}, "ms": 4744, "tok": 6188}

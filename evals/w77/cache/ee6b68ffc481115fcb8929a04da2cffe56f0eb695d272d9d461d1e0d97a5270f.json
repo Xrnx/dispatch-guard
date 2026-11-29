@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 21:20 scheduled check confirms 0.6.35 arrives and that stats start uploading\": no scheduled task or launch appears in the evidence (only a version lookup this turn, no writes or actions). It also states as fact that the check will confirm the upload. Either set up the check and show it, or "]}, "ms": 3919, "tok": 3556}

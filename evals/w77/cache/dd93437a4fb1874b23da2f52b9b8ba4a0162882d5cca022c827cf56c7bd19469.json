@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"future builds still can't make the rules longer\": this states an enforced guarantee, but the evidence shows only a queue.md note edited to say \"that version only\", not a size check that blocks longer rules. Say the note records the exception, or show the check that enforces the limit."]}, "ms": 8016, "tok": 4682}

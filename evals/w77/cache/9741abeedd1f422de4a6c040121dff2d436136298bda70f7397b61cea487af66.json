@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"No restart needed\" is stated as fact, but the evidence only shows strings in the binary and plugin update help saying \"restart required to apply\"; the assistant never tested that /reload-plugins applies the update. Also, the \"Steps\" and reload command are unverified on the user's build, which t"]}, "ms": 2494, "tok": 3761}

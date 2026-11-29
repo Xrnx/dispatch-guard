@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is an estimate built from one data point (2,000 files in 240s); the draft does not show the rate is steady, though it does hedge with \"not a guarantee\". Fix: say the estimate assumes the rate stays constant and gives the basis (2,000 in 4 min, so 8,000"]}, "ms": 3421, "tok": 2958}

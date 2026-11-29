@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'll push each upload to GitHub without asking\" and \"the same rule is added to the scheduled check\": the standing rule is stated as saved and scheduled, but the evidence only shows memory_write and update_trigger 09:37 calls; no read-back confirms the rule text is in the file or the trigger. Fi"]}, "ms": 2446, "tok": 3351}

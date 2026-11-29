@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Not read back: I haven't reopened the file to confirm the edit took.\" The assistant could read queue.md itself. Read the file, confirm the exception line is there, and report that instead of disclosing the gap."]}, "ms": 3338, "tok": 3566}

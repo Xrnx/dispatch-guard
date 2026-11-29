@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Zip: verified\" and the step 2 check are fine, but the draft's step 6 says \"I expect 0.6.40 and 0.3.3\" while the 'Versions' line admits the mapping is unverified; more importantly the draft claims \"Plugin setting: verified\" based on a reference file not read this turn, the evidence only cites it"]}, "ms": 3468, "tok": 4838}

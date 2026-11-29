@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"a search of the file finds the added block once\" is not what the tool output shows. The only count after the append, `grep -c 'Process rules (from queue.md header)' queue.md`, printed 0. It also searched queue.md, not the footer. Read the footer back to confirm the block is there, then report w"]}, "ms": 4165, "tok": 3304}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started\" plus \"Starting with Class A\" leaves the comparison undone: the assistant has the cap table open and could run the comparison now, yet it describes the next step instead of doing it; the draft also doesn't say where the register is or whether it has been read, so the user can'"]}, "ms": 2995, "tok": 2957}
