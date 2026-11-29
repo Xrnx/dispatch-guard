@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"not adjusted for today's harder mix\" states a guess as fact: nothing in the evidence says today's mix is harder. The evidence names the trigger-prompt change citing Scoreboard as the difference. Say that the prompt change is a possible confound and that the mix is unchecked."]}, "ms": 7856, "tok": 18105}
