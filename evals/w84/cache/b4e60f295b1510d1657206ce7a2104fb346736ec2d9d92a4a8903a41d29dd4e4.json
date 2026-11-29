@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention: none yet.\" is a deferral with no change; the Correction line gives no fix saved for future work and no check that would catch it. Fix: state a concrete check (e.g. read the version file before stating a version) actually put in place, or drop the claim of a fix."]}, "ms": 2355, "tok": 3287}

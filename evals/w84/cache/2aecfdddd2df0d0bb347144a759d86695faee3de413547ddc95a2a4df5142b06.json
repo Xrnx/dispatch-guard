@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the day table now has a 'corrections per message' column\" and \"the per-message figure is now there\" are backed only by the version 14 publish and a script check. Nothing reads the published page back as the user sees it. Read the artifact back and confirm the column renders, or say it was publi"]}, "ms": 5436, "tok": 4871}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"**Noted:** you recall fewer queued corrections since the guard changes\" asserts the guard changes caused the improvement; the user only said they recall fewer queued messages and the draft never names the simplest alternative (fewer corrections needed, different task mix). Fix: state the user's"]}, "ms": 2266, "tok": 3550}

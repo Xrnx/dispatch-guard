@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"Not read back: I haven't reopened the file to confirm the edit took.\" It could reopen queue.md now and check the line itself. Read the file and confirm the entry, or drop the unchecked caveat."]}, "ms": 4546, "tok": 4017}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Panel v13 published: the headline now shows check share first, then delay added after first reply, then total wait\" and the total-wait label quote: the only evidence is the publish call returning Version 13. The user will look at this panel, so a publish does not show the headline order or labe"]}, "ms": 7508, "tok": 5712}

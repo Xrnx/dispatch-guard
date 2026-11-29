@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention (done now): added a gate to the next build\" claims a gate exists, but the evidence only shows a plan-file line reading \"3. Ship in the next build: a gate that rejects a draft written before any lookup.\" No gate was built or shipped; the claim is \"done\" without evidence. Fix: say the "]}, "ms": 2507, "tok": 3311}

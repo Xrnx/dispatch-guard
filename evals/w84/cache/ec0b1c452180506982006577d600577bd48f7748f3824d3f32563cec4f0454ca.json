@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 21:20 scheduled check confirms 0.6.35 arrives and that stats start uploading\" promises a follow-up, but no scheduled task or launch appears in the evidence, and no writes or actions happened this turn. Either create the check and show it, or drop the claim and say the version is still 0.6.3"]}, "ms": 3940, "tok": 3671}

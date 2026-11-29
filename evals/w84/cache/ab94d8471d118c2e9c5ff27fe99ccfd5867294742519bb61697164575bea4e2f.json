@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"verified\" on the zip layout is backed only by the top-level listing, which shows the folder but not that unzipping into ~ produces the path; also step 5 relies on claims about the plugin path setting. More concretely, the \"Plugin path setting: verified\" line is backed by a reference doc read, n"]}, "ms": 3304, "tok": 4428}

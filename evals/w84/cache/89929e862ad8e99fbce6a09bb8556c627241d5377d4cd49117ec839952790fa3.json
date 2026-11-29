@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is a claim the evidence only partly backs: the summary says the 07:58 edits are in the live file, and the md5 was taken, but nothing shows the live card's content matches the 07:58 edits beyond the assistant's own note. Also the user asked "]}, "ms": 2795, "tok": 3381}

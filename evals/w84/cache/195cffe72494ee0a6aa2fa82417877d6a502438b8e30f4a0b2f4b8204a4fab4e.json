@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) The headline \"No restart needed: type `/reload-plugins` from your phone after updating\" is stated as fact. The evidence only shows the string \"/reload-plugins\" in the binary. It never shows that the command applies an updated plugin, and `claude plugin update --help` says \"restart required to ap"]}, "ms": 4885, "tok": 4275}

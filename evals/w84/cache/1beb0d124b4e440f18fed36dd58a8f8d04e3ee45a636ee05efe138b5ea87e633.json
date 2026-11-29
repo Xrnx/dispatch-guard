@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction is present, but the Prevention line is a rule saved only to standing rules; it does not show the check actually fires before writing numbers, and the 'Why you caught it' line says 'I did not re-read' without naming that the rule already applied... (the draft's answer to 'why' is thin)"]}, "ms": 3245, "tok": 3392}

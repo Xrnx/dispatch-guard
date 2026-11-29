@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" presents the 494-word version as the winner without weighing its cost: about 130 more words, and no false-positive count for it, while the 364-word version's 26/78 false positives are in evidence. Name the size and false-positive cost, or hedge the conclusion to the"]}, "ms": 11622, "tok": 6387}

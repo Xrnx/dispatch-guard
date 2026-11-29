@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"As you say, each upload replaces the old one... so the older folders are leftover local copies (inferred)\": the evidence shows only that three folders share one server_plugin_id; it does not show which copy is actually installed or that older ones are leftovers. Fix: state the evidence (shared "]}, "ms": 2321, "tok": 3370}

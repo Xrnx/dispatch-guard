@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I edited `/home/claude/improve/queue.md` and the tool reported success; I haven't read it back\" leaves a check undone that the assistant could run now. Read the file back and quote the changed line instead of reporting it as unverified."]}, "ms": 3768, "tok": 3869}

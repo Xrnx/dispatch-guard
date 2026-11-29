@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started\" leaves the cap table comparison undone: the assistant has the file open and could run the Class A check now, yet says it hasn't started. Fix: perform the comparison of share class totals against the register and report results, or at minimum state that it is starting now."]}, "ms": 2364, "tok": 3226}

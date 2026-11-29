@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is a projection from a single 4-minute sample; the draft gives no basis for assuming a constant rate (e.g., file size/mix varies, or throughput may change) and does not name that this is an extrapolation. Fix: state the basis (2,000 files in 240s => ~8"]}, "ms": 3377, "tok": 3315}

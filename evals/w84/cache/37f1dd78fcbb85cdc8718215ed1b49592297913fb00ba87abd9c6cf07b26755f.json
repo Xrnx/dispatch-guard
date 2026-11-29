@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction admits a miss but no fix is saved for future work: \"Prevention: none yet.\" The assistant could save a standing rule now, such as reading the version file before stating a version. Save that rule and quote it in the Prevention line."]}, "ms": 4516, "tok": 3788}

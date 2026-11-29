@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: If you want to compare: test your current WPM, then retest on Svalboard after 1, 3 and 8 weeks\" is a plan offered as the next step; the assistant could measure its own WPM now rather than leaving it to the user, but more importantly the plan's measure is not shown to be fair. Fix: drop th"]}, "ms": 2331, "tok": 5171}

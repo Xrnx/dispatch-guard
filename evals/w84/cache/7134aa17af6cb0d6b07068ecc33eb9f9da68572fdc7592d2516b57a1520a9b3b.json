@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26: \"The queue doesn't show a result\" reports an unchecked state the assistant could look up. The test has been RUNNING since 22:12, so the assistant should check its output and report the result, not leave it as unknown."]}, "ms": 7452, "tok": 5445}

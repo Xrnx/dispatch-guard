@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction names the error but the Prevention rule is only a memory note; no check shown that would have caught the miss, and the 'Why you caught it' line gives no reason the same rule (count before writing) missed here. Fix: state the check that fires next time, or that the source was re-read b"]}, "ms": 2225, "tok": 3345}

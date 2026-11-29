@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when the 08:30 scheduled check runs, ETA 08:30) it checks the judge log against progress.md\" promises an automatic follow-up. The only support is the assistant's own evidence summary; no tool result this turn shows a scheduled task or its prompt. Show the scheduled task in a tool r"]}, "ms": 9845, "tok": 6024}

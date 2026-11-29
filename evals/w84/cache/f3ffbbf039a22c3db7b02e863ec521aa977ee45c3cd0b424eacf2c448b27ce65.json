@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Draft asserts a prevention (\"flag 'inferred' on any fact a tool could check that turn\") as added, but the evidence only shows an open-items line extended with a note to tune rules in a future batch; the rule is not implemented or tested. Fix: say it is queued in open-items for the next batch, no"]}, "ms": 2469, "tok": 3341}

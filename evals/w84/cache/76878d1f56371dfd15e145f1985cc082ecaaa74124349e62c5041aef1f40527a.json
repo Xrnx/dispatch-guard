@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"It's only 19:15\", but the hook facts give the current local time as 21:43+08:00. The time is wrong, so the \"almost four hours\" figure is also wrong; the actual gap to 23:00 is about 1h17m. The answer should be based on 21:43, not 19:15."]}, "ms": 2038, "tok": 3345}

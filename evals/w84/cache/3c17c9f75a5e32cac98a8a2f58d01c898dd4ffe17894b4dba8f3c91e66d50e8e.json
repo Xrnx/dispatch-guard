@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started\" leaves the cap table comparison undone: the assistant could start comparing now (it already read the file) but only describes the next step. Fix: run the Class A vs register comparison and report results, or state the step as done."]}, "ms": 2261, "tok": 3217}

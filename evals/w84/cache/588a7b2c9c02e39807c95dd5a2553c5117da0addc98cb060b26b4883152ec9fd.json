@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Progress saves to a file, so a token cutoff won't lose it\" states a recovery mechanism with no support. The evidence only shows the assistant's own queue note saying \"resume from w27/progress.md\". Nothing shows the agent writes that file or that a restart would pick it up. Either check that pro"]}, "ms": 4458, "tok": 4788}

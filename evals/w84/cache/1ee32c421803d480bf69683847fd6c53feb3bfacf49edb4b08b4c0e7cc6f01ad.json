@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Reload tomorrow; pillow time now.\" and the caveat \"I haven't checked that your local version has it\" leave work undone: the assistant could check the user's local version now (e.g. run the same strings/--help check on the local binary or ask via tools), but instead says it is unchecked. Fix: ve"]}, "ms": 2324, "tok": 4052}

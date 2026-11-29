@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention (done now): added a gate to the next build\" \u2014 only a plan-file note was written (hook: memory_str_replace of a plan item '3. Ship in the next build'). No gate was built or shipped, so the claim that a gate exists is unsupported; reword to say the gate is planned, or build and show it"]}, "ms": 2102, "tok": 3291}

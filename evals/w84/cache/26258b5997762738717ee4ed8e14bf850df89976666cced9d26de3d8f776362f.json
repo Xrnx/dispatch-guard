@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the user asked whether to save the unsaved card; the draft says 'Don't save it' but never answers the question of whether the card is unsaved or what the live card state is beyond the md5 check, and the md5 hook result (ced74a62) is not compared to the round-1 tested card md5 in the evidence, so"]}, "ms": 2430, "tok": 3343}

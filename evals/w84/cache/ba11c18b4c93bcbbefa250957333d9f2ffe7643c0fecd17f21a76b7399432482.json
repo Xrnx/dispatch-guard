@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26: \"unverified whether it finished\" leaves a check undone that the assistant could run itself. It could read the W26 test output or process status now and report whether it finished, instead of deferring to the 08:30 check."]}, "ms": 4353, "tok": 4567}

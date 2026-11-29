@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Stale page: the page or the limit check may update with a delay\" and the \"Grace margin\" cause are guesses worded as possibilities with no test shown; the assistant could check the session's model/account config or the limit mechanism itself but didn't. (c) \"I'll match your page... once I have D"]}, "ms": 2925, "tok": 3770}

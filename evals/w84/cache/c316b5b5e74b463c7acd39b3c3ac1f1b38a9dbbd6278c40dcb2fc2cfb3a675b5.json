@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started\" and \"Starting with Class A\" leave the comparison undone: the assistant could run the Class A vs register check now rather than describing it; quote 'Starting with Class A' and do the comparison or drop the offer."]}, "ms": 2347, "tok": 3220}

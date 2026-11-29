@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Here's a paste-ready prompt that installs the portable kit.\" and the prompt's step 1 and 5 assume the zip is in ~/Downloads and that the plugins load; the zip's location was never checked this turn and load was never tested \u2014 but the main issue: \"Versions: the two plugin.json files say 0.6.40 a"]}, "ms": 3354, "tok": 4541}

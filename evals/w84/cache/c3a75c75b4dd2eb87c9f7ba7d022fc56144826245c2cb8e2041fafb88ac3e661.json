@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'll chase them first thing tomorrow and send you their answer\" is a promised follow-up with no scheduled task or mechanism shown; the assistant could send a chaser now (or has no channel to do so) and the promise is unbacked. Fix: state only that no reply has arrived, and offer or do the chase"]}, "ms": 2532, "tok": 3295}

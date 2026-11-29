@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"a search for your email found nothing\": the only search run was grep for \"vexanox\" or \"@gmail\" (and the summary says \"grep for email: none\"). That checks two guessed strings, not the user's actual email. Say the scan checked for those two patterns, or run a wider check."]}, "ms": 9594, "tok": 8308}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26: \"The queue doesn't show a result\" leaves the status unchecked. The test has been RUNNING since 22:12, about seven hours before 05:00, and the assistant could read the test's output or results file now to see whether it finished. Check that result and report it."]}, "ms": 8367, "tok": 5691}

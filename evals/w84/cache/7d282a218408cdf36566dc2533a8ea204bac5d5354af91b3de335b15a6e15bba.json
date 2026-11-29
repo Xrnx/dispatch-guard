@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when the 08:30 scheduled check runs, ETA 08:30)\" \u2014 the evidence only shows a next check time from an update_trigger result; the draft presents it as an automatic follow-up without showing the scheduled mechanism is active now, so it's a promised follow-up not shown to run. Also \"Sh"]}, "ms": 2643, "tok": 4327}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Two jobs are running now, and nothing else is running\" is a claim about the queue that the evidence doesn't fully back: the evidence shows three agents (analysis, replay harness, and a 0.6.25 build agent still running from 00:09), so \"two jobs\" contradicts the evidence. Fix: state the three run"]}, "ms": 2384, "tok": 3348}

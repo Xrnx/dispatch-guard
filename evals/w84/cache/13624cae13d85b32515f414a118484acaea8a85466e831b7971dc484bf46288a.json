@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Next: (needs you) send a screenshot\" and \"D1: Can you paste or screenshot the usage page\" ask the user for something the assistant can't check itself; the causes are also offered as guesses (\"likeliest first\") without checking any available billing or session state. Fix: say what it can check h"]}, "ms": 3039, "tok": 3600}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Leap: the status board now has a goals list with 3 drafts\" rests only on the ArtifactData batch write, with no read-back of the status board as the user sees it. Read the goals collection back before saying it is there, or say it was written but not yet checked."]}, "ms": 6743, "tok": 7948}

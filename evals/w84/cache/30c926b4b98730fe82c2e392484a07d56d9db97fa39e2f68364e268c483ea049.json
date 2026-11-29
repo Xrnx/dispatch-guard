@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Shipped: v0.6.40 = 4e55eb1 ... The hook is synced to 0.6.40\" is supported by evidence, but \"Source: ... hook read 05:00\" is fine; however \"Next: the scheduled check looks at W26 and the queue (auto, when the 08:30 check runs, ETA 08:30)\" claims a follow-up with no scheduled-check mechanism show"]}, "ms": 2845, "tok": 4469}

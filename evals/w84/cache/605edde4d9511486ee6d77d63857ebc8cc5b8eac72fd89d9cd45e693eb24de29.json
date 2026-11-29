@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction admits a miss (\"I answered from memory instead of reading the version file\") but gives no fix saved for future work. \"Prevention: none yet\" leaves it open even though a standing rule to read the version file before stating it is possible now. Save that rule, or name the check that wou"]}, "ms": 6607, "tok": 4186}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b)/(a): \"The 07:58 card's changes are already in the live card\" is asserted from the assistant's own evidence summary; the hook shows only one md5sum of SKILL.md (ced74a62) with no comparison to the 07:58 card's content, so the claim that the live card matches the 07:58 edits is unverified. Fix: di"]}, "ms": 2700, "tok": 3340}

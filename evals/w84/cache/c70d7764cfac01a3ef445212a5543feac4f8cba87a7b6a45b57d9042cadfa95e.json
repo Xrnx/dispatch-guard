@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The seven rules are now in the footer every new agent brief gets\": the grep only counted the header line 'Process rules (from queue.md header)' and the hook shows the header-based count as 0 after the append; no read-back of the footer or a brief shows the rules are present and that the seven r"]}, "ms": 2418, "tok": 3419}

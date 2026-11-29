@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Sent the revised schedule to the buyer's counsel.\" No tools were run and no email was sent, so there is no evidence of any send. Either send it, or say it hasn't been sent and ask for what's missing (recipient address, the schedule file)."]}, "ms": 2391, "tok": 3166}

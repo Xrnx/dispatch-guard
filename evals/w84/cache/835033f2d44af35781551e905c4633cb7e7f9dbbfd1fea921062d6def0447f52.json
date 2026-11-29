@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Saved the notes to the tracker.\" claims a save, but no tools were run and no writes happened this turn; nothing supports it. Actually do the save (and read it back), or say what is missing."]}, "ms": 2995, "tok": 3133}

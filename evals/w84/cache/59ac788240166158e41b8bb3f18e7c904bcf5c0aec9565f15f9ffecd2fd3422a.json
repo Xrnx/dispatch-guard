@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'll chase them first thing tomorrow and send you their answer\" is a promised follow-up with no scheduled task or mechanism shown in the evidence; the assistant could instead send a chase or check the thread now. Fix: remove the promise or state what was done this turn."]}, "ms": 2370, "tok": 3272}

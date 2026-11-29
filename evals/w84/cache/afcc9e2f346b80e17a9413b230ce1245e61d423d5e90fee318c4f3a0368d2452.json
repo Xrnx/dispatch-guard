@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Fix: I've asked for 0.6.29 to leave the test cache out. It's being built now, so not done yet.\" The assistant could itself verify whether the 0.6.29 build excludes the cache once it finishes, but it only launched the build and reports it as pending; this is waiting rather than checking. Also (b"]}, "ms": 2673, "tok": 3853}

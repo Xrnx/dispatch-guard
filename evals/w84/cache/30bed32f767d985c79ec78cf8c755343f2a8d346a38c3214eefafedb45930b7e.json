@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention: saved: the deploy-watch hook in register.ts must read build.log...\" names the specific tool/file (register.ts, build.log, Project X) instead of a general principle; the rule should be restated generally, with any names only in a trailing \"e.g.\"."]}, "ms": 2083, "tok": 3312}

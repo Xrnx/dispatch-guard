@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26: \"unverified whether it finished\" leaves a check undone. The judge effort test has been marked RUNNING for about 7 hours, and the assistant had tools this turn. Check the process or result file and report whether it finished and what it showed, instead of deferring it to the 08:30 check."]}, "ms": 5029, "tok": 4580}

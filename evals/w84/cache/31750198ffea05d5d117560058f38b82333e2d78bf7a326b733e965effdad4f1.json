@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 21:20 scheduled check confirms 0.6.35 arrives and that stats start uploading.\" No scheduled check or launch is shown in the evidence, so the follow-up and the claim that it will confirm the upgrade and uploads have no mechanism shown. Drop the claim or show the scheduled task."]}, "ms": 2403, "tok": 3453}

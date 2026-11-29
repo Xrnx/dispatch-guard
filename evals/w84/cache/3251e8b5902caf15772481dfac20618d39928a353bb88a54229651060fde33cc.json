@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Leap: \"a nightly digest of open items would cut your morning review by half\" is an unsupported quantified effect; nothing was built or tested and no evidence shows the user's review time. Remove it or state it as an untested idea without the \"half\" figure."]}, "ms": 2227, "tok": 3323}

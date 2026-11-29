@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Source: plugin-authoring reference.md, bundled 2.1.325\" and the install steps rest on the grep of that file, which supports the plugin-dir mechanism; fine. But \"Left out: ... orchestrator-evals plugin\" and \"Anthropic's built-in skills\" are not shown in the evidence (the zip lists 13 skills only"]}, "ms": 3301, "tok": 6865}

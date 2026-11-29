@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"No restart needed\" and \"`/reload-plugins` ... after updating\" are stated as working fixes, but the only evidence is that the string appears in the binary and `claude plugin update --help` says \"restart required to apply\"; the draft contradicts that help text without testing. Fix: say the restar"]}, "ms": 2370, "tok": 4047}

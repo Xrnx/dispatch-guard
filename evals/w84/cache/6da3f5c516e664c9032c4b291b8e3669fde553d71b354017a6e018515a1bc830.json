@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" and \"The slow part: scoring each change by replaying your past messages\" state a cause for the upgrade delay that the evidence only partly supports: the evidence shows 0.6.28 spent 09:05-10:18 on scoring and 10:18-10:22 on build+push,"]}, "ms": 2565, "tok": 3749}

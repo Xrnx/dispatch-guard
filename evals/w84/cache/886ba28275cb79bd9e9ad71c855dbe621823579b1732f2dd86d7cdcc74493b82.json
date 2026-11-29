@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction/Prevention gap: the 20:24 miss was naming a next lever in a reply without launching it, but the only fix described is a change to the scheduled check's prompt. Nothing saves a rule for future replies to launch named work in the same turn. Say that rule is saved for all future work, or"]}, "ms": 8609, "tok": 6377}

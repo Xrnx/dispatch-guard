@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Untested: the first real run is 01:30. Chain not closed until that run reschedules itself and launches work.\" is honest, but the Prevention line \"Each run now reschedules itself 90\u2013150 min ahead, day and night, and launches any named next step in the same run\" states a mechanism as done; the ev"]}, "ms": 3037, "tok": 4946}

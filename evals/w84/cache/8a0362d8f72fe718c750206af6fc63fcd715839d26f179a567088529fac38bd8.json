@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Prevention line states a rule as in effect (\"saved: the deploy-watch hook in register.ts must read build.log\") but the evidence shows only a memory write to the standing rules file; no hook change or check is shown, so the claim that future deploy reports will read the log is not backed. Also (g"]}, "ms": 2713, "tok": 3373}

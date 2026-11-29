@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"so the older folders are leftover local copies (inferred)\" is a cause stated beyond the evidence: the evidence only shows all three meta.json files share plugin_X, not that the folders are stale local copies. Fix: say only that the three folders share one plugin ID, and either check the folders"]}, "ms": 2358, "tok": 3358}

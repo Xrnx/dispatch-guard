@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Panel v13 published: the headline now shows check share first, then delay added after first reply, then total wait\" rests on a Python edit and a publish, with no read-back of the live page. The user will look at the headline, so the draft needs to read the published page back and confirm the or"]}, "ms": 5129, "tok": 5171}

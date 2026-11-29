@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Gap: no carve-out for data breach\" is stated as a fact about clause 12, but the evidence only records the cap and the fraud/wilful default carve-outs; the assistant did not show it read the full clause for a data-breach carve-out or its absence. Fix: re-read clause 12 and quote the carve-out li"]}, "ms": 2286, "tok": 3385}

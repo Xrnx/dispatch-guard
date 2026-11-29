@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked a yes/no-style question about whether the stack is worth it, and the draft answers it but then asks \"By 'it,' do you mean the whole stack or Heights Calmer?\" which it could resolve itself from context; however the main issue is (c): \"Next: decide whether to keep or drop each Margi"]}, "ms": 3174, "tok": 4289}

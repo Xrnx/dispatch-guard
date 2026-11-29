@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'm holding results until 08:15 while you sleep\" states a delivery time that appears nowhere in the evidence, and the \"so the work isn't visible\" consequence rests on it. Remove the 08:15 time or show the scheduled step that sets it."]}, "ms": 7368, "tok": 7677}

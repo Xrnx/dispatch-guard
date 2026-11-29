@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"check the orchestrator card loads at the start. That confirms the guard is running.\" Nothing in the evidence shows the orchestrator card and the dispatch guard are linked, or that the card loads from a local skill. Say the check is only a guess, or name a check the evidence supports, such as th"]}, "ms": 6018, "tok": 7136}

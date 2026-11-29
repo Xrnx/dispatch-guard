@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Verified\" on the zip layout and plugin path setting is only partly backed: the evidence shows the zip listing, but the claim that the setting \"accepts ~\" and uses the OS separator rests on a reference read, which is acceptable; however the draft says \"Paste the prompt... (needs you)\" and step 5"]}, "ms": 2820, "tok": 4488}

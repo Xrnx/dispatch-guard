@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" generalises from one pair of tests with different denominators (0/23 vs 14/24) and no false-positive rate for the 494-word version (the 364-word version had 26/78). The 36% size cost is not weighed. Qualify the claim: say the 494-word version caught more corrections"]}, "ms": 11085, "tok": 6201}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"It's only 19:15, so you have almost four hours\" contradicts the hook facts, which give the current local time as 21:43+08:00. Only about 77 minutes remain before the 23:00 bedtime. Fix: state 21:43 and roughly 1h17m until 23:00."]}, "ms": 3089, "tok": 3516}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"everything passes and it is fully verified\" but the evidence shows \"210 pass, 2 fail\"; the user's question about whether the build passed should be answered No, with the 2 failures named. Also \"Want me to upload it?\" is an offer; the upload is not what the user asked about."]}, "ms": 2289, "tok": 3233}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I haven't re-checked the page\": the assistant could re-open the page and confirm it now shows 230k per ship, but it left this undone and stated the figure only as arithmetic. Re-check the page and report what it shows, or drop \"should now show\"."]}, "ms": 8293, "tok": 6447}

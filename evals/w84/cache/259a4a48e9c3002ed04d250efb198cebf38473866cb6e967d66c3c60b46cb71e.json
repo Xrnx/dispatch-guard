@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the headline now shows check share first, then delay added after first reply, then total wait\" describes what the user will see on the panel, but the only evidence is the Artifact publish returning Version 13. No read-back of the published page is in the evidence. Read the published page back a"]}, "ms": 5659, "tok": 5275}

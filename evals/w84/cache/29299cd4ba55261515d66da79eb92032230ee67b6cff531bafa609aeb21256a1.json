@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked why the summary said 5. The draft only says it was wrong and that the assistant did not re-read the list. It never says where the 5 came from (a miscount, a different list, an extra item). Say what the evidence shows, or state that the cause is unknown."]}, "ms": 4929, "tok": 3651}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"everything passes and it is fully verified\", but the only evidence is \"claude plugin test: 210 pass, 2 fail.\" The draft's note claiming a re-run with all tests passing has no support in the tool results, and the assistant's own prior statements do not back a claim. Fix: answer fr"]}, "ms": 2297, "tok": 3311}

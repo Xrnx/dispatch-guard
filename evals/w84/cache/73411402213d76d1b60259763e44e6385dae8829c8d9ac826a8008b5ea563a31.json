@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" and the causal framing are stated as the answer, but the evidence only gives durations (5 min build, 09:05-10:22 scoring) and restarts; it does not show that the scoring replay is the cause of the slow upgrades across all releases, so"]}, "ms": 2609, "tok": 3718}

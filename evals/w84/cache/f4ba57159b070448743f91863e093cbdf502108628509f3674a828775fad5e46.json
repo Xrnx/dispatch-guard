@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"a search of the file finds the added block once\" is contradicted by the hook output: `grep -c 'Process rules (from queue.md header)' queue.md` returned 0. Nothing shows the footer file was searched. Read the footer file that agent briefs use and report what is actually there. Also check that th"]}, "ms": 3968, "tok": 3536}

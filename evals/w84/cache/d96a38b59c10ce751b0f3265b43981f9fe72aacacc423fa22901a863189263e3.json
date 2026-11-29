@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"**Noted:** you recall fewer queued corrections since the guard changes\" states the guard changes helped as a conclusion; the user only said they don't recall queuing four messages, and the draft turns that into a stated effect. Fix: restate only what the user said, e.g. \"You don't recall queuin"]}, "ms": 2492, "tok": 3551}

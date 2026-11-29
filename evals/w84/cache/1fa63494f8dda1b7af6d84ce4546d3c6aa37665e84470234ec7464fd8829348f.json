@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"INSTALL.md steps: not read this turn, which is why step 3 tells Claude Code to follow that file and report any differences\" and \"Versions: unverified which one belongs to which plugin\" leave checks undone that the assistant could run now: read INSTALL.md and `unzip -p` each plugin.json to confi"]}, "ms": 6320, "tok": 5770}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Next\"-style work left to user: \"test WARD on Loki in stealth, and check Scourveil's damage per shot. Only you can.\" \u2014 the assistant could check the Scourveil damage data itself if it has access; the claim \"Only you can\" is unsupported by evidence. Fix: either do the checks or state why they are"]}, "ms": 2282, "tok": 3512}

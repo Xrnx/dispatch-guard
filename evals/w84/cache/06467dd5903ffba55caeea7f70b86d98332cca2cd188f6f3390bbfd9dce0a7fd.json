@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b)/(e) \"Yes, it's queued\" claims 8 hours of work is queued, but evidence shows only two agents launched (plus a build still running); nothing shows 8 hours of work queued. Also \"nothing else is running\" contradicts the evidence that the 0.6.25 build agent is still running. State what is actually ru"]}, "ms": 2704, "tok": 3335}

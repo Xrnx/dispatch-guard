@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I haven't re-checked the page\": it says the figure \"should now show 230k per ship\" but left the check undone. The page could be read back as the user sees it. Read it and report the actual value instead of the arithmetic."]}, "ms": 9402, "tok": 6524}

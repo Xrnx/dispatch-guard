@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"my edits ... matched it exactly\" is supported by the evidence, but \"The 08:58 check ... shows you any difference\" is a promised follow-up with no scheduled check shown in evidence; the only tool this turn was an md5sum, which does not compare against the tested card. Fix: state that the synced "]}, "ms": 2789, "tok": 3432}

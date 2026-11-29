@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better\" is a conclusion beyond the test: the 494-word version's false-positive rate and its size cost are not weighed, and the 364-word FP rate of 26/78 is left out. Fix: state the 14/24 vs 0/23 result, name the FP trade-off and the single-test basis, and say the size rule c"]}, "ms": 11244, "tok": 6106}

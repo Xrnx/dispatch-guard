@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"the secret scan found no keys or tokens\" implies the whole zip was checked, but the scan report says it scanned 161 files while the zip holds 204. Say the scan covered 161 files, or scan the remaining 43 and report that."]}, "ms": 10708, "tok": 8587}

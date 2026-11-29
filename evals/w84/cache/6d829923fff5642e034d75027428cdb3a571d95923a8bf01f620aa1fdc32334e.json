@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"The 07:58 card's changes are already in the live card\" is not supported: the evidence only says the live file's md5 matches the tested round-1 card and that the 07:58 card's edits are in the live file, while the only tool result is one md5 of SKILL.md (ced74a62) with no comparison shown to the "]}, "ms": 2667, "tok": 3380}

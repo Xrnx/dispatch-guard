@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Panel v13 published: the headline now shows check share first, then delay added after first reply, then total wait\" claims what the user will see, but the evidence only shows a Python string edit and a publish. No read-back of the rendered page is shown. Fix: read back the published panel, or s"]}, "ms": 5541, "tok": 5294}

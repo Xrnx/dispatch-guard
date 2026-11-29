@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is a forecast extrapolated from one 240s sample; the evidence shows only 2000/10000 in 240s, with no note that rate may vary (file size/mix) or that it is a linear projection. The estimate is hedged with \"not a guarantee,\" but the basis (constant 500/m"]}, "ms": 2560, "tok": 3316}

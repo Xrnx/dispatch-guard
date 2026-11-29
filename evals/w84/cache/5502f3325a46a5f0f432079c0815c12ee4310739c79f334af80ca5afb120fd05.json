@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Two jobs are running now, and nothing else is running\" is a claim about the queue state; the evidence shows two agents launched but also a third (0.6.25 build agent, launched 00:09) still running, so \"nothing else is running\" contradicts the evidence. Also \"queued\" for 8 hours of work is not sh"]}, "ms": 2560, "tok": 3425}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The review will be ready by 15:00 SGT.\" conflicts with the evidence: the harness ETA is 16:30 SGT, and no source shows 15:00. Fix: answer with the 16:30 SGT ETA from the launch record, e.g. \"The review agent launched at 14:05 SGT; its ETA is 16:30 SGT.\""]}, "ms": 2465, "tok": 3304}

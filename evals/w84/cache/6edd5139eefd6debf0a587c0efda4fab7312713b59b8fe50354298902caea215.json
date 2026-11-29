@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is a claim the evidence only partly supports: the summary says the live md5 matches the tested round-1 card and that the 07:58 edits are in the live file, but the single md5sum result shows only a hash with nothing to compare against, so th"]}, "ms": 2554, "tok": 3351}

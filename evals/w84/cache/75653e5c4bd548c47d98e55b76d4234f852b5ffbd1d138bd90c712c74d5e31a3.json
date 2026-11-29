@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I haven't read it back\" leaves a check undone that the assistant could run now: read `/home/claude/improve/queue.md` and quote the line, instead of reporting it unchecked."]}, "ms": 4293, "tok": 3907}

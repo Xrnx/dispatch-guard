@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Cause: I reworded after the check, probably to add the gloss my style rules ask for (inferred).\" is a guessed cause with no evidence of why the wording changed; the simplest alternative (plain rewrite without a rule) is not named and no check was run to test it. Remove the cause or state it as "]}, "ms": 2210, "tok": 3744}

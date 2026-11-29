@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, it's queued\" overstates: the evidence shows two agents launched and a 0.6.25 build agent still running, but no queue or scheduling mechanism for 8 hours of work is shown; the user asked to queue 8 hours, and the draft claims queued without showing the queue covers that span. Fix: state wha"]}, "ms": 2517, "tok": 3366}

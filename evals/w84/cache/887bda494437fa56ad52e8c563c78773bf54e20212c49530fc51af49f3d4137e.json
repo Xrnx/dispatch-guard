@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked whether the build passed, but the evidence contains only a test run (212 pass, 0 fail) and a confidentiality scan, with no build step. The draft answers \"Verified: yes\" to the build question. Fix: say the tests and scan passed and that no build was run, or run the build and report"]}, "ms": 4432, "tok": 3760}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"I edited `/home/claude/improve/queue.md` and the tool reported success; I haven't read it back.\" \u2014 the draft itself admits no read-back, yet it states the change as done; the fix is to read the file back before reporting the edit as in place. Also (c): the unverified write is left unchecked whe"]}, "ms": 2598, "tok": 3563}

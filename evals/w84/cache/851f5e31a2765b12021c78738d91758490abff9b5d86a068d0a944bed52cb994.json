@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Right, that Efficiency line was hindsight, not a change I'd made\" admits a prior claim without a fix or check; but the bigger issue is (d)/(b): \"yes, this chat built dispatch-guard 0.6.8 to 0.6.10\" is backed only by the assistant's own evidence line quoting agent reports from 8 Nov, while today"]}, "ms": 2666, "tok": 3447}

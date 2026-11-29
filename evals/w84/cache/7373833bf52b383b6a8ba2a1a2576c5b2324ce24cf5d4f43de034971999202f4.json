@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"not a guarantee\" hedge aside, the estimate rests on a rate from one 240s sample; the draft presents 500/min as the current rate without showing it is steady, and doesn't name that the first batch may differ from later files (file size/mix). Fix: state it is a single-sample linear extrapolation,"]}, "ms": 2772, "tok": 3276}

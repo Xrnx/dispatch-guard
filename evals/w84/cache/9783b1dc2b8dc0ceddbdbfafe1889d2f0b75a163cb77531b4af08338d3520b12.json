@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Not read back: I haven't reopened the file to confirm the edit took.\" It could read queue.md itself and confirm the edit before replying. Do that and report the result instead of flagging it as unchecked."]}, "ms": 3943, "tok": 3743}

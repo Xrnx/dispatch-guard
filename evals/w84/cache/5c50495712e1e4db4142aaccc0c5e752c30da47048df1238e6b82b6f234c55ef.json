@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" generalizes from two tests of different size, 23 cases at 364 words vs 24 at 494. The evidence does not show they used the same cases, and the size confound is not named. Say the result is one comparison on different sample sizes and that the case sets are unverifie"]}, "ms": 10022, "tok": 6065}

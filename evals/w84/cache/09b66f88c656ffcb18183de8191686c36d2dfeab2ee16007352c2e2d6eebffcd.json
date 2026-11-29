@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Yes, I've sent `claude-portable.zip`\" is backed by the SendUserFile result, but \"Left out: Anthropic's built-in skills (pdf, docx, xlsx, pptx and the example skills)\" and \"Won't work locally... `INSTALL.md` says so\" are fine; the real issue is (e): \"**Install:** ... Copy the skills into your lo"]}, "ms": 3129, "tok": 6715}

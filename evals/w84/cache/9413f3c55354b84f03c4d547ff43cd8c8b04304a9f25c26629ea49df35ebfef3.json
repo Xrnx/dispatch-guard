@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Step 1 says \"Unzip it into ~ so it creates ~/claude-portable/\" and the assistant claims the zip has one top folder, which the evidence supports; but \"Defaults I chose: Zip location: assumed ~/Downloads\" is a guess presented as a default without checking the zip's location, and the \"Plugin settin"]}, "ms": 2641, "tok": 4892}

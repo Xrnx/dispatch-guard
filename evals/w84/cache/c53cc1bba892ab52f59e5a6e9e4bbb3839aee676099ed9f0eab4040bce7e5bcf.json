@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"everything passes\" contradicts the test result recorded this turn: \"claude plugin test: 210 pass, 2 fail.\" Say the build did not fully pass, name the 2 failures, and rerun if a green result is needed before claiming it passed."]}, "ms": 3076, "tok": 3473}

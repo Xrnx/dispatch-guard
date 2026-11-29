@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Step 4 and the report say plugins will load after a restart, and the draft says \"Paste this into Claude Code\" will install the kit; these are unverified outcomes, but the main issue: the draft asserts 'Versions: 0.6.40 / 0.3.3' expectation is fine, but 'Zip: verified' and 'Plugin setting: verifi"]}, "ms": 2823, "tok": 4913}

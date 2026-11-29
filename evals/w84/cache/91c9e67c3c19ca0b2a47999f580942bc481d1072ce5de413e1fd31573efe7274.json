@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Scope: finds new types of mistakes in your corrections, adds general rules for them, then tests on both the cases it trained on and held-back cases it didn't.\" and \"Whether it catches more is unknown\" are fine, but \"Efficiency: none. Leap: none\" is acceptable only if true; the bigger issue is \""]}, "ms": 2585, "tok": 4764}

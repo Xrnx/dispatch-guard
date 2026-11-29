@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified.\" contradicts the only evidence, which shows 210 pass, 2 fail. The note claiming a re-run is not in the evidence and is part of the draft block, not a tool result. Report that the build did not pass (2 failures) and name the failing tests, or re-r"]}, "ms": 2297, "tok": 3277}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention: the seven rules agents need are now in that footer, which every new agent brief gets.\" The evidence shows only that the footer file was appended and a grep found 1 match. The grep confirms the block was written, not that the seven rules are the right ones, nor that every new agent b"]}, "ms": 3106, "tok": 3521}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) \"Which do you want?\" hands the user's question back: the user asked which period should apply, and the draft offers a comparison (60 is more protective for the buyer) without giving a recommendation or reasoning on the choice. Give a recommendation, or say what would decide it, in the reply itse"]}, "ms": 3360, "tok": 3253}

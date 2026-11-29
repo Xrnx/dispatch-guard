@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 08:58 check compares the synced card with the tested one and shows you any difference\" promises a follow-up, but no scheduled task or launch appears in the tool evidence, only the assistant's own note. Show the mechanism that runs it, or say plainly that the check is not yet confirmed."]}, "ms": 4828, "tok": 3694}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention: saved to standing rules: count items from the source list before writing a number.\" The rule is saved (memory write confirmed), but it is a rule about counting, not tied to the cause; acceptable. However \"Why you caught it: I did not re-read the list after drafting\" is an admitted m"]}, "ms": 3069, "tok": 3474}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"**Pushed:** 0.6.47 is on GitHub as `origin/main` commit `50bc6da`\" is supported by the git push evidence, but \"Permission saved\" and \"Scheduled check: now pushes automatically after each upload\" claim work done with no read-back: the memory file was written but \"(not read back)\", and the update"]}, "ms": 2493, "tok": 3683}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is a forecast from a single 240s sample; the evidence shows only 2,000 of 10,000 files in 240s, with no check that the rate is steady across the run (e.g., per-file size or cache effects). The draft should state the estimate's basis (2000 files / 240s,"]}, "ms": 2656, "tok": 3289}

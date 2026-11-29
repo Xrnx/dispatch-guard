@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) The draft says \"`origin/main` is at `50bc6da` as of 09:37 SGT\", but the hook records no tool results and \"tools run this turn: no\". The only support is the assistant's own evidence summary. Its 09:37 timestamp is also later than the hook's current time of 09:36, so it can't be a real push time. "]}, "ms": 5534, "tok": 4006}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the headline now shows check share first, then delay added after first reply, then total wait\" and \"Total-wait label: 'depends on how big each ask was'\" are stated as live on the panel, but the evidence is only the Python string edit and the publish call. Nothing reads back the published page t"]}, "ms": 6474, "tok": 5469}

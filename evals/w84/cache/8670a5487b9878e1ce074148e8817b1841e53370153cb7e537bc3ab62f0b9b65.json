@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the Scoreboard has a new panel, 'Time to your final answer'\" and the \"Shows:\" list (first reply, checks, by day and by version) rest only on a publish (version 12) and a JS parse check. Nothing re-reads the published page to confirm the panel renders and shows these figures. Read the artifact b"]}, "ms": 5052, "tok": 6313}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Prevention rule is saved to standing rules, but the Correction does not say a check fires or covers similar cases; also the Prevention line names the specific case 'a party count' and the Correction lacks any admitted-miss detail beyond 'did not re-read'. Fix: state the general principle (verify"]}, "ms": 2891, "tok": 3395}

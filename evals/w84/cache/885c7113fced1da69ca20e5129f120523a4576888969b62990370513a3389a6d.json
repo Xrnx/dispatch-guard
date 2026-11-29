@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Left out: the Anthropic built-in skills (pdf, docx, xlsx, pptx, docs and others). Whether local Claude Code already has them is unverified.\" The evidence never lists these built-ins, and the session's bundled-skills folder is available to check which ones exist. Verify the list there and drop t"]}, "ms": 10175, "tok": 8677}

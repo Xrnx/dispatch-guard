@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" generalises from two test runs (14/24 at 494 words, 0/23 at 364) to a rule about size. The false-positive rate of the 494-word version is not in the evidence (the 26/78 FP figure is for the 364-word version), and the two versions may differ in content, not just leng"]}, "ms": 8167, "tok": 5584}

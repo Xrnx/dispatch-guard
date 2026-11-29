@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Missing figure: the false-positive count for the 494-word version isn't in the evidence.\" The draft cites haiku-w21-cand.txt as a source, and that file is readable now. Read it for the false-positive count and report the figure instead of listing it as missing."]}, "ms": 17115, "tok": 7948}

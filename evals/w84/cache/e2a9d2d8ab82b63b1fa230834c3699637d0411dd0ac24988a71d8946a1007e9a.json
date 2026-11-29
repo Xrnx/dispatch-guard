@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 21:20 scheduled check confirms 0.6.35 arrives and that stats start uploading.\" No scheduled task or launch appears in the evidence, and writes/actions this turn were none. Either show the mechanism that creates the 21:20 check, or drop the claim and say you will re-check when the user next "]}, "ms": 3570, "tok": 3602}

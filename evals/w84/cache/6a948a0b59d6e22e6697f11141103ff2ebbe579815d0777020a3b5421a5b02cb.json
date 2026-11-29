@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Progress saves to a file, so a token cutoff won't lose it\" states a recovery mechanism the evidence doesn't show. The queue note says to resume from w27/progress.md, but nothing shows the agent writing that file or a resume step working. Say the file is the agent's planned checkpoint, or drop t"]}, "ms": 5292, "tok": 5073}

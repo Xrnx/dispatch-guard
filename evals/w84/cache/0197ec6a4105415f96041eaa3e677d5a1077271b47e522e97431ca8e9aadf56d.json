@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Prevention line states a rule as in effect (\"saved: ... must read build.log\") but the hook evidence only shows a memory write of the rule text; the hook itself is not shown to be changed or to run the check. Quote is the Prevention line itself; fix: show the hook change or describe the rule as a"]}, "ms": 3415, "tok": 3381}

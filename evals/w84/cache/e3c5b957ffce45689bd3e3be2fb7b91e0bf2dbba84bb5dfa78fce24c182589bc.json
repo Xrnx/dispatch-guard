@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked whether the notice period should be 30 or 60 days. The draft calls 60 'a commercial call' and hands the decision back ('Which do you want?') without giving a recommendation the assistant could reason out from the clause and deal context. Give a recommendation with reasoning, or sa"]}, "ms": 3148, "tok": 3265}

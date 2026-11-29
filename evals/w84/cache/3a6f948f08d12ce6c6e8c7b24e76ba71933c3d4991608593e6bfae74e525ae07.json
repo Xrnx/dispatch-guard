@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) INSTALL.md is described as \"not read this turn\" and the versions are called \"unverified,\" yet the assistant could check both now with `unzip -p` on the zip, which it already has. Read INSTALL.md and the two plugin.json files from the zip, then confirm the steps and version-to-plugin mapping inst"]}, "ms": 5783, "tok": 5641}

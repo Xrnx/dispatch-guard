@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Measure: replies you don't correct, vs today's baseline\" contradicts the evidence, which sets the baseline as 13 Nov (\"baseline = 13 Nov\"), not today. Change it to \"vs the 13 Nov baseline\"."]}, "ms": 4977, "tok": 4630}

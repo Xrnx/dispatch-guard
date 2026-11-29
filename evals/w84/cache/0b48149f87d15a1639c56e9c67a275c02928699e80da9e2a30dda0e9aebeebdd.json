@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Leap: the status board now has a goals list with 3 drafts\": the only evidence is an atomic write to the goals collection (\"committed\"), with no read-back of the board as the user sees it. Read the board back, or say only that the three goal drafts were written."]}, "ms": 8857, "tok": 8303}

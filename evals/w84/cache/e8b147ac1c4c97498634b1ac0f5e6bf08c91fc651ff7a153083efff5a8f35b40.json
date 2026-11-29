@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked 'should I sleep now?' and the draft opens with 'Yes' but then says 'wind down now, lights out by 23:00', which tells them to wait over an hour. The answer is contradictory; say plainly that it is 21:42, bedtime is 23:00, so not yet, or give a clear answer consistent with the sched"]}, "ms": 2473, "tok": 3395}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 08:58 check compares the synced card with the tested one and shows you any difference.\" The only support is the assistant's own note, and no scheduled task or launch appears in the evidence. Either show the mechanism that runs it and reports back, or say it is only planned."]}, "ms": 4480, "tok": 3650}

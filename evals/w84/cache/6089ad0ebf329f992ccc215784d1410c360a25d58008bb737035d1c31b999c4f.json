@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c)/(e) \"the older folders are leftover local copies (inferred)\": the evidence shows only that three folders share one server_plugin_id. It does not show which folder is current, which are stale, or whether the stale ones are loaded. Check folder mtimes, the version in each manifest and the installe"]}, "ms": 5546, "tok": 3751}

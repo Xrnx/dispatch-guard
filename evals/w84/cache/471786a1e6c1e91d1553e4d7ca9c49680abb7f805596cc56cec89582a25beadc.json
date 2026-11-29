@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when 50 of your messages are logged\u2026) Fisher test\" and \"its trigger prompt was updated at 22:07, so it reads queue.md first\" state an automatic follow-up. The hook evidence shows only the queue.md write, not any trigger update, scheduled task or counter of your messages. The 22:07 "]}, "ms": 5849, "tok": 4502}

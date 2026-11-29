@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"I haven't reopened the file to confirm the edit took\" but leaves the read-back undone. It could read queue.md now. Do the read-back and report what the file says, instead of flagging it as unchecked."]}, "ms": 2470, "tok": 3513}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Scheduled check: now pushes automatically after each upload. It hasn't run yet, so I don't know if it works.\" The update_trigger write shows the rule was added, not that the check pushes on upload. Read the trigger back to confirm the rule is in it, or drop \"now pushes automatically\" and say on"]}, "ms": 8539, "tok": 4940}

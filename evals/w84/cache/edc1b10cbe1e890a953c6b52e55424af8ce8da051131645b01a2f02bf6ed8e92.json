@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"War Robots: test WARD on Loki in stealth, and check Scourveil's damage per shot. Only you can.\" hands the assistant's own checks back to the user; the assistant could look these up or verify them itself rather than leaving them as next steps, unless these are user-only actions it cannot access."]}, "ms": 2382, "tok": 3490}

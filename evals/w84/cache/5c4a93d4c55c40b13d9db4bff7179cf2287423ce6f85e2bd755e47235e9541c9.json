@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"Plan, not started\" and \"Starting with Class A\" but only describes the next step. The assistant could run the Class A comparison now, so it should do it and report the result instead of just announcing it."]}, "ms": 2392, "tok": 3187}

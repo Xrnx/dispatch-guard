@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the user asked whether the period should be 30 or 60 days; the draft only reports the current clause and hands the choice back without giving a recommendation or reasoning the user can act on. Fix: state which period to pick and why, flagging the commercial trade-off, rather than only restating "]}, "ms": 2558, "tok": 3262}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when you upload the next version, ETA unknown) I'll push it to GitHub.\" The evidence shows only that a rule was written into the scheduled check (update_trigger). Nothing shows that this check fires when an upload happens, so the automatic push on the next upload is a promised foll"]}, "ms": 5780, "tok": 4480}

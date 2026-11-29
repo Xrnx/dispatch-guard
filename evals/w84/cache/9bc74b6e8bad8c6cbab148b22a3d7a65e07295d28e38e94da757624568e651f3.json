@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"No restart needed\" is stated as fact, but the only evidence is the binary containing the string \"/reload-plugins\" and CLI help saying \"restart required to apply\"; the assistant never tested that the reload works on the user's install. Soften to an unverified suggestion or test it. (c) \"I haven'"]}, "ms": 2716, "tok": 4072}

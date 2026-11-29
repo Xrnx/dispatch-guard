@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Fix: I've asked for 0.6.29 to leave the test cache out. It's being built now, so not done yet.\" \u2014 the fix is delegated and pending, and the draft does not say whether the 0.6.29 zip will be checked for size afterward; the assistant could read back the zip's file count to verify. Also (e): \"it's"]}, "ms": 2945, "tok": 3820}

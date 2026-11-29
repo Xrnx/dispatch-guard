@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the status board now has a goals list with 3 drafts\" is stated as done, but the evidence shows only an ArtifactData batch write with no read-back of the board as the user sees it. Read the goals back from the board before saying they are there, or say they were written but not yet checked on th"]}, "ms": 7920, "tok": 8220}

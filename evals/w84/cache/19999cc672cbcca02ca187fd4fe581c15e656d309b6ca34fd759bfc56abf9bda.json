@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is a projection from one 240s measurement (2,000 files), with no check that rate is steady across the run (file sizes, mix, I/O); the caveat \"not a guarantee\" does not name the basis or the variance. Fix: state the rate is extrapolated from the first 4"]}, "ms": 2652, "tok": 3285}

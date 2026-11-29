@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"I haven't reopened the file to confirm the edit took.\" A read-back is work the assistant could do itself now, so it should read queue.md and confirm the edit instead of reporting it as unchecked."]}, "ms": 2647, "tok": 3515}

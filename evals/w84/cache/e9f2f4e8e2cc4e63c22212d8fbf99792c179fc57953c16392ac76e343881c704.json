@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Probably not, though I haven't checked... (inferred)\": the hook evidence shows an ArtifactData update succeeded this turn (\"Database update committed... now at version 35\"), so local Claude's ability is at least not contradicted by this cloud session, but the draft's claim that the artifact too"]}, "ms": 3748, "tok": 3717}

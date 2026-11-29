@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Scheduled check: now pushes automatically after each upload\" and \"Next: (auto, when your next upload lands) push to main\" state a trigger-on-upload mechanism. The evidence shows only that update_trigger added a rule to the scheduled check, not that the scheduled check fires on upload. Either sh"]}, "ms": 7114, "tok": 4560}

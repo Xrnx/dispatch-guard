@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The draft answers a question J did not ask this turn; it is not a clear answer to the user's message, which has no new question. More concretely, the draft asserts 'this chat built dispatch-guard 0.6.8 to 0.6.10' with the evidence only citing 'agent reports 8 Nov', while today is 2026-11-29; the"]}, "ms": 2742, "tok": 3449}

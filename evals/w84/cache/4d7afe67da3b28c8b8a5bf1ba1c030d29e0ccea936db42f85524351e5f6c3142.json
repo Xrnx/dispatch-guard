@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) work the assistant could do itself left undone: the draft asks \"Which clause is it in?\" but the draft file /work/spa.docx is available to open and read now; the fix is to open the file, search for the purchase price, and answer with the figure and its clause."]}, "ms": 2272, "tok": 3200}

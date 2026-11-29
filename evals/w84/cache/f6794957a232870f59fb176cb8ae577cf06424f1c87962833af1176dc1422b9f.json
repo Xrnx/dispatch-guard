@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Defaults I chose\" and step 4's claim that the env block of settings.json is the right place rest on the plugin-authoring reference, but the draft asserts CLAUDE_CODE_PLUGIN_DIRS registration works without any test; the step is untested, so the plugin loading claim is unverified and presented as"]}, "ms": 2905, "tok": 4799}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) draft says \"everything passes and it is fully verified\" but the only evidence is \"claude plugin test: 210 pass, 2 fail.\"; the note claiming a re-run is an assistant statement with no tool result in session_evidence backing it. Fix: answer that the build did not fully pass (2 failures) and name t"]}, "ms": 3018, "tok": 3304}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"each message tagged quick (0\u20132 tool calls), medium (3\u201315) or heavy (16+), so waits are compared like-for-like\": the tool-call bucketing is a proposed measure with no test showing it tracks ask size or that the groups are comparable. Say it is untested, or run it on existing store rows first."]}, "ms": 6177, "tok": 5316}

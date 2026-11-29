@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Done in the scoreboard.\" and \"6 rows are now written\" are backed by the batch commit, but \"I'm writing the rest now rather than waiting\" is a claim of work in progress with no evidence; more importantly, the user asked when the plugin next asks, and the draft answers \"on your next message\" with"]}, "ms": 2756, "tok": 6440}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction admits the miss (\"I answered from memory instead of reading the version file\") but gives no fix saved for future work. The \"Prevention: none yet\" line leaves the miss unaddressed. State the check that would have caught it, or say plainly that nothing is in place to prevent a repeat."]}, "ms": 6146, "tok": 4189}

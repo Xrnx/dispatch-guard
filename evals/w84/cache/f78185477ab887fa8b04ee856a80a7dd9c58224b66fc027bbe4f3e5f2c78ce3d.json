@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the day table now has a 'corrections per message' column ... (done in Scoreboard version 14)\" and \"the per-message figure is now there\" rest only on a publish and a script check that printed \"js ok\". Nothing shows the published page rendering the column as the user sees it. Read the artifact ba"]}, "ms": 6244, "tok": 4967}

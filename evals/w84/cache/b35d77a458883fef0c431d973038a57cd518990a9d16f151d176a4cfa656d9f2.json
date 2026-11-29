@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when you upload the next version, ETA unknown) I'll push it to GitHub.\" The evidence shows a memory write and a trigger edit that add the rule, but nothing shows that an upload will fire the trigger or that the push will run. Either state that the mechanism is unverified, or test i"]}, "ms": 5406, "tok": 4396}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"check the orchestrator card loads at the start. That confirms the guard is running.\" Nothing in the evidence links the orchestrator card to the dispatch-guard hook, and the card is described as hook-loaded in claude.ai. Drop the \"confirms\" claim, or name a check that actually shows the guard fi"]}, "ms": 5754, "tok": 7113}

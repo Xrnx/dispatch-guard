@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b)/(d): The draft asserts \"the 07:58 card's changes are already in the live card\" without showing a comparison; the evidence only gives the live md5 and a claim about edits, and the md5 output alone doesn't match it to anything. The reply also never clearly answers whether the unsaved card should b"]}, "ms": 3512, "tok": 3352}

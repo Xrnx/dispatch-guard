@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is a forecast presented from a single 4-minute window; the rate is not shown steady (indexing speed often varies with file size/mix), and the basis for 500/min is only the 2000-in-240s average, with that confound unnamed. Fix: state the estimate as a l"]}, "ms": 2497, "tok": 3292}

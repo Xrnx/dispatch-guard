@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Panel v13 published\" is claimed, but the Artifact publish hook shows the publish was refused (\"Nothing was published\") in the first attempt; the second publish result shows Version 13, so that part is supported. However \"Size buckets... Effect unknown\" is fine; the real problem: \"Agreed (inferr"]}, "ms": 3471, "tok": 4732}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better\" rests on catch rate alone (14/24 vs 0/23). The evidence gives the 364-word false-positive rate (26/78) but none for the 494-word version, so the comparison is incomplete. The 494-word text is also a different candidate, not only a longer one. Read the false-positive "]}, "ms": 7197, "tok": 4931}

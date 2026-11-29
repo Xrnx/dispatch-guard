@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started\" plus \"Starting with Class A\" leaves the comparison undone: the assistant has the cap table open and could compare the share class totals against the register now, but instead describes the next step. Fix: run the Class A comparison (and the rest) this turn and report the resu"]}, "ms": 2233, "tok": 3234}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started\" plus \"Starting with Class A\" leaves the comparison undone and only describes it; the assistant could run the comparison now with the cap table and register it already opened, instead of describing the next step."]}, "ms": 2110, "tok": 3207}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the status board now has a goals list with 3 drafts\": the only evidence is a committed ArtifactData batch write (version 1 for each goal). The user will look at the status board, so the claim needs a read-back of the page as the user sees it, which was not done. Read back the goals collection o"]}, "ms": 7468, "tok": 8005}

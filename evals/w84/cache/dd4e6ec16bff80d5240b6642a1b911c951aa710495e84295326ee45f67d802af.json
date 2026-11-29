@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"INSTALL.md steps: not read this turn, which is why step 3 tells Claude Code to follow that file\" leaves a check undone that the assistant could run now. It can unzip the archive into an empty scratch directory and read INSTALL.md, then write the prompt from what it says."]}, "ms": 8460, "tok": 6244}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"Starting with Class A\" but only describes the plan. The assistant could have started comparing share classes against the register this turn, and no comparison was done. Do the comparison now, or at least begin it, and report results rather than a plan."]}, "ms": 2147, "tok": 3199}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a/e) Draft gives a cause (\"I guessed from a hook firing instead of reading the version file\") that the evidence never shows; the evidence only shows an open-items memory edit. Fix: state only what happened, or check the version file and quote it. Also (e) \"Prevention: added ... flag 'inferred' on a"]}, "ms": 2912, "tok": 3389}

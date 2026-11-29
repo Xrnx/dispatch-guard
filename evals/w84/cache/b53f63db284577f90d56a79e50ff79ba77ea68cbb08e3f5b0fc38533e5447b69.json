@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"a search of the file finds the added block once\", but the only search in the evidence, `grep -c 'Process rules (from queue.md header)' queue.md` after the append, returned 0. That count does not support the claim, and it suggests the block may not be in queue.md at all. Read back"]}, "ms": 3854, "tok": 3576}

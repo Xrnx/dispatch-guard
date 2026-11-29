@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Panel v13 published: the headline now shows check share first, then delay added after first reply, then total wait\" is backed only by a Python edit and a publish. Neither shows what the user sees, and there is no read-back of the published page. Read back the published artifact (or its rendered"]}, "ms": 4301, "tok": 4821}

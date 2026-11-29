@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is asserted from the evidence summary, but the only check this turn is an md5 of SKILL.md (ced74a62) with no comparison to the 07:58 card's content or the round-1 md5 shown; the match is not demonstrated. Fix: compare the 07:58 edits agains"]}, "ms": 2683, "tok": 3335}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is asserted from the evidence summary, but the only tool result is an md5 of the live file (ced74a62) with no comparison to the 07:58 card's content or hash shown; the match is not demonstrated. Fix: compare the 07:58 card against the live "]}, "ms": 2773, "tok": 3329}

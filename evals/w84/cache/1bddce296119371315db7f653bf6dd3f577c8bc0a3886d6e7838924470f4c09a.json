@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"INSTALL.md steps: not read this turn\" and \"unverified which one belongs to which plugin\". Both could be checked now with `unzip -p claude-portable.zip claude-portable/INSTALL.md` and the plugin.json files. Read them, make the prompt's steps match INSTALL.md, and state the real na"]}, "ms": 4912, "tok": 5047}

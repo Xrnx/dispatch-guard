@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" The 14/24 vs 0/23 comparison changes content as well as length (494 vs 364 words), and no same-size rewrite was tested. The evidence also shows false positives only for the 364-word version (26/78), not for the 494-word one. Say the larger version caught more, that "]}, "ms": 6530, "tok": 4767}

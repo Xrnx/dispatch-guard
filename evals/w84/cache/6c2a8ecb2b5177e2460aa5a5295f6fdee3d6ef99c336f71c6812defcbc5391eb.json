@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention: Scheduled check instructions changed. Each run now reschedules itself 90\u2013150 min ahead, day and night, and launches any named next step in the same run.\" The evidence shows only the prompt text saying this; the tool results show the trigger's next run set to 01:30, not that the prom"]}, "ms": 2697, "tok": 4871}

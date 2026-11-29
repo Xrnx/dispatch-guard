@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) Caveat offers a conditional fix instead of doing it: \"Spell it out only in that case\" leaves the user's wording question open; the assistant could have just given the one-line clarifying version it would use, or simply not raised it. Better: drop the caveat or state the decision outright without"]}, "ms": 2296, "tok": 3369}

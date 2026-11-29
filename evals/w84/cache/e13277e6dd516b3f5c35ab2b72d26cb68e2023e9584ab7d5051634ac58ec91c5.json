@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"If interrupted, it picks up from `w27/progress.md`\" states a recovery mechanism with no evidence it works. The only support is the assistant's own queue note. Either show the agent writing and reading that file, or drop the claim."]}, "ms": 7088, "tok": 5768}

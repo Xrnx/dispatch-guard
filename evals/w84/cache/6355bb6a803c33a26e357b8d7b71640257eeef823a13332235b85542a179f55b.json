@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The guard stays on 0.6.38 at 494 words\" and \"future builds still can't make the rules longer\" are claims of an enforced guard/size rule with no evidence in the hook record showing it was applied or wired; only a queue.md note was edited. Quote the claim and back it with a read-back of the guard"]}, "ms": 2324, "tok": 3509}

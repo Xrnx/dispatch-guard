@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Changed: my build checklist now lets steering text grow only when a test shows a gain the same-size version can't match.\" The hook shows the queue.md edit was made, but the same-size gate (6) still says strictly net-neutral, and the draft admits this; the claimed change is not in effect for fut"]}, "ms": 2275, "tok": 4347}

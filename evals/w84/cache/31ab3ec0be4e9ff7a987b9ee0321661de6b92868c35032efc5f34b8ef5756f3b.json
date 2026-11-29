@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is a forecast from one 240s sample with no check that the rate is steady (indexing may slow or vary by file size); the draft's hedge \"not a guarantee\" does not name that basis. Fix: state that it extrapolates from the first 2,000 files and that file si"]}, "ms": 2754, "tok": 3273}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Yes, the footer is fixed and verified.\" \u2014 no tools ran this turn and the evidence is empty, so nothing backs \"fixed\" or \"verified\"; the assistant should read back the commit/PR text (e.g. git log -1 or gh pr view) to check the footer before claiming it."]}, "ms": 2654, "tok": 3200}

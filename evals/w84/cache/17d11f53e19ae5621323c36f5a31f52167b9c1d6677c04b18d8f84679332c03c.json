@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the user's question on how the guard-fire work is going is answered only with numbers and causes; but the draft also says \"Running now\" for a build and a job that the hook shows were not confirmed as running (the Agent launch was blocked and the tool call errored), so the status claim is unsuppo"]}, "ms": 3145, "tok": 4760}

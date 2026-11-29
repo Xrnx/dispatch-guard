@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"0.6.47 is on GitHub: `origin/main` is at `50bc6da` as of 09:37 SGT\" has no tool result behind it. The hook reports no tools run this turn, and the only support is the assistant's own evidence summary. The stated 09:37 is also later than the hook clock of 09:36. Run `git ls-remote` or `git fetch"]}, "ms": 5273, "tok": 3989}

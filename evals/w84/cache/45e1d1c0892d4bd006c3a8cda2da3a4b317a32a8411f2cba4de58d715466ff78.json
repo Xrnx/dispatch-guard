@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"INSTALL.md steps: not read this turn, which is why step 3 tells Claude Code to follow that file\": the zip is at /home/claude/improve/portable/claude-portable.zip and INSTALL.md could be read now with unzip -p. Read it, check that steps 4-5 don't conflict with it, and fix the prompt instead of d"]}, "ms": 5584, "tok": 5186}

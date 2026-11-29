@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"so the older folders are leftover local copies (inferred)\" is a cause stated without testing: the evidence shows only that three folders share one server_plugin_id, not what the folders are or whether they are installed. Fix: check the folders' contents or install state, or state the claim as u"]}, "ms": 2665, "tok": 3341}

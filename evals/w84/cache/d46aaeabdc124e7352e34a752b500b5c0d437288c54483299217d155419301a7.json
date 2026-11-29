@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Next: (needs you) send a screenshot\" and \"D1: Can you paste or screenshot the usage page\" ask the user for something the assistant can't do itself, but the draft does not check the one thing it could: the usage/limit state is not inspected or explained from evidence, and the draft never answers"]}, "ms": 2349, "tok": 3582}

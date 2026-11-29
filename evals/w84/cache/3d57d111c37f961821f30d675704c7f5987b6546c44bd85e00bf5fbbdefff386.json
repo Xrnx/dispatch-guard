@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is a claim about file state; the only backing is the assistant's own evidence summary plus an md5 of SKILL.md that was never compared against the 07:58 card's content, so the match is not shown. Fix: compare the 07:58 version's md5 or conte"]}, "ms": 2408, "tok": 3312}

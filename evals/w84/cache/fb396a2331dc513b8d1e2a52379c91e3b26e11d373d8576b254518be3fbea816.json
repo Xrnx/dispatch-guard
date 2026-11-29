@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"No restart needed\" is stated as fact, but the evidence only shows strings in the binary and a CLI help line saying restart is required; the claim that /reload-plugins applies the update is untested. Also \"Reload tomorrow; pillow time now\" is a follow-up promise with no mechanism shown. Fix: say"]}, "ms": 2592, "tok": 4060}

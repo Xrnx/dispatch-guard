@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Missing end lines (Efficiency/Leap): 44% of the top fails\" merges two categories the evidence keeps apart. The evidence lists footers 44%, efficiency-line 28 and leap-line 24 as separate fails. Show footers as their own line and give the Efficiency and Leap counts separately."]}, "ms": 9448, "tok": 5889}

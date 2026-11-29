@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"my edits ... matched it exactly\" is supported by the 07:57 evidence, but \"The 08:58 check ... shows you any difference\" is a promised mechanism not shown: no scheduled check is in evidence. Fix: state that the check is not yet scheduled/run, or run the comparison now against the synced copy or "]}, "ms": 2563, "tok": 3412}

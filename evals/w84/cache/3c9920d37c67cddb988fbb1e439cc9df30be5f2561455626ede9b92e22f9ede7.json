@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when the 08:30 scheduled check runs...) it checks the judge log against progress.md\" \u2014 the evidence only says a scheduled check exists with a prompt covering judgeLog checks; that the 08:30 run will actually perform this check is not shown, so the follow-up is stated without proof "]}, "ms": 2486, "tok": 4347}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft offers 'Fix: I've asked for 0.6.29 to leave the test cache out' and is waiting on a build instead of checking the result; the assistant could verify the 0.6.29 zip size/file count once built. (e) 'it's carrying dead weight' and '385 of those files don't need to ship' are a claim that t"]}, "ms": 2548, "tok": 3844}

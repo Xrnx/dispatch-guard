@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow.\" and \"mostly that scoring\" state causes beyond what the evidence shows: the evidence gives the 0.6.28 window (09:05-10:18 scoring, 10:18-10:22 build) but no per-step timing for the scoring itself, and the 5-minute direct build is not "]}, "ms": 2247, "tok": 3715}

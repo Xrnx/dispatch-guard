@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better\" and the Changed line treat 14/24 at 494 words vs 0/23 at 364 as proof that length caused the gain. No same-size rewrite was tested, and the new rule itself requires \"a gain the same-size version can't match\". The 494-word false-positive rate is also not given, though"]}, "ms": 7701, "tok": 4891}

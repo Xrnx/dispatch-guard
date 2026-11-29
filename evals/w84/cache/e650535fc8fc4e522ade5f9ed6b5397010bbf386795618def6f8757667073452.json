@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction for the stalled lever has no fix saved for all future work: \"Prevention: Scheduled check instructions changed.\" The miss was naming a next step without launching it in the same turn, which can happen in any turn. The fix only changes one scheduled prompt. Save the general rule (launch"]}, "ms": 8713, "tok": 6451}

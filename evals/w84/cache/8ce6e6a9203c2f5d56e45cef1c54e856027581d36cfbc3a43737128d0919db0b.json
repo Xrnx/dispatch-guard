@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Here's a paste-ready prompt that installs the portable kit\" and the prompt's step 3 and 5 assume CLAUDE_CODE_PLUGIN_DIRS and the plugin layout work; the evidence only shows the zip layout and the setting's existence, not that the plugin paths load. Also \"Versions: ... Step 5 checks which number"]}, "ms": 3055, "tok": 4441}

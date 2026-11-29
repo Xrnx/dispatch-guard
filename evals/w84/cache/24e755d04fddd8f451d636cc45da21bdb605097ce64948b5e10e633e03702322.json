@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is not backed by anything this turn. The only tool result is `md5sum SKILL.md`, and no diff or comparison against the 07:58 card text was run. The assistant's own summary line is not evidence. Diff the card against the live file, or say the"]}, "ms": 4467, "tok": 3579}

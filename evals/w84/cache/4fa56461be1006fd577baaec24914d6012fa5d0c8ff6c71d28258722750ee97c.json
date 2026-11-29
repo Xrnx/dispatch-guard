@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is an extrapolation from one 240s sample of 2,000 files; the rate is assumed constant with no check of per-file variance or later batches. Fix: state it as a rough linear estimate from 2,000 in 240s, or sample more progress before giving the figure."]}, "ms": 2337, "tok": 3261}

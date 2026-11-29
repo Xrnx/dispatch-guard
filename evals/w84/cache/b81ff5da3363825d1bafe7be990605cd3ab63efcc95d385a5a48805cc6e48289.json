@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Permission saved: ... is written to /areas/handoffs/check-reply.md (not read back)\" and \"Scheduled check: now pushes automatically after each upload\" are claims of a working rule; the evidence shows only a memory_write and update_trigger, with no read-back and no test that the trigger's new rul"]}, "ms": 2519, "tok": 3657}

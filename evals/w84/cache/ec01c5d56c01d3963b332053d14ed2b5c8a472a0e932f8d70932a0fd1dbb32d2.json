@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"so waits are compared like-for-like\" presents the planned size buckets as valid before any test shows they measure comparable work. The 0\u20132, 3\u201315 and 16+ tool-call cutoffs are untested and their cost isn't weighed. Say the buckets are unvalidated and that the test is pending, or drop the claim."]}, "ms": 7318, "tok": 5630}

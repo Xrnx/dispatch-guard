@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d)/(e) The draft says 'Verified: no' and lists items, but the answer rests on a queue grep and a 05:00 read; the claim that W26 'unverified whether it finished' is something the assistant could check now (read the test output or status) instead of leaving it open. (c) 'unverified whether it finishe"]}, "ms": 2799, "tok": 4428}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention (done now): added a gate to the next build\" \u2014 the evidence only shows a plan-file memory edit listing the gate as a future step ('3. Ship in the next build'); no gate was built or shown working. Reword to say the gate is planned, not done, or show the implementation."]}, "ms": 2114, "tok": 3278}

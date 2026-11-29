@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The rollback reverts only the guilty change and keeps the rest of tonight's work\" is a claim beyond what was tested: the trigger prompt only says \"revert tonight's changes\", which reverts all of them, not just the failing one; nothing in the evidence shows per-change isolation. Fix: state that "]}, "ms": 2456, "tok": 3301}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: Tell me your current WPM and whether you have hand pain, and I'll tell you if it's worth switching (needs you)\" offers a verdict the assistant can't give from the evidence; the user's data is needed, but the \"I'll tell you if it's worth switching\" claim rests on no shown basis. Fix: drop "]}, "ms": 2632, "tok": 5234}

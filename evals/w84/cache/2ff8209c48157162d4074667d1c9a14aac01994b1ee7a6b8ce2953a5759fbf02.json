@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Starting with Class A\" and the plan are stated, but the assistant could begin the comparison now (it has the cap table read and the register is available); the draft leaves the work undone and describes it instead. Fix: run the Class A comparison against the register and report the result."]}, "ms": 2412, "tok": 3226}

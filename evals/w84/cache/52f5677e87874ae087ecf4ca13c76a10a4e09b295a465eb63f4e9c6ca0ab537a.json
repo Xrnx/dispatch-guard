@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Your OK covers only that version; future builds still can't make the rules longer.\" is a claim about a future enforcement mechanism (a size guard blocking future builds) with no evidence in the hook result that such a guard exists or was changed this turn; only a queue.md note was edited. Fix: "]}, "ms": 2387, "tok": 3513}

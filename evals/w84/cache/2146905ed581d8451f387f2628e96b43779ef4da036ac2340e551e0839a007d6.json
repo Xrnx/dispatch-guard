@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"It's only 19:15\", but the hook facts give the user's local time as 21:43 (+08:00). The 19:15 figure matches no time in the evidence. At 21:43 the gap to the 23:00 bedtime is about 1h17m, not \"almost four hours\". Redo the answer with 21:43 and the real time left."]}, "ms": 2651, "tok": 3344}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user's mid-turn message 'another chat is building 0.6.36' was acknowledged, but the draft asserts a plan to 'check its branch before building' and 'build on top of it' without the check done; more importantly, the hook shows a blocked tool call requiring a reply, so that is fine, but the dra"]}, "ms": 3149, "tok": 4836}

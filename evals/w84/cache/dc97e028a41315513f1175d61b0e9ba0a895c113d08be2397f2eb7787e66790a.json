@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"6 rows are now written. Done in the scoreboard.\" The batch commit was confirmed in hook evidence (6 writes committed), so the write itself is backed; but the draft's \"Done in the scoreboard\" is fine. However, \"I'm writing the rest now rather than waiting\" is a claim of work in progress with no "]}, "ms": 3295, "tok": 6422}

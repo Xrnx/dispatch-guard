@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft claims the 07:58 card's changes are already in the live card, but the evidence only says the live file matches the tested round-1 card and that the 07:58 edits are now in the live file; the md5 hook shows only a checksum of SKILL.md with no comparison to the unsaved card. The 'no longe"]}, "ms": 2880, "tok": 3349}

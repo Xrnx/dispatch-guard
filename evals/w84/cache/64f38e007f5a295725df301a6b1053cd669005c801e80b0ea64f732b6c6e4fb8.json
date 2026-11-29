@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c)/(e) \"Next: rerun the judge test when the 30th flagged reply is saved (planned)\": this waits on future user flags, and nothing in evidence shows a trigger or scheduled task that will rerun it. Either build the missing 6 cases from existing material and rerun now, or say plainly that the rerun nee"]}, "ms": 6732, "tok": 4790}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction line says 'the earlier summary was wrong' and Prevention is a rule, but the Correction gives no check that fires; the Prevention rule 'count items from the source list before writing a number' is a general principle, fine, but the draft's 'Why you caught it' says 'I did not re-read th"]}, "ms": 2763, "tok": 3425}

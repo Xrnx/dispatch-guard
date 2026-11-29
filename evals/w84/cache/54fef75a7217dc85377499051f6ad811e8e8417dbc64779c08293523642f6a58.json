@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked why the summary said 5 parties. The draft only says the summary \"was wrong\" and that the assistant \"did not re-read the list after drafting\". It never says where the 5 came from, such as a miscount or a different source. The evidence doesn't show the cause either, so state the cau"]}, "ms": 6064, "tok": 3808}

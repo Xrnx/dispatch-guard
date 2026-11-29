@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Here's a paste-ready prompt that installs the portable kit\" and step 3's CLAUDE_CODE_PLUGIN_DIRS plan: the prompt's instructions (including the claim that the plugin path setting works via settings.json env block) rest on a reference read, and the user's machine is unverified; more importantly "]}, "ms": 2928, "tok": 4499}

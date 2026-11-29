@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Verified: yes\" and \"Ready to upload\" go beyond the evidence: the tests and scan ran, but the user asked whether the build passed, and the evidence never shows a build step or that the artifact being uploaded is the one tested. Fix: state only that the test suite (212 pass, 0 fail) and confident"]}, "ms": 2325, "tok": 3320}

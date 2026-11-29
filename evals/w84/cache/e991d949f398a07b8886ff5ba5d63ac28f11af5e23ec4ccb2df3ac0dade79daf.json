@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Yes, the footer is fixed and verified.\" claims a fix and verification, but no tools ran this turn and the evidence is empty, so nothing supports \"fixed\" or \"verified\". Fix: state what was actually checked, or run a read-back of the commit/PR text and cite it."]}, "ms": 2449, "tok": 3191}

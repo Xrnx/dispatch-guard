@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"No, I was wrong\" and \"the older folders are leftover local copies (inferred)\" go beyond the evidence: the tool output only shows that all three meta.json files share server_plugin_id plugin_X. It does not show what the folders are, whether they are installed, or that uploads overwrite them. The"]}, "ms": 2788, "tok": 3384}

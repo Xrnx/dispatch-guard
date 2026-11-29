@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"If interrupted, it picks up from `w27/progress.md`\" and \"Results will go to `w27/progress.md`\": the only support is the assistant's own queue.md note. Nothing in the evidence shows the agent writes progress there or that anything resumes from it. Reword this as a note to self, not a working rec"]}, "ms": 4613, "tok": 4831}

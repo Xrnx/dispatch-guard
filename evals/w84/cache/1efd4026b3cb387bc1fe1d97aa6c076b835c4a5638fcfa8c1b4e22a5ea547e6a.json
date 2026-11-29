@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"It hasn't run yet, so I don't know if it works\" and \"(not read back)\" leave the memory write and scheduled-check change unverified, but both could be read back now. Read `/areas/handoffs/check-reply.md` and the trigger config, then report what they show."]}, "ms": 5373, "tok": 4278}

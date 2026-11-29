@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Leap: the status board now has a goals list with 3 drafts\": the only evidence is a committed ArtifactData write (batch, version 1). Nothing reads the board back as the user sees it. Read the goals collection back and confirm the three entries show, or reword to \"written, not yet read back.\""]}, "ms": 8040, "tok": 8072}

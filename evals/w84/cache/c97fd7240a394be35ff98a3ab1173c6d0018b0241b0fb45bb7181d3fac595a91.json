@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Not too big to install, since you uploaded 0.6.28 fine\" is a claim beyond the evidence: nothing shows install size limits, and the upload success is not tied to size; the user asked whether it is too big, so state the actual limit or that none is known and check it."]}, "ms": 2614, "tok": 3768}

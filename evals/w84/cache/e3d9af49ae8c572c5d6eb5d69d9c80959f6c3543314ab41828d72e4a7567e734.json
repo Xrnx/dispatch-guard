@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked whether the long-stop date is 31 December. The evidence shows clause 4.1 says 30 June, but the draft never answers. It describes what clause 4.1 covers and omits the date. Fix: state directly that the long-stop date is 30 June, not 31 December."]}, "ms": 2720, "tok": 3388}

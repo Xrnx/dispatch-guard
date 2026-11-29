@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Follow-up promised with no mechanism shown: \"Next: (auto, when you upload the next version, ETA unknown) I'll push it to GitHub.\" The evidence shows a memory note and a trigger update that add the rule, but nothing shows the scheduled check actually detects a new upload and pushes. Name the mech"]}, "ms": 5448, "tok": 4447}

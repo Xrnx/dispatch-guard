@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when you upload the next version...) I'll push it to GitHub\" and \"added to the scheduled check\" are stated as working mechanisms, but the evidence only shows memory_write and update_trigger calls with no read-back or trigger confirmation that the rule will fire; the write alone doe"]}, "ms": 2850, "tok": 3677}

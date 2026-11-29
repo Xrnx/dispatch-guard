@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"verified\" on the plugin-path setting claim: the evidence only shows plugin-authoring reference.md text (CLAUDE_CODE_PLUGIN_DIRS from env or settings.json env block, ~ allowed, platform separator); the \"Source\" is a doc paraphrase, which is fine, but the draft labels it verified and step 5 relie"]}, "ms": 2605, "tok": 4431}

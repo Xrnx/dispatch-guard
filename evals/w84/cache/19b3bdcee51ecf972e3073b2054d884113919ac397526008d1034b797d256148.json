@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" and \"mostly that scoring\" state a cause for the slowness that the evidence only partly supports: the logs show scoring 09:05-10:18 and build 10:18-10:22, which does support the scoring span, but \"the builds themselves are quick\" is a "]}, "ms": 2755, "tok": 3763}

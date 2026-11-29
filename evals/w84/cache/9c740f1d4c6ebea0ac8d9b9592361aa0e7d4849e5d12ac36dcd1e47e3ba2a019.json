@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Leap line claims a payoff, \"payoff: both readable and checked\", with no test showing that moving the tidy-up before the check would keep the text both readable and checked. Drop the payoff or label it untested."]}, "ms": 8665, "tok": 5027}

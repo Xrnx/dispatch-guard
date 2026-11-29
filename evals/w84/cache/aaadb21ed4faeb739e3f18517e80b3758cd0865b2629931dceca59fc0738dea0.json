@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"No restart needed: type `/reload-plugins`\" is stated as fact, but the evidence only shows the string \"/reload-plugins\" in the binary. `claude plugin update --help` says \"restart required to apply\", which points the other way. Nothing shows that reload applies an updated plugin. Say it is unveri"]}, "ms": 5118, "tok": 4346}

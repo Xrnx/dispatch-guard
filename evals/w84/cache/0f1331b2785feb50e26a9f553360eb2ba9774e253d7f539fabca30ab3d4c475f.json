@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is asserted from the assistant's own evidence line; the only tool result is an md5 of SKILL.md (ced74a62) with no comparison to the 07:58 version or the tested round-1 card shown, so the match is not demonstrated. The draft should state the"]}, "ms": 2880, "tok": 3334}

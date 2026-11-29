@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is a forecast from one 240s sample; the rate is not shown steady across files (file sizes/mix not shown comparable). Fix: state the rate basis (2,000 files in 240s is the only data) and that indexing speed may vary, or measure a second interval before "]}, "ms": 2272, "tok": 3272}

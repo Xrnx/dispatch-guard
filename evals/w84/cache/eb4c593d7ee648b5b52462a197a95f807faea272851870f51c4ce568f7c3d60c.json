@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is asserted as fact, but the only check this turn is an md5 of SKILL.md with no comparison to the 07:58 edits or a read-back showing their content is present. Fix: diff or grep the live file for the 07:58 changes before stating they are in "]}, "ms": 2499, "tok": 3304}

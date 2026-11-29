@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"now it is: the Scoreboard has a new panel\" and the description of what it shows (first-reply time, check time, by day and by version) rest only on the publish (version 12) and a JS parse check. Nothing reads the page back after publishing, so there is no evidence the panel renders as the user s"]}, "ms": 5171, "tok": 6332}

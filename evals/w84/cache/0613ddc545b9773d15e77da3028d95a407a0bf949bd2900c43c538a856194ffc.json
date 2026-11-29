@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b/e) Draft says the fix is a Prevention, but the only evidence is a memory note extending an open item; nothing shows the dispatch-guard check exists or fires. Also the answer 'I guessed from a hook firing instead of reading the version file' is not backed by the evidence, which shows only a memory"]}, "ms": 2579, "tok": 3372}

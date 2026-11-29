@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Ready to upload\" and \"uploading is yours\" are not contradicted, but the draft answers a 'build' question with test and scan results only; no build output is in evidence. Fix: state the build result itself, or say the build was not run instead of implying test results equal a build pass."]}, "ms": 2371, "tok": 3278}

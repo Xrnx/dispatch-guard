@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Leap: do the tidy-up before the check, so the guard checks the plain version \u2014 proposal; payoff: both readable and checked\" presents a fix as giving a payoff (\"both readable and checked\") with no test showing the reordered check would still catch the same things; quote the claimed payoff and ei"]}, "ms": 2705, "tok": 3645}

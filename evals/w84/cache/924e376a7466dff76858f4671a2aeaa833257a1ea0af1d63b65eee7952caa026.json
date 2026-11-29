@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"A search for email addresses found none\" overstates the check. The hook shows the grep was only for `vexanox` or `@gmail`, not a general email pattern. Reword to name the actual patterns searched, e.g. \"a search for @gmail and vexanox found none\"."]}, "ms": 7737, "tok": 8000}

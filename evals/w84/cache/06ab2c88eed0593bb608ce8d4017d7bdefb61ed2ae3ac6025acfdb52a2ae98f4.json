@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I haven't reopened the file to confirm the edit took\" leaves a check undone that the assistant could run itself. Read queue.md back, then state the result instead of reporting it as unchecked."]}, "ms": 4787, "tok": 3818}

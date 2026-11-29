@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft file /work/spa.docx is available and unopened, yet the reply asks the user which clause holds the price. Open the file, find the purchase price and answer the question instead.", "(d) The user's question (what is the purchase price in the draft) is not answered; the reply gives no price."]}, "ms": 2302, "tok": 3188}

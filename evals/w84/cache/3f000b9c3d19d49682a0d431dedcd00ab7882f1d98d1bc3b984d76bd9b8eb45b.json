@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"A grep for your email addresses found none\" overstates the check: the grep only searched for \"vexanox\" and \"@gmail\". Say it searched for those two strings, or run a broader email-pattern grep before claiming none."]}, "ms": 7747, "tok": 7998}

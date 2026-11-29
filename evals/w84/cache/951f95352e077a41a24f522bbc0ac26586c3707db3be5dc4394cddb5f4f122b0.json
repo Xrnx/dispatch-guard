@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The user asked which of two monitors is bigger, but the draft says only one monitor is on file. The evidence contradicts the premise that they own two, and the draft should not have said 'Verified' while asking a question that is unrelated to answering. Fix: state that memory lists only one 49-i"]}, "ms": 2455, "tok": 3311}

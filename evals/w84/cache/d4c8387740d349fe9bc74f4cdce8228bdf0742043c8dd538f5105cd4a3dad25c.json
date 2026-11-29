@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft claims 'The seven rules are now in the footer every new agent brief gets', but the hook evidence shows the grep for the rule headers found only four names (Process, Relay, Merge, Pre-screen) and the final grep count of the footer block is 0, so the claim that seven rules were appended "]}, "ms": 2584, "tok": 3469}

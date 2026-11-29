@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"It's only 19:15, so you have almost four hours before your 23:00 lights-out\": the hook facts give the local time as 21:43, not 19:15. With 23:00 bedtime, about 1h17m remains, not almost four hours. Fix the time and the remaining gap."]}, "ms": 3061, "tok": 3499}

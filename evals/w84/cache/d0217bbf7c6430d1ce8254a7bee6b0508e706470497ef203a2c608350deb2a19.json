@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" is a causal explanation not fully supported: evidence shows 0.6.26 build took 5 min and 0.6.28 scoring spanned 09:05-10:18 without showing the scoring was the cause of the overall per-upgrade delay; the 50-step relaunches and restart "]}, "ms": 2941, "tok": 3727}

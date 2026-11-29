@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) The Correction is incomplete. \"Prevention: none yet.\" saves no fix for future work and sets up no check that fires before a version is stated. The \"Why you caught it\" line only repeats that no check was done, and doesn't say why the user caught it rather than the assistant. Give a general rule, "]}, "ms": 5398, "tok": 3599}
