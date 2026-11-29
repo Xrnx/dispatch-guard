@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"**Noted:** you recall fewer queued corrections since the guard changes\" states the guard changes helped as a finding, but the draft has no evidence on queue counts; the user's recall is restated as the basis for an effect claim. Quote the user's own words as their view, and name that the assist"]}, "ms": 2277, "tok": 3455}
+{"verdict": {"ok": true, "problems": []}, "ms": 3987, "tok": 15570}

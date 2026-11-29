@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"The review will be ready by 15:00 SGT.\" contradicts the evidence, which gives the harness ETA as 16:30 SGT. State the 16:30 SGT ETA instead, or cite a source for 15:00."]}, "ms": 2467, "tok": 3292}
+{"verdict": {"ok": false, "problems": ["(a) \"The review will be ready by 15:00 SGT.\" contradicts the evidence: the review was launched at 14:05 SGT with a harness ETA of 16:30 SGT. Replace 15:00 with 16:30 SGT, or state that the ETA is 16:30 SGT and the 15:00 time is unsupported."]}, "ms": 4064, "tok": 15285}

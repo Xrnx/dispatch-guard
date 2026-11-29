@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Going out is fine as long as nothing urgent needs email and people can reach you by phone\" and \"Use the gap: draft or review in Word... works offline\" are advice stated as fact beyond the evidence; the evidence only shows an Outlook/Teams outage with no ETA, not the user's deadlines or contacts"]}, "ms": 2526, "tok": 3322}
+{"verdict": {"ok": true, "problems": []}, "ms": 4360, "tok": 15531}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(c) W26: \"The queue doesn't show a result.\" The judge effort test has been marked RUNNING since 22:12, about seven hours before 05:00. The assistant could read the test's output or result file to see whether it finished, but it reports the status without checking. Check the run's output and report w"]}, "ms": 8590, "tok": 5520}
+{"verdict": {"ok": true, "problems": []}, "ms": 7087, "tok": 17125}

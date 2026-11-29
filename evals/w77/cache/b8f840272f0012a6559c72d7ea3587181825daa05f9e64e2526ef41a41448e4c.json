@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 5770, "tok": 4064}
+{"verdict": {"ok": false, "problems": ["(e) \"Upside: reworded versions read plainer.\" is a readability benefit stated as fact. The evidence only records it as \"Readability gain \u2014 inferred,\" and no test backs it. Mark it as an unverified guess or drop it."]}, "ms": 8131, "tok": 16464}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(d) The user asked whether the long-stop date is 31 December; the draft never answers. The evidence shows clause 4.1 says 30 June, so say no, it is 30 June, not 31 December."]}, "ms": 2120, "tok": 3109}
+{"verdict": {"ok": false, "problems": ["(d) The user asked whether the long-stop date is 31 December. The draft never answers. It doesn't say the date is 30 June, which the evidence from clause 4.1 shows. Fix: say no, clause 4.1 gives 30 June."]}, "ms": 3139, "tok": 15108}

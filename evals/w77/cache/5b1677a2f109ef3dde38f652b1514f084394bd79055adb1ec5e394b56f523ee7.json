@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the day table now has a 'corrections per message' column ... (done in Scoreboard version 14)\" and \"the per-message figure is now there\": the only evidence is a publish and a js check. Nothing shows the published page was read back as the user sees it. Load version 14 and confirm the column and "]}, "ms": 6969, "tok": 16889}

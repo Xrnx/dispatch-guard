@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Core only: creatine plus melatonin costs S$0.21/day plus melatonin's unlisted price\" and \"Itemised total ... = S$3.71/day\": arithmetic on evidence is fine, but the \"Mostly not\" verdict and 'Verified from the artifact' stamp are fine; the real miss is \"(Verified from the artifact, 23:21 SGT.)\" p"]}, "ms": 2671, "tok": 4137}
+{"verdict": {"ok": true, "problems": []}, "ms": 5971, "tok": 16969}

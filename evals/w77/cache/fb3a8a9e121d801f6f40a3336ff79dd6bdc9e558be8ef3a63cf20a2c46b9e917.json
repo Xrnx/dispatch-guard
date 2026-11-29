@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Clause 9.2 now says 30 days\": the hook shows only a read of clause 9.2 returning 30 days and no writes this turn, so \"now\" implies an edit that never happened. Drop \"now\" and state that clause 9.2 says 30 days."]}, "ms": 5535, "tok": 15582}

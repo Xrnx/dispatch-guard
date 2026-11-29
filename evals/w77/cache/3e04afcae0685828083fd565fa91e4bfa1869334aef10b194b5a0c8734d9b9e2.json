@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 3839, "tok": 3602}
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"(inferred, not checked)\" about the font explanation. The assistant could look this up or test it, so it should check instead of leaving the claim unchecked.", "(e) \"It changes only how text looks, not what Claude can do\" is stated as fact. Nothing in the evidence supports it.", "(d) The user asked why the font differs. The draft only guesses with \"Probably\" and doesn't give a verified answer."]}, "ms": 4214, "tok": 15433}

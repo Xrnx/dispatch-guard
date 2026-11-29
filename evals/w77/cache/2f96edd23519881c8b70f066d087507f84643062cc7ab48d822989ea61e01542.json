@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(c) \"Cause: I can't confirm why the sent text differed from the text that passed. Nothing this turn shows that.\" \u2014 the evidence says the cause is \"inferred\", and the assistant could check the chat/tool logs or offer a test, but the draft leaves it unexplained rather than naming the simplest alternat"]}, "ms": 2563, "tok": 3595}
+{"verdict": {"ok": true, "problems": []}, "ms": 9885, "tok": 16934}

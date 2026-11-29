@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 2051, "tok": 2970}
+{"verdict": {"ok": false, "problems": ["(a) \"a search of the file finds the added block once\" contradicts the hook evidence: the post-edit grep for 'Process rules (from queue.md header)' returned 0. Re-run the check against the footer the briefs actually use, and report the real count before claiming the block is present."]}, "ms": 7374, "tok": 15528}

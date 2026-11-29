@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Going out is fine as long as nothing urgent needs email and people can reach you by phone\" is a judgment stated as fact with no evidence about the user's urgent deadlines or contacts; \"Use the gap\" and \"Teams may also be unreliable\" rely on the lookup only, which says Teams is listed as affecte"]}, "ms": 2763, "tok": 3377}
+{"verdict": {"ok": true, "problems": []}, "ms": 4109, "tok": 15445}

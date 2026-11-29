@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Upside: reworded versions read plainer\" is worded as fact, but the evidence calls the readability gain \"inferred\". Mark it as a guess, or drop it.", "(e) \"no wrong facts\" is broader than the evidence supports. Only the 21:56 re-check is described as \"footer-line gaps only\". The 21:41 \"failed judge points\" are not shown to be free of wrong facts. Limit the claim to the 21:56 check."]}, "ms": 5744, "tok": 3891}
+{"verdict": {"ok": true, "problems": []}, "ms": 2491, "tok": 15339}

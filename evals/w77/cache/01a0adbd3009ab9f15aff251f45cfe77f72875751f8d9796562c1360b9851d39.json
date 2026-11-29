@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" and \"The slow part: scoring...\" state causes of the slowness; the evidence gives only timestamps and restart counts, not a breakdown showing scoring as the main cost versus the 5-minute build or restarts. Also \"mostly that scoring\" is"]}, "ms": 2445, "tok": 3598}
+{"verdict": {"ok": true, "problems": []}, "ms": 3945, "tok": 15979}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 5863, "tok": 4840}
+{"verdict": {"ok": false, "problems": ["(e) \"Measures: how often a reply passes the guard and you don't correct it... Both are compared with the 13 Nov figures.\" The comparison is against a different period, and the draft does not name the confound (message volume, size, or mix differences between the two periods) or show the groups are c"]}, "ms": 10253, "tok": 17887}

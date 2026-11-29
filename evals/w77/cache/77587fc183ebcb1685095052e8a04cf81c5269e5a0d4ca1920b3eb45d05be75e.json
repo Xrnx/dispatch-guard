@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 3768, "tok": 3151}
+{"verdict": {"ok": false, "problems": ["(g) Correction lacks a fix saved for all future work and a check that fires; \"Prevention: none yet.\" leaves the miss unaddressed. Give a general principle, e.g. read the source before stating any live value, and say whether it was put in place.", "(d) The user asked why 2.1 was said. \"I guessed 2.1\" and \"from memory\" are asserted without evidence of where 2.1 came from; state the basis plainly or say it is unknown."]}, "ms": 3091, "tok": 14989}

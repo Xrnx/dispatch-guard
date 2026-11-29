@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"the older folders are leftover local copies (inferred)\": the assistant could check this itself by listing each folder's contents, versions, and timestamps, but the evidence only shows a shared server_plugin_id. Run that check, or state the conclusion as unverified without the \"leftover\" claim."]}, "ms": 5640, "tok": 15899}

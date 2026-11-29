@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 5228, "tok": 3990}
+{"verdict": {"ok": false, "problems": ["(e) \"the seven rules agents need are now in that footer, which every new agent brief gets\" is a claim that agents now receive the rules. The only support is the assistant's own summary that the footer is appended to every brief. The hook shows only that append_footer.py ran and that grep counted 1 m"]}, "ms": 8985, "tok": 16718}

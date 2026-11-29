@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is a projection from one sample (2,000 files in 240s); the draft assumes constant throughput with no test of whether rate holds across the run. The hedge \"not a guarantee\" does not cover the unstated assumption; state that it assumes the same rate, or "]}, "ms": 2855, "tok": 2941}
+{"verdict": {"ok": true, "problems": []}, "ms": 3421, "tok": 15076}

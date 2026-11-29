@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" and \"mostly that scoring\" state a cause for the slowness, but the evidence gives only timestamps (scoring 09:05-10:18, build 10:18-10:22) and no breakdown of why scoring is slow or why each upgrade repeats it; the claim that replay sc"]}, "ms": 2854, "tok": 3629}
+{"verdict": {"ok": true, "problems": []}, "ms": 6781, "tok": 16134}

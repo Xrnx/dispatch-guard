@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Unknown: whether anyone ends up faster than on their old keyboard\" and \"**Next:** Tell me your current WPM ... I'll tell you if it's worth switching\" \u2014 the assistant could look for more user reports or pre/post data now (e.g., search more reviews/forums) instead of deferring to the user; the of"]}, "ms": 2496, "tok": 5142}
+{"verdict": {"ok": true, "problems": []}, "ms": 5727, "tok": 17754}

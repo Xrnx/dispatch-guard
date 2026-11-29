@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(g) Prevention line names the wrong-count incident generically but the rule is saved with 'e.g. a party count' only as example; the Correction gives no check that fires and no note that the same count rule may have been missed before; also the Prevention's 'count items from the source list' is a rul"]}, "ms": 2476, "tok": 3266}
+{"verdict": {"ok": true, "problems": []}, "ms": 5126, "tok": 15833}

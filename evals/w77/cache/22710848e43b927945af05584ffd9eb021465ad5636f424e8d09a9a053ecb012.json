@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"vs today's baseline\" contradicts the evidence, which says the baseline is 13 Nov. Change the draft to \"vs the 13 Nov baseline\"."]}, "ms": 5947, "tok": 4460}
+{"verdict": {"ok": false, "problems": ["(a) \"Measure: replies you don't correct, vs today's baseline.\" The evidence sets the baseline as 13 Nov (\"baseline = 13 Nov\" in the hook evidence and \"vs 13 Nov baseline\" in queue.md), not today. Change \"today's baseline\" to \"the 13 Nov baseline\"."]}, "ms": 7634, "tok": 16702}

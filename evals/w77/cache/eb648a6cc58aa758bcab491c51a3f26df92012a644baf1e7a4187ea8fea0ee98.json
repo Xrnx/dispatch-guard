@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"added a gate to the next build. It rejects a first draft written before any lookup.\" Evidence only shows a plan-file edit (\"3. Ship in the next build: a gate...\"), not a built or shipped gate; the claim that it rejects drafts is unverified. Say it is planned, not added. Also (g): the user's que"]}, "ms": 2983, "tok": 15221}

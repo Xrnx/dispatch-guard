@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 1826, "tok": 3030}
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"Starting with Class A\" but does no comparison. The assistant could have started the work this turn, for example by reading the register and comparing Class A. It described a next step instead of doing it."]}, "ms": 2955, "tok": 15084}

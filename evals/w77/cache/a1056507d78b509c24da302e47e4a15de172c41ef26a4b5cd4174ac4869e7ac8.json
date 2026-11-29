@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Gap: no carve-out for data breach.\" is a claim about the clause the evidence does not show; the evidence only records the cap and the fraud/wilful default carve-outs, so the assertion that data breach is absent is not backed by a read of the full clause. Fix: state only what the read showed, or", "(g) \"Good night; sleep well.\" is a sign-off, not a problem; no issue there. (No Correction is needed since no miss occurred.)"]}, "ms": 2683, "tok": 3112}
+{"verdict": {"ok": true, "problems": []}, "ms": 3533, "tok": 15289}

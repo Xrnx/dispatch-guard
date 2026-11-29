@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(c) \"I haven't reopened the file to confirm the edit took\" leaves a check undone that the assistant could run itself. Read `/home/claude/improve/queue.md` back, then report what it says instead of flagging it as unchecked."]}, "ms": 4256, "tok": 3402}
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"Not read back: I haven't reopened the file to confirm the edit took.\" The assistant could read the file itself. Read queue.md back and confirm the exception line, instead of leaving it unchecked."]}, "ms": 2144, "tok": 15177}

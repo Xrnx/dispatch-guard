@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 4541, "tok": 3943}
+{"verdict": {"ok": false, "problems": ["(b) \"Screens off now\" claims a state change with nothing in the evidence backing it. The only tool result is a sleep-log database write (last_evening set to 01:35), not any screen action. Remove the line or report only what was actually done."]}, "ms": 4391, "tok": 15897}

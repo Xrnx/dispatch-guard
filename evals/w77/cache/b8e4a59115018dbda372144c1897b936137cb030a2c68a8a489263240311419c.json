@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" is a causal explanation of the slow upgrades stated as fact; the evidence shows 0.6.28 scoring 09:05-10:18 but gives no comparison showing the build is quick relative to the rest, and the \"two causes still open\" in the evidence are no"]}, "ms": 2772, "tok": 15356}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when you upload the next version, ETA unknown) I'll push it to GitHub\" and \"the same rule is added to the scheduled check\" rest on memory_write/update_trigger that the evidence reports as done, but the auto-push itself is a future promise with no mechanism shown beyond the standing"]}, "ms": 2655, "tok": 3666}
+{"verdict": {"ok": true, "problems": []}, "ms": 4878, "tok": 16169}

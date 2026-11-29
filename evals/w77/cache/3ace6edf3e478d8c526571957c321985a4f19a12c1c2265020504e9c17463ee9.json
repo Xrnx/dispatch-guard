@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Gap: no carve-out for data breach.\" is a claim about the draft's content not shown in the evidence; the evidence only records the fraud and wilful default carve-outs, so the absence of a data-breach carve-out is not established. Fix: either re-read clause 12 to confirm no data-breach carve-out "]}, "ms": 2466, "tok": 3066}
+{"verdict": {"ok": true, "problems": []}, "ms": 4335, "tok": 15278}

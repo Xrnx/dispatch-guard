@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"**No.**\" answers the question wrongly in framing: a deed of novation is a type of novation, and novation and assignment are distinct but the draft's flat \"No\" with the reasoning given is a partial answer; the draft also asserts \"needs no consent from the other party (subject to the contract)\" f"]}, "ms": 3246, "tok": 3014}
+{"verdict": {"ok": true, "problems": []}, "ms": 4787, "tok": 14997}

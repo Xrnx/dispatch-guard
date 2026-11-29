@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"**No.**\" answers the question as a flat negative, but the draft's own explanation is that a novation transfers burdens and benefits while an assignment transfers only benefits; it does not clearly contradict that these are distinct. The bigger issue is the framing: the question is conceptual, s"]}, "ms": 2506, "tok": 2998}
+{"verdict": {"ok": true, "problems": []}, "ms": 3402, "tok": 15128}

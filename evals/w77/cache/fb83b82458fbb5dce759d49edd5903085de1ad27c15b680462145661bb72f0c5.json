@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 2130, "tok": 3027}
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"Plan, not started\" and \"Starting with Class A\", but it could have started the comparison now. Do the Class A comparison against the register and report the result, rather than describing the next step."]}, "ms": 2514, "tok": 15081}

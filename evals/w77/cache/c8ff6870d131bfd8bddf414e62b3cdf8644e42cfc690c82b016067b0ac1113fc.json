@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 1778, "tok": 3201}
+{"verdict": {"ok": false, "problems": ["(a) \"a search of the file finds the added block once\" is contradicted by the hook evidence: the post-append grep for 'Process rules (from queue.md header)' returned 0, so the block was not found.", "(a) \"The seven rules are now in the footer\" is not supported: the grep of queue.md found only four rule headers (Process, Relay, Merge, Pre-screen), not seven. Re-check the footer and state the actual count."]}, "ms": 4392, "tok": 15727}

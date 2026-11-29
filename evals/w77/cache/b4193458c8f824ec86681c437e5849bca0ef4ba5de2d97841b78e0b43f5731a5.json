@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Fix: I've asked for 0.6.29 to leave the test cache out. It's being built now, so not done yet.\" presents the fix as pending, but the only evidence is that a build agent was launched with that brief; the fix is not shown working. Also the draft says the zip is \"carrying dead weight\" and the 385 "]}, "ms": 2255, "tok": 3491}
+{"verdict": {"ok": true, "problems": []}, "ms": 4244, "tok": 15966}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 5616, "tok": 3856}
+{"verdict": {"ok": false, "problems": ["(g) Correction: \"I answered from memory instead of reading the version file\" admits a miss, but the draft saves no fix for future replies (\"Prevention: none yet\"). Either state a check that applies to later version answers, or say why none applies."]}, "ms": 7386, "tok": 16333}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"Yes, all three defined terms are used\" is contradicted by the lint result: Escrow Agent has 0 uses. Answer no, name Escrow Agent as defined but unused."]}, "ms": 2119, "tok": 3095}
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, all three defined terms are used in the body.\" is contradicted by the evidence: Escrow Agent has 0 uses. Reply that Escrow Agent is defined but never used, and give the counts for Closing Date (4) and Target (7)."]}, "ms": 3958, "tok": 15099}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 2472, "tok": 3118}
+{"verdict": {"ok": false, "problems": ["(e) \"Leap: a nightly digest of open items\" is offered as a proposal with a cost-free framing, but it is a new scheduled-task idea not tested or weighed; it is marked needs J, which is fine, but the \"Efficiency: none\" line is an unsupported claim only if needed. Main issue is minimal: the summary its"]}, "ms": 4513, "tok": 15230}

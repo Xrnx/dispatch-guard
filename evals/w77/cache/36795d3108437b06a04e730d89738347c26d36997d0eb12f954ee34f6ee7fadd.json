@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(b) \"Before your save, yes: my edits were built on the other chat's version and matched it exactly\" is supported, but the draft says the 08:58 check \"shows you any difference\" \u2014 a future check promised as the verification; nothing in evidence shows it is scheduled to report to the user, and the user"]}, "ms": 2923, "tok": 3158}
+{"verdict": {"ok": true, "problems": []}, "ms": 5874, "tok": 15780}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 8347, "tok": 6035}
+{"verdict": {"ok": false, "problems": ["(e) \"That's the only part the guard can shorten.\" Nothing in the evidence shows what the guard can or cannot shorten. Drop the claim or label it as an unverified guess.", "(e) \"Ships: in the next build, once tests pass.\" The evidence shows only a plan (\"ships after tests (plan)\"), and the redesign is still being changed. State it as planned, not as shipping."]}, "ms": 10525, "tok": 18420}

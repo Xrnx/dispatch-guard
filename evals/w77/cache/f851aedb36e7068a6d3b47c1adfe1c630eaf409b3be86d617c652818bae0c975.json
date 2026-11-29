@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"**No.**\" answers a question about whether the two are the same, but the draft's own description treats them as different in kind; the direct answer is correct, yet the draft never states the key legal point plainly enough to tell the user what a deed of novation is in practice. However, this is"]}, "ms": 2697, "tok": 3003}
+{"verdict": {"ok": true, "problems": []}, "ms": 3559, "tok": 15182}

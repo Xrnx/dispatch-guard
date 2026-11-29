@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(b/d) \"The 07:58 card's changes are already in the live card\" is asserted from the assistant's own evidence line, which only says the live md5 matches the tested round-1 card; the md5 output (ced74a62) is never compared to anything shown in the evidence, so the claim that the live file contains the "]}, "ms": 2885, "tok": 3264}
+{"verdict": {"ok": true, "problems": []}, "ms": 6985, "tok": 16273}

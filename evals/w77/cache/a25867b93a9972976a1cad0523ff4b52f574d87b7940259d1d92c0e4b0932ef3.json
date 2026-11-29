@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Test: for one week, note which of these kept the thought motivating rather than stressful. Keep the ones that work.\" is a follow-up plan with no mechanism shown, and it is a self-test the assistant can't run; the draft also states \"Deciding ahead gives you control\" and \"The pressure stays but r"]}, "ms": 3169, "tok": 3815}
+{"verdict": {"ok": true, "problems": []}, "ms": 5559, "tok": 16292}

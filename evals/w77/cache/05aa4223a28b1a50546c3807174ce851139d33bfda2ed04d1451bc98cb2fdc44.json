@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Permission saved\" and \"Scheduled check: now pushes automatically\" are claimed as done, but the evidence only shows a memory_write and update_trigger call with no read-back; the draft itself admits the memory file was \"not read back\" yet still treats the rule as in force."]}, "ms": 3381, "tok": 15507}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" and \"mostly that scoring\" are causal claims; the evidence gives timestamps but no breakdown showing scoring accounts for most of the 0.6.28 time, and the user's question about why each upgrade takes long is only partly answered. Fix: "]}, "ms": 2569, "tok": 3380}
+{"verdict": {"ok": true, "problems": []}, "ms": 5430, "tok": 15886}

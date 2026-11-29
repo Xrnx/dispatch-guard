@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 6395, "tok": 5332}
+{"verdict": {"ok": false, "problems": ["(c) \"War Robots: test WARD on Loki in stealth; Scourveil damage per shot \u2014 only you can.\" hands a test to the user and claims \"only you can\" with nothing in the evidence showing the assistant cannot run it. Either do the check or drop the claim and say why it is the user's step."]}, "ms": 7618, "tok": 17248}

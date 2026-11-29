@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Leap: \"payoff: both readable and checked\" presents an untested proposal as delivering both outcomes. Nothing in the evidence shows the reordered flow keeps the guard's check on the plain text. Say the payoff is unverified, or test it."]}, "ms": 6661, "tok": 16154}

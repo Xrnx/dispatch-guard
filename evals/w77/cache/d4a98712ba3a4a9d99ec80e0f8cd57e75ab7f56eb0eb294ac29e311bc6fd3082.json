@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"Measure: replies you don't correct, vs today's baseline\" contradicts the recorded trial, which compares against the 13 Nov baseline, not today's. Replace \"today's baseline\" with \"13 Nov baseline\"."]}, "ms": 5196, "tok": 4475}
+{"verdict": {"ok": true, "problems": []}, "ms": 8377, "tok": 17110}

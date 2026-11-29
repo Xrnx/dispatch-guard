@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"so the older folders are leftover local copies (inferred)\": the evidence shows only that three meta.json files share server_plugin_id plugin_X. It does not show which folder is loaded or that the others are inactive. Check the install or load path, or folder timestamps, before concluding they a"]}, "ms": 5883, "tok": 15994}

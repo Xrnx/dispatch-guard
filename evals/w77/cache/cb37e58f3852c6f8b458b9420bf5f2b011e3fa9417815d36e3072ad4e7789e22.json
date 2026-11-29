@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 1944, "tok": 3175}
+{"verdict": {"ok": false, "problems": ["(e) \"Next: none.\" and the draft's \"Best 2 TB\" / \"Cheaper 1 TB\" framing: the draft says Plan A is best but never states the comparison basis. The user asked for a cheaper plan, yet Plan A (9.99) is cheaper than Plan B (11.99), and the draft gives no cheaper option for the same 2 TB size beyond that. "]}, "ms": 4001, "tok": 15374}

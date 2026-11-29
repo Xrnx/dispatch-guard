@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 2071, "tok": 2974}
+{"verdict": {"ok": false, "problems": ["(a) \"a search of the file finds the added block once\" contradicts the hook evidence: the grep for 'Process rules (from queue.md header)' after append_footer.py returned 0. Say the search found no match, then find where the footer is actually written and read it back before claiming the rules are in "]}, "ms": 4577, "tok": 15538}

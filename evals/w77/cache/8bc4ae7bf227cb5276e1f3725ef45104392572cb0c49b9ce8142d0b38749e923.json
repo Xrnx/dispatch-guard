@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 5453, "tok": 4189}
+{"verdict": {"ok": false, "problems": ["(g) The draft admits the rewording happened after the check passed the text, but has no Correction line: it does not say why the user caught it rather than the assistant, and it gives no fix saved for future drafts, such as re-running the check on the text actually sent."]}, "ms": 8062, "tok": 16453}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 2251, "tok": 3118}
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"I haven't reopened the file to confirm the edit took.\" The assistant could read the file itself, so it should do that read-back and report the result instead of leaving it undone.", "(a) The draft says it \"logged an exception\". The edit only replaced one parenthetical in the file. Describe it as an annotation on that example line, not a rule exception, unless the file shows the size rule actually exempts 0.6.38."]}, "ms": 4518, "tok": 15243}

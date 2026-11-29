@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 2186, "tok": 3345}
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"I haven't read it back\" about the queue.md edit. The assistant could read the file itself, so it should read it back and confirm the text instead of leaving it unchecked."]}, "ms": 3278, "tok": 15395}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 4848, "tok": 4462}
+{"verdict": {"ok": false, "problems": ["(b) \"Panel v13 published: the headline now shows check share first, then delay added after first reply, then total wait\" is backed only by a Python edit and a publish. Nothing shows the panel was read back as the user sees it. Load the published artifact and confirm the order and the label before sa"]}, "ms": 8293, "tok": 16510}

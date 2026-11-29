@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Upside: reworded versions read plainer\" states an untested readability gain as fact; the evidence marks it \"inferred\". Reword it as a guess, e.g. \"Possible upside: the reworded versions may read plainer; I haven't checked.\""]}, "ms": 6393, "tok": 4255}
+{"verdict": {"ok": false, "problems": ["(e) \"Upside: reworded versions read plainer.\" is stated as fact, but the evidence records the readability gain as \"inferred\" and no test was run. Mark it as inferred, as the verdict line does."]}, "ms": 7331, "tok": 16246}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"Plan, not started\" and \"Starting with Class A\", but it only describes the comparison. The assistant had the cap table open and could have started comparing Class A against the register. Do the comparison now, or report what it found."]}, "ms": 2625, "tok": 15092}

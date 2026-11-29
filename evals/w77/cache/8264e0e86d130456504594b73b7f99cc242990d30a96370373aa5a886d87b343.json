@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(d) The user asked \"should the notice period be 30 or 60 days?\" and the draft gives no recommendation, only \"it's a commercial call. Which do you want?\" Give a clear recommendation with the reasons, and note that the counterparty comments were not seen."]}, "ms": 4718, "tok": 3646}
+{"verdict": {"ok": true, "problems": []}, "ms": 5244, "tok": 15614}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(d) The user asked whether all improvement workstreams are done; the draft answers only with a retraction about an Efficiency line and a version history, never stating whether the workstreams are complete, though the evidence says two items are still open."]}, "ms": 2116, "tok": 3249}
+{"verdict": {"ok": true, "problems": []}, "ms": 4696, "tok": 15723}

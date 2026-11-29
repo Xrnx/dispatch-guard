@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) Draft says \"Verified (memory)\" and states only one monitor is on file; the evidence supports the memory check, but the question asks which of two monitors is bigger, and the draft does not answer it. Fix: answer the question as far as possible (the one recorded is 49-inch, the other size is unkn"]}, "ms": 2445, "tok": 2983}
+{"verdict": {"ok": true, "problems": []}, "ms": 5853, "tok": 15396}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"**Leap:** a nightly digest of open items would cut your morning review by half.\" is a stated effect (halving review time) with no evidence or test behind it; drop the claim or mark it as an unverified idea."]}, "ms": 2470, "tok": 3240}
+{"verdict": {"ok": false, "problems": ["(e) \"Leap: a nightly digest of open items would cut your morning review by half.\" is a stated effect (cutting morning review by half) with no evidence or test behind it, and no change was made this turn."]}, "ms": 2293, "tok": 15222}

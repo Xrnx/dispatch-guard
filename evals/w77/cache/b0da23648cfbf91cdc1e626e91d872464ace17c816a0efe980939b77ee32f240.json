@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the status board now has a goals list with 3 drafts\": the evidence shows only an ArtifactData batch write (version 1 committed). No read-back of the board as the user sees it is in evidence, so \"now has\" is unsupported. Read the goals collection back, or say it was written but not yet viewed."]}, "ms": 6679, "tok": 19682}

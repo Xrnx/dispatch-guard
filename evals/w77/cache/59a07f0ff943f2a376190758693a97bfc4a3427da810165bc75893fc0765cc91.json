@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started\" leaves the check undone: the assistant could begin comparing share class totals against the register now (it has the cap table open), but the draft only describes the next step instead of doing it or asking a real question."]}, "ms": 2226, "tok": 2889}
+{"verdict": {"ok": true, "problems": []}, "ms": 3086, "tok": 15113}

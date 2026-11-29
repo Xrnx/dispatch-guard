@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 4514, "tok": 4164}
+{"verdict": {"ok": false, "problems": ["(e) \"Screens off now\" states the user's current state as fact, but nothing in the evidence shows it. The only write this turn changed a sleep-log artifact's last_evening from 01:34 to 01:35, and the draft never mentions that write. Drop the claim or label it as unverified."]}, "ms": 7162, "tok": 16252}

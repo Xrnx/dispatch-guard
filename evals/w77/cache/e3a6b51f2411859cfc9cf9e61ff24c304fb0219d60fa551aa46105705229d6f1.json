@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"No.\" is an overbroad/incorrect answer: a deed of novation is a type of contract that can involve an assignment, and in practice novation often includes assignment of rights plus assumption of obligations; the draft's clean \"No\" misstates the relationship. The fix is to answer the question as as"]}, "ms": 2995, "tok": 2975}
+{"verdict": {"ok": true, "problems": []}, "ms": 3398, "tok": 15149}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 3559, "tok": 3574}
+{"verdict": {"ok": false, "problems": ["(a) Draft says the 07:58 card's changes are already in the live card and saving adds nothing, but the evidence only says the live card md5 matches the tested round-1 card and that the 07:58 edits are in the live file; the md5 result shows only the live file hash, not a comparison against the unsaved"]}, "ms": 2550, "tok": 15238}

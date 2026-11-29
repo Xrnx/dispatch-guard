@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(d) The user asked whether process rules are read by agents; the draft says 'Not until now' but does not clearly answer the question for the header rules (Process, Relay, Merge, Pre-screen rules), which the evidence shows were not in briefs. Also '(e)' Prevention claim: 'every new agent brief gets' "]}, "ms": 2769, "tok": 3182}
+{"verdict": {"ok": true, "problems": []}, "ms": 5790, "tok": 15772}

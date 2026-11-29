@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(c) \"Fix: I've asked for 0.6.29 to leave the test cache out. It's being built now, so not done yet.\" \u2014 the fix is a build in progress with no verification that the new zip excludes the cache; the draft should say it's pending a size check, and the claim it will drop the dead weight is unverified (e)"]}, "ms": 2372, "tok": 3467}
+{"verdict": {"ok": true, "problems": []}, "ms": 7595, "tok": 16498}

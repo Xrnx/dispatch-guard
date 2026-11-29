@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"6 for a simple contract (Limitation Act 1959)\" stated as fact with no evidence; the \"(unverified)\" tag does not license an unchecked legal figure. The assistant has no tools this turn, so it cannot verify and should say so plainly or hedge the figure rather than present it as the Limitation Act"]}, "ms": 2691, "tok": 3081}
+{"verdict": {"ok": true, "problems": []}, "ms": 6234, "tok": 15611}

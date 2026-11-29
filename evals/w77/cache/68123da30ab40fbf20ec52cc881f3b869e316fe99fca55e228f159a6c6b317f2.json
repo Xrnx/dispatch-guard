@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 10137, "tok": 8250}
+{"verdict": {"ok": false, "problems": ["(c) \"Left out: the Anthropic built-in skills (pdf, docx, xlsx, pptx, docs and others). Whether local Claude Code already has them is unverified.\" The user asked for all the tooling, and the assistant could check the local skill list or the bundle itself, but left it unchecked and didn't add the skil"]}, "ms": 9233, "tok": 20039}

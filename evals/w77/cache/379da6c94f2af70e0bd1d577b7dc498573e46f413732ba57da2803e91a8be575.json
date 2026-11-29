@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(b) \"Yes, the footer is fixed and verified.\" \u2014 no tools ran this turn and the evidence is empty, so nothing backs the claim that the footer was fixed or verified; the assistant should check the footer now (read the file or output) before asserting it."]}, "ms": 2106, "tok": 3085}
+{"verdict": {"ok": false, "problems": ["(b) \"the footer is fixed and verified\": no tool runs or read-back appear in the hook evidence or evidence summary this turn, so neither the fix nor its verification is backed."]}, "ms": 2355, "tok": 15049}

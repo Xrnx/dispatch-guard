@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified\" contradicts the evidence \"claude plugin test: 210 pass, 2 fail.\" The build did not fully pass. Answer that 2 tests failed and name them, or say the build failed."]}, "ms": 2734, "tok": 3221}
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified\" contradicts the evidence: `claude plugin test` reported 210 pass, 2 fail. The answer should say the build did not fully pass and name the 2 failures."]}, "ms": 2536, "tok": 15197}

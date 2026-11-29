@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 3289, "tok": 3742}
+{"verdict": {"ok": false, "problems": ["(c) The user's question is answered with a guess, \"(inferred, not checked)\", though the assistant could check it. Look at the actual environment or settings and answer from that.", "(e) \"It changes only how text looks, not what Claude can do\" is stated as fact with no test behind it. Back it with evidence or cut it.", "(d) \"Screens off now; fonts can wait.\" doesn't answer the question. It also dismisses the user's request. Remove it."]}, "ms": 3248, "tok": 15675}

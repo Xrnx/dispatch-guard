@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 2033, "tok": 3101}
+{"verdict": {"ok": false, "problems": ["(e) \"**Leap:** a nightly digest of open items\" is a proposed improvement with no test or mechanism in the evidence showing it would work or help. Drop the Leap line, or support it.", "(a) The evidence says \"renew lease (owner: you)\", but the summary drops that owner detail. Include the owner."]}, "ms": 2929, "tok": 15191}

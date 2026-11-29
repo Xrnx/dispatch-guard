@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 3836, "tok": 3849}
+{"verdict": {"ok": false, "problems": ["(e) \"The shorthand reads unclearly, so here's wording you can paste\" and the \"Efficiency: none\" line are fine, but the draft asserts the meaning of the quoted message as fact (\"you'll deal with their late messages the next morning\") and the \"Late items\" gloss as \"my shorthand; you'd set the cut-off\""]}, "ms": 3461, "tok": 15504}

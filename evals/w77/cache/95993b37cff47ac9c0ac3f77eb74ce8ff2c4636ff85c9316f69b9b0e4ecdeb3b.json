@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(c) \"I can't confirm why the sent text differed from the text that passed. Nothing this turn shows that.\" \u2014 the cause question is answerable from the chat's own record; the draft should check and state the likely cause (e.g., rewording pass applied to user-facing text) rather than leave it unexplain"]}, "ms": 2328, "tok": 3534}
+{"verdict": {"ok": true, "problems": []}, "ms": 9358, "tok": 16718}

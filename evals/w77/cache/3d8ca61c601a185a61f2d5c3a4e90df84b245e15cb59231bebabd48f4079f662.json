@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"a secret scan of 161 files found no keys or tokens\" overstates the tool result, which only reports \"no known key or token format found\" across 161 files. The zip has 204 files. Say \"no known key or token formats in 161 folder files\" and note the scan's limits."]}, "ms": 12445, "tok": 20760}

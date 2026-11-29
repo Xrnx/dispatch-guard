@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, all three defined terms are used in the body\" is contradicted by the evidence: \"Escrow Agent 0 times\" and the hook's \"[Bash] Escrow Agent: 0 uses\". Say that Escrow Agent is defined but never used, and name the other two as used (Closing Date 4 times, Target 7 times)."]}, "ms": 3329, "tok": 15273}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 08:58 check compares the synced card with the tested one and shows you any difference\": the evidence mentions an 08:58 check but shows no scheduled task or launch that will run it, so the follow-up has no shown mechanism. Say what was actually run, or drop the promise."]}, "ms": 5957, "tok": 15687}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"The shorthand reads unclearly\" and the Next/offer framing are fine, but \"a phone call is the only way to get your attention out of hours\" is a consequence stated as fact with no basis in the evidence; it asserts a claim about how the user can be reached that the assistant cannot know. Remove or"]}, "ms": 2685, "tok": 3412}
+{"verdict": {"ok": true, "problems": []}, "ms": 5128, "tok": 15608}

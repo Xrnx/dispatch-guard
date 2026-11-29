@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 9733, "tok": 5758}
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" generalizes from one comparison: 14/24 at 494 words vs 0/23 at 364. The evidence gives a false-positive count only for the 364-word version (26/78), so the 494-word version's cost is not weighed, and the two test sets are not shown comparable. Fix: limit the claim t"]}, "ms": 13548, "tok": 18287}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(b) \"The 21:20 scheduled check confirms 0.6.35 arrives and that stats start uploading.\" Nothing in the evidence shows a check was scheduled, and no writes or actions happened this turn. It also states as fact that the check will confirm an outcome. Either show the schedule exists, or say plainly tha"]}, "ms": 4565, "tok": 3415}
+{"verdict": {"ok": true, "problems": []}, "ms": 2494, "tok": 14990}

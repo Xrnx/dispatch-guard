@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 1719, "tok": 3102}
+{"verdict": {"ok": false, "problems": ["(b) \"Verified: yes \u2014 all 212 tests pass\": the user asked whether the build passed, but the evidence only shows `claude plugin test` (212 pass, 0 fail) and a confidentiality scan. No build step appears in the evidence, so the answer should say that tests passed and that no build run is shown, or run "]}, "ms": 4918, "tok": 15519}

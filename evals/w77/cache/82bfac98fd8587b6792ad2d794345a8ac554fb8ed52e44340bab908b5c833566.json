@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(c) \"I haven't read it back\" leaves a check the assistant could do itself undone: the edit can be verified by reading queue.md, so the draft should read the file back before reporting the change."]}, "ms": 2002, "tok": 3193}
+{"verdict": {"ok": false, "problems": ["(c) \"I haven't read it back.\" The assistant could read `/home/claude/improve/queue.md` to confirm the edit landed, but left that check undone and reported it as unchecked. Fix: read the file back and report what it says."]}, "ms": 8555, "tok": 15912}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified\": the only test result in the hook evidence shows \"210 pass, 2 fail\", which contradicts the claim that everything passes. The reply should say the build did not fully pass, name the 2 failures, and drop \"fully verified\" unless a rerun showing gree"]}, "ms": 4125, "tok": 15522}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Next: ... The 01:30 SGT check runs automatically and will show whether rescheduling works\" and \"Prevention: Scheduled check instructions changed. Each run now reschedules itself 90\u2013150 min ahead\" present the rescheduling chain as working, but the draft itself concedes it is untested; the claim "]}, "ms": 2719, "tok": 4550}
+{"verdict": {"ok": true, "problems": []}, "ms": 8406, "tok": 17898}

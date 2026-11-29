@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Gap: no carve-out for data breach\" is a claim about the clause not supported by the evidence, which only records the cap and the fraud/wilful default carve-outs; the assistant only read the summary and did not verify the absence of a data-breach carve-out in the full clause text. Quote the clau"]}, "ms": 2120, "tok": 3286}
+{"verdict": {"ok": true, "problems": []}, "ms": 4538, "tok": 15567}

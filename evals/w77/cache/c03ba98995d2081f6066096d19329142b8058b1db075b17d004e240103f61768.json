@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 1786, "tok": 2940}
+{"verdict": {"ok": false, "problems": ["(e) **Leap:** \"a nightly digest of open items would cut your morning review by half\" states a specific time saving with no test or evidence behind it. Remove the quantified claim or drop the Leap line."]}, "ms": 2836, "tok": 15177}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 4864, "tok": 4321}
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"The other S$0.64 isn't broken down in the evidence, and melatonin's cost isn't listed.\" The assistant could re-open the Supplement Verdicts artifact and fill in the missing cost lines, such as melatonin's cost and whatever makes up the S$0.64. It should look them up and report th"]}, "ms": 5449, "tok": 16315}

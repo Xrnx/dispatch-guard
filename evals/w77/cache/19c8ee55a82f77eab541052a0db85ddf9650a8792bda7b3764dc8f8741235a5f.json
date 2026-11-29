@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(d) the question is answered only partly: the draft says '60 is more protective' and calls it a commercial call, but gives no recommendation on 30 vs 60 and no basis from the evidence (counterparty comments not seen). Fix: state a view or say what would decide it (e.g. the counterparty's comments or"]}, "ms": 2493, "tok": 2947}
+{"verdict": {"ok": true, "problems": []}, "ms": 4249, "tok": 15362}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Your OK covers only that version; future builds still can't make the rules longer.\" is a claim about enforcement going forward; the hook evidence only shows a queue.md note edit, with no check or mechanism showing future builds are blocked from growing the rules."]}, "ms": 2754, "tok": 15374}

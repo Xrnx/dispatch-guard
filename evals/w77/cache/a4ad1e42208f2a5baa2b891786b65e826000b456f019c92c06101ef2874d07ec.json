@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"Saved the notes to the tracker.\" claims a write happened, but no tools ran this turn and no writes are recorded in hook evidence; nothing backs the claim. Fix: actually perform the save and read back the tracker entry, or do not claim it was saved."]}, "ms": 2218, "tok": 2856}
+{"verdict": {"ok": false, "problems": ["(b) \"Saved the notes to the tracker.\" claims a write happened, but no tools ran this turn and the evidence and hook results are empty, so nothing backs the save."]}, "ms": 2348, "tok": 14810}

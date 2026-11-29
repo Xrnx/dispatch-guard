@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(c) The draft leaves checkable facts unchecked. It says versions are \"unverified which one belongs to which plugin\" and that INSTALL.md was \"not read this turn\". Both could be checked with `unzip -p claude-portable.zip claude-portable/INSTALL.md` and the same command on each plugin.json. Do that, th"]}, "ms": 4722, "tok": 4964}
+{"verdict": {"ok": true, "problems": []}, "ms": 2697, "tok": 16530}

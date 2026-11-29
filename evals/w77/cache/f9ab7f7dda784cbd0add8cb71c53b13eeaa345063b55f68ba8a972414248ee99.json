@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"No, I was wrong. As you say, each upload replaces the old one\" concedes the user's point, but the evidence only shows that three folders share one server_plugin_id. It does not show which copy is installed or loaded. Check the installed or active plugin state before conceding, or state the clai"]}, "ms": 6193, "tok": 15735}

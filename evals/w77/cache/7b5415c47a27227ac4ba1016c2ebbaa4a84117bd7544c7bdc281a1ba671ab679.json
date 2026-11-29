@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Caveat: these are general findings. How much they help you is untested\" and the claim that the three levers apply to the user's 11pm rule are fine, but \"Next: try lever 2 (Control) first\" is a plan presented as the answer without weighing it; more important: \"Efficiency: none\" and \"Leap: none\" "]}, "ms": 2557, "tok": 3803}
+{"verdict": {"ok": true, "problems": []}, "ms": 6799, "tok": 16470}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Draft states \"Verify: ... Report anything that failed\" and labels zip layout and plugin path setting as \"verified\" from unzip listing and a reference file; the plugin path behavior claim (accepts ~, env block in settings.json) is from a doc read, not tested here, but this is minor. More clearly:"]}, "ms": 3759, "tok": 16142}

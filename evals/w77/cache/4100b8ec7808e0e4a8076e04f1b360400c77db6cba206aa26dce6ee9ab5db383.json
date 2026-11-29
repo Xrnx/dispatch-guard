@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 5156, "tok": 4060}
+{"verdict": {"ok": false, "problems": ["(e) \"Screens off now; fonts can wait.\" claims the user's screens were turned off, but nothing in the evidence shows that. The only action this turn was a sleep-log database update setting last_evening to 01:35. Remove the claim or back it with evidence."]}, "ms": 4619, "tok": 15759}

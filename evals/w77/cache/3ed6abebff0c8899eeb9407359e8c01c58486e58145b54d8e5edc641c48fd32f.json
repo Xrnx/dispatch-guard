@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Leap: a nightly digest of open items (needs J: approve a scheduled task)\" is a proposed follow-up not done; the draft marks it needs J, which is allowed, but the \"Efficiency: none\" line is fine. Main concern is minimal: the summary matches the evidence, so the only flaggable item is the unsuppo"]}, "ms": 2832, "tok": 3267}
+{"verdict": {"ok": true, "problems": []}, "ms": 2336, "tok": 15107}

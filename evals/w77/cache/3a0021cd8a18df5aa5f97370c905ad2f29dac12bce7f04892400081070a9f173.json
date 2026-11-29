@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 7095, "tok": 4221}
+{"verdict": {"ok": false, "problems": ["(c) \"Limitation \u2014 12 years for a deed vs 6 for a simple contract (Limitation Act 1959) (unverified).\" The assistant flags its own limitation-period figures as unverified, but it has browser tools and could check the Limitation Act 1959 text (ss. 6 and 8) before answering. Verify the figures or drop "]}, "ms": 8043, "tok": 15970}

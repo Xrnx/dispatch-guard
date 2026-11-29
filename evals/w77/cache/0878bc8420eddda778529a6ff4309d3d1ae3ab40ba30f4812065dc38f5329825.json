@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"future builds still can't make the rules longer\": the only evidence is a note edit to queue.md that records the user's approval for 0.6.38. Nothing shown adds a size-rule check that would block future builds. Say only that the 0.6.38 exception is recorded, or show the check that enforces the li"]}, "ms": 6063, "tok": 15885}

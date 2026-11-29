@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"Measure: replies you don't correct, vs today's baseline\" contradicts the evidence, which sets the baseline as 13 Nov. Change \"today's baseline\" to \"the 13 Nov baseline\"."]}, "ms": 5905, "tok": 4500}
+{"verdict": {"ok": false, "problems": ["(a) Measure line says \"vs today's baseline\", but the evidence sets the baseline as 13 Nov (\"measure post-guard pass + guard-vs-J vs 13 Nov baseline\"). Replace \"today's baseline\" with the 13 Nov baseline."]}, "ms": 5787, "tok": 16686}

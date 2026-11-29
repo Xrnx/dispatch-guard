@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) Work the assistant could do itself is left undone: the draft asks \"Which clause is it in?\" but never opens /work/spa.docx to find the purchase price. The evidence says the file was not yet opened and tools are available, so the assistant should read the document and search it for the price."]}, "ms": 3007, "tok": 14980}

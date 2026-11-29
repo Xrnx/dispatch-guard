@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(f) Prevention wording uses concrete example 'a party count' in the rule itself, but more importantly (g) the Correction gives no 'why the user caught it' beyond 'I did not re-read the list' and no check that would fire; the rule saved is a self-reminder only, with no mechanism showing it would have"]}, "ms": 2786, "tok": 3310}
+{"verdict": {"ok": true, "problems": []}, "ms": 4787, "tok": 15762}

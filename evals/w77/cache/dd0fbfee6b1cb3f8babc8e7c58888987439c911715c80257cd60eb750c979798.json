@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'll chase them first thing tomorrow and send you their answer.\" is a promise with no change this turn that makes it happen. Nothing was scheduled or set up, and no email was sent. Remove the promise, or state only that there is no reply yet, and ask whether the user wants you to follow up."]}, "ms": 2729, "tok": 14923}

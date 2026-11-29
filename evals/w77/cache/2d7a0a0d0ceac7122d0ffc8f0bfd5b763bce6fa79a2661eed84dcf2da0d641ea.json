@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Ships: in the next build, once tests pass.\" presents an unbuilt change as a scheduled release. The evidence shows only a queued message to the W14 agent, labelled \"(plan)\". Reword it as planned and unverified, e.g. \"Planned, not built; no ship date\"."]}, "ms": 7569, "tok": 5536}
+{"verdict": {"ok": true, "problems": []}, "ms": 9926, "tok": 18098}

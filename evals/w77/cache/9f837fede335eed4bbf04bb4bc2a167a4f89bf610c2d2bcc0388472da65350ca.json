@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 3762, "tok": 3455}
+{"verdict": {"ok": false, "problems": ["(a) \"Clause 9.2 now says 30 days\": the evidence shows only a read of clause 9.2 returning 30 days, and the hook records no writes this turn. \"now\" implies a change that never happened. Fix: \"Clause 9.2 says 30 days.\""]}, "ms": 4543, "tok": 15593}

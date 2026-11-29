@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(b) \"the footer is fixed and verified\" is claimed with no tool run, no evidence, and no read-back this turn; nothing supports that it was fixed or verified. Check the footer now, then answer from what you find."]}, "ms": 2065, "tok": 3050}
+{"verdict": {"ok": false, "problems": ["(b) \"the footer is fixed and verified\" claims a fix and verification, but no tools were run and no evidence exists. Check the footer as the user sees it, then report what you found."]}, "ms": 2608, "tok": 15027}

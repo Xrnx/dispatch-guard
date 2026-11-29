@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"your email isn't in any file\" overstates the check: the only grep in the hook evidence searched for \"vexanox\" and \"@gmail\", not all email addresses. Say \"no vexanox or @gmail addresses found\" instead."]}, "ms": 6796, "tok": 7387}
+{"verdict": {"ok": false, "problems": ["(e) \"your email isn't in any file\": the only check was a grep for \"vexanox\" or \"@gmail\", so it does not show that no email address is in the zip. Reword to say only those two strings were not found."]}, "ms": 6885, "tok": 19051}

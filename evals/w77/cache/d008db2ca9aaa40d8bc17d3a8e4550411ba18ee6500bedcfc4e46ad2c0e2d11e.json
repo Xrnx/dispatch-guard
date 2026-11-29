@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 5472, "tok": 7095}
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, it's built ... has been sent to you\" is supported, but \"Doesn't carry over\" and the install steps assume things not tested; more pressing: \"Privacy: ... a search for your email found nothing\" \u2014 evidence shows grep for \"vexanox\\|@gmail\" only, not the user's actual email, so the privacy clai"]}, "ms": 2828, "tok": 18281}

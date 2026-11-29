@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is an estimate from a single 240s sample (2,000 files in 4 min); the rate is asserted as steady with no check that indexing speed is constant across files. The draft's \"not a guarantee\" hedge does not cover the unverified rate claim, so the basis shoul"]}, "ms": 2508, "tok": 2978}
+{"verdict": {"ok": true, "problems": []}, "ms": 2543, "tok": 14963}

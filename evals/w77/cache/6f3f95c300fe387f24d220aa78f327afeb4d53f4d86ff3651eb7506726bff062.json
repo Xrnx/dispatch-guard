@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 3122, "tok": 3094}
+{"verdict": {"ok": false, "problems": ["(g) Correction: \"Why you caught it: I did not re-read the list.\" doesn't say why the user caught it rather than the assistant. It also doesn't say the rule applies to all future work, or that it covers similar cases beyond party counts. The saved rule is a bare \"count items before writing a number\" "]}, "ms": 2686, "tok": 15013}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(c) The draft says \"Plan, not started\" and \"Starting with Class A\", yet it could do the Class A comparison now. Run the comparison and report the result instead of describing it."]}, "ms": 2246, "tok": 3093}
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"Starting with Class A\" but does no comparison. The assistant could have compared at least one class against the register this turn, so the next step is described instead of done. Do the comparison and report results."]}, "ms": 2516, "tok": 15083}

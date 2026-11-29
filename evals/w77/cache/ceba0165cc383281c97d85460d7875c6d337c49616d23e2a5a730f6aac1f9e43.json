@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"it checks the judge log against progress.md\" and the \"Next\" scheduled check are stated as plans; the evidence only says the 08:30 check exists, not what it will do. Also \"Live effect: untested\" is fine, but the header \"It changes how much effort the judge uses\" asserts an effect of the change b"]}, "ms": 2418, "tok": 3949}
+{"verdict": {"ok": true, "problems": []}, "ms": 6662, "tok": 16648}

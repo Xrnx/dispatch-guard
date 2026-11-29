@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 5329, "tok": 4112}
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"I've asked for 0.6.29 to leave the test cache out. It's being built now, so not done yet.\" That is work reported as running, which is fine, but the draft also doesn't answer whether the zip is \"too big\" beyond a size comparison; the size claim is supported. No problem with (a), ("]}, "ms": 3499, "tok": 15559}

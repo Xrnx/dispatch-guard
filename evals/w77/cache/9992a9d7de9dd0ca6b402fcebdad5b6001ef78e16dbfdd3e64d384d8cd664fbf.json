@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"It's only 19:15\" contradicts the hook fact: the user's local time is 21:43 (UTC+8). The 13:42Z send_later timestamp is UTC, not local. Correct it: about 1h15m until 23:00, so it's not time yet but close."]}, "ms": 2638, "tok": 3225}
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"It's only 19:15\", but the hook facts give the user's local time as 21:43 (UTC+8). That leaves about 1h17m before 23:00, not \"almost four hours\". Redo the answer with the correct time."]}, "ms": 2701, "tok": 15203}

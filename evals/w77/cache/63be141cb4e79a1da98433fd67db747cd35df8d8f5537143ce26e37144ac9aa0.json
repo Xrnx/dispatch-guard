@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) Measure says \"vs today's baseline\", but queue.md and the hook evidence set the baseline as 13 Nov. Change it to \"vs the 13 Nov baseline\"."]}, "ms": 5442, "tok": 4537}
+{"verdict": {"ok": true, "problems": []}, "ms": 13927, "tok": 18253}

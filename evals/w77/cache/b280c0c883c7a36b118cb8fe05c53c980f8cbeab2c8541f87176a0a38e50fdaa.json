@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Going out is fine as long as nothing urgent needs email and people can reach you by phone\" and \"sent mail may be delayed\" are stated as fact beyond the evidence; the lookup only shows an Outlook/Teams outage with no ETA, not its effect on sending or on phone reachability. Also \"draft or review "]}, "ms": 2330, "tok": 3334}
+{"verdict": {"ok": true, "problems": []}, "ms": 5099, "tok": 15617}

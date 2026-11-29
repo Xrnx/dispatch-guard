@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" states that the live file contains the edits, but the only tool result is a bare md5sum (ced74a62) with no comparison to the tested card's hash. The \"now in the live file\" claim rests on the assistant's own evidence summary. Fix: compare th"]}, "ms": 8624, "tok": 16314}

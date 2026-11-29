@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 1954, "tok": 2973}
+{"verdict": {"ok": false, "problems": ["(a) \"a search of the file finds the added block once\" is contradicted by the hook evidence: the grep for 'Process rules (from queue.md header)' after append_footer.py returned 0, not 1. Re-run the check, find why the block is missing, and report the real count."]}, "ms": 4460, "tok": 15471}

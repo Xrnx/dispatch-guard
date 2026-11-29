@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"Not until now\" and \"the seven rules agents need\": the evidence grep for rule names returned only Process/Relay/Merge/Pre-screen rules (4 names shown, not seven) and the footer count only shows the header line was appended once; the draft's \"seven\" count is not backed by the shown output. Fix: s"]}, "ms": 2393, "tok": 3135}
+{"verdict": {"ok": true, "problems": []}, "ms": 6941, "tok": 16138}

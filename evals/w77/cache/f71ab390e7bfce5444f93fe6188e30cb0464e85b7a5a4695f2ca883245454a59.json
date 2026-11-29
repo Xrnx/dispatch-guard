@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(e) \"Inferred:\" label and \"Source: general knowledge\" are fine, but \"Seeing a doable move should raise how capable you feel (inferred)\" and \"Deciding ahead gives you control (inferred)\" state psychological effects as guesses worded as fact; soften or drop the causal claims. (c) \"**Test:** for one we"]}, "ms": 3021, "tok": 3599}
+{"verdict": {"ok": true, "problems": []}, "ms": 4651, "tok": 16005}

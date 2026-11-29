@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"No restart needed: type `/reload-plugins`\" contradicts the tool output: `claude plugin update --help` says \"restart required to apply\". The strings match only shows the command name exists in the binary, not that it applies updates without a restart. Say a restart may still be needed, or drop t"]}, "ms": 4781, "tok": 16285}

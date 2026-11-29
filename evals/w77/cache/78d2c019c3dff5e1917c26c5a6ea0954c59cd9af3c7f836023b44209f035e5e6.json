@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"a search for your email found nothing\" overclaims the test: the only grep run was for \"vexanox\\|@gmail\", not for the user's email in general. Reword to say the search checked for those two strings only, or run a broader check."]}, "ms": 5935, "tok": 18986}

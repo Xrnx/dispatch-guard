@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(c) Offers work it could do itself: \"I can also check the cross-references later if you want.\" Run the cross-reference check now and report the result, or drop the offer."]}, "ms": 2492, "tok": 3197}
+{"verdict": {"ok": false, "problems": ["(c) \"I can also check the cross-references later if you want.\" is an offer of work the assistant could do now, and the user didn't ask for it. Either run the cross-reference check now or drop the offer."]}, "ms": 2929, "tok": 15195}

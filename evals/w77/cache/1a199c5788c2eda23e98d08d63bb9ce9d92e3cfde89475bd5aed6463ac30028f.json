@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(c) The limitation claim is marked \"(unverified)\" even though the assistant could look it up. Check the Limitation Act 1959 (6 years for contract, 12 years for an instrument under seal) and the deed formalities in Singapore statute, then state them without the caveat."]}, "ms": 5891, "tok": 3668}
+{"verdict": {"ok": true, "problems": []}, "ms": 2181, "tok": 15073}

@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) \"vs today's baseline\" contradicts the evidence, which sets the baseline as 13 Nov. Change it to \"vs the 13 Nov baseline\"."]}, "ms": 4932, "tok": 4226}
+{"verdict": {"ok": false, "problems": ["(c) \"War Robots: test WARD on Loki in stealth; Scourveil damage per shot \u2014 only you can.\" hands off a game-testing task as user-only with no basis in the evidence, and the assistant could check it or at least say why it can't. Remove the line or explain it."]}, "ms": 7439, "tok": 16682}

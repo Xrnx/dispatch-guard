@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"a search of the file finds the added block once\" contradicts the hook evidence: the grep for 'Process rules (from queue.md header)' returned 0, not 1. The draft should report the zero count, or re-check the footer file the append script actually wrote to."]}, "ms": 4794, "tok": 15809}
