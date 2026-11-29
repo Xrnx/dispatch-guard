@@ -1616,7 +1616,7 @@ export const actsOf = (e: Record<string, unknown>, result = ''): Act[] => {
   if (tool === 'SendMessage') return [mk('launch'), mk('send')]
   if (tool === 'SendUserMessage') return [mk('send')]
   if (TRIGGER_TOOL.test(tool) || /(^|__)fire_trigger$/.test(tool)) return [mk('launch')]
-  if (tool === 'Bash') return [...(e.run_in_background === true ? [mk('launch')] : []), ...(BASH_CHANGE.test(cmd) ? [mk('write')] : [])]
+  if (tool === 'Bash') return [...(e.run_in_background === true ? [mk('launch')] : []), ...(BASH_CHANGE.test(cmd) || scriptWrite(cmd) ? [mk('write')] : [])]
   if (/^(?:Edit|Write|NotebookEdit|MultiEdit)$/.test(tool) || MEMORY_WRITE.test(tool) || /(^|__)(?:memory_delete|propose_skills|update_trigger|set_rules)$/.test(tool)) return [mk('write')]
   if (ARTIFACT_DATA.test(tool)) return ['set', 'update', 'str_replace', 'batch', 'delete'].includes(act) ? [mk('write')] : []
   if (/(^|__)Artifact$/.test(tool)) return act === '' || act === 'publish' ? [mk('write')] : []
@@ -2036,7 +2036,12 @@ export const evidenceCall = (e: Record<string, unknown>): boolean => {
 // 0.6.25 closure-line: a call that changes something J would count as the fix landing. Plan and log writes (handoffs, open items, board rows, Scoreboard log rows) are not.
 const LOG_COLLECTION = /^(?:corrections|fixes|context|metrics|status|spend|sleep|config)\b/
 const BASH_CHANGE = /\bgit (?:commit|push)\b|\bsed -i\b|\btee\b|\b(?:cp|mv|install)\s|>>?\s*[\w\/.~-]+\.(?:ts|js|mjs|py|md|json|sh|html|txt)\b/
-export const realChange = (e: Record<string, unknown>): boolean => {
+// 0.6.56: an edit made by inline Python or Node in Bash ("python3 - <<EOF ... open(p,'w')") is a write too, only when the command runs python/node, contains a write call and names a file; a read (open(p), readFileSync) is not.
+const SCRIPT_RUN = /\b(?:python3?|node)\b/
+const SCRIPT_WRITE = /\bopen\((?:[^()\n]|\([^()\n]*\))*?,\s*(?:mode\s*=\s*)?['"](?:[wxa]|r\+)[+bt]*['"]|\.write_(?:text|bytes)\(|\bshutil\.(?:copy2?|copyfile|move)\(|\bos\.(?:replace|rename)\(|\b(?:writeFileSync|writeFile|appendFileSync|appendFile|copyFileSync|renameSync)\(/
+const SCRIPT_FILE = /[\w\/.~-]+\.(?:ts|js|mjs|py|md|json|jsonl|sh|html|txt|csv|ya?ml)\b/
+const scriptWrite = (cmd: string): boolean => SCRIPT_RUN.test(cmd) && SCRIPT_WRITE.test(cmd) && SCRIPT_FILE.test(cmd)
+export const realChange =(e: Record<string, unknown>): boolean => {
   const tool = String(e.tool ?? ''), act = String(e.action ?? '')
   if (/^(Edit|Write|NotebookEdit)$/.test(tool) || /(^|__)propose_skills$/.test(tool)) return true
   if (MEMORY_WRITE.test(tool) || /(^|__)memory_delete$/.test(tool)) { const pth = String(e.path ?? ''); return !handoffPath(pth) && !/open-items/.test(pth) }
@@ -2046,7 +2051,7 @@ export const realChange = (e: Record<string, unknown>): boolean => {
     const cols = act === 'batch' ? (Array.isArray(e.writes) ? e.writes.map(w => String((w as Record<string, unknown> | null)?.collection ?? '')) : []) : [String(e.collection ?? '')]
     return cols.some(c => !LOG_COLLECTION.test(c))
   }
-  return tool === 'Bash' && BASH_CHANGE.test(String(e.command ?? ''))
+  return tool === 'Bash' && (BASH_CHANGE.test(String(e.command ?? '')) || scriptWrite(String(e.command ?? '')))
 }
 const RS = '\u241E'
 const evChain = new Map<string, Promise<unknown>>() // serialises read-modify-write per session
@@ -2208,9 +2213,9 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.55'
+export const PLUGIN_VERSION = '0.6.56'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'dark-check rewrites from the 29 Nov sample audit (all stay dark): source-gate ignores modal/conditional state words, a resolution or law passed and adjective fixed (5 of 20 samples); deep promise-proof leaves Efficiency/Prevention lines to closure-line; save-gate gates only rule homes (preferences, skills, cards, rules files, propose_skills); the round-1 Efficiency-none warning counts as efficiency-none-early.'
+export const CHANGELOG_LINE = 'bug fixes, no new check and none loosened: closure-line reads a deferral word inside a file name or path ("done in queue.md") as a place, not a deferral, while a file named as a parking place (backlog, todo, parked, pending, handoff, follow-up, open-items) still defers; an edit made by inline Python or Node in Bash (open(p, "w"), write_text, writeFileSync and the like) now counts as a write when the command names the file, so "done in <file>" can close; a script that only reads a file is not a write.'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'undone work'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
