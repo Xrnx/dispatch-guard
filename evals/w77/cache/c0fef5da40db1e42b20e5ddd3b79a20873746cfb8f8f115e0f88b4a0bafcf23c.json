@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"the cross-references are all verified\" claims verification, but no tools ran this turn and the evidence is empty; nothing supports that claim. Also \"clause 7 now points to clause 12.3\" is a write claim with no read-back shown. Fix: either run checks and show the results, or state only what was "]}, "ms": 2871, "tok": 14896}

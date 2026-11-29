@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"The review will be ready by 15:00 SGT.\" contradicts the evidence: the hook records the Bash launch at 14:05 SGT with an ETA of 16:30 SGT. Replace 15:00 with 16:30 SGT, or say the ETA is 16:30 SGT and the review may run later."]}, "ms": 3179, "tok": 15264}

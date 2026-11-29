@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Leap: \"payoff: both readable and checked\" is stated as an effect of a proposed reorder, with no test in evidence showing the guard would still check the plain version."]}, "ms": 7212, "tok": 16226}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Leap: the status board now has a goals list with 3 drafts\" rests only on an ArtifactData batch commit (\"Database batch committed\"). The status board is something J will look at, and no read-back of the page as J sees it appears in the evidence. Read the board back before claiming it is there."]}, "ms": 9770, "tok": 20057}

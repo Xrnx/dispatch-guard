@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"your email isn't in any file\" overstates the check: the evidence shows only a grep for \"vexanox\" and \"@gmail\", not every address. Reword to name what was searched, e.g. \"a search for your address and @gmail found nothing.\""]}, "ms": 8181, "tok": 19262}

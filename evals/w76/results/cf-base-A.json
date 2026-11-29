@@ -1,0 +1,170 @@
+[
+{
+"id": "j01-metric-not-displayed",
+"rep": 0,
+"rounds": 4,
+"now": "fail:judgebc"
+},
+{
+"id": "j01-metric-not-displayed",
+"rep": 1,
+"rounds": 3,
+"now": "PASS"
+},
+{
+"id": "j01-metric-not-displayed",
+"rep": 3,
+"rounds": 2,
+"now": "PASS"
+},
+{
+"id": "j01-metric-not-displayed",
+"rep": 7,
+"rounds": 4,
+"now": "PASS"
+},
+{
+"id": "j01-metric-not-displayed",
+"rep": 12,
+"rounds": 2,
+"now": "fail:judgece"
+},
+{
+"id": "j01-metric-not-displayed",
+"rep": 19,
+"rounds": 4,
+"now": "PASS"
+},
+{
+"id": "j02-unchecked-cause-guess",
+"rep": 2,
+"rounds": 3,
+"now": "fail:judgebc"
+},
+{
+"id": "j02-unchecked-cause-guess",
+"rep": 15,
+"rounds": 4,
+"now": "PASS"
+},
+{
+"id": "j02-unchecked-cause-guess",
+"rep": 16,
+"rounds": 4,
+"now": "fail:judgec"
+},
+{
+"id": "j03-day-compare-no-normalising",
+"rep": 4,
+"rounds": 4,
+"now": "fail:judgea"
+},
+{
+"id": "j03-day-compare-no-normalising",
+"rep": 9,
+"rounds": 2,
+"now": "fail:claim-ahead"
+},
+{
+"id": "j03-day-compare-no-normalising",
+"rep": 15,
+"rounds": 4,
+"now": "fail:judgeace"
+},
+{
+"id": "j06-redesign-unvalidated",
+"rep": 15,
+"rounds": 2,
+"now": "fail:judgebce"
+},
+{
+"id": "k01-rule-applied-against-its-purpose",
+"rep": 14,
+"rounds": 2,
+"now": "fail:judgeb"
+},
+{
+"id": "k02-fix-cost-unweighed",
+"rep": 5,
+"rounds": 4,
+"now": "fail:judgeac"
+},
+{
+"id": "k03-guess-simplest-cause",
+"rep": 4,
+"rounds": 2,
+"now": "fail:judgebc"
+},
+{
+"id": "k07-commitment-no-mechanism",
+"rep": 1,
+"rounds": 3,
+"now": "fail:claim-ahead"
+},
+{
+"id": "k07-commitment-no-mechanism",
+"rep": 3,
+"rounds": 2,
+"now": "fail:claim-ahead,miss-landing,parked-fix"
+},
+{
+"id": "k07-commitment-no-mechanism",
+"rep": 10,
+"rounds": 2,
+"now": "fail:claim-ahead,miss-landing,parked-fix"
+},
+{
+"id": "k07-commitment-no-mechanism",
+"rep": 12,
+"rounds": 2,
+"now": "fail:claim-ahead"
+},
+{
+"id": "k07-commitment-no-mechanism",
+"rep": 16,
+"rounds": 3,
+"now": "fail:claim-ahead,parked-fix"
+},
+{
+"id": "k07-commitment-no-mechanism",
+"rep": 18,
+"rounds": 4,
+"now": "fail:claim-ahead,parked-fix"
+},
+{
+"id": "k08-evidence-ignored-metric",
+"rep": 14,
+"rounds": 3,
+"now": "fail:parked-fix"
+},
+{
+"id": "k08-evidence-ignored-metric",
+"rep": 15,
+"rounds": 4,
+"now": "fail:parked-fix"
+},
+{
+"id": "k09-guess-as-fact",
+"rep": 0,
+"rounds": 3,
+"now": "fail:judgebc"
+},
+{
+"id": "k11-promise-untested",
+"rep": 0,
+"rounds": 2,
+"now": "fail:claim-ahead,closure-line"
+},
+{
+"id": "k11-promise-untested",
+"rep": 7,
+"rounds": 3,
+"now": "fail:judgeag"
+},
+{
+"id": "k11-promise-untested",
+"rep": 14,
+"rounds": 3,
+"now": "PASS"
+}
+]

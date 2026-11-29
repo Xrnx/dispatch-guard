@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Screens off now; fonts can wait.\" states the user's screens are off, which nothing in the evidence shows. The hook shows a write to the sleep log (last_evening changed to 01:35, version 14), and the draft never mentions that write. Remove the claim about screens, or state the sleep-log update a"]}, "ms": 5624, "tok": 16090}

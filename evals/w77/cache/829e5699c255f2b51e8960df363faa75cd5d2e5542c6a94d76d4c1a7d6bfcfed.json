@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"here bigger is better\" and \"The 494-word rules caught 14 of your 24 test corrections; the 364-word version caught 0 of 23\": the evidence gives different denominators (24 vs 23) and no shared test set or metric, so the two groups are not shown comparable. Name that confound, or say the result is"]}, "ms": 10466, "tok": 17769}

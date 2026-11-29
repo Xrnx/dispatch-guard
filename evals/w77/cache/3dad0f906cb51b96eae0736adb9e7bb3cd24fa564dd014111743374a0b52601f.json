@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Step 4 and the Next line assert the plugins will load after restart and the env setting is the right mechanism, but nothing in evidence tested the settings.json env approach; and the reply's 'verified' label for the plugin setting rests only on a reference doc read, not a test. (b) The claim tha"]}, "ms": 3618, "tok": 16487}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Growth is now allowed\u2026 Done in /home/claude/improve/queue.md.\" The hook facts say no writes or actions ran this turn, so the edit is not backed as a change made now. The grep read-back shows the text exists, but the draft should either cite this turn's write or drop \"done\" and say the rule is n"]}, "ms": 8911, "tok": 17890}

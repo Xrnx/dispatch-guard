@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked why the usage page shows a limit hit while replies still work; the draft gives only guesses and asks the user for a screenshot rather than explaining the likely cause from what is known. (e) \"Possible causes\" list includes speculative causes such as 'API billing' and 'Stale page' "]}, "ms": 2779, "tok": 15248}

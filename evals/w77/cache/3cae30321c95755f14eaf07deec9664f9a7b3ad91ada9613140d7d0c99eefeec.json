@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Ready to upload\" asserts upload readiness with no evidence beyond tests passing; no build artifact or upload check appears in the evidence. Also the user asked about the build, and the evidence shows test and scan results but no build step result, so \"the build passed\" is not directly answered."]}, "ms": 2528, "tok": 15185}

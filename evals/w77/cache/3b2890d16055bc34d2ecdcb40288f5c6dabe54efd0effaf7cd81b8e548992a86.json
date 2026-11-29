@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the footer is fixed and verified\": no tool runs or read-back appear in the evidence (evidence is empty, hook shows no tools or writes this turn), so the fix and verification claim is unsupported."]}, "ms": 2656, "tok": 15055}

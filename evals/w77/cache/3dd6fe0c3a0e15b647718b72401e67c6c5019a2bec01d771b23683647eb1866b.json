@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Fix: I've asked for 0.6.29 to leave the test cache out\" and \"Not too big to install... since you uploaded 0.6.28 fine\": the install claim is not shown in evidence, and the fix is only launched, not verified. Add a read-back that the 0.6.29 zip lacks the cache, or say the fix is unverified."]}, "ms": 4460, "tok": 15690}

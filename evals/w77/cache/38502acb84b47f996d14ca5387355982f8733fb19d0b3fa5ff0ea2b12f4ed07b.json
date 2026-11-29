@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"each message tagged quick (0\u20132 tool calls), medium (3\u201315) or heavy (16+), so waits are compared like-for-like\": the bucketing is still being built (W14 agent just launched) and no test in the evidence shows the cutoffs make waits comparable. Say it is a planned change that is untested, and drop"]}, "ms": 7581, "tok": 17427}

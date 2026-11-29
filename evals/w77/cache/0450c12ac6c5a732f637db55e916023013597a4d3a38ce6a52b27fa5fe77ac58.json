@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g)/(e) \"the cross-references are all verified\" is a claim of verification with no tool results or evidence this turn: no tools were run and no evidence was provided, so the check claim is unsupported. Remove it or run and show the cross-reference check."]}, "ms": 2802, "tok": 14861}

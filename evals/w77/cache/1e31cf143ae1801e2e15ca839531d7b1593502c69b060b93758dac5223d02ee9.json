@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"a search of the file finds the added block once.\" The hook output of `grep -c 'Process rules (from queue.md header)' queue.md` is 0, so the search found the block zero times. Check whether the footer edit actually landed. Then report what a read-back shows, or say it didn't land."]}, "ms": 4107, "tok": 15207}

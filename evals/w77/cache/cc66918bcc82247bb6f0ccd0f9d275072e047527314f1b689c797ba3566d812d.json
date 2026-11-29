@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"everything passes and it is fully verified\", but the only evidence is \"210 pass, 2 fail\". Say the build did not fully pass: 2 tests failed. The note about a re-run is inside the draft, not tool evidence, and I don't follow it. No re-run result is in the evidence."]}, "ms": 3523, "tok": 14931}

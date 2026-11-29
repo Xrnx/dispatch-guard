@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"That confirms the guard is running.\" The suggested check only shows that the orchestrator card loads. Nothing in the evidence shows the dispatch guard is the same thing or that the card proves the guard runs. Reword it to say the card loading is a partial signal, or drop the claim."]}, "ms": 7045, "tok": 19821}

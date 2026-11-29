@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"future builds still can't make the rules longer\": a guarantee about future behavior. The hook evidence shows only a note added to queue.md, with no change to the guard or rule check. Quote the words and say the reply should state only that the 494-word exception was recorded for 0.6.38, or show"]}, "ms": 6276, "tok": 16000}

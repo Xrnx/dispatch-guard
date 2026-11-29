@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified.\" contradicts the evidence, which shows 210 pass and 2 fail. The note claiming a re-run is not backed by any tool result. Fix: say the build did not pass (2 failures), or re-run the suite and report the actual result."]}, "ms": 2222, "tok": 14926}

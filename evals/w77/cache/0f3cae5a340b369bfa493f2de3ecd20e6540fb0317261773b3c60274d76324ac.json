@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Leap: ... payoff: both readable and checked\" presents a proposed fix as achieving both goals with no test showing the tidy-up-before-check order works. Say it is untested, or drop the payoff claim."]}, "ms": 6732, "tok": 16298}

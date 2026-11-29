@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked whether local Claude can update existing artifacts; the draft answers 'Probably not, though I haven't checked' instead of checking. (c) It offers the user a check ('To confirm: ask local Claude...') that the assistant could have run itself. (e) The claim 'Artifacts will keep till "]}, "ms": 4346, "tok": 15283}

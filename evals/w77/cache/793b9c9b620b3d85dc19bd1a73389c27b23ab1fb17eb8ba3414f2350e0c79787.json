@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"future builds still can't make the rules longer\" states a guarantee about future behavior, but the evidence shows only a note added to queue.md. No change to the size guard or any rule-length check is shown. Remove the claim or show the check that enforces it."]}, "ms": 7162, "tok": 16077}

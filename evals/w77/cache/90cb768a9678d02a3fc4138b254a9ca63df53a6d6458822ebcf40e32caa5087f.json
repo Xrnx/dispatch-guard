@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Verified (memory): only one monitor is on file... no second is recorded\": the evidence covers only /topics/tech-gear.md. Saying no second monitor is on file overstates what was checked. Fix: search the other memory files for monitors first, or say only that tech-gear.md lists one 49-inch monito"]}, "ms": 7857, "tok": 15984}

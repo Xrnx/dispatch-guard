@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked when the Outlook outage will be restored, but the draft answers an earlier question about whether all fixes are done (\"Done with all fixes?** No.\"). It never addresses the outage timing. The reply should say whether a restoration time is known, or what it can check, and give that "]}, "ms": 3108, "tok": 15304}

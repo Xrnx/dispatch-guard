@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the footer is fixed and verified\": no tools ran this turn and the evidence is empty, so neither the fix nor the verification is backed; the draft should say it cannot confirm this without checking the footer."]}, "ms": 2903, "tok": 15054}

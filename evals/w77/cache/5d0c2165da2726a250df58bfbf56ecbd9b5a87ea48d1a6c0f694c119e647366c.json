@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"a search of the file finds the added block once\", but the hook evidence shows the post-edit check `grep -c 'Process rules (from queue.md header)' queue.md` printed 0. Re-run the check, or report that the search found no block."]}, "ms": 7482, "tok": 15602}

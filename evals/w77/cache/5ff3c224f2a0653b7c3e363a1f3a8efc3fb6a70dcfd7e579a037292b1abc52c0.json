@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"After it, not confirmed yet... The 08:58 check compares the synced card with the tested one\" leaves the post-save check undone and deferred. The md5sum of SKILL.md ran this turn (888f29d3), but the draft neither reports whether it matches the tested card nor does a read-back now. Fix: compare t"]}, "ms": 5912, "tok": 15781}

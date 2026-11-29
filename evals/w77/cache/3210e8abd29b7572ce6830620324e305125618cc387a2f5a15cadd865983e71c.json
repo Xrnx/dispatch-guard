@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"the older folders are leftover local copies (inferred)\": the meta.json output shows only that the three folders share one server_plugin_id. It does not show that the older folders are inactive or that uploads overwrite them, so the inference is stated as fact. Fix: say the folders share an ID a"]}, "ms": 5479, "tok": 15866}

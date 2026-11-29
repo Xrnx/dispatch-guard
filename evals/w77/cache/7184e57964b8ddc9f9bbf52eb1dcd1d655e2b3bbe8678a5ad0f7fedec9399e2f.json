@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Step 6 and the \"Defaults I chose\" section assert the plugin.json versions will be 0.6.40 and 0.3.3, and the draft says \"Versions: verified\" context is missing; but the draft itself says versions are unverified, so not a contradiction. However, \"Zip: verified\" is supported. The real issue: \"Plugi"]}, "ms": 3306, "tok": 16535}

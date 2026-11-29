@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Leap line states an unproven payoff: \"payoff: both readable and checked\". The evidence only says Leap is a proposal, and nothing tests that a tidy-up before the check would keep the guard's result. Reword it as an untested idea with no stated payoff."]}, "ms": 6847, "tok": 16170}

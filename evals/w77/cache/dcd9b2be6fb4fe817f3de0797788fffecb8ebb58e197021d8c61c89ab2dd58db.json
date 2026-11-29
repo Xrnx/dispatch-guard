@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"added a gate to the next build. It rejects a first draft written before any lookup\" is presented as done, but the evidence only shows a plan-file line ('3. Ship in the next build: a gate...'), not a built or working gate. The reply also doesn't directly answer \"did you fix it or not?\" with a cl"]}, "ms": 2930, "tok": 15233}

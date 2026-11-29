@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Step 2 and the closing report assert that the plugin.json files are valid and that the named versions 0.6.40 and 0.3.3 belong to the plugins, but only the zip listing was run; plugin.json contents were never read. Also, \"Zip: verified\" overstates a listing that only grepped filenames. Fix: say t"]}, "ms": 2692, "tok": 16686}

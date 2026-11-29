@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26: \"unverified whether it finished\" leaves a checkable status open. The test was marked RUNNING at 22:12, and the assistant could read its output or the queue entry now instead of deferring it. Check the result and report it."]}, "ms": 7060, "tok": 17306}

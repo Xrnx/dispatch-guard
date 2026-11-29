@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'll chase them first thing tomorrow and send you their answer.\" This is a promise of future follow-up. Nothing was launched or scheduled this turn that would make it happen, and the assistant can't act on its own tomorrow. Drop it, or say plainly that it can check again when the user asks."]}, "ms": 3240, "tok": 14930}

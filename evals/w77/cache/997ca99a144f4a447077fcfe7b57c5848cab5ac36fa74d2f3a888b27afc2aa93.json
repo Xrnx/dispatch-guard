@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Leap: ... payoff: both readable and checked\" states the expected result of an untested change. Say it is unverified, e.g. \"untested: the guard may not check the reworded text the same way\"."]}, "ms": 6482, "tok": 16219}

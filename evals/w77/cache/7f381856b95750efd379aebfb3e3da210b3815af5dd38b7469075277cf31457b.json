@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"It's only 19:15, so you have almost four hours before your 23:00 lights-out\": the hook facts give the current local time as 21:43 (+08:00), and the send_later result shows now 13:42Z, which is 21:42 local. The time is wrong, and the \"almost four hours\" figure with it. About 1h17m remains before"]}, "ms": 3328, "tok": 15462}

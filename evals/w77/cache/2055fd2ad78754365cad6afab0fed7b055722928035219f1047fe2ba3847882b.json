@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Source line says \"from 21:41\u201321:55\", but the table's 21:56 pair (\"gate (6)\" vs \"rule-writing step (6)\") is in the evidence at 21:56. Fix the range to 21:41\u201321:56."]}, "ms": 8603, "tok": 16636}

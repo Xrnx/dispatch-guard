@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"reading the config before the first reply would have saved a round\" is a counterfactual efficiency claim with no evidence in the session showing that the config held the answer or that the extra read would have changed the result. Drop the line or mark it as a guess."]}, "ms": 5710, "tok": 15907}

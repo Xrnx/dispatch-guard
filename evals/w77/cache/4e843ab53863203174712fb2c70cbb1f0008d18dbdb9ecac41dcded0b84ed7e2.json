@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"now it is\" and \"the Scoreboard has a new panel\" are backed only by a publish (version 12) and a JS parse check. Nothing read the published page back to show the panel renders. The \"Shows: average and longest wait, \u2026 by day and by version\" claim is also unverified. Read the artifact back and con"]}, "ms": 5674, "tok": 18197}

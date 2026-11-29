@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Prevention (done now): added a gate to the next build\" is not supported. The only evidence is a memory edit writing \"3. Ship in the next build: a gate that rejects a draft written before any lookup\" into the plan file. That is a planned item, not a built or shipped gate. The reply should say th"]}, "ms": 4357, "tok": 15465}

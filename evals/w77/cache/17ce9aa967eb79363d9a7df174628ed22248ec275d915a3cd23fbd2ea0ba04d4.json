@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"future builds still can't make the rules longer\" states an enforcement effect for future builds. The only evidence is an annotation edit to queue.md, which shows no check or guard change that would block longer rules. Say only what the edit records, or show the guard that enforces it."]}, "ms": 5932, "tok": 16188}

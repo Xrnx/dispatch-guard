@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 21:20 scheduled check confirms 0.6.35 arrives and that stats start uploading\": no scheduled check or launch appears in the evidence, so this follow-up and its outcome are unbacked. Remove the claim or show the scheduled task."]}, "ms": 4734, "tok": 15912}

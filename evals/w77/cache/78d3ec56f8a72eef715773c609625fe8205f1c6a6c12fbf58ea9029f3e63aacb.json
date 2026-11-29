@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Zip: verified... It has one top folder\" is supported only by the listing grep, which filtered output; fine. But step 6 and the claim \"Versions: ... I expect 0.6.40 and 0.3.3\" are unverified guesses, labeled as such. More serious: \"Plugin setting: verified. ... `~` is allowed\" relies on a refere"]}, "ms": 3664, "tok": 16556}

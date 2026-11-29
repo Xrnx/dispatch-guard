@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Prevention covers only the scheduled check: \"Each run now reschedules itself... and launches any named next step.\" The miss was a chat reply naming a lever it did not launch (20:24). No rule covers replies, and the draft does not say a check would catch that case. Fix: state the rule for all rep"]}, "ms": 10380, "tok": 18583}

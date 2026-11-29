@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26 is described as \"unverified whether it finished\" with no check made. The assistant could look up the judge effort test's result (its logs or the 23:30 update_trigger result) and report it instead of leaving the status open."]}, "ms": 6443, "tok": 16729}

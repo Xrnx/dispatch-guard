@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Ships: in the next build, once tests pass.\" is stated as a schedule fact. The evidence only says \"ships after tests (plan)\", and nothing shows a build or release step that makes it happen. Say it is planned and unconfirmed."]}, "ms": 9722, "tok": 18090}

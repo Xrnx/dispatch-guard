@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"future builds still can't make the rules longer\": no change in the evidence enforces a size limit on future builds. The only recorded write is a note edit to queue.md that says \"that version only\", so the stated effect is unsupported. Cut the claim or show the rule that enforces it."]}, "ms": 5168, "tok": 16025}

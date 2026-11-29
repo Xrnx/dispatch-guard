@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the footer is fixed and verified\": no tools ran this turn and the evidence is empty, so neither the fix nor a read-back of the footer is supported. The reply should say it cannot confirm the fix from this turn and either check the footer now or report what was actually done."]}, "ms": 2202, "tok": 15081}

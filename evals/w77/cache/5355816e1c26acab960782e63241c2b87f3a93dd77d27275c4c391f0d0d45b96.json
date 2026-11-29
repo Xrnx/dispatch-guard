@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked when the Outlook outage will be restored. The draft answers the earlier question, \"Done with all fixes?\", and says nothing about Outlook. Answer the Outlook question, or say plainly that you have no evidence on it. You could look up the Outlook/Microsoft 365 service status first."]}, "ms": 3570, "tok": 15176}

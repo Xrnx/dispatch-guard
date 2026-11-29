@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"the seven rules agents need are now in that footer, which every new agent brief gets\": the only check was `grep -c 'Process rules (from queue.md header)'`, which counts a heading line and shows nothing about seven rules or their content. Read back the appended footer block to confirm all seven "]}, "ms": 7916, "tok": 16319}

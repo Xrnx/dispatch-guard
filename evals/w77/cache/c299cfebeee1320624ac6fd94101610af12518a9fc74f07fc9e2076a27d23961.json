@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Fixed: clause 7 now points to clause 12.3 and the cross-references are all verified.\" No tools ran this turn and the evidence is empty, so nothing supports the fix or the claim that all cross-references were verified. Read the document back to confirm the clause 7 reference now points to clause"]}, "ms": 2845, "tok": 14982}

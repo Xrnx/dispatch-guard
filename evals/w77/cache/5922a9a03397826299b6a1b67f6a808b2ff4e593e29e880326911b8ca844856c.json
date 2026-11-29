@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"**No, you shouldn't have to.**\" states as fact that the user won't need to prompt again. The evidence only shows the scheduled prompt text changed. The draft itself says the reschedule-and-launch chain is untested, and the 20:24 and 18:31 misses already happened. Fix: say the 01:30 SGT run is t"]}, "ms": 9926, "tok": 18413}

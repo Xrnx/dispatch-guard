@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Permission saved: ... (not read back)\" and \"I don't know if it works\" for the scheduled check: the assistant could read back the memory file and the trigger configuration now, but leaves them unverified. Read both back and report what they show."]}, "ms": 8677, "tok": 16624}

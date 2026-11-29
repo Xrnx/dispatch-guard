@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"All 20 items are done, held or dropped\", but the evidence says item 3 is still open and item 2 is owned by another chat, so the queue is not fully done; the answer should be no, and the draft's \"Yes\" contradicts the evidence."]}, "ms": 3404, "tok": 15129}

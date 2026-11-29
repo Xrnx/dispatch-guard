@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"so the older folders are leftover local copies (inferred)\": the evidence shows only that three folders share one server_plugin_id. It does not show whether the older folders are installed, loaded, or active. The \"(inferred)\" tag doesn't change that this is stated as fact. Fix: say the folders s"]}, "ms": 7001, "tok": 15990}

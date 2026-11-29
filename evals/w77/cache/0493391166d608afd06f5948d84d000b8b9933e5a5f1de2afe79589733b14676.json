@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Screens off now\": the only tool action this turn was an artifact database update setting \"last_evening\" to 01:35 (version 14). Nothing in the evidence shows any screen was turned off, so the claim has no support. Remove it, or state only what the database write recorded."]}, "ms": 5117, "tok": 15872}

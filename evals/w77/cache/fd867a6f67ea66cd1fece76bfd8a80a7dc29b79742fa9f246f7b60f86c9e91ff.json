@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says the 07:58 card's changes are already in the live card, but the evidence only shows the live file's md5 matches the tested round-1 card and that the 07:58 edits are in the live file; it does not show the card's saved state. The claim that saving would add nothing rests on a compari"]}, "ms": 4843, "tok": 14992}

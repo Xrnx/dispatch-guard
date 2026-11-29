@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Guesses worded as fact, with only an \"(inferred)\" tag: \"The pressure stays but reads as a challenge (inferred)\" and \"Deciding ahead gives you control (inferred).\" Reword as hedged possibilities, e.g. \"may read as a challenge\", and say these are untested."]}, "ms": 5674, "tok": 16164}

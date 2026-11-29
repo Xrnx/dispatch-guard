@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"No restart needed: type `/reload-plugins` from your phone after updating.\" contradicts the hook evidence: `claude plugin update --help` says \"Update a plugin to the latest version (restart required to apply)\". The binary strings only show that `/reload-plugins` exists, not that it applies this "]}, "ms": 6154, "tok": 16432}

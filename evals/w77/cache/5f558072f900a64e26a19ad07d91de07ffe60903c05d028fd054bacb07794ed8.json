@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Sleep's the real buff now.\" states an effect with no basis in the evidence. The only sleep-related evidence is a database write setting last_evening to 23:44, which shows a record changed, not a buff. Remove the line or support it, and mention the sleep-record write in the reply, since the user"]}, "ms": 6836, "tok": 17550}

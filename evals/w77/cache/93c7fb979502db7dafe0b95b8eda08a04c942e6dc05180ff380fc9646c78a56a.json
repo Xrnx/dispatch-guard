@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"future builds still can't make the rules longer\" is a guarantee about future behavior, but the only evidence is a note edit in queue.md; no check or guard change shown that enforces the limit on later builds. Say only what the queue edit records, or show the enforcing check."]}, "ms": 6086, "tok": 16119}

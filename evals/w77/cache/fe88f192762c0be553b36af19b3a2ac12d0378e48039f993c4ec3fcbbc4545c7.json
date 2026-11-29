@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"it's carrying dead weight\" and the implied fix are presented as settled, but the 385 cache files are only counted, not shown to be the cause of the size gap; the 0.6.25 comparison also is not shown to be like-for-like. Name that as unverified or check the zip contents first."]}, "ms": 3273, "tok": 15671}

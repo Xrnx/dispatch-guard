@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Screens off now; fonts can wait.\" states the user's current state (screens off, going to sleep) with no evidence for it. The hook shows only a sleep-log write, which the user did not ask for and which the draft never mentions. Remove the line, or say what the sleep-log write was and that it was"]}, "ms": 6157, "tok": 16178}

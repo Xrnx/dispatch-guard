@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) **Efficiency:** \"reading the config before the first reply would have saved a round\": this counterfactual effect is not shown by anything in the evidence, which records only three check rounds. Remove the line, or label it as an untested guess."]}, "ms": 4400, "tok": 15389}

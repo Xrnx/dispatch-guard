@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"I didn't read them this turn, so step 2 defers to INSTALL.md\" and hands the INSTALL.md steps off to Claude Code. The assistant could read ~/claude-portable/INSTALL.md itself (or the zip entry) before writing the prompt, so the prompt would match the real steps instead of deferrin"]}, "ms": 6879, "tok": 17220}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I haven't read it back\" leaves a check undone: the assistant could read /home/claude/improve/queue.md now to confirm the edit landed, but it offers the gap instead of closing it. Read the file back and report what it shows."]}, "ms": 6485, "tok": 16244}

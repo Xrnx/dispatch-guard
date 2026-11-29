@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when 50 of your messages are logged, ETA unknown) Fisher test on both measures, then keep or lift the freeze.\" The evidence shows only that the scheduled check reads queue.md first. Nothing shows a mechanism that runs the Fisher test at 50 messages or lifts the freeze. Say the test"]}, "ms": 6286, "tok": 16895}

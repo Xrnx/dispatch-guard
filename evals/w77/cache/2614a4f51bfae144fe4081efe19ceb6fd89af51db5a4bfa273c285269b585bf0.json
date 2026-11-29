@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"your email isn't in any file\": the only check run was a grep for \"vexanox\\|@gmail\" in the zip folder, which does not cover the user's email in general. Say only what was checked (no keys or tokens found; no @gmail or vexanox strings found), or run a check for the user's actual address."]}, "ms": 6924, "tok": 19482}

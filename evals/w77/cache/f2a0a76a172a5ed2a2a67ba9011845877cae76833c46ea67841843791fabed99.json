@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Gap: the 05:00 summary listed 5 open items, but the queue grep also returns W26 and W27\" conflicts with the evidence only in tone, but more importantly \"Next: the scheduled check looks at W26 and the queue (auto...)\" states a plan with no evidence it will happen as described; (c) \"W26: ... unve"]}, "ms": 3264, "tok": 16108}

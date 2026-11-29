@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Screens off now; fonts can wait.\" states the user's screens are off, which nothing in the evidence shows. The only related record is the assistant's own sleep-log write of \"01:35\" this turn, which the user never asked for and the draft never mentions. Remove the claim, or tell the user about th"]}, "ms": 8129, "tok": 16631}

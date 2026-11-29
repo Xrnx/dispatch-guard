@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"War Robots: test WARD on Loki in stealth; Scourveil damage per shot \u2014 only you can.\" Leaves a lookup undone and says only the user can do it. The draft gives no basis for that, and the Scourveil damage figure is something the assistant could check. Either look it up and report it, or drop the u"]}, "ms": 9165, "tok": 17104}

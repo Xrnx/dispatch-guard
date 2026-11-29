@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"Yes, all three defined terms are used in the body\", but the evidence shows \"Escrow Agent 0 times\" and the hook shows \"Escrow Agent: 0 uses\". Fix: answer that Escrow Agent is defined but never used, and that Closing Date (4) and Target (7) are used."]}, "ms": 2897, "tok": 15051}

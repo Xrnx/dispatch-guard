@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Why (my read): my automatic checker (the judge) isn't reliable\" is offered as the cause of the 117 user-flagged mistakes, but the evidence never links those rows to judge misses. The simplest alternative, that the user catches Claude's errors whatever the judge does, is not named. Fix: say the "]}, "ms": 13450, "tok": 20707}

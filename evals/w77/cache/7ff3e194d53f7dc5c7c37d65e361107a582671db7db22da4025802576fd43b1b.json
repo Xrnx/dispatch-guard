@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26 line: \"unverified whether it finished\" leaves a status check undone. The assistant could read the W26 run's result now, but the draft defers it to \"the scheduled check\" at 08:30. Check whether the judge effort test finished and report its result."]}, "ms": 6336, "tok": 16992}

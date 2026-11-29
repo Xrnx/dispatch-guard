@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"0.6.50 makes the scoreboard writes work again. 0.6.51 saves my replies with the corrections you flag and fixes the version label.\" The evidence shows these fixes were shipped (0.6.50 scoreboard write fix; 0.6.51 saves reply/ask/evidence plus version-constant fix) and that main is at 0.6.51. Not"]}, "ms": 7424, "tok": 17056}

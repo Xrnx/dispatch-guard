@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft ends by asking the user for a screenshot and offers a next step the assistant could partly do itself, but it is the user's page to check; the bigger issue is (e): \"Possible causes\" list states mechanisms (extra usage, API billing, stale page) as plausible explanations with no evidence "]}, "ms": 3182, "tok": 15487}

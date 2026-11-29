@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Missing end lines (Efficiency/Leap): 44% of the top fails\" conflicts with the evidence, which lists \"footers 44%\" as a separate figure from efficiency-line 28 and leap-line 24. Relabel the 44% as footer-template misses, or show that the 44% covers Efficiency/Leap combined."]}, "ms": 9627, "tok": 17892}

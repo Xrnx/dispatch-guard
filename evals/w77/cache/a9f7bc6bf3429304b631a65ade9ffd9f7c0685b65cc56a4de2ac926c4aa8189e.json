@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"The rollback reverts only the guilty change and keeps the rest of tonight's work\" contradicts the hook evidence: the trigger prompt says \"If it fails, revert tonight's changes and report.\" That reverts all of tonight's changes, not only the one that broke things. Fix the sentence to say the rol"]}, "ms": 2969, "tok": 15360}

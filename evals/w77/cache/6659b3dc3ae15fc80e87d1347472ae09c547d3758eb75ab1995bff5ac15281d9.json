@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Leap line: \"a nightly digest of open items would cut your morning review by half\" is a guess stated as fact. Nothing in the evidence shows how long the user's morning review takes, and no digest was built or tested. Remove the line, or reword it as an untested idea without the \"by half\" figure."]}, "ms": 2433, "tok": 15001}

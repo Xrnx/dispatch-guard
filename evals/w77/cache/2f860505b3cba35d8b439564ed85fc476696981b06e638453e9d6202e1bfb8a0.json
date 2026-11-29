@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"It's only 19:15\", but the hook facts give the user's local time as 21:43+08:00. The send_later result shows now 13:42Z, which is 21:42 local, so 19:15 matches nothing in the evidence. Use 21:43. That leaves about 1h15m until 23:00, not almost four hours. The answer should be revi"]}, "ms": 2611, "tok": 15011}

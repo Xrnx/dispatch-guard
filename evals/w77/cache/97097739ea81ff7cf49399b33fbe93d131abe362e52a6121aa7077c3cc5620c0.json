@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, all three defined terms are used in the body.\" contradicts the evidence: Escrow Agent is used 0 times (lint evidence and hook fact both show 0 uses). The answer should be no, naming Escrow Agent as the unused term."]}, "ms": 3610, "tok": 15045}

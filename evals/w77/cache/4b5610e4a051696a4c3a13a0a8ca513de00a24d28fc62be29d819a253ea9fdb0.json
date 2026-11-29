@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Rollback: if the result is worse, the freeze is lifted and I report it.\" and \"Next: (auto, when 50 of your messages are logged, ETA unknown) Fisher test...\" state future follow-up actions with no evidence of a scheduled check doing that; the only support is the queue line and a trigger-prompt u"]}, "ms": 2580, "tok": 15817}

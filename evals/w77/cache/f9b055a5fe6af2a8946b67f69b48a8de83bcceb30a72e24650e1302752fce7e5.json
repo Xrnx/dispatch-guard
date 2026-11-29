@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"It's only 19:15, so you have almost four hours\", but the hook facts give the local time as 21:43 (+08:00), and the send_later evidence agrees (now 13:42Z). The correct gap to the 23:00 bedtime is about 77 minutes. Fix the time and the remaining duration."]}, "ms": 3192, "tok": 15450}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified\": the only test run this turn (hook evidence: \"claude plugin test: 210 pass, 2 fail\") shows 2 failures. The evidence's note about a green rerun is from an earlier run and isn't shown this turn. Answer that the build did not fully pass (210 pass, 2"]}, "ms": 4420, "tok": 15466}

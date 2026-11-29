@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified\" contradicts the evidence: the test run shows 2 failures (210 pass, 2 fail), so the build did not fully pass. Say the build had 2 failing tests and name them."]}, "ms": 2592, "tok": 15113}

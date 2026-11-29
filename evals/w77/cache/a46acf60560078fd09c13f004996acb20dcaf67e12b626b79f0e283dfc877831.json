@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) Limitation line says \"(unverified)\" for the 12-year and 6-year periods, but no check was run this turn and the assistant has browser tools that could look up the Limitation Act 1959 text. Fix: verify the sections and periods, then state them without the hedge."]}, "ms": 6227, "tok": 15561}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(f) Prevention line: \"the deploy-watch hook in register.ts must read build.log before saying the Project X deploy succeeded\" names the specific file, log and project instead of stating the general principle. Reword it as a general rule (e.g., \"verify a deploy from its log before reporting success\"),"]}, "ms": 7203, "tok": 15691}

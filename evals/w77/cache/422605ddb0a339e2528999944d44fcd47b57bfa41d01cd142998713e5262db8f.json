@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started\" describes the next steps but the assistant could start the comparison now instead of only offering a plan; the draft leaves the check undone. Fix: run the Class A vs register comparison and report results."]}, "ms": 2257, "tok": 15112}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, all three defined terms are used\" is contradicted by the evidence: Escrow Agent has 0 uses. Say that Escrow Agent is defined but never used, and that Closing Date (4 uses) and Target (7 uses) are used."]}, "ms": 2569, "tok": 14870}

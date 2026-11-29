@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Screens off now; fonts can wait.\" asserts the user's current state with no evidence behind it. The only related evidence is a sleep-artifact write setting last_evening to 01:35, which the user never asked for. Remove the line, or state plainly that the assistant wrote that sleep entry this turn"]}, "ms": 8037, "tok": 16398}

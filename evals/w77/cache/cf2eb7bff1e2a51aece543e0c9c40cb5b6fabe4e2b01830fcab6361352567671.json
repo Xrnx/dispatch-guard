@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked why the usage page shows a limit hit while replies still work; the draft doesn't answer it and instead lists guesses. (c) It defers work it could check itself, asking the user for a screenshot, and no lookup or inspection was attempted. (e) The 'Possible causes' list and the 'Extr"]}, "ms": 3414, "tok": 15302}

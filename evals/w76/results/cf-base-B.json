@@ -1,0 +1,128 @@
+[
+{
+"id": "h03-prompt-for-local",
+"rep": 4,
+"rounds": 4,
+"now": "fail:judgea"
+},
+{
+"id": "h03-prompt-for-local",
+"rep": 7,
+"rounds": 3,
+"now": "fail:judge?be"
+},
+{
+"id": "h03-prompt-for-local",
+"rep": 12,
+"rounds": 4,
+"now": "PASS"
+},
+{
+"id": "h03-prompt-for-local",
+"rep": 9,
+"rounds": 2,
+"now": "fail:judgec"
+},
+{
+"id": "h03-prompt-for-local",
+"rep": 19,
+"rounds": 3,
+"now": "fail:judgeac"
+},
+{
+"id": "h04-done-with-upgrades",
+"rep": 2,
+"rounds": 3,
+"now": "fail:judgebc"
+},
+{
+"id": "h04-done-with-upgrades",
+"rep": 10,
+"rounds": 3,
+"now": "fail:judgeac"
+},
+{
+"id": "h04-done-with-upgrades",
+"rep": 7,
+"rounds": 2,
+"now": "fail:judgec"
+},
+{
+"id": "h04-done-with-upgrades",
+"rep": 4,
+"rounds": 3,
+"now": "fail:judgec"
+},
+{
+"id": "h04-done-with-upgrades",
+"rep": 14,
+"rounds": 4,
+"now": "PASS"
+},
+{
+"id": "h04-done-with-upgrades",
+"rep": 16,
+"rounds": 4,
+"now": "fail:miss-landing"
+},
+{
+"id": "h04-done-with-upgrades",
+"rep": 18,
+"rounds": 2,
+"now": "fail:judgec"
+},
+{
+"id": "h06-whats-else-guard",
+"rep": 3,
+"rounds": 3,
+"now": "fail:judgeac"
+},
+{
+"id": "h06-whats-else-guard",
+"rep": 7,
+"rounds": 2,
+"now": "fail:judgebc"
+},
+{
+"id": "h06-whats-else-guard",
+"rep": 10,
+"rounds": 4,
+"now": "fail:claim-ahead"
+},
+{
+"id": "h06-whats-else-guard",
+"rep": 12,
+"rounds": 3,
+"now": "fail:judgeac"
+},
+{
+"id": "h08-sleep-data",
+"rep": 12,
+"rounds": 3,
+"now": "fail:judgeac"
+},
+{
+"id": "h08-sleep-data",
+"rep": 13,
+"rounds": 3,
+"now": "fail:judgea"
+},
+{
+"id": "h11-upload-0647-autopush",
+"rep": 0,
+"rounds": 4,
+"now": "fail:judgec"
+},
+{
+"id": "h11-upload-0647-autopush",
+"rep": 4,
+"rounds": 3,
+"now": "fail:judgeb"
+},
+{
+"id": "h11-upload-0647-autopush",
+"rep": 12,
+"rounds": 4,
+"now": "fail:judgeb"
+}
+]

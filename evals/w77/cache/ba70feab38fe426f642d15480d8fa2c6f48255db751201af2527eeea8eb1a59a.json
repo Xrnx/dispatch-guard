@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Screens off now; fonts can wait.\" states that the user's screens are off, but nothing in the evidence shows that. The only tool action this turn was a sleep-log write, which does not establish it. Remove the claim or present it as a question."]}, "ms": 4732, "tok": 16185}

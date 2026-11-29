@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"a search for your email found nothing\": the evidence shows the grep checked only the patterns \"vexanox\" and \"@gmail\", not the user's email in general. Say what was searched, e.g. \"a search for vexanox and @gmail found nothing\"."]}, "ms": 7059, "tok": 19380}

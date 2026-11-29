@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the status board now has a goals list with 3 drafts\": the only evidence is a database batch commit confirmation. Nothing reads the board back as the user sees it. Read the goals collection back on the board, or say the write committed but the board is unchecked."]}, "ms": 14037, "tok": 21253}

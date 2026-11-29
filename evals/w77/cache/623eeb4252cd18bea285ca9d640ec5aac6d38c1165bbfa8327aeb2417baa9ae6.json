@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked when the Outlook outage will be restored, but the draft answers a different question (\"Done with all fixes?\") about the 0.6.28 plugin and its open causes. It never addresses the outage or gives any restoration estimate. Answer the outage question directly, or say what was checked "]}, "ms": 5294, "tok": 15591}

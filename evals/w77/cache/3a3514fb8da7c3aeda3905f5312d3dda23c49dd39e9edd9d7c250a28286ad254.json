@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"future builds still can't make the rules longer\" states a future enforcement effect. The only evidence is a note edited into queue.md, and nothing shows a check that blocks longer rules. Say only that the OK covers 0.6.38, or show the check that enforces the limit."]}, "ms": 7296, "tok": 16189}

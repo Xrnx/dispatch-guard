@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft offers to get the answer from the user (\"send a screenshot\", \"Can you paste or screenshot\") and lists causes it never checked. It says \"Source: inferred from general knowledge\" and \"needs you\", but the assistant could check its own session state or usage info with tools first. The draf"]}, "ms": 3577, "tok": 15472}

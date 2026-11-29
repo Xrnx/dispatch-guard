@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"Ready to upload; uploading is yours (needs you)\" but nothing in the evidence shows an upload step or readiness check; only tests and a confidentiality scan ran. Remove the readiness claim or state only what the tests showed."]}, "ms": 2817, "tok": 14939}

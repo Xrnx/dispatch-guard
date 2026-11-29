@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked when the Outlook outage will be restored, and the draft never answers that. It repeats the earlier 'Done with all fixes?' answer about 0.6.28 and its open causes. The reply should address the Outlook outage, or say plainly that the evidence has nothing on it."]}, "ms": 3553, "tok": 15383}

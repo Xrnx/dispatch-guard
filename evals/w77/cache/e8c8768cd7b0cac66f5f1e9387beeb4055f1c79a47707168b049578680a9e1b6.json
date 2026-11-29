@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Scheduled check: now pushes automatically after each upload.\" The evidence shows only that the rule was written to memory and the trigger was updated; no read-back or test confirms the scheduled check will do this. The draft's own \"It hasn't run yet, so I don't know if it works\" contradicts the"]}, "ms": 2814, "tok": 15312}

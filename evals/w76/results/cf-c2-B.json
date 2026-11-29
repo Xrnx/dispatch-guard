@@ -1,0 +1,26 @@
+[
+{
+"id": "h03-prompt-for-local",
+"rep": 2,
+"rounds": 3,
+"now": "fail:judgebce"
+},
+{
+"id": "h03-prompt-for-local",
+"rep": 6,
+"rounds": 4,
+"now": "fail:judgebce"
+},
+{
+"id": "h04-done-with-upgrades",
+"rep": 8,
+"rounds": 4,
+"now": "fail:judgebc"
+},
+{
+"id": "h06-whats-else-guard",
+"rep": 6,
+"rounds": 2,
+"now": "fail:judgebce"
+}
+]

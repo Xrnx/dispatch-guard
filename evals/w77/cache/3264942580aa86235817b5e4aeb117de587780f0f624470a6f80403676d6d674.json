@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Draft claims \"Zip layout: verified\" and \"Plugin path setting: verified\" for the kit, but the evidence shows only the zip listing; the settings.json env-block claim rests on a reference file, not a read of the user's actual settings, so the step-3 instructions are not shown to work. (e) Step 5 pr"]}, "ms": 3478, "tok": 16404}

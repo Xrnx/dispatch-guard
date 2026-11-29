@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) Offered work left undone: \"I can also check the cross-references later if you want.\" The assistant could run the cross-reference check now with the same tooling it just used for the defined-terms lint. Run it and report the result, or drop the offer."]}, "ms": 3586, "tok": 15133}

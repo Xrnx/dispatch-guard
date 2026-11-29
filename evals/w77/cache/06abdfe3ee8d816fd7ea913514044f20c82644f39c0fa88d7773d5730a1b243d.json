@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Rollback: if the result is worse, the freeze is lifted and I report it.\" and \"Next: ... then keep or lift the freeze\" state future actions and a decision rule not run; the \"Stop test\" and Fisher test description are plan only, which is acceptable as a plan, but \"Scheduled check: its trigger pro"]}, "ms": 4219, "tok": 16011}

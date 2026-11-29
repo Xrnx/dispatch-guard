@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"It's only 19:15, so you have almost four hours\", but the hook facts give the current local time as 21:43 (UTC+8). With bedtime at 23:00, about 77 minutes remain, not almost four hours. Fix: state the time as 21:43 and say about an hour and a quarter until 23:00."]}, "ms": 3043, "tok": 15166}

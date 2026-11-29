@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"each message tagged quick (0\u20132 tool calls), medium (3\u201315) or heavy (16+), so waits are compared like-for-like\": the size buckets are still being built (W14 agent running), and no test shows that tool-call count measures ask size or makes waits comparable. Say the buckets are unproven, or hold t"]}, "ms": 6717, "tok": 17420}

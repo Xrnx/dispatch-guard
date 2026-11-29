@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"which every new agent brief gets\" is a delivery claim with no evidence behind it. The only support is the assistant's own evidence summary saying the footer is appended to every brief, and the hook shows only that append_footer.py ran and grep found the block in queue.md. Fix: generate or inspe"]}, "ms": 9494, "tok": 16460}

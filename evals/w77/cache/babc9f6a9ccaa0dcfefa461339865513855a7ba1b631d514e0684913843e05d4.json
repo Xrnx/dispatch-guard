@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Screens off now; fonts can wait.\": nothing in the evidence shows screens were turned off. The only tool result is a sleep-log database write (last_evening set to 01:35), which does not show a device state. The draft also never mentions that write. Remove the claim or state only what was actuall"]}, "ms": 5069, "tok": 15983}

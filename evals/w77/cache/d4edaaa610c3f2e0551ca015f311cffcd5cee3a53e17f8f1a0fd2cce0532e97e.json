@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"a nightly digest of open items would cut your morning review by half\" is an unsupported stated effect. Nothing in the evidence shows the user's review time, and no digest was built or tested. Remove the line or reword it as an unmeasured idea."]}, "ms": 4031, "tok": 14986}

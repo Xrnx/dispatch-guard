@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the user asked which notice period should be used; the draft says 60 is more protective but defers the choice back with 'Which do you want?' instead of giving a recommendation or the trade-off reasoning needed to answer. Fix: give a direct recommendation (e.g., 30 or 60 with reasons) while notin"]}, "ms": 2601, "tok": 14934}

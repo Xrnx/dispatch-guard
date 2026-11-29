@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"so the older folders are leftover local copies (inferred)\" and \"No, I was wrong\" go beyond the evidence. The meta.json output shows the three folders share one server_plugin_id, but not whether they are installed or active, or that uploads replace them locally. The draft should say the folders "]}, "ms": 6350, "tok": 15858}

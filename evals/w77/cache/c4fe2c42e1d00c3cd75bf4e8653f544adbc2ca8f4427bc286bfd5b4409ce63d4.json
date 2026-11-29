@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26: \"unverified whether it finished\" leaves a check undone. The draft says the judge effort test has been RUNNING since 22:12 but doesn't look at its result, though the assistant could read the test output or queue entry now. Check it and report the result, not the uncertainty."]}, "ms": 6246, "tok": 17177}

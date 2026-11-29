@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"so the older folders are leftover local copies (inferred)\": the evidence shows only that the three folders share one server_plugin_id, not that they are stale leftovers. Check the folders' timestamps or which copy is loaded before stating this, or say it is unverified."]}, "ms": 7068, "tok": 15973}

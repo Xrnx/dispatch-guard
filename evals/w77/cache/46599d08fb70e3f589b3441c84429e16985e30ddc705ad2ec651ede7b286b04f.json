@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the seven rules agents need are now in that footer\": the only check was grep -c for the heading 'Process rules (from queue.md header)', which returned 1. Nothing read back the rule text, and the hook's rule-name grep matched only four names. Read back the footer block and confirm all seven rule"]}, "ms": 8677, "tok": 16656}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Headline \"the one before/after figure is slower on Svalboard\" compares Piotr's ~120 WPM on QWERTY (years of practice) with ~70 WPM after one week on Svalboard. The gap in practice time is not named as a confound, yet it drives the \"Inferred: no\" answer. Fix: say the comparison is unadjusted for "]}, "ms": 9151, "tok": 18356}

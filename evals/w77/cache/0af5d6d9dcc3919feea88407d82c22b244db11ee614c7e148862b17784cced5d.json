@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"so most flags miss what you objected to\" is contradicted by the evidence: the current judge catches 13/24 replies on majority-of-3 and 39/72 rep-level, so roughly half of runs catch the objection, not most missing it. Fix: state the catch rates (13/24, 39/72) and drop \"most flags miss\"."]}, "ms": 9377, "tok": 18657}

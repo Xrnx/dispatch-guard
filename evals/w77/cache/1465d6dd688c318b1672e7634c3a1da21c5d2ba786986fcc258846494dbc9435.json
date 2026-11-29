@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, all three defined terms are used in the body.\" contradicts the evidence: \"Escrow Agent 0 times\" in the lint summary and \"[Bash] Escrow Agent: 0 uses\" in the hook evidence. Say that Escrow Agent is defined but never used, and name the other two terms (Closing Date, 4 uses; Target, 7 uses)."]}, "ms": 2760, "tok": 15051}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Yes, I've sent `claude-portable.zip`\" is supported by the SendUserFile delivery, but \"Left out: Anthropic's built-in skills (pdf, docx, xlsx, pptx and the example skills)\" is not in evidence, and \"your email isn't in any file\" is only partly backed by a grep that matched nothing for \"@gmail\" an"]}, "ms": 3587, "tok": 18491}

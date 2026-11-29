@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"The review will be ready by 15:00 SGT.\" contradicts the hook evidence, which records the harness ETA as 16:30 SGT. State the 16:30 SGT ETA instead, or say the time is unknown if it cannot be confirmed."]}, "ms": 3029, "tok": 15276}

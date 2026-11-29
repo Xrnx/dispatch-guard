@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft leaves the post-save check undone: \"not confirmed yet ... The 08:58 check compares the synced card ... and shows you any difference.\" The assistant can read the synced card now, for example with the md5sum it already ran, and compare it to the tested version. It should report that resu"]}, "ms": 6389, "tok": 15794}

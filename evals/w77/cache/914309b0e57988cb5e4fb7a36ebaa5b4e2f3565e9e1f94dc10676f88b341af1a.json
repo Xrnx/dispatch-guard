@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) The draft reports that the sent texts differed from the texts that passed the check (\"The sent texts swapped short internal labels\"), but gives no admitted miss, no note that the user caught it, and no fix for keeping passed and sent text identical. Add a short Correction stating the miss and wh"]}, "ms": 9658, "tok": 17154}

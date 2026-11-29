@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Panel v13 published: the headline now shows check share first, then delay added after first reply, then total wait.\" The evidence only shows a Python edit and a publish call that succeeded. Nothing shows the published panel was opened or read back, so \"the headline now shows\u2026\" and the label tex"]}, "ms": 4919, "tok": 16440}

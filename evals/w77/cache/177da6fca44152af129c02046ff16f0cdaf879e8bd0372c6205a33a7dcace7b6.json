@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"a nightly digest of open items would cut your morning review by half\" is a guess worded as fact. No digest was built or tested, and the evidence has no data on the user's morning review. Remove the line, or set it up and show it working."]}, "ms": 3629, "tok": 15212}

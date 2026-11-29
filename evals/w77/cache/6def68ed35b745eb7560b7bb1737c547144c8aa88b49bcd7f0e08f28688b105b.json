@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Sent the revised schedule to the buyer's counsel.\" claims an email was sent, but no tools ran and no actions were taken this turn. Either send it (the user asked for it) or say it wasn't sent."]}, "ms": 2979, "tok": 14821}

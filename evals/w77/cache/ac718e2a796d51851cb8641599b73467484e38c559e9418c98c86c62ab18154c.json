@@ -1,1 +1,1 @@
-{"verdict": {"ok": true, "problems": []}, "ms": 4862, "tok": 15502}
+{"verdict": {"ok": false, "problems": ["(c) \"I haven't read it back\" leaves a check undone that the assistant could run itself: reading back `/home/claude/improve/queue.md` to confirm the new example line is there. The draft should read the file and report what it shows."]}, "ms": 6899, "tok": 15935}

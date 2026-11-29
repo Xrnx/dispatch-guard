@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"More judge training is running... Whether it catches more is unknown\" is fine, but \"Queue cleanup: removed finished items, taking queue.md from 71 to 48 lines\" conflicts with hook evidence showing the cleanup script went 65 -> 48 (and an earlier 71 -> 65 line), so the stated numbers and the \"6 "]}, "ms": 3150, "tok": 16378}

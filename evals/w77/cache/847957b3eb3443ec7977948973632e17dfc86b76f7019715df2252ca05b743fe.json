@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Progress saves to a file, so a token cutoff won't lose it.\" The evidence shows only that the agent was told to resume from w27/progress.md. Nothing shows it writes that file as it works, so the claim that a cutoff won't lose progress is unsupported. Say the agent was told to save progress to th"]}, "ms": 6325, "tok": 17078}

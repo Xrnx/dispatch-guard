@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"your email isn't in any file\": the only check in evidence was a grep for \"vexanox\" and \"@gmail\". That does not show the user's email is absent from every file. Say the scan found no Gmail addresses or the \"vexanox\" string, or run a broader check."]}, "ms": 7935, "tok": 19119}

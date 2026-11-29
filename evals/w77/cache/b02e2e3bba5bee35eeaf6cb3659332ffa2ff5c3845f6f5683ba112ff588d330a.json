@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction and Prevention are incomplete: \"Prevention: none yet\" is a bare placeholder. The draft admits answering from memory without reading the version file, but gives no check that would stop a repeat, and it does not say why the user, not the assistant, caught the error."]}, "ms": 3099, "tok": 15187}

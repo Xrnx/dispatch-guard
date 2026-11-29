@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Yes, I've sent `claude-portable.zip`\" is supported by the SendUserFile delivery, but \"Install\" and \"Won't work locally\" are fine; the real issue is (e): \"check that dispatch-guard loads the orchestrator card\" is stated as a next step the assistant could test itself with a local run, no; the cle"]}, "ms": 2918, "tok": 18528}

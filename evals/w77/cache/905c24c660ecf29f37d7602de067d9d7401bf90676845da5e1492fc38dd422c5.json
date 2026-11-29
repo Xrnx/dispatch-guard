@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Screens off now; fonts can wait.\" states the user's current state and implies advice, but nothing in the evidence shows it. The only related action is a write of last_evening to \"01:35\" in the sleep artifact, which doesn't show screens are off. Remove the line, or say only what was written."]}, "ms": 6863, "tok": 16386}

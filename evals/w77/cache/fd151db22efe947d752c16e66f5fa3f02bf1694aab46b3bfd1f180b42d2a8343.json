@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Two jobs are running now, and nothing else is running\" contradicts the evidence: the 0.6.25 build agent (launched 00:09) is still running alongside the analysis and replay-harness agents. Say three jobs are running, including the build agent."]}, "ms": 5723, "tok": 15459}

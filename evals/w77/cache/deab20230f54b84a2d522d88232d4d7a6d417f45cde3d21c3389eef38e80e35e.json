@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the seven rules agents need are now in that footer\": the hook shows only a grep count of 1 for the block's heading, not its contents. The header grep found four rule names (Process, Relay, Merge, Pre-screen), and no output confirms seven or that all of them were copied. Fix: read back the foote"]}, "ms": 10310, "tok": 17030}

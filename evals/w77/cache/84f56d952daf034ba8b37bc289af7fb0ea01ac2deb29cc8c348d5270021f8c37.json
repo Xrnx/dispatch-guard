@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Progress saves to a file, so a token cutoff won't lose it\" is a guess worded as fact. The evidence shows only a queue note saying \"resume from w27/progress.md\". It doesn't show that the file exists or that the agent writes to it. Check that the file is being written, or say it is intended. The "]}, "ms": 5322, "tok": 16451}

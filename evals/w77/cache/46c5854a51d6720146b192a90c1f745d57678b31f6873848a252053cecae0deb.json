@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The War Robots line (\"test WARD on Loki in stealth; Scourveil damage per shot \u2014 only you can\") appears nowhere in the evidence or the user's message. It hands a task back to the user with no reason shown that the assistant can't do it, and it doesn't answer \"do more of this.\" Remove it or tie it"]}, "ms": 7832, "tok": 17462}

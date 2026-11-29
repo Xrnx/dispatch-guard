@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) User asked \"Then bigger is better?\" The draft never answers that. It reports the rule change and lists caveats (content differs, no same-size test, missing false-positive count), but never says whether the 0/23 vs 14/24 data supports bigger. It should state that the data alone doesn't show bigge"]}, "ms": 13750, "tok": 18716}

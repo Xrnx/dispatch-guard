@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Verified: yes \u2014 all 212 tests pass\" asserts the build passed, but the evidence shows only a test run (212 pass, 0 fail) and a confidentiality scan; no build step is shown, so \"the build passed\" is broader than what was checked. Say the tests passed and that no build run is in evidence, or run t"]}, "ms": 2447, "tok": 15200}

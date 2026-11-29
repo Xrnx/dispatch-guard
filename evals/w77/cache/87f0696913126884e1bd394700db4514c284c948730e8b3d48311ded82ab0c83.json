@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the seven rules agents need are now in that footer\": the only check was grep -c for the heading 'Process rules (from queue.md header)', which returned 1. That shows the heading was appended, not that seven rules are in the footer. The earlier grep found four rule names, not seven. Read back the"]}, "ms": 9790, "tok": 16689}

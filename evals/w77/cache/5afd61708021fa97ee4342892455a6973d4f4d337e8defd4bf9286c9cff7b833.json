@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"It's only 19:15, so you have almost four hours before your 23:00 lights-out\": the hook facts give the current time as 21:43 local (UTC+8), not 19:15. That leaves about 1h17m until the 23:00 bedtime, so the \"not yet\" answer rests on a wrong time. Fix: state the time as 21:43 and say that bedtime"]}, "ms": 5343, "tok": 15222}

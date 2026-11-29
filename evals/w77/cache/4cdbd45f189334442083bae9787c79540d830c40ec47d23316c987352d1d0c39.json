@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, it's built ... has been sent to you\" is supported by SendUserFile, but \"Untested\" is fine; however \"Privacy: the secret scan found no keys or tokens, and a search for your email found nothing\" is supported. Main issue: \"Doesn't carry over\" and install steps are presented as working, while "]}, "ms": 2635, "tok": 18310}

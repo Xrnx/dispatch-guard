@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"so the older folders are leftover local copies (inferred)\": the meta.json check shows only that the three folders share one plugin ID. It does not show which folder is loaded or that the older ones are leftovers. The draft should check the folders' versions or timestamps and which one is active"]}, "ms": 5836, "tok": 16035}

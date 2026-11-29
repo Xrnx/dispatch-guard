@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Screens off now; fonts can wait.\" claims the user's screens are off, but nothing in the evidence shows that. The only recorded action is a sleep-log database update setting last_evening to 01:35 (version 14). Remove the claim, or state only what the update did."]}, "ms": 5344, "tok": 15984}

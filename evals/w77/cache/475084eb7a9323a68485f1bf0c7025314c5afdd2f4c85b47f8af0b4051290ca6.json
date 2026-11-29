@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The guard stays on 0.6.38 at 494 words\" states a guard/enforcement state with no evidence beyond a queue.md note edit; no check shows the guard config changed or is active. Also \"future builds still can't make the rules longer\" is a promised effect not shown by any change this turn."]}, "ms": 2612, "tok": 15387}

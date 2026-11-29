@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"legal-kit's version read from its manifest\" and the 0.3.3 version are in evidence, but the \"Source: plugin-authoring reference.md\" line and the CLAUDE_CODE_PLUGIN_DIRS settings.json env-block method are only partly backed; the evidence shows the reference grep but not that settings.json env is "]}, "ms": 3723, "tok": 18515}

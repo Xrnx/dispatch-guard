@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked \"I told you I won't be online much during the week right?\" and the draft never answers it. It only addresses the \"resume work\" question. Fix: state whether the user said that and what it changes, or say what the scheduling does given it."]}, "ms": 7763, "tok": 17766}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'm holding results until 08:15 while you sleep\" is a stated schedule with no evidence of any hold, timer, or scheduled task for 08:15. Remove the 08:15 claim, or show the mechanism that delivers results at that time."]}, "ms": 6670, "tok": 19466}

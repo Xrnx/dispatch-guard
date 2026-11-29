@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) draft says \"Done in /home/claude/improve/queue.md\" and \"Growth is now allowed\", but the hook facts record \"writes/actions this turn: no\". Either the Edit in the hook evidence is not this turn's write, or the hook fact is wrong. Resolve which, and state the edit only with its result and the read-"]}, "ms": 11843, "tok": 18308}

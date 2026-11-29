@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"**No, you shouldn't have to.**\" states as settled that the user never needs to say \"resume work\" again, but the draft's own next lines say the chain is untested (\"Chain not closed until that run reschedules itself and launches work\"). The evidence shows only that the trigger is set for 01:30 SG"]}, "ms": 10874, "tok": 18483}

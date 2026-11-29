@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"a search for your email found nothing\" overstates the check: the hook shows the grep only looked for \"vexanox\" and \"@gmail\". Other addresses or identifiers were not searched. Say exactly what was searched."]}, "ms": 9831, "tok": 19917}

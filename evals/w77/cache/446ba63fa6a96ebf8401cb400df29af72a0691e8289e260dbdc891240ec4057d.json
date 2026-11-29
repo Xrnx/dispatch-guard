@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"It's only 19:15, so you have almost four hours before your 23:00 lights-out\" contradicts the hook fact that it is now 21:43 (+08:00). About 1h17m remains before the 23:00 bedtime, not almost four hours. Fix the time to 21:43 and the remaining time to about 1h15m."]}, "ms": 3791, "tok": 15412}

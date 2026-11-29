@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"now it is\" and the \"Shows: average and longest wait\u2026 by day and by version\" line: the evidence only has a publish (version 12) and a JS parse check. Neither shows the panel on the Scoreboard as the user sees it. Read the published artifact back and confirm the panel and its figures render, then"]}, "ms": 4726, "tok": 17889}

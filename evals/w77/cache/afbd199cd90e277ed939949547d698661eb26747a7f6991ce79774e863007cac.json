@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Screens off now; fonts can wait.\" claims the user's screens were turned off, but the only action in the evidence is an artifact database update setting \"last_evening\" to 01:35 in the sleep collection. Nothing shows screens were turned off. Remove the claim or report only what the evidence shows"]}, "ms": 4429, "tok": 16046}

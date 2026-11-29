@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Leap line claims a benefit with no test: \"payoff: both readable and checked\". The proposal is labelled, but its stated effect has no evidence behind it. Drop the payoff or say it is untested."]}, "ms": 8228, "tok": 16323}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Not read back: I haven't reopened the file to confirm the edit took.\" The assistant can read queue.md itself to confirm the exception line is there, but it offers the check as an unverified gap instead of doing it. Read the file and confirm the line before reporting."]}, "ms": 4623, "tok": 15745}

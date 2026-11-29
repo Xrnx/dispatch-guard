@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Zip: verified\" and the Versions note are fine, but step 4 and the 'Plugin setting' claim rest on the reference only; more importantly the draft states 'Plugin setting: verified' and asserts CLAUDE_CODE_PLUGIN_DIRS works in settings.json env block, which the evidence supports only as a reference"]}, "ms": 3163, "tok": 16722}

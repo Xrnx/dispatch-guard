@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Progress saves to a file, so a token cutoff won't lose it\": the evidence shows the agent was told to resume from w27/progress.md, but no read-back shows progress is being written there. Fix: check that the progress file exists and is updating, or drop the claim that it won't be lost."]}, "ms": 9000, "tok": 17457}

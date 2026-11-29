@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Scheduled check: now pushes automatically after each upload.\" The evidence shows only an update_trigger write at 09:37, with no run or read-back of the trigger. The draft then admits \"I don't know if it works,\" so the stated working behavior goes beyond what was tested. Reword it as configured "]}, "ms": 6315, "tok": 16361}

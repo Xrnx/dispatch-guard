@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"now it is: the Scoreboard has a new panel\" and the \"Shows: average and longest wait\u2026 by day and by version\" line. The evidence has a publish of version 12 and a JS parse check, but no read-back of the live Scoreboard page. A publish alone doesn't show the panel is there or that it renders those"]}, "ms": 5518, "tok": 17910}

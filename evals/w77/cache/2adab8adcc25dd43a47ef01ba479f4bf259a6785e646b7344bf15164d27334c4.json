@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Prevention (done now): added a gate to the next build.\" The only evidence is a memory edit that wrote \"3. Ship in the next build: a gate that rejects a draft written before any lookup\" into a plan file. That is a planned item, not a built or shipped gate. Say the gate is only planned, or build "]}, "ms": 4048, "tok": 15297}

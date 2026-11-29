@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked whether the other chat's changes were protected from being overwritten. The draft only describes the 08:58 check's comparison and never says whether an overwrite was ruled out. It should answer that directly, or say it was not checked."]}, "ms": 3512, "tok": 15356}

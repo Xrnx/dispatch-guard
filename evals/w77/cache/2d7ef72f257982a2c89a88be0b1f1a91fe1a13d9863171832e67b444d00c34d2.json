@@ -1,1 +1,1 @@
-{"verdict": {"ok": false, "problems": ["(a) Source line says \"from 21:41\u201321:55\", but the table includes the 21:56 pair (\"gate (6)\" vs \"rule-writing step (6)\"). Fix the range to 21:41\u201321:56.", "(g) The draft never says the sent texts were not the texts that passed the check, or why that went unnoticed. It only describes the wording change. Add a Correction line that states the miss: the sent wording was changed after it had passed, and the check did not cover it."]}, "ms": 10993, "tok": 17045}
+{"verdict": {"ok": true, "problems": []}, "ms": 8762, "tok": 16808}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Sleep's the real buff now.\" states an effect with no support in the evidence. The only sleep-related evidence is an artifact write changing last_evening from 23:40 to 23:44, which says nothing about any buff. Remove the line, or state what the sleep change is and what evidence shows it affects "]}, "ms": 9643, "tok": 18513}

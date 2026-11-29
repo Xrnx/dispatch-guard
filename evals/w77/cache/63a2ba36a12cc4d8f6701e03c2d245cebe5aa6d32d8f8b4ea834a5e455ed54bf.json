@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"**No, you shouldn't have to.**\" states the answer as settled fact, but the draft's own Untested line says the rescheduling chain has never run (first run is 01:30). Fix: answer \"It should work, but it's untested until the 01:30 run reschedules itself and launches the next step.\""]}, "ms": 8451, "tok": 17898}

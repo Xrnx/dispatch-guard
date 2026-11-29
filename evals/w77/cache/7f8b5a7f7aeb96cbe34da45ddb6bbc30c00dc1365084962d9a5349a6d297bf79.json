@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, all three defined terms are used in the body\" contradicts the evidence: \"Escrow Agent 0 times\" in the lint summary and \"Escrow Agent: 0 uses\" in the hook output. The reply should say that Escrow Agent is defined but never used, and name the other two terms as used."]}, "ms": 3224, "tok": 15262}

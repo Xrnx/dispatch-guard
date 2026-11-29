@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"added a gate to the next build. It rejects a first draft written before any lookup\" is a claim the gate works, but the evidence only shows a plan-file edit listing step 3 as a future item (\"Ship in the next build\"); no gate was built or tested. The user asked whether it was fixed, and the hones"]}, "ms": 2328, "tok": 15204}

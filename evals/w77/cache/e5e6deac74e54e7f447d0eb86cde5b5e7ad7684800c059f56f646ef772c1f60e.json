@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Prevention only rewords a preferences rule. That rule ('describe launched or queued work as launched or queued, effect unknown') already existed and was missed. A rewording can't be shown to stop a repeat. Add a check that fires, such as a pre-send scan for predictions about running jobs, or say"]}, "ms": 10081, "tok": 18293}

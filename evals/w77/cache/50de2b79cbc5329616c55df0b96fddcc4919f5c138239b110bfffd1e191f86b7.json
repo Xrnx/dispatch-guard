@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Defaults I chose\" and \"Existing files: backed up, never overwritten\" state the step-5 behavior as settled, but the prompt says to overwrite-protect only unless INSTALL.md says otherwise; the draft also asserts the plugin setting \"goes in settings.json, not a shell profile\" with no evidence that"]}, "ms": 3481, "tok": 16643}

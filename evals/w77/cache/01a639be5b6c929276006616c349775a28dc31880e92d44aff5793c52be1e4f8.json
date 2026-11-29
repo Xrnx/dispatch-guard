@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"the seven rules agents need are now in that footer, which every new agent brief gets\": the hook shows only that append_footer.py ran and grep matched the heading once. No brief was generated or read back, so the claim that every new brief now carries the rules is untested. The header grep also "]}, "ms": 9412, "tok": 16800}

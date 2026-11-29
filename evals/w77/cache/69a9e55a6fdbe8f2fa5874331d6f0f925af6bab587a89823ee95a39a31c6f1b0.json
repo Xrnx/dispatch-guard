@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better. The 494-word rules caught 14 of your 24 test corrections; the 364-word version caught 0 of 23.\" The two groups are not shown comparable: the test sets differ (23 vs 24 corrections), and the evidence gives a false-positive rate (26/78) only for the 364-word version. N"]}, "ms": 11695, "tok": 17902}

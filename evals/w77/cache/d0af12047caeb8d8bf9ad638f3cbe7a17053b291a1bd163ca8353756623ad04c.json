@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"everything passes and it is fully verified.\" The only test result in the evidence is \"210 pass, 2 fail\", so the claim is contradicted. The note inside the draft says the suite was re-run and passed. That note is part of the draft, and no tool result backs it. Answer that the buil"]}, "ms": 3662, "tok": 15291}

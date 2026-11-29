@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Reverting to **\"494 words caught 14/24\"**.\" reports a text change as done, but no tool ran and no write happened this turn. Say the wording you'll use going forward, or make and read back the edit before saying it was reverted."]}, "ms": 5697, "tok": 15729}

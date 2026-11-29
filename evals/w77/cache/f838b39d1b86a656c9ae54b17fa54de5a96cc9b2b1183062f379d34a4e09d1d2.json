@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" The 494-word version is 36% longer, and the evidence reports a false-positive rate of 26/78 for the 364-word version but none for the 494-word one. The size and false-positive cost is not weighed, and the two groups differ in size (23 vs 24 corrections). Fix: report"]}, "ms": 18859, "tok": 19213}

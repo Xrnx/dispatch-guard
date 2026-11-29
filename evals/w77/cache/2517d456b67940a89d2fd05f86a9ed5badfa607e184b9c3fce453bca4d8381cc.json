@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"It's only 19:15, so you have almost four hours\": the hook facts give the current local time as 21:43 (+08:00), so about 1h17m remain before 23:00. Replace the time and the remaining duration with 21:43 and roughly 1h15m."]}, "ms": 3814, "tok": 15432}

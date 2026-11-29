@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\": the only support is the assistant's own evidence summary, not a tool result. The hook's md5sum (ced74a62) is never compared to the tested round-1 card's hash, and no read-back of the live file's contents is shown. Fix: compare the hash aga"]}, "ms": 8054, "tok": 15789}

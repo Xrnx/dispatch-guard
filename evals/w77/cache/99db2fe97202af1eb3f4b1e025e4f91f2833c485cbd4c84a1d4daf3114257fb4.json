@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Screens off now; fonts can wait.\" states the user's screens are off, which no evidence shows. The only tool activity this turn is an unrelated write to a sleep artifact (last_evening set to 01:35), and the draft doesn't mention that write. Remove the line or state only what the evidence shows."]}, "ms": 6234, "tok": 16334}

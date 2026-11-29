@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Screens off now; fonts can wait.\" states a user state (screens off) that nothing in the evidence shows. The only tool activity is a sleep-record write (last_evening 01:34 to 01:35). Remove the line or tie it to evidence."]}, "ms": 5896, "tok": 16337}

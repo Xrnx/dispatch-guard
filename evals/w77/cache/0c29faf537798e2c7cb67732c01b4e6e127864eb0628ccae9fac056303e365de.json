@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft says \"Starting with Class A\" but doesn't start. The assistant could have compared Class A against the register this turn. It describes the next step and doesn't do it. Fix: run the comparison, or at least the first class, and report what it found."]}, "ms": 2321, "tok": 15098}
