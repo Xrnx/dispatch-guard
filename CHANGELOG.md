@@ -2,6 +2,7 @@
 
 One line per version, newest first. Every version bump adds its line here in the same commit. Sources: version comments in hooks/*.ts, README 0.6.x sections, git log. "no record" = no comment, README text or commit names that version.
 
+- 0.6.54: first-draft closure: the check_reply description says how to close Efficiency/Leap/Prevention lines (done in <where>, or proposal, needs J) and that Efficiency is never none after a failed round; unchecked count: the short filler after a Stop re-check no longer counts as unchecked, the re-check fail branch ends with no wrap-up text, and each Stop-counted unchecked reply leaves an ask+reply sample (dark id unchecked-stop) for the next audit.
 - 0.6.53: the deep judge runs Haiku and Sonnet (claude-sonnet-5-5) in parallel on the same JUDGE_RULES prompt; a problem stands if both flag (Sonnet wording) or either flags (a)/(b); Sonnet unavailable falls back to Haiku alone; deep-stats counts judge_calls_sonnet and Sonnet tokens.
 - 0.6.52: Scoreboard flush relay: a refusal that names an existing one-shot doc in the queue dequeues that row by id (even when a hand-written batch carried different data); deepstats- upserts keep pin-and-retry; bug fix, no new check.
 - 0.6.51: an auto-logged J correction row (and a local store copy) now carries prev_reply (4000), prev_ask (1000) and prev_evidence (the last check_reply evidence for that reply, 2000), so evals can rebuild a replay; absent with no prior reply; no new check.

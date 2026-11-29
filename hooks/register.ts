@@ -1503,7 +1503,7 @@ export const SEND_JUDGE = true
 export const SEND_ROUTE = false
 export const ROUTE_LINE = `Send every reply to J with SendUserMessage: it runs the same check before J sees it and holds a failing draft (check_reply first is optional and saves a round). After it goes out, end the turn with no text.`
 // 0.6.28: the Stop re-check (once per text): the reply reached J unchecked; check it now and send only a correction.
-export const STOP_RECHECK = `Deep mode: this reply reached J without a check_reply PASS. Call ${CHECK_TOOL} now with this exact reply as text. If it passes, end the turn with no text: J already has it, so never write it again as your final reply or send it with SendUserMessage (if the app then asks for visible output, one line of at most 8 words with no claims, e.g. "Nothing to add."; it is not checked again). If it fails, send J only the correction (what was wrong, the fixed line) with SendUserMessage; never repeat the reply.`
+export const STOP_RECHECK = `Deep mode: this reply reached J without a check_reply PASS. Call ${CHECK_TOOL} now with this exact reply as text. If it passes, end the turn with no text: J already has it, so never write it again as your final reply or send it with SendUserMessage (if the app then asks for visible output, one line of at most 8 words with no claims, e.g. "Nothing to add."; it is not checked again). If it fails, send J only the correction (what was wrong, the fixed line) with SendUserMessage, then end the turn with no text (no "I sent a correction" wrap-up); never repeat the reply.`
 // W24 (0.6.39): a final reply that differs (whitespace-normalised) from every text check_reply passed this turn is blocked with this instead.
 export const STOP_REWORDED = 'Sent text differs from the passed draft. Re-run check_reply on the exact text you sent; from now on the final reply must be the passed text verbatim.'
 // 0.6.29 (J 12:40, repeat loop): the Stop re-check's own exemptions. A short text (under deep-judge minWords, no claim word, not a yes/no
@@ -1904,7 +1904,7 @@ export const CAUGHT_KEY = 'deepCaught' // running count of messages denied befor
 // 0.6.16: deep mode needs check_reply in the session's tool list; where the list is unreadable it is assumed present.
 export const CHECK_SPEC = {
   name: 'check_reply',
-  description: 'Deep mode pre-send check. Pass the full draft reply as text, plus ask (the user message, verbatim) and evidence (short summary of tool results backing its claims); returns "PASS <hash>" or a numbered problem list to fix. Fix and recheck until PASS, then write that exact text as your final reply (mid-turn messages: SendUserMessage with the passed text). A substantive draft ends with its **Efficiency:** and **Leap:** lines before the first call (missing footers cost a whole round).',
+  description: 'Deep mode pre-send check. Pass the full draft reply as text, plus ask (the user message, verbatim) and evidence (short summary of tool results backing its claims); returns "PASS <hash>" or a numbered problem list to fix. Fix and recheck until PASS, then write that exact text as your final reply (mid-turn messages: SendUserMessage with the passed text). A substantive draft ends with its **Efficiency:** and **Leap:** lines before the first call (missing footers cost a whole round). Close each Efficiency/Leap/Prevention line in the first draft: a change ends "done in <where>" only if made this turn; an idea not built ends "(proposal, needs J)"; never "will/should/next time". After a failed round, Efficiency states what the failed draft lacked, as a fact, never "none".',
   inputSchema: { type: 'object', properties: {
     text: { type: 'string', description: 'The full draft reply, exactly as it will be sent.' },
     ask: { type: 'string', description: "The user's message this turn, verbatim." },
@@ -2195,10 +2195,11 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.53'
+export const PLUGIN_VERSION = '0.6.54'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'the deep judge runs Haiku and Sonnet (claude-sonnet-5-5) in parallel on the same JUDGE_RULES prompt; a problem stands if both flag (Sonnet wording) or either flags (a)/(b); Sonnet unavailable falls back to Haiku alone; deep-stats counts judge_calls_sonnet and Sonnet tokens.'
-export const FIX_CATEGORY = 'unchecked reply'
+export const CHANGELOG_LINE = 'first-draft closure: the check_reply description says how to close Efficiency/Leap/Prevention lines (done in <where>, or proposal, needs J) and that Efficiency is never none after a failed round; unchecked count: the short filler after a Stop re-check no longer counts as unchecked, the re-check fail branch ends with no wrap-up text, and each Stop-counted unchecked reply leaves an ask+reply sample (dark id unchecked-stop) for the next audit.'
+// 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
+export const FIX_CATEGORY = 'undone work'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
 export const versionRow = (date: string, time: string): { id: string; collection: string; data: Record<string, unknown> } => ({ id: `f-auto-dg${PLUGIN_VERSION.replace(/\./g, '')}`, collection: 'fixes', data: { category: FIX_CATEGORY, date, kind: 'hook', status: 'landed', title: `dispatch-guard ${PLUGIN_VERSION} (auto)`, detail: `dispatch-guard ${PLUGIN_VERSION} first deep turn ${date} ${time} SGT: ${CHANGELOG_LINE}`, plugin_version: PLUGIN_VERSION, auto: true } })
 // Queued once per version (store key), flushed with the corrections rows; a store failure skips it (logging never affects a turn).
@@ -2787,7 +2788,7 @@ export const register: Register = on => {
       who ??= await sessionWho($)
       const wh = withSchedule(who, schedFire)
       const reworded = finalPassed.size > 0
-      if (!countedUnchecked.has(h)) { countedUnchecked.add(h); await statsUnchecked($, wh, reworded); await logUnchecked($, 'stop', last, asked) } // W44: Stop-counted misses carry reply + ask snippets so causes can be sorted
+      if (!countedUnchecked.has(h)) { countedUnchecked.add(h); await statsUnchecked($, wh, reworded); await logUnchecked($, 'stop', last, asked); await statsDark($, [{ id: 'unchecked-stop', snip: `${jText(asked).replace(/\s+/g, ' ').slice(0, 90)} => ${last}` }]) } // 0.6.54: the deny log stays on J's device; this sample rides the Scoreboard row // W44: Stop-counted misses carry reply + ask snippets so causes can be sorted
       // 0.6.49: a continuation text that repeats what the re-check blocked already reached J; never a second block (no forced redo), counted so the leak shows in stats.
       if (stopTexts.length > 0 && !finalPassed.has(h) && (stopBlocked.has(h) || repeatedLines(last, stopTexts.join('\n')).length > 0)) await statsDark($, [{ id: 'stop-repeat-leak', snip: last }])
       if (!wh.unattended && !stopBlocked.has(h)) { stopBlocked.add(h); stopTexts = [...stopTexts, last.slice(0, 3000)].slice(-5); return { block: reworded ? STOP_REWORDED : STOP_RECHECK } }
@@ -3243,7 +3244,9 @@ export const register: Register = on => {
     const skipDeep = isDeep && finalPassed.has(replyHash(e.answer)) // already checked pre-send by the same checks: no double count, no carry line
     if (isDeep) await queueVersionRow($) // 0.6.29: first deep J turn on a new version writes its Scoreboard fixes row
     if (skipDeep) markLines(e.answer)
-    if (isDeep && !skipDeep && !countedUnchecked.has(replyHash(String(e.answer ?? '')))) { // W44: a reply already logged at its Stop is not logged twice
+    // 0.6.54: STOP_RECHECK allows one short no-claim line after a passed re-check ("Nothing to add."; not checked again): never counted unchecked, even when J asked yes/no.
+    const recheckFiller = stopBlocked.size > 0 && finalText && stopShort(String(e.answer ?? ''))
+    if (isDeep && !skipDeep && !recheckFiller && !countedUnchecked.has(replyHash(String(e.answer ?? '')))) { // W44: a reply already logged at its Stop is not logged twice
       await Promise.resolve().then(async () => {
         const log = await $.store.get(DENY_LOG_KEY)
         await $.store.set(DENY_LOG_KEY, [...(Array.isArray(log) ? log : []), { time: sgtIso(await nowMs($)), session: await $.session.id(), n: 0, final: skipJudge(String(e.answer ?? ''), asked) ? 'short' : 'unchecked', via: 'turn-end', reply: excerpt(String(e.answer ?? '')), ask: excerpt(asked), checks: [] }].slice(-500))
@@ -3259,7 +3262,7 @@ export const register: Register = on => {
       const wh = withSchedule(who, schedFire)
       const seen = countedUnchecked.has(replyHash(String(e.answer ?? ''))) // 0.6.28: already counted at its Stop
       if (finalText) { const r = takeReply(); await statsReply($, r.w, r.c, r.g, r.w, { tools: toolN, at: r.at, tier: r.tr, words: wordCount(e.answer) }) } // 0.6.33: nothing went out mid-turn: the final text is the first reply
-      await statsTurnEnd($, epoch, !finalText ? 'none' : skipJudge(String(e.answer ?? ''), asked) ? 'short' : skipDeep || seen ? 'none' : 'unchecked', turnT0 > 0 ? await nowMs($) - turnT0 : 0, wh)
+      await statsTurnEnd($, epoch, !finalText ? 'none' : skipJudge(String(e.answer ?? ''), asked) ? 'short' : skipDeep || seen || recheckFiller ? 'none' : 'unchecked', turnT0 > 0 ? await nowMs($) - turnT0 : 0, wh)
     }
     let line: string | undefined
     if (rx('running-proof','claim').test(e.answer) && unproven(e.answer, proof || (await openCount($)) > 0)) line = msg('running-proof')
@@ -3280,7 +3283,7 @@ export const register: Register = on => {
     }
     const extra: string[] = []
     // 0.6.21 save-gate (reply half): a deep-mode final reply long enough to need check_reply that no PASS matched. Logged dark; one short carry line only when live.
-    if (isDeep && !skipDeep && !skipJudge(String(e.answer ?? ''), asked) && num('save-gate', 'enforce') > 0) {
+    if (isDeep && !skipDeep && !recheckFiller && !skipJudge(String(e.answer ?? ''), asked) && num('save-gate', 'enforce') > 0) {
       const live2 = num('save-gate', 'enforce') >= 2
       await Promise.resolve().then(async () => { const log = await $.store.get(DENY_LOG_KEY); await $.store.set(DENY_LOG_KEY, [...(Array.isArray(log) ? log : []), { time: sgtIso(await nowMs($)), session: await $.session.id(), n: 0, ...(live2 ? {} : { dark: true }), checks: ['unchecked-reply'] }].slice(-500)) }).catch(() => undefined)
       if (!live2) await statsDark($, [{ id: 'unchecked-reply', snip: String(e.answer ?? '').slice(0, 160) }])

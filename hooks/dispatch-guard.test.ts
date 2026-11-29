@@ -3080,7 +3080,7 @@ test('0.6.19 deep-stats: fail -> fail -> pass counts 1 prompt, 0 first-draft pas
   expect(rows[0].id).toBe(`deepstats-session-D-${d.date}`)
   expect(d).toMatchObject({ source: 'deep-stats', session: 'session-D', plugin_version: PLUGIN_VERSION, prompts_judged: 1, first_draft_pass: 0, rounds_total: 3, judge_calls: 1, judge_ok: 1, judge_unavailable: 0, tokens_in: 100, tokens_out: 20, tokens_cache: 50 })
   expect(Object.values(d.fail_checks).reduce((a: number, b: any) => a + b, 0)).toBeGreaterThanOrEqual(2) // 0.6.22: the two failed BADC rounds are counted by check id
-  expect(PLUGIN_VERSION).toBe('0.6.53')
+  expect(PLUGIN_VERSION).toBe('0.6.54')
 })
 test('0.6.19 deep-stats: pass-first counts a first-draft pass; a second prompt upserts the same doc id (one row, set not append)', async ($, on) => {
   const { mem } = deepEngine(on, true)
@@ -4238,6 +4238,33 @@ test('0.6.28 Stop chain: a blocked reply and its different unchecked continuatio
   await $.turn.complete(end('s2', LONG2))
   expect(statRows(mem)[0].data).toMatchObject({ unchecked: 2 })
 })
+// 0.6.54 (retro 29 Nov: 3 of 8 unchecked-reply samples were "Nothing to add."): the filler STOP_RECHECK allows is never a second unchecked count, even on a yes/no ask.
+test('0.6.54 Stop re-check filler: "Nothing to add." after the re-check is not counted unchecked; the Stop count leaves an ask+reply sample', async ($, on) => {
+  const { mem } = deepEngine(on, false)
+  envBox(on, { CLAUDE_CODE_SESSION_ATTENDED: '1' })
+  await jTurnStart($, 'is it done?', 'f1')
+  expect(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: LONGW })) as any).block).toBe(STOP_RECHECK)
+  expect(((await ($ as any).classic.Stop({ stop_hook_active: true, last_assistant_message: 'Nothing to add.' })) as any).block).toBeUndefined()
+  await $.turn.complete(end('f1', 'Nothing to add.'))
+  const d = statRows(mem)[0].data
+  expect(d.unchecked).toBe(1)
+  expect(d.dark_hits['unchecked-reply']).toBeUndefined()
+  expect(d.dark_samples['unchecked-stop'][0]).toMatch(/^is it done\? => /)
+  expect(STOP_RECHECK).toMatch(/then end the turn with no text/)
+})
+test('0.6.54 a long wrap-up after the re-check still counts unchecked (J sees it)', async ($, on) => {
+  const { mem } = deepEngine(on, false)
+  envBox(on, { CLAUDE_CODE_SESSION_ATTENDED: '1' })
+  await jTurnStart($, 'is it done?', 'f2')
+  await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: LONGW })
+  const WRAP = `${LONGW} wrap`
+  await $.turn.complete(end('f2', WRAP))
+  expect(statRows(mem)[0].data.unchecked).toBe(2)
+})
+test('0.6.54 check_reply description names the first-draft closure of footer lines', () => {
+  expect(CHECK_SPEC.description).toMatch(/proposal, needs J/)
+  expect(CHECK_SPEC.description).toMatch(/never "none"/)
+})
 // 0.6.48: a scheduled-task fire (classic.UserPromptSubmit source 'schedule_wakeup') is an unattended run even when the env says attended '' and origin ''.
 const fire = async ($: any, source: string | undefined, text: string) => { await $.classic.UserPromptSubmit({ prompt: text, ...(source === undefined ? {} : { source }) }) }
 test('0.6.48 scheduled fire with env attended "" and origin "": unchecked reply counts apart, no Stop re-check block, origin recorded', async ($, on) => {
@@ -4422,10 +4449,10 @@ test('0.6.29 fix d: the first deep J turn on a new version queues one Scoreboard
   await $.turn.complete(end('d2', 'Noted.'))
   const rows = ((mem.corrLog as any[]) ?? []).filter(r => r.collection === 'fixes')
   expect(rows.length).toBe(1)
-  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0653', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.53' } })
+  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0654', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.54' } })
   expect(rows[0].data.detail).toContain(CHANGELOG_LINE)
-  expect(mem[VERSION_ROW_KEY]).toBe('0.6.53')
-  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.53 (auto)')
+  expect(mem[VERSION_ROW_KEY]).toBe('0.6.54')
+  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.54 (auto)')
 })
 
 // 0.6.30 cross-turn bleed (live 13 Nov 12:37-12:39 SGT): rule (d) cited "Are you done with all fixes?" (12:35, answered) against later asks.
