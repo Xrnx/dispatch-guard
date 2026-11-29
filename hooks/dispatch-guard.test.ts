@@ -2,7 +2,7 @@ import { expect, mock, test } from 'claude-code/testing'
 import { CARD } from './orchestrator-card'
 import { askPush, askAnswered, buildAsk, NO_NEW_ASK, EARLIER_ASKS, ASK_DONE_MAX, type AskState } from './register'
 import { validatePack, bundledPackJson, BUNDLED_VERSION, mergePack, bundledRules } from './rulepack'
-import { closureMisses, evidenceFirstHit, evidenceCall, realChange, deepCategory, jRow, corrRow, prefilterLines, repeatedLines } from './register'
+import { closureMisses, evidenceFirstHit, evidenceCall, realChange, actsOf, deepCategory, jRow, corrRow, prefilterLines, repeatedLines } from './register'
 import { MISSING_LINE, sessionBlock, SESSION_INDEX_KEY, KEEP_SESSIONS, problemLabel, SET_RULES_TOOL, RULES_KEY, deepLine, setRules, cleanProblem, deepRow, tokensOf, JUDGE_TOKENS_KEY, judgeRules, skipJudge, denyCap, modeCommand, deepProblems, missingEfficiency, deepMissingLeap, replyHash, CHECK_TOOL, MODE_KEY, DENY_LOG_KEY, CAUGHT_KEY, JUDGE_KEY, JUDGE_RULES, parseJudge, DEEP_LINE, DEEP_DARK, CHECK_SPEC, stubOutput, undefinedLabels, questionOnly, redrafts, missingLeap, uncomputed, numbersIn, nonPreventions, startsWork, answersFirst, scopePhrases, asksJ, buriedAsks, promises, parkedFix, foregroundWait, offers, RELAY_AT, longPoints, unverified, unproven, DIR_TOKEN, SKILLS_ROOT, fnv8, scopeCtx, jText, reasks, splitCard, stripFrontmatter, correcting, corrCategory, SCOREBOARD_URL, clockStamp, danglingRefs, isJ, knowableAsks, inputAsk, workMade, draftGap, missUnlanded, fixEvidence, settleRow, absoluteClaims, openQuestions, PLUGIN_VERSION, sourceGate, efficiencyFix, STATS_KEY, statsRow, DARK_SAMPLES_CAP, STOP_RECHECK, STOP_REWORDED, SEND_JUDGE, SEND_ROUTE, ROUTE_LINE, statsJudge, STYLE_PROBLEM, inputDigest, keywordList, stateClaim, stopShort, footerOnly, NO_OUTPUT_NUDGE, versionRow, VERSION_ROW_KEY, CHANGELOG_LINE, classifyTier, askCount, wordCount, judgeLetters, ANSWERED_NOTE } from './register'
 
 const TURN = /4th tool call this turn/
@@ -807,7 +807,82 @@ test('check_reply 0.6.51: the evidence is stored against the draft hash, capped 
   const { mem } = deepEngine(on)
   await $.turn.start(turn('t1'))
   await $.tool.call({ tool: CHECK_TOOL, text: CLEAN, evidence: 'x'.repeat(2500) } as any)
-  expect(mem.checkEvidence).toEqual([{ h: replyHash(CLEAN), ev: 'x'.repeat(2000) }])
+  expect(mem.checkEvidence).toEqual([{ h: replyHash(CLEAN), ev: 'x'.repeat(2500), t: CLEAN }]) // 0.6.57: stored whole, with the draft; the auto row still caps at 2000
+})
+
+// 0.6.57 manual J rows: a hand-written corrections row (source J, not auto, no prev_reply) gets the replay fields in full.
+const MLONG = 'L'.repeat(6000)
+const manualMsgs = [{ role: 'user', text: 'Q'.repeat(1500) }, { role: 'assistant', text: MLONG }, { role: 'tool', text: 'FILE-SECRET' }, { role: 'user', text: 'that is wrong, the clause says 30 days' }, { role: 'assistant', text: 'Correction: noted, logging it.' }]
+const jData = (x: Record<string, unknown> = {}) => ({ source: 'J', auto: false, date: '2026-11-07', chat: 'SPA', category: 'unverified claim', wrong: 'stated 14 days', rule: 'prefs Accuracy', covered: false, count: 1, ...x })
+const sent = (calls: any[]) => calls.filter(c => c.tool === 'ArtifactData').at(-1)
+
+test('0.6.57 manual J row (set): gets prev_reply, prev_ask and prev_evidence in full from before J\'s latest message; Claude\'s fields kept', async ($, on) => {
+  const { mem, calls } = corrEngine(on, 'allow', manualMsgs)
+  mem.checkEvidence = [{ h: replyHash(MLONG), ev: 'E'.repeat(3000), t: MLONG }]
+  const data = jData()
+  await $.tool.call({ tool: 'ArtifactData', action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: '2026-11-07-spa-1', data } as any)
+  const w = sent(calls)
+  expect(w.data).toEqual({ ...data, prev_reply: MLONG, prev_ask: 'Q'.repeat(1500), prev_evidence: 'E'.repeat(3000), prev_by: 'hook' })
+  expect(w).toMatchObject({ action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: '2026-11-07-spa-1' })
+  expect(JSON.stringify(w)).not.toContain('FILE-SECRET')
+})
+
+test('0.6.57 manual J row (batch): only the J corrections row is filled; a hook row, an auto row and another collection are untouched', async ($, on) => {
+  const { calls } = corrEngine(on, 'allow', manualMsgs)
+  const other = [
+    { op: 'set', collection: 'corrections', doc_id: 'h1', data: { source: 'hook', check: 'x', date: '2026-11-07' } },
+    { op: 'set', collection: 'corrections', doc_id: 'a1', data: { source: 'J', auto: true, date: '2026-11-07' } },
+    { op: 'set', collection: 'fixes', doc_id: 'f1', data: { source: 'J', date: '2026-11-07' } },
+    { op: 'set', collection: 'corrections', doc_id: 'c1', data: { category: 'x', date: '2026-11-07' } },
+  ]
+  const writes = [...other, { op: 'set', collection: 'corrections', doc_id: 'j1', data: jData() }]
+  await $.tool.call({ tool: 'ArtifactData', action: 'batch', url: SCOREBOARD_URL, writes } as any)
+  const w = sent(calls)
+  expect(w.writes.slice(0, 4)).toEqual(other)
+  expect(w.writes[4].data).toMatchObject({ ...jData(), prev_reply: MLONG, prev_ask: 'Q'.repeat(1500), prev_by: 'hook' })
+  expect('prev_evidence' in w.writes[4].data).toBe(false) // no check_reply evidence stored for that reply
+})
+
+test('0.6.57 manual J row: an existing prev_reply is never overwritten, and a row with one gets nothing added', async ($, on) => {
+  const { calls } = corrEngine(on, 'allow', manualMsgs)
+  const data = jData({ prev_reply: 'mine' })
+  await $.tool.call({ tool: 'ArtifactData', action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'j2', data } as any)
+  expect(sent(calls).data).toEqual(data)
+})
+
+test('0.6.57 manual J row: non-J rows, other boards, update/get, back-dated rows and subagent writes are untouched', async ($, on) => {
+  const { calls } = corrEngine(on, 'allow', manualMsgs)
+  const cases: any[] = [
+    { action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'n1', data: { ...jData(), source: 'hook' } },
+    { action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'n2', data: { category: 'x', date: '2026-11-07' } },
+    { action: 'set', url: 'https://claude.ai/artifact/other', collection: 'corrections', doc_id: 'n3', data: jData() },
+    { action: 'set', url: SCOREBOARD_URL, collection: 'fixes', doc_id: 'n4', data: jData() },
+    { action: 'update', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'n5', data: jData() },
+    { action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'n6', data: jData({ date: '2026-11-05' }) },
+    { action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'n7', data: jData(), agentId: 'a1' },
+  ]
+  for (const c of cases) {
+    await $.tool.call({ tool: 'ArtifactData', ...c } as any)
+    const { agentId: _a, ...want } = c
+    const { tool: _t, agentId: _b, ...got } = sent(calls)
+    expect([c.doc_id, got.data]).toEqual([c.doc_id, want.data])
+  }
+})
+
+test('0.6.57 replay: a reply the app shortened is restored in full from the stored check_reply draft, with its evidence (both paths)', async ($, on) => {
+  const full = 'Yes, inferred: one judge candidate passed. ' + 'D'.repeat(5000)
+  const short = 'Yes, inferred: one judge candidate passed. DDDD (full text in session transcript)'
+  const { mem, calls } = corrEngine(on, 'allow', [{ role: 'user', text: 'status?' }, { role: 'assistant', text: short }, { role: 'user', text: 'are you sure' }])
+  mem.checkEvidence = [{ h: replyHash(full), ev: 'EV', t: full }]
+  await $.tool.call({ tool: 'ArtifactData', action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'j3', data: jData() } as any)
+  expect(sent(calls).data).toMatchObject({ prev_reply: full, prev_ask: 'status?', prev_evidence: 'EV' })
+})
+
+test('0.6.57 manual J row: no prior reply leaves the row as written', async ($, on) => {
+  const { calls } = corrEngine(on, 'allow', [{ role: 'user', text: 'that is wrong' }])
+  const data = jData()
+  await $.tool.call({ tool: 'ArtifactData', action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'j4', data } as any)
+  expect(sent(calls).data).toEqual(data)
 })
 
 test('corr-log: a main-thread ArtifactData write flushes the queue', async ($, on) => {
@@ -3081,7 +3156,7 @@ test('0.6.19 deep-stats: fail -> fail -> pass counts 1 prompt, 0 first-draft pas
   expect(rows[0].id).toBe(`deepstats-session-D-${d.date}`)
   expect(d).toMatchObject({ source: 'deep-stats', session: 'session-D', plugin_version: PLUGIN_VERSION, prompts_judged: 1, first_draft_pass: 0, rounds_total: 3, judge_calls: 1, judge_ok: 1, judge_unavailable: 0, tokens_in: 100, tokens_out: 20, tokens_cache: 50 })
   expect(Object.values(d.fail_checks).reduce((a: number, b: any) => a + b, 0)).toBeGreaterThanOrEqual(2) // 0.6.22: the two failed BADC rounds are counted by check id
-  expect(PLUGIN_VERSION).toBe('0.6.55')
+  expect(PLUGIN_VERSION).toBe('0.6.57')
 })
 test('0.6.19 deep-stats: pass-first counts a first-draft pass; a second prompt upserts the same doc id (one row, set not append)', async ($, on) => {
   const { mem } = deepEngine(on, true)
@@ -3903,6 +3978,31 @@ test('0.6.25 closure-line fixtures: the 00:03, 00:05 and 00:08 Efficiency lines 
   expect(r).not.toMatch(/Fix it now/i)
 })
 
+test('W78 closure-line: a deferral word inside a file name or path is a place, not a deferral; parking-place files still defer', () => {
+  expect(closureMisses('**Prevention:** added the clause. Done in /home/claude/improve/queue.md.', { changed: true })).toEqual([])
+  expect(closureMisses('Prevention: added a step-back rule to queue.md at 20:40.', {})).toEqual([])
+  expect(closureMisses('**Prevention:** added the clause. Done in /home/claude/improve/queue.md.', {}).length).toBe(1) // nothing changed this turn
+  expect(closureMisses('Prevention: queued W28 in queue.md.', { changed: true }).length).toBe(1) // "queued" in prose still defers
+  expect(closureMisses('Prevention: added the rule. Done in dps-lab-backlog.md.', { changed: true }).length).toBe(1) // a backlog file is a parking place
+  for (const f of ['todo.md', 'to-do.md', 'parked-ideas.md', 'pending.md', 'handoff.md', 'hand-off.md', 'follow-up.md', '/home/claude/improve/later.md']) expect([f, closureMisses(`Prevention: added the rule. Done in ${f}.`, { changed: true }).length]).toEqual([f, 1]) // 0.6.56: every parking-place file name still defers
+})
+
+test('0.6.56 Bash write detection: inline python/node that names a file and writes it is a real change; a read-only script is not', () => {
+  const py = "python3 - <<'EOF'\np='/home/claude/improve/rules.md'\ns=open(p).read().replace('a','b')\nopen(p,'w').write(s)\nEOF"
+  expect(realChange({ tool: 'Bash', command: py })).toBe(true)
+  expect(actsOf({ tool: 'Bash', command: py }, '').map(a => a.kind)).toEqual(['write'])
+  expect(realChange({ tool: 'Bash', command: "python3 -c \"from pathlib import Path; Path('notes.md').write_text('x')\"" })).toBe(true)
+  expect(realChange({ tool: 'Bash', command: "node -e \"require('fs').writeFileSync('out.json', '{}')\"" })).toBe(true)
+  // negative: reading a file is no write; a write call with no file named is none either
+  expect(realChange({ tool: 'Bash', command: "python3 - <<'EOF'\nprint(open('/home/claude/improve/rules.md').read())\nEOF" })).toBe(false)
+  expect(realChange({ tool: 'Bash', command: "python3 -c \"import json; print(json.load(open('data.json', 'r')))\"" })).toBe(false)
+  expect(realChange({ tool: 'Bash', command: "node -e \"console.log(require('fs').readFileSync('out.json','utf8'))\"" })).toBe(false)
+  expect(actsOf({ tool: 'Bash', command: "python3 -c \"print(open('a.md').read())\"" }, '')).toEqual([])
+  expect(realChange({ tool: 'Bash', command: 'python3 -c "import sys; sys.stdout.write(open(0).read())"' })).toBe(false)
+  // the closure line closes once such an edit really changed the file
+  expect(closureMisses('Prevention: added the step. Done in rules.md.', { changed: realChange({ tool: 'Bash', command: py }) })).toEqual([])
+})
+
 test('0.6.25 closure-line: done + where (changed this turn or earlier), needs J, a running job named; later/queued/handoff/next build fail', () => {
   const ok = (t: string, f = {}) => expect([t, closureMisses(t, f)]).toEqual([t, []])
   const bad = (t: string, f = {}) => expect([t, closureMisses(t, f).length]).toEqual([t, 1])
@@ -4452,10 +4552,10 @@ test('0.6.29 fix d: the first deep J turn on a new version queues one Scoreboard
   await $.turn.complete(end('d2', 'Noted.'))
   const rows = ((mem.corrLog as any[]) ?? []).filter(r => r.collection === 'fixes')
   expect(rows.length).toBe(1)
-  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0655', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.55' } })
+  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0657', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.57' } })
   expect(rows[0].data.detail).toContain(CHANGELOG_LINE)
-  expect(mem[VERSION_ROW_KEY]).toBe('0.6.55')
-  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.55 (auto)')
+  expect(mem[VERSION_ROW_KEY]).toBe('0.6.57')
+  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.57 (auto)')
 })
 
 // 0.6.30 cross-turn bleed (live 13 Nov 12:37-12:39 SGT): rule (d) cited "Are you done with all fixes?" (12:35, answered) against later asks.
