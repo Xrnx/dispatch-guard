@@ -1150,15 +1150,27 @@ export async function corrRelay($: EngineInterface): Promise<string | undefined>
     size += s
   }
   await $.store.set(CORR_RELAY_KEY, now)
+  // 0.6.59: what each relayed upsert carried, so a confirmed write of it dequeues the row (unless the queue was upserted since).
+  await $.store.set(CORR_RELAYED_KEY, { ...objOf<string>(await $.store.get(CORR_RELAYED_KEY)), ...Object.fromEntries(ups.map(u => [u.doc_id, canon(u.data)])) })
   const call = (ws: CorrWrite[]): string => JSON.stringify({ action: 'batch', url: SCOREBOARD_URL, writes: ws })
   const head = `${GUARD_TAG} scoreboard-flush: ${queue.length} Scoreboard row(s) queued, oldest ${Math.round((now - oldest) / 60_000)} min; the hook can't write them (permission check says "ask"). Make ${ups.length === 0 ? 'this one ArtifactData call' : `these ${(writes.length > 0 ? 1 : 0) + ups.length} ArtifactData calls, one per line, each on its own (never merged into one batch)`} now, input as given; if one is refused for a missing or stale if_version, that doc already exists: resend that batch without the refused entry (repeat for each entry refused), and for a deepstats- row get that doc and retry once with its version. A refusal in one call never stops the others. It needs no mention in the reply.`
   return [writes.length > 0 ? `${head} ${call(writes)}` : head, ...ups.map(u => `upsert call: ${call([u])}`)].join('\n')
 }
-// A main-thread ArtifactData batch to the Scoreboard (the relayed flush, or one written by hand): record its confirmed versions and
-// dequeue the rows it landed (same data only), as the hook's own send does.
+// A main-thread ArtifactData write to the Scoreboard (the relayed flush, or one written by hand; batch, set or update): record its confirmed
+// versions and dequeue the rows it landed. 0.6.59: a one-shot row whose write is confirmed leaves the queue by id, whatever data or file_path
+// the call carried (before, a data mismatch kept it queued and the next relay re-sent it pinned to the version just written, so the queue
+// never drained); a deepstats- upsert leaves once its data is written: the call's data equals the queued copy, or the queued copy is still
+// what the relay sent for it (an upsert made after the relay went out stays queued).
+const CORR_RELAYED_KEY = 'corrRelayed' // deepstats- doc id -> canonical data the last relay asked for
+const UPSERT_ID = (id: string): boolean => id.startsWith('deepstats-')
+export const canon = (v: unknown): string => JSON.stringify(v, (_k, x) => (x !== null && typeof x === 'object' && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(k => [k, (x as Record<string, unknown>)[k]])) : x)) ?? ''
 export async function corrAbsorb($: EngineInterface, input: Record<string, unknown>, text: string, isError: boolean): Promise<number> {
-  if (corrBusy || input.url !== SCOREBOARD_URL || input.action !== 'batch' || !Array.isArray(input.writes)) return 0
-  const writes = (input.writes as CorrWrite[]).filter(w => w !== null && typeof w === 'object' && typeof w.doc_id === 'string')
+  if (corrBusy || input.url !== SCOREBOARD_URL) return 0
+  const act = String(input.action)
+  const raw: unknown[] = act === 'batch' && Array.isArray(input.writes) ? input.writes
+    : (act === 'set' || act === 'update') && typeof input.doc_id === 'string' ? [{ op: act, collection: input.collection, doc_id: input.doc_id, data: input.data }] : []
+  const writes = (raw as CorrWrite[]).filter(w => w !== null && typeof w === 'object' && typeof w.doc_id === 'string' && String((w as { op?: unknown }).op ?? 'set') !== 'delete')
+  if (writes.length === 0) return 0
   const now = await nowMs($)
   const vers: VerMap = objOf<{ v: number; at: number }>(await $.store.get(CORR_VER_KEY))
   const ok = confirmedWrites(text)
@@ -1167,14 +1179,14 @@ export async function corrAbsorb($: EngineInterface, input: Record<string, unkno
   const refused = REFUSED.test(text.replace(CONFIRMED, ''))
   const landed = new Map<string, string>()
   let existed = 0 // refused entries resolved this call (delivered, or version learned)
-  for (const w of writes) if (okKeys.has(vkey(w.collection ?? 'corrections', w.doc_id)) || (!isError && !refused)) landed.set(w.doc_id, JSON.stringify(w.data))
+  for (const w of writes) if (okKeys.has(vkey(w.collection ?? 'corrections', w.doc_id)) || (!isError && !refused)) landed.set(w.doc_id, canon(w.data))
   if (refused) {
     const bad = refusedEntry(text, writes.filter(w => !okKeys.has(vkey(w.collection ?? 'corrections', w.doc_id))).map(w => w.doc_id))
     const w = bad === undefined ? undefined : writes.find(x => x.doc_id === bad.id)
     if (w !== undefined && bad?.v !== undefined) { vers[vkey(w.collection ?? 'corrections', w.doc_id)] = { v: bad.v, at: now }; existed++ } // a learned version pins that doc at the next relay
     // W25: a refusal that names a doc as already existing proves the row is on the board. A one-shot row (same id = same row) is then
     // delivered and leaves the queue; an upsert (deepstats-) must still write its newer data, so it stays and waits for its version.
-    if (w !== undefined && EXISTS.test(text.replace(CONFIRMED, '')) && !w.doc_id.startsWith('deepstats-')) { landed.set(w.doc_id, JSON.stringify(w.data)); existed++ }
+    if (w !== undefined && EXISTS.test(text.replace(CONFIRMED, '')) && !w.doc_id.startsWith('deepstats-')) { landed.set(w.doc_id, canon(w.data)); existed++ }
   }
   // 0.6.52: the refusal names a doc that exists; a queued one-shot row with that id is on the board whatever data the (hand-written) batch
   // carried, so it leaves the queue by id alone. A deepstats- upsert never takes this path (it keeps pin-and-retry).
@@ -1183,9 +1195,13 @@ export async function corrAbsorb($: EngineInterface, input: Record<string, unkno
     const bare = text.replace(CONFIRMED, '')
     for (const q of await corrQueue($)) if (!q.id.startsWith('deepstats-') && new RegExp(`(?<![${ID_CHARS}])${escRx(q.id)}(?![${ID_CHARS}])`).test(bare)) { gone.add(q.id); existed++ }
   }
-  const rest = (await corrQueue($)).filter(q => !gone.has(q.id) && (!landed.has(q.id) || JSON.stringify(q.data) !== landed.get(q.id)))
+  const relayed = objOf<string>(await $.store.get(CORR_RELAYED_KEY))
+  const delivered = (q: { id: string; data: unknown }): boolean => gone.has(q.id) || (landed.has(q.id) && (!UPSERT_ID(q.id) || landed.get(q.id) === canon(q.data) || relayed[q.id] === canon(q.data)))
+  const rest = (await corrQueue($)).filter(q => !delivered(q))
+  const live = new Set(rest.map(q => q.id))
   await $.store.set(CORR_VER_KEY, pruneVers(vers, rest, now))
   await $.store.set(CORR_KEY, rest)
+  await $.store.set(CORR_RELAYED_KEY, Object.fromEntries(Object.entries(relayed).filter(([id]) => live.has(id))))
   if (existed > 0) await $.store.set(CORR_RELAY_KEY, 0) // W25: the queue is making progress, so the next prompt may relay again at once
   await noteFlush($, { decision: 'relay', error: isError || refused ? excerpt(text) : '', sent: landed.size, queued: rest.length })
   return landed.size
@@ -2267,11 +2283,11 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.58'
+export const PLUGIN_VERSION = '0.6.59'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'footer lines move post-send (J 29 Nov): check_reply no longer fails a draft for a missing Leap, Efficiency, Prevention or "Why you caught it" line or for "Efficiency: none" (factual-claim, evidence, done-claim and dangling-ref checks unchanged); after J has a passed reply the Stop hook blocks once to ask whether an Efficiency upgrade or Leap is worth one short follow-up message (yes: send it; no: end with no text), and the night-nudge sleep-log write is sent from that post-send step instead of the prompt context, so the reply is not delayed.'
+export const CHANGELOG_LINE = 'Scoreboard flush relay bug fix, no new check and none loosened: a queued one-shot row whose ArtifactData write (batch, set or update) to the Scoreboard is confirmed in this session leaves the queue by doc id, whatever data or file_path the call carried, instead of being re-relayed pinned to the version just written; a deepstats- upsert leaves once its data is written (same data, or still the data the relay sent); rows not written stay queued; 0.6.52 drop-on-refusal unchanged.'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
-export const FIX_CATEGORY = 'footer/format'
+export const FIX_CATEGORY = 'hook check'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
 export const versionRow = (date: string, time: string): { id: string; collection: string; data: Record<string, unknown> } => ({ id: `f-auto-dg${PLUGIN_VERSION.replace(/\./g, '')}`, collection: 'fixes', data: { category: FIX_CATEGORY, date, kind: 'hook', status: 'landed', title: `dispatch-guard ${PLUGIN_VERSION} (auto)`, detail: `dispatch-guard ${PLUGIN_VERSION} first deep turn ${date} ${time} SGT: ${CHANGELOG_LINE}`, plugin_version: PLUGIN_VERSION, auto: true } })
 // Queued once per version (store key), flushed with the corrections rows; a store failure skips it (logging never affects a turn).
@@ -3242,7 +3258,7 @@ export const register: Register = on => {
     }
     if (resend && ran.deny === undefined && !ran.isError) await resend.commit()
     // W25: a refused (errored) Scoreboard batch from the main chat is absorbed too: its refusal names the rows the board already holds.
-    if (ran.deny === undefined && ran.isError && e.agentId === undefined && ARTIFACT_DATA.test(e.tool) && String((e as Record<string, unknown>).action) === 'batch') await corrAbsorb($, e as unknown as Record<string, unknown>, String(ran.text ?? (typeof ran.result === 'string' ? ran.result : JSON.stringify(ran.result ?? ''))), true).catch(() => 0)
+    if (ran.deny === undefined && ran.isError && e.agentId === undefined && ARTIFACT_DATA.test(e.tool) && ['set', 'update', 'batch'].includes(String((e as Record<string, unknown>).action))) await corrAbsorb($, e as unknown as Record<string, unknown>, String(ran.text ?? (typeof ran.result === 'string' ? ran.result : JSON.stringify(ran.result ?? ''))), true).catch(() => 0)
     if (ran.deny === undefined && ran.isError && e.agentId === undefined && ARTIFACT_DATA.test(e.tool) && String((e as Record<string, unknown>).action) === 'batch') await corrFlush($).catch(() => 0) // as after a passed write: records the verdict (`ask`) the next relay needs
     if (ran.deny === undefined && !ran.isError) {
       if (scripts(e.tool)) scripted = true

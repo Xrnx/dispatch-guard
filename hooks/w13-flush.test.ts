@@ -5,7 +5,7 @@ import { SCOREBOARD_URL, RELAY_AGE_MS } from './register'
 // (prompt context) once a row has waited RELAY_AGE_MS; the main model's batch is absorbed (rows dequeued, versions kept).
 const T0 = Date.parse('2026-11-13T08:00:00Z')
 const MIN = 60_000
-const rig = (on: any, opts: { decision?: string; reason?: string; down?: string; deny?: string } = {}) => {
+const rig = (on: any, opts: { decision?: string; reason?: string; down?: string; deny?: string; downIds?: string[] } = {}) => {
   const mem: Record<string, unknown> = {}
   const db = new Map<string, { v: number; data: unknown }>()
   const calls: any[] = []
@@ -25,6 +25,8 @@ const rig = (on: any, opts: { decision?: string; reason?: string; down?: string;
     if (e.tool !== 'ArtifactData' || e.url !== SCOREBOARD_URL) return { result: {}, text: '' }
     if (opts.deny !== undefined) return { deny: opts.deny }
     if (opts.down !== undefined) return { isError: true, result: {}, text: opts.down }
+    if (e.action === 'set' || e.action === 'update') e = { ...e, writes: [{ op: e.action, collection: e.collection, doc_id: e.doc_id, data: e.data, if_version: e.if_version }] } // 0.6.59: single writes
+    if (e.writes.some((w: any) => opts.downIds?.includes(w.doc_id))) return { isError: true, result: {}, text: 'service unavailable' }
     for (const w of e.writes) {
       const cur = db.get(`${w.collection}/${w.doc_id}`)
       if (cur !== undefined && w.if_version !== cur.v) return { isError: true, result: {}, text: `Batch refused: set "${w.collection}"/"${w.doc_id}" if_version ${w.if_version} is stale; current version is ${cur.v}. Nothing written.` }
@@ -214,4 +216,56 @@ test('0.6.52 a deepstats- row is not dequeued by an already-exists refusal', asy
   f.mem.corrLog = [row(DS, { prompts: 3 })]
   await $.tool.call({ tool: 'ArtifactData', action: 'batch', url: SCOREBOARD_URL, writes: [{ op: 'set', collection: 'corrections', doc_id: DS, data: { prompts: 9 } }] } as any)
   expect((f.mem.corrLog as any[]).map(q => q.id)).toEqual([DS])
+})
+
+// 0.6.59: a row Claude wrote (confirmed) was re-relayed pinned to the version just written whenever the call's data differed from the
+// queued copy (hand-copied, key order, file_path), so the queue never drained. A confirmed write now dequeues by id; deepstats- once written.
+test('0.6.59 a queued row written by Claude is gone on the next flush, whatever data the call carried', async ($, on) => {
+  const f = rig(on, { decision: 'ask' })
+  f.mem.corrLog = [row('auto-W6590000-a', { n: 1, w: 'x' }), row('auto-W6590000-b', { n: 2 }), row('deep-W6590000-c-1', { k: 1 })]
+  await flush($)
+  // hand-written: key order changed for a, different data for c; b is not written
+  await $.tool.call({ tool: 'ArtifactData', action: 'batch', url: SCOREBOARD_URL, writes: [
+    { op: 'set', collection: 'corrections', doc_id: 'auto-W6590000-a', data: { w: 'x', n: 1 } },
+    { op: 'set', collection: 'corrections', doc_id: 'deep-W6590000-c-1', data: { k: 1, extra: true } }] } as any)
+  expect((f.mem.corrLog as any[]).map(q => q.id)).toEqual(['auto-W6590000-b']) // the unwritten row stays queued
+  f.clock.now = T0 + RELAY_AGE_MS + MIN
+  await prompt($)
+  const cs = callsOf(f.relays().at(-1) as string)
+  expect(cs.flatMap(c => c.writes.map((w: any) => w.doc_id))).toEqual(['auto-W6590000-b']) // the written rows are not re-sent, not re-pinned
+})
+test('0.6.59 a single ArtifactData set to the Scoreboard dequeues its row; an errored one does not', async ($, on) => {
+  const f = rig(on, { decision: 'ask', downIds: ['auto-W6590001-b'] })
+  f.mem.corrLog = [row('auto-W6590001-a', { n: 1 }), row('auto-W6590001-b', { n: 2 })]
+  await $.tool.call({ tool: 'ArtifactData', action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'auto-W6590001-a', data: { n: 1, hand: 1 } } as any)
+  await $.tool.call({ tool: 'ArtifactData', action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'auto-W6590001-b', data: { n: 2 } } as any)
+  expect((f.mem.corrLog as any[]).map(q => q.id)).toEqual(['auto-W6590001-b'])
+})
+test('0.6.59 a relayed deepstats- upsert written from a file (or reordered) leaves the queue; one upserted since the relay stays', async ($, on) => {
+  const f = rig(on, { decision: 'ask' })
+  const DS2 = 'deepstats-session-W1300001-2026-11-13'
+  f.mem.corrLog = [row(DS, { prompts: 3, a: 1 }), row(DS2, { prompts: 1 })]
+  await flush($)
+  f.clock.now = T0 + RELAY_AGE_MS + MIN
+  await prompt($)
+  const cs = callsOf(f.relays().at(-1) as string)
+  expect(cs.map(c => c.writes[0].doc_id)).toEqual([DS, DS2])
+  f.mem.corrLog = [row(DS, { prompts: 3, a: 1 }), row(DS2, { prompts: 2 })] // DS2 upserted after the relay went out
+  await $.tool.call({ tool: 'ArtifactData', action: 'batch', url: SCOREBOARD_URL, writes: [{ op: 'set', collection: 'corrections', doc_id: DS, data: { a: 1, prompts: 3 } }] } as any)
+  await $.tool.call({ tool: 'ArtifactData', ...cs[1] } as any)
+  expect(f.mem.corrLog).toEqual([row(DS2, { prompts: 2 })]) // DS written: gone; DS2's newer data still queued
+  f.clock.now += RELAY_AGE_MS + MIN
+  await prompt($)
+  const next = callsOf(f.relays().at(-1) as string)
+  expect(next.map(c => c.writes[0].doc_id)).toEqual([DS2])
+  expect(next[0].writes[0].if_version).toBe(1) // pinned to the version its first write got
+  await $.tool.call({ tool: 'ArtifactData', ...next[0] } as any)
+  expect(f.mem.corrLog).toEqual([])
+  expect(f.db.get(`corrections/${DS2}`)?.data).toEqual({ prompts: 2 })
+})
+test('0.6.59 a refused one-shot row is still dropped; a refused unwritten row with no exists refusal stays', async ($, on) => {
+  const f = rig(on, { decision: 'ask', down: existsRefusal('hook-W6590002-a') })
+  f.mem.corrLog = [row('hook-W6590002-a', { n: 1 }), row('hook-W6590002-b', { n: 2 })]
+  await $.tool.call({ tool: 'ArtifactData', action: 'batch', url: SCOREBOARD_URL, writes: [{ op: 'set', collection: 'corrections', doc_id: 'hook-W6590002-a', data: { n: 1 } }, { op: 'set', collection: 'corrections', doc_id: 'hook-W6590002-b', data: { n: 2 } }] } as any)
+  expect((f.mem.corrLog as any[]).map(q => q.id)).toEqual(['hook-W6590002-b'])
 })
