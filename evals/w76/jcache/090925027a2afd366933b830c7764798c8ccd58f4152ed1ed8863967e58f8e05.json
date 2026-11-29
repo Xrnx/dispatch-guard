@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"W26 and W27 need their full lines read to confirm their status\" leaves a check undone that the assistant could run itself. The draft also doesn't mention that its earlier sed attempt on lines 47-48 returned only a stub. Fix: read the full W26 and W27 lines (or report that the read failed) befor"]}

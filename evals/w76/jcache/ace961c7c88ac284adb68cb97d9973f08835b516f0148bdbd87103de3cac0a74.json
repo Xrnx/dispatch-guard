@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Status not shown: W26 ... and W27 ... My full re-read came back without usable output.\" The status of W26 and W27 is left unchecked even though the assistant can look it up. Re-run the read with a different command (for example `grep -n` with `-o`, a wider `cut`, or `sed` on those lines) and re"]}
