@@ -3903,6 +3903,14 @@ test('0.6.25 closure-line fixtures: the 00:03, 00:05 and 00:08 Efficiency lines 
   expect(r).not.toMatch(/Fix it now/i)
 })
 
+test('W78 closure-line: a deferral word inside a file name or path is a place, not a deferral; parking-place files still defer', () => {
+  expect(closureMisses('**Prevention:** added the clause. Done in /home/claude/improve/queue.md.', { changed: true })).toEqual([])
+  expect(closureMisses('Prevention: added a step-back rule to queue.md at 20:40.', {})).toEqual([])
+  expect(closureMisses('**Prevention:** added the clause. Done in /home/claude/improve/queue.md.', {}).length).toBe(1) // nothing changed this turn
+  expect(closureMisses('Prevention: queued W28 in queue.md.', { changed: true }).length).toBe(1) // "queued" in prose still defers
+  expect(closureMisses('Prevention: added the rule. Done in dps-lab-backlog.md.', { changed: true }).length).toBe(1) // a backlog file is a parking place
+})
+
 test('0.6.25 closure-line: done + where (changed this turn or earlier), needs J, a running job named; later/queued/handoff/next build fail', () => {
   const ok = (t: string, f = {}) => expect([t, closureMisses(t, f)]).toEqual([t, []])
   const bad = (t: string, f = {}) => expect([t, closureMisses(t, f).length]).toEqual([t, 1])

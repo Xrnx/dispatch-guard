@@ -1552,6 +1552,9 @@ const DEEP_OFFER = /\b(want me to|shall I|if you'?d like|say so|say the word|let
 // W5: "that prevention is a written rule in my job queue, not an automatic check." A present-tense "is/are ..., not ..." restatement; deferral, future or modal words exclude it.
 const LIGHT_RESTATE = /\b(?:is|are|was|were)\b[^.\n]{1,60}?,?\s+not\s+(?:a|an|the|my|your|its)?\s*\w/i
 const LIGHT_DEFER = /\b(?:parked|proposal|waiting|queued|later|next (?:build|plugin|zip|version|release|session)|handoff|hand-off|backlog|pending|to-?do|tomorrow|follow-?up|will|would|could|should|going to|from now on|next time|once|until)\b|\w['\u2019]ll\b/i
+// W78: a file name or path says where, not when ("in queue.md" is no "queue"); a file named as a parking place still defers. W76 replay: 483 of 595 deferral misses came only from a path.
+const FILE_TOKEN = /(?:~|\.{1,2})?(?:\/[\w.-]+)+\/?|\b[\w-]+\.(?:md|ts|jsonl?|m?js|py|sh|html|txt)\b/g
+const PARK_FILE = /backlog|to-?do|parked|pending|hand-?offs?|follow-?up|later|tomorrow|open-items/i
 export const closureMisses = (text: string, f: { changed?: boolean; launch?: boolean }): [string, string][] => {
   const p = (k: string): RegExp => rx('closure-line', k)
   const out: [string, string][] = []
@@ -1564,7 +1567,7 @@ export const closureMisses = (text: string, f: { changed?: boolean; launch?: boo
     const snip = line.trim().slice(0, 80)
     if (p('needsJ').test(body)) continue
     const nd = new RegExp(p('noun').source, 'gi') // 0.6.27: "backlog merge", "queue runner" name a thing, not a deferral
-    if (p('defer').test(body.replace(nd, ''))) { if (!(f.launch === true && p('running').test(body))) out.push([snip, 'later/queued/handoff is no closure unless it names a job launched this turn']); continue }
+    if (p('defer').test(body.replace(nd, '').replace(FILE_TOKEN, t => PARK_FILE.test(t) ? t : ' '))) { if (!(f.launch === true && p('running').test(body))) out.push([snip, 'later/queued/handoff is no closure unless it names a job launched this turn']); continue }
     if (p('hindsight').test(body)) { if (f.changed !== true) out.push([snip, 'hindsight line: make the change now and say where, or "needs J"']); continue }
     if (f.launch === true && p('running').test(body)) continue // 0.6.27: a job launched this turn named on the line closes it, deferral word or not
     if (/^\W*Correction\b/i.test(line) && p('reply').test(body)) continue // 0.6.27: "corrected in this reply": the reply is the fix
