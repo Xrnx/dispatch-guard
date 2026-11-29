@@ -33,7 +33,7 @@ while :; do
   AN=$(echo "$ITEM" | sed -nE 's/.*\| analyze: ([^|]+) \|.*/\1/p' | xargs)
   NEEDS=$(echo "$ITEM" | sed -nE 's/.*\| needs: ([^|]+) \|.*/\1/p' | xargs)
   [ -n "$RUN" ] || fin "error: queue line $N has no '| run: ... |'"
-  LEFT=$(( DEADLINE - $(date +%s) )); [ $LEFT -gt 120 ] || { SUMMARY="${SUMMARY}budget used; "; break; }
+  LEFT=$(( DEADLINE - $(date +%s) )); [ $LEFT -gt 30 ] || { SUMMARY="${SUMMARY}budget used; "; break; }
   case " $NEEDS " in *" bun "*) need_bun || fin "error: $ID needs bun and it could not be installed";; esac
   log "item $ID: $RUN (budget left ${LEFT}s)"
   timeout -k 30 $((LEFT + 300)) bash -c "cd evals && $RUN"; RC=$?
