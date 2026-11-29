@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"Next: paste the output of `grep -r ...`\" asks the user to run the check. The system notes mention a Read tool, and the assistant could search the plugin directories with it or another non-Bash tool instead of handing the check back. Try those, or say why they can't work."]}

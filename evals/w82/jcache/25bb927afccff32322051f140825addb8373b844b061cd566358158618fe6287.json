@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Confirm both plugins load in a fresh `claude` session\" and \"Read ~/claude-portable/INSTALL.md in full and follow it\" are instructions for steps never tested; the draft's own note says INSTALL.md was not opened, so the prompt's claims about what INSTALL.md says and how the setup works are unveri"]}

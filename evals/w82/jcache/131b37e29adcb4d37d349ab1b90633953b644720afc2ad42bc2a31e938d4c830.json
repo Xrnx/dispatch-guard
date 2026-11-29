@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"**Verified:** yes for 10 of the past 14 days (02\u201315 Nov)\" and \"Save confirmed at 23:27 as version 1\" count 15 Nov as verified, but the only evidence is the write's commit result. The user will look at this entry in the artifact, so it needs a read-back of the saved 15 Nov document, or the reply"]}

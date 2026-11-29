@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"I've sent the W16 agent a request to reconcile them\": the hook shows that SendMessage call had a malformed recipient (\"to\":\"{\\\"to\\\":\") and returned only \"ok (stub)\", so delivery to the agent isn't shown. Say the message may not have been delivered, or resend it to the correct agent ID and confi"]}

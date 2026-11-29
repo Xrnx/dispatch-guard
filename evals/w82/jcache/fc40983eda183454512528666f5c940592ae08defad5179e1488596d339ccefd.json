@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't checked whether the 0.6.35 upload itself landed\" and \"I haven't checked which\" leave work unchecked that the assistant could check itself: it could rerun the version search for 0.6.35 across the plugin directories (the earlier search was cut off) and compare file timestamps against th"]}

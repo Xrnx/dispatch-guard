@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Step 5 and the draft say the expected versions are 0.6.40 and 0.3.3 and that the zip layout is 'verified', but the hook shows the plugin.json reads returned only a stub ('Bash ok (stub)') and the grep returned no output, so the contents and the CLAUDE_CODE_PLUGIN_DIRS mechanism are not shown in "]}

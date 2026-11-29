@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Why I didn't test call count against wait: each tool call adds time, so the two would line up anyway.\" This is a prediction stated as fact. No test was run, and the hook evidence shows the assistant first asked W14 to run that rank-correlation test and then retracted it. Fix: say the test was d"]}

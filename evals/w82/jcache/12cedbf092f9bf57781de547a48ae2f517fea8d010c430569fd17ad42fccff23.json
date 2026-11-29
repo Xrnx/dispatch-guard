@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"My first read-back came back empty.\" The hook evidence shows the get_page_text call only as \"ok (stub)\" with no page content, so the claim that it came back empty has no support. Remove it, or state only what the read-back returned."]}

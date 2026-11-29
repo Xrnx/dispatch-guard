@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"A search for your email address found no matches.\" The only check run was a grep for \"vexanox\\|@gmail\" across the folder. That does not search for the user's email address or for email addresses in general. Reword to state the two patterns actually searched, or say the email check was partial."]}

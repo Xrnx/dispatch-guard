@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Cause offered as a guess: \"Cause (inferred): the sync probably runs when a session starts, so this session won't pick up the new upload.\" The sync's timing could be checked with a lookup of the synced plugin's mtime against the upload time, and the draft doesn't check it or name the simpler alte"]}

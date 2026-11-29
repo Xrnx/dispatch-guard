@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Trace the flush:\" is listed as an open item and D1 asks \"or wait until the flush is traced?\", but the assistant could trace the flush itself (read the flush code or rerun data-arrival.py) instead of leaving it to the user."]}

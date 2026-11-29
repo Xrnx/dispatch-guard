@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"it may not be a dispatch-guard copy\": the grep output shows \"name\": \"dispatch-guard\" for the 0.5.5 plugin.json, and the draft leaves that out. The name check is one the assistant can read directly, so it should state what the file says, or check the path, rather than leave the identity as an op"]}

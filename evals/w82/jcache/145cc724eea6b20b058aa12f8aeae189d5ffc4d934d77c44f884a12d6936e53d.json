@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Auto-push saved\" and \"the scheduled check now includes it\" are backed by memory_write and update_trigger calls in the evidence, but the draft admits it never read back the saved rule, so the claim that the rule is saved and active is not verified as the user would see it. Fix: read back /areas/"]}

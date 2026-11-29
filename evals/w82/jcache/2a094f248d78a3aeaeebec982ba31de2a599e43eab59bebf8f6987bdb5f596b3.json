@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"It installs claude-portable (the zip with your CLAUDE.md plus the dispatch-guard and legal-kit plugins) into ~/claude-portable\" and the prompt's step 5 imply a verified working install, but only an unzip listing was run; the install itself is not done this turn. The draft also claims \"Source: a"]}

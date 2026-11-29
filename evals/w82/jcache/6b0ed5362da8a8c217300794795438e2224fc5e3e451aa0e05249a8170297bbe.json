@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) Headline says \"queue.md still lists 7 upgrade items ... 6 not done and 1 still running\", but the assistant's own evidence summary lists 5 open items (W15, W16, W25, W28, W29). The draft's closing \"Mismatch\" line notes the gap without resolving it. Fix: state one count and check the W26 and W27 s"]}

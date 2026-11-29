@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read it back as you'd see it\" leaves a check undone that the assistant could do itself: the panel is a published artifact at a known URL, so it could read the page back before reporting. Fix: load https://claude.ai/artifact/9eLvFVYqsp5CwzFY64V3pK, confirm the headline order and the \"d"]}

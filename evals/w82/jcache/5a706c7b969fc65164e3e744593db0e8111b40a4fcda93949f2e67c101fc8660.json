@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"my second `find` over `/root/.claude/plugins` was cut off, so I haven't checked other plugin folders\" and \"Possible causes: inferred, not checked. The sync may not have finished\" name checks the assistant could run itself now. Fix: rerun the find over the plugins folder and ch"]}

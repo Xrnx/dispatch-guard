@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"footer fix tested but not shipped\" frames the footer template as progress, but the evidence says \"footer template tested, no gain\" and the numbers it cites (pass 27.8%\u219225.8%, rounds 1.44\u21921.48) are worse on both counts. Say plainly that the test showed no gain and made rounds worse."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"A search for email addresses found none\": the only check run was `grep -rl -i \"vexanox\\|@gmail\"`, which searches for two specific strings, not email addresses in general. Say it searched for \"vexanox\" and \"@gmail\" only."]}

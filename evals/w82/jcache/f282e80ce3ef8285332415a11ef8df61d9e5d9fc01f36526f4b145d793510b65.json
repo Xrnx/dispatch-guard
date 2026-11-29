@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"The effort and timeout values at that commit were read back this turn (ACTION output above)\": the only read of register.ts at 4e55eb1 returned \"Bash ok (stub)\" with no effort or JUDGE_TIMEOUT_MS lines. Drop the claim or say the commit's code was not confirmed."]}

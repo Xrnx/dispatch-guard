@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Source: ... unzip -l ... for the folder layout\" and the prompt's claims about the zip's contents are supported, but the draft asserts the plugin versions 0.6.40 and 0.3.3 as expected values in step 5 while the draft itself admits it did not confirm which plugin has which version; the prompt pre"]}

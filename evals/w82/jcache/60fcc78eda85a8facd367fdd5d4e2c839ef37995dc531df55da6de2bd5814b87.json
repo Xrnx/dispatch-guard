@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"0.6.41 fix: inferred ... Clearing stays unproven\" is fine, but \"Upload: verified\" is not supported for 0.6.41 claim beyond grep; more importantly \"Stuck queue: verified\" lists rows but the hook says trace the flush before waiting on data, and the draft offers no trace; (c) \"Next: upload 0.6.41 "]}

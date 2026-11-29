@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"**Left out:** the orchestrator-evals plugin and Anthropic's own skills (pdf, docx, xlsx and others).\" Nothing in the evidence mentions an orchestrator-evals plugin or Anthropic's skills, or says they were excluded. Remove the line, or verify the exclusions against the zip contents and the build"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Cause: unknown. 3 lookups launched... Results not in yet\" and \"Next: cause from the 3 lookups (auto, when they return, ETA this turn)\": the lookups already ran this turn per the hook evidence, and the assistant could read their output now instead of deferring the cause to a later automatic repo"]}

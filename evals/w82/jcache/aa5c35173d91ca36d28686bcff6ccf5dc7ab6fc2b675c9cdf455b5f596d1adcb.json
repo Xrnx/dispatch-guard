@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't checked this; I opened no queue or Scoreboard data this turn.\" The draft names a queue and a Scoreboard it could read but leaves the check undone. It should look at the queue or Scoreboard data, or say plainly that it has no access to them."]}

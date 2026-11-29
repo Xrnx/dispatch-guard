@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"It's a biased measure.\" is stated as fact, but the only support is the evidence line \"tool calls biased \u2190 reasoning, inferred\". The draft's own next sentence says \"Neither has been tested.\" It should read as a hypothesis, e.g. \"may be biased; untested\"."]}

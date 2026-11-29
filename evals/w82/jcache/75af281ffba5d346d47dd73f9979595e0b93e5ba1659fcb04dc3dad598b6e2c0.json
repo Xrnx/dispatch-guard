@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read the file back\" leaves a check unfinished: the assistant could read `/home/claude/improve/queue.md` itself to confirm the entry is there, but it offers no read-back. Read the file and confirm the line before saying it is logged."]}

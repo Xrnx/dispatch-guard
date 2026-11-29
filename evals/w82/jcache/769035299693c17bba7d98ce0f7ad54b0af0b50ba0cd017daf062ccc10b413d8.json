@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) Caveat line: \"The full-line read (ACTION above) is running.\" The hook shows that read already finished with \"Bash ok (stub)\" and returned no line text, so it is not running and produced no full lines. Fix: say the full-line read returned no content and the quotes are the 90-character grep cuts, "]}

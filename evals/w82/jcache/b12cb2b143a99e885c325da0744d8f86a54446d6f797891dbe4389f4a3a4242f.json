@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Guard check: launched a fresh search ... I don't have the result yet. My first search returned nothing I could read.\" The assistant could read the search output itself, or run the check again, instead of handing the unchecked guard behaviour to the user. Run the grep, read the result, and repor"]}

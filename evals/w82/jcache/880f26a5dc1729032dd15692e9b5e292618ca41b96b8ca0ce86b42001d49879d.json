@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Gap left unchecked: \"my wider search across `/root/.claude/plugins` got cut off, so a 0.6.35 copy elsewhere isn't ruled out.\" The assistant could rerun that search now instead of leaving the gap open. It should run the wider find and report what it finds."]}

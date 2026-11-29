@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"It doesn't loosen the guard.\" is stated as fact about W16, but the evidence only shows the agent was launched with a goal of reducing type-b denials. Nothing shows how it works or that it leaves the guard's strictness unchanged, and the user specifically asked for no loosening. Fix: say the app"]}

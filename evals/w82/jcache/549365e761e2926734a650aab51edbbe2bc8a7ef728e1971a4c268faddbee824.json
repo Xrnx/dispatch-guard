@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Plugin versions: 0.6.40 and 0.3.3\" and the prompt's step 5 expected versions are stated from plugin.json files built this session, but the evidence only shows the zip listing, not the version contents; the versions are unverified in this turn's tool output. Fix: read the plugin.json files from "]}

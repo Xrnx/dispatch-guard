@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Not logged: the scoreboard of my mistakes has no entry for this one yet.\" Logging the miss is work the assistant can do itself, so it should be done now, not left open.", "(c) \"Gap: no check for named-but-unstarted next steps.\" and \"Still unfixed.\" The assistant could add that check now, but the draft leaves it as an open item."]}

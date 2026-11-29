@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Stuck queue left undone: the draft quotes data-arrival.py's advice \"trace the flush before waiting on data\" and ranks the stuck queue as item 1, but never traces the flush. The assistant could run that read-only check itself. Fix: trace the flush for the 6 queued rows, or report why it cannot be"]}

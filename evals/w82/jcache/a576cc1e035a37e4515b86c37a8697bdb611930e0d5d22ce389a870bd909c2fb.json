@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Card: unverified. I don't know whether the guard reads the orchestrator card from the skills folder or needs claude.ai memory.\" and \"Whether the guard and the card load hasn't been tested.\" The assistant could check this with its own tools: it already tried a grep of the guard code for \"orchest"]}

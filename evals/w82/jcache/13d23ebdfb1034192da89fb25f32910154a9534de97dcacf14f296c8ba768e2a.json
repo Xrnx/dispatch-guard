@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't traced the flush yet\" leaves undone a check the assistant can run itself: the hook evidence says \"trace the flush before waiting on data\", and D1 then asks the user to decide before that trace is done. Run the flush trace on the 6 stuck rows and report what it shows before asking."]}

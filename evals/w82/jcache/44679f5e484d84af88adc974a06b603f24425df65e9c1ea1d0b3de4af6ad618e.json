@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"verified\" and \"Not synced yet\" claim the plugin is unsynced, but the only evidence is a 30-minute find that was cut off; the hook shows no complete check, so calling it verified overstates the result. Fix: say the synced copy showed 0.6.34 in the search, and that the check was incomplete."]}

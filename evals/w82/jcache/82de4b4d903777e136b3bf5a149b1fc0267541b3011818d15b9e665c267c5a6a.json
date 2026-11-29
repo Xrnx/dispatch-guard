@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Test: I've asked the W14 agent to check, before shipping, whether call count or type of ask tracks wait\" defers a check the assistant can run itself. The per-message data is already in the scratchpad (the corrections JSON files), so a rank correlation of tool calls against wait could be compute"]}

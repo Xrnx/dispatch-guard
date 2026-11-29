@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The second search was cut off, and the draft offers \"start a new session\" as the next step instead of checking. The assistant could re-run a narrower search for 0.6.35 under /root/.claude/plugins itself (e.g. grep the version string, or check the cache or upload path) before suggesting a restart"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Read-back: this turn I read the order and label above from the live panel's text and from the panel file.\" The hook shows the grep and get_page_text calls returned only \"ok (stub)\" with no output, so no read-back of the headline order or the total-wait label is in evidence. Remove the read-back"]}

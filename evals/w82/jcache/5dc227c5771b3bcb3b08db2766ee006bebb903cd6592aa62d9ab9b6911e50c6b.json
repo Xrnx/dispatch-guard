@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Next: upload 0.6.41 (needs you), then rerun data-arrival.py to check whether the 6 rows deliver.\" The rerun is a check the assistant can run now, and the hook evidence says to \"trace the flush before waiting on data.\" Run the script and trace the flush this turn, or state why it can't be done h"]}

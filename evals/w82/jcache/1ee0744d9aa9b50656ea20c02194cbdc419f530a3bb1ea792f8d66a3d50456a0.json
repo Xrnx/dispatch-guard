@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) W26 and W27 are left as unknown: \"its status was past the 90-character cut\" and the full-line reads returned no text. The assistant could read the full queue.md lines directly (for example with cat or a wider cut) and report whether the judge effort test finished and what W27's status is, instea"]}

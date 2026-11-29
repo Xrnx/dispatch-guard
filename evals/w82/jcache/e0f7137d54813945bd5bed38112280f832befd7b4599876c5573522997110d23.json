@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Prevention gate claims \"(2) applies to every task\", but the rule it describes is scoped to questions: \"A question about whether data exists or what it says is read-only\". The gate is asserted as passed with no test, and its scope conflicts with the saved rule text. Fix: state the rule's actual s"]}

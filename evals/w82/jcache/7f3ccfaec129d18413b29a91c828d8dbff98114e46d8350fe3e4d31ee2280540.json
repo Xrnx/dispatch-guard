@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Total wait now has the label 'depends on how big each ask was'\" states the live panel's state as fact, but the only support is the edit and the publish. The read-back is still pending, as the draft's own \"No result yet\" line says. Fix: write \"published with the label; live read-back pending\" un"]}

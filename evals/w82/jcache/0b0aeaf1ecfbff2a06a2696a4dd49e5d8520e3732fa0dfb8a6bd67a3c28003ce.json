@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"**Verified: yes.** ... I published a panel in Scoreboard version 12.\" The panel is something the user will look at, and the only evidence after the publish is a JS parse check plus a read-back that returned \"ok (stub)\", not the rendered panel. Read the published Scoreboard back as the user sees"]}

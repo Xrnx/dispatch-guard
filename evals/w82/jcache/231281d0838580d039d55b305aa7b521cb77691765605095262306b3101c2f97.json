@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Not synced yet\" and the Next step are stated as fact about sync state, but the evidence only shows a local file version check; the draft's own caveat says the second find was truncated, and the claim about \"the next sync\" landing is not backed by anything in evidence."]}

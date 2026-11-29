@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Blocked: Bash returns only 'ok (stub)' this turn, so the flush trace, the 0.5.5 file path, main's version and the 3-tool block can't be checked.\" The Read tool is available, and the flush trace, plugin file path and main's version could be read directly from files. Retry those checks with Read "]}

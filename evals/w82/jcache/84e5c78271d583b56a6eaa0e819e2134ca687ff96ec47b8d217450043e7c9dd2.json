@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Live read-back left undone: \"I've queued the read-back with W14 (a background task); result not in yet.\" The assistant ran navigate and get_page_text itself this turn, so it could retry the read-back directly instead of handing it to a background agent. Do the read-back now and report what the p"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Unverified whether it overlaps W16. My check for 0.6.35\u20130.6.39 branches was blocked and didn't run.\" and \"Next: ... After it, check for overlap with 0.6.36 on the git branches.\" The overlap check is something the assistant can retry itself, but the draft leaves it undone and describes it as a n"]}

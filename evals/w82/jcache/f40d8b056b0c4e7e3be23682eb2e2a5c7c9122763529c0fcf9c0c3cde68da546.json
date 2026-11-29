@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Guard strictness: ... What I read for W14 and W16 doesn't say whether they change guard rules. Unverified.\" The assistant could open the W14 and W16 entries to check whether either loosens the guard. The user's question turns on exactly that point, so this should be checked rather than left as "]}

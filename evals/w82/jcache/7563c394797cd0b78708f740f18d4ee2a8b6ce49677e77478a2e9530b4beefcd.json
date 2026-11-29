@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Not checked: I haven't read what `INSTALL.md` says, so the prompt makes it the final authority.\" The assistant could have read INSTALL.md itself by extracting it from the zip, which it had already listed. It left that check undone and handed the work to the user's Claude Code run. Fix: extract "]}

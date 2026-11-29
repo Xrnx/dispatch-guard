@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Open items, none run this turn: - tracing the flush (2) - finding the folder of the 0.5.5 copy (3) - adding `plugin_version` to fixes rows (4)\": these are checks and edits the assistant could run itself with its tools. The hook output even says to trace the flush before waiting on data. Run the"]}

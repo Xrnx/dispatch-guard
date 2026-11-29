@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Three possibilities are still untested\" and \"check that your claude.ai plugin settings list dispatch-guard 0.6.35\": the assistant could test the sync-lag and unread-copy possibilities itself with more find/grep over /root/.claude/plugins and the sync directory, but it offers the user the check "]}

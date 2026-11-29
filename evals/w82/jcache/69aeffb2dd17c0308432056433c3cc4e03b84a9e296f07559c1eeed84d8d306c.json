@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"scan_secrets checked 161 files in the folder and found no keys or tokens\": the tool reported only \"no known key or token format found\", so it covers known formats, not all secrets. Say \"no known key or token formats matched\"."]}

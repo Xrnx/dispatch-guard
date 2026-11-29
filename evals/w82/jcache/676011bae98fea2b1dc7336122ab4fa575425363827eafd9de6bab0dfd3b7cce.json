@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: the draft says \"Scope: the second `find` output was cut off\" and hands the check back with \"Next: confirm the 0.6.35 upload finished in claude.ai settings.\" The assistant could re-run the truncated search, or grep the synced plugin tree for 0.6.35 without the -mmin filter, to s"]}

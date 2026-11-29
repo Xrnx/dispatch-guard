@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) Word counts contradict the evidence: \"the 21:55 sent text has 19 words; the passed text has 8.\" The sent text \"The 494-word rules caught 14 of your 24 test corrections; the 364-word version caught 0 of 23\" has 17 words, and the passed text \"494 words caught 14/24; 364 caught 0/23\" has 7. Fix the"]}

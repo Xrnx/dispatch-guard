@@ -33,13 +33,14 @@ Requirements: `claude` CLI (logged in), python3 (scipy optional; `lib/stats.py` 
 | `cases/replay/` | replay set A `cases.jsonl` (19), set B `cases-hold12.jsonl` (12), drafter standing rules `prefs.txt` |
 | `rules/` | `w54-base.txt` live JUDGE_RULES; `w67b.txt` loop judge rules; `w77-cand.txt`; `w75.txt`; `H-instr.txt` drafting instruction |
 | `plugin/hooks/` | dispatch-guard hooks at commit 4909e8e (0.6.51) — what the replay's rule checks import |
+| `plugin/hooks-0.6.55/` | dispatch-guard hooks at commit 3d1963d (0.6.55) — what W82's rule checks import |
 | `judge-evals/` | original harness (`run.sh`, `gate.sh`, `extract-rules.sh`; `cases` -> `../cases/settled`), no cache |
-| `w76/`, `w77/` | queued experiments: code, analyzer, results and caches needed to resume |
+| `w76/`, `w77/`, `w84/`, `w82/` | queued experiments: code, analyzer, results and caches needed to resume |
 | `w69/`, `w71/`, `w75/` | reference code only (W69/W72 loop, W71 C2 validation + PASS.md, W75); paths partly local, not runnable as-is |
 
 ## Caches
 Keys are sha256 of (system/rules + prompt + model + rep [+ salt]) and hold only parsed answers, so a cache hit is the same
-call. `w76/cache` (drafts), `w76/jcache` (judge verdicts; `s_` = Sonnet), `w77/cache` (verdicts; `g-` = grader). Only
+call. `w76/cache` (drafts), `w76/jcache` (judge verdicts; `s_` = Sonnet), `w77/cache` (verdicts; `g-` = grader). `w82/cache`, `w82/jcache`, `w82/scache` (self-check revisions); W82 results are gzipped, one file per writer (`seed`, `local`, `cloud`). Only
 entries a resume can hit are committed. Keep the tree under ~50 MB (`du -sh evals`).
 
 ## Adding an experiment

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) W26: \"No result yet, so its state is unverified.\" The assistant could check whether the effort test (RUNNING since 22:12) has finished by reading its output or the queue, but left it unchecked and reported it as unknown. Fix: look up the W26 result before answering, or state that the check was n"]}

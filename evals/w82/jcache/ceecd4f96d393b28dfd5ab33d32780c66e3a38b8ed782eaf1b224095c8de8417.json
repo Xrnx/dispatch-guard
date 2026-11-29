@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Stuck rows: the hook evidence says \"trace the flush before waiting on data\", but the draft only reports \"6 queued rows are undelivered\" and sends the user to \"upload 0.6.41 and tell me when it's live\". The flush trace is a check the assistant can run itself, and it is left undone and not offered"]}

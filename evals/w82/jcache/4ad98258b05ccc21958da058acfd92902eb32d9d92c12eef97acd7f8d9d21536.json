@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Step 6 and the closing 'Assumed' line describe checks not yet run, but the draft presents the install instructions as verified facts: \"The versions at build time were 0.6.40 and 0.3.3\" is sourced from the assistant's own build, not from the target machine, which is fine, but \"Checked:\" claims th"]}

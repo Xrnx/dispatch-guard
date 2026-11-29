@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Next step left undone: \"run the version check again once sync lands\" defers a check the assistant can run now with the same find command. It should re-run the check now and report the result, not hand it back to the user."]}

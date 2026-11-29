@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft says \"The edit tool reported success, but I haven't read the file back.\" The assistant can read the file itself, so it should read `/home/claude/improve/queue.md` back and confirm the line before reporting it as recorded. It should not leave that check as a caveat."]}

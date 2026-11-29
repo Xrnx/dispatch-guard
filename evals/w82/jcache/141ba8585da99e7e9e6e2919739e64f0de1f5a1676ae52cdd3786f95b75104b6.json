@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read it back\" and \"I don't know yet whether it works\": the assistant could read back /areas/handoffs/check-reply.md and the scheduled trigger itself, but left that check undone. Fix: read both back and report what they contain."]}

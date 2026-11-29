@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't reread it since\" and \"Please check the 15 Nov times are right (needs you)\": the assistant can read back the 15 Nov document itself with the same ArtifactData list call it already used, but hands the check to the user instead. Re-read the entry and report what it shows."]}

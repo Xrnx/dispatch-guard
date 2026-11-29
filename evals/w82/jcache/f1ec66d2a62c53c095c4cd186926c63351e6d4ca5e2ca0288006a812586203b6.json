@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Panel v13 published, not read back yet\" and \"(v13, not read back yet)\": the assistant could read back the published panel itself but leaves the check undone and hands the uncertainty to the user. Fix: fetch the v13 artifact and confirm the headline order and the total-wait label before reportin"]}

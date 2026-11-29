@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Other copies unchecked: the second `find` output was cut off ... It hasn't been rerun yet.\" The assistant could rerun that find itself to check the other 0.6.35 copies, but left it undone and reported it as unchecked. It should rerun the check and report the result."]}

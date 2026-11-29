@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"CLAUDE_CODE_PLUGIN_DIRS ... it can be set as a shell variable or in the settings.json env block\" and the prompt's plugin-registration steps rely on a setting whose behavior is only partly shown in evidence; the draft states the mechanism as fact. Also the prompt tells Claude Code to edit settin"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) guess worded as fact: \"Bias: batching makes heavy work look 'quick', and retries make simple asks look 'heavy'.\" The source line says \"tool calls biased \u2190 reasoning, inferred\", so this should be hedged as a possibility, not stated as how the count behaves."]}

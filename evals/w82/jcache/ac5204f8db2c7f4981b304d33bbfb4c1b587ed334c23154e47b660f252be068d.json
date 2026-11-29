@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"Guard strictness: unverified. I ran two reads this turn... Neither returned any content\": the hook shows three Bash reads this turn, and the first returned W10 queue text, so the claim is contradicted. Fix: state the three reads accurately and report what the first one showed about whether W10/"]}

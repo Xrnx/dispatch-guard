@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left unchecked that the assistant could do itself: \"when I read the live page it returned no text. So I can't confirm the order or the label as you see them.\" The live panel is the thing the user will look at, and the assistant could retry get_page_text or use read_page to read it back. It "]}

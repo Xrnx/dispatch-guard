@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Panel v13: Published, not read back yet. New headline order: check share, then delay added after the first reply, then total wait.\" The draft calls the panel's state unchecked, but the assistant can fetch the published artifact URL and read it back itself. It should do that read-back and report"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"A find over the plugins folder ran this turn, but I haven't read its output yet.\" The assistant can read that output itself, so it should identify which plugin.json is 0.5.5 before reporting the item as unverified."]}

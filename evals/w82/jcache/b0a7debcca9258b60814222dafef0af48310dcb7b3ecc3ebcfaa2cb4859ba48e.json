@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) work left undone: \"**Next:** Re-run the version check on the synced copy.\" The assistant can run that find and grep itself now, since the second find was only truncated in the hook output. It should run the check and report the result."]}

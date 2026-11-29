@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Guess worded as fact: \"one heavy file read counts as a single call, while checks and retries add calls that aren't real work.\" Nothing in the evidence tests how calls are counted or whether retries inflate the count. Label it as a hypothesis, or check the call logs before stating it."]}

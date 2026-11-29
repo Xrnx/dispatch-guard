@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Likely causes\" with \"(inferred)\" tags and \"Display lag: the page may update later\" are guesses offered without checking; the assistant could have opened the usage page or inspected the session itself but says it didn't, and the next step is left to the user, violating (c). Fix: check the usage "]}

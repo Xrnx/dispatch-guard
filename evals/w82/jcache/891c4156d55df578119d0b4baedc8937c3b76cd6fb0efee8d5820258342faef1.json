@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"**Order in v13:** check share ... first. Then delay added ... Then total wait, labelled 'depends on how big each ask was.'\" is stated as the live panel's state, but the only read-back (get_page_text) is still pending and its result has not come back. Fix: say the order is what was written into "]}

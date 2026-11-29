@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Change: The tool-call grouping is dropped.\" is stated as done, but the evidence says only that the redesign was sent to the agent, is queued, and is \"being changed now\" with shipping after tests. Fix: say the grouping is being dropped, and that it is not yet changed or tested."]}

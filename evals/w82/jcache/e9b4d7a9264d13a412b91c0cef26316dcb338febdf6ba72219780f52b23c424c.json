@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"the queue lists 5 upgrade items as open: W15, W16, W25, W28 and W29\" conflicts with the hook's grep, which also returned W26 (judge effort test, RUNNING 22:12) and W27 (mine corrections into judge cases). The draft then lists W26 and W27 separately as unknown. Fix: state the full set of queue i"]}

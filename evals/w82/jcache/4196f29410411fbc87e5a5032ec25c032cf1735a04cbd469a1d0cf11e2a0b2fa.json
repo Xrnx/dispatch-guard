@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"I have records for 10 of the last 14 days\" and \"After midnight: 5 of 10\" count the 15 Nov entry, but the assistant wrote that entry itself (set, version 1) and no evidence shows where the values 23:25 and 04:59 came from. Count only the 9 pre-existing records (9 of 14 days, 5 of 9 after midnigh"]}

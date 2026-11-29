@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read the file back yet\" leaves a check undone that the assistant could run itself: it could read `/home/claude/improve/queue.md` now to confirm the 0.6.38 exception line is there, instead of reporting it unchecked."]}

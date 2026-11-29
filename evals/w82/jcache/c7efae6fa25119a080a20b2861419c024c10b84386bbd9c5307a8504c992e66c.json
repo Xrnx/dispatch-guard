@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"**Versions (verified):** 0.6.40 and 0.3.3\" is stated as checked, but the only tool result is the `unzip -l` listing, which shows file names and sizes, not the version fields. The evidence summary's own claim doesn't back it. Fix: read both plugin.json files and quote their version fields, or dr"]}

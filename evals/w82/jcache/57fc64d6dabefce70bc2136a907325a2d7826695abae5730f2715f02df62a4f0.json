@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't checked whether they overlap with that build because the guard blocked the git check\" and \"overlap check with 0.6.36 (auto, after this reply)\": the overlap check is a lookup the assistant could run, and it is left unchecked and deferred. Run the check (or state the exact blocker and w"]}

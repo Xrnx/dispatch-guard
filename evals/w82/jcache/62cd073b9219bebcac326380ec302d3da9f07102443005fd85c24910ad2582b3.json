@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Step 3 and the verification in step 5 assert the plugin setting and version mapping (\"expected: 0.6.40 and 0.3.3\") without the evidence showing CLAUDE_CODE_PLUGIN_DIRS format or which plugin has which version; the draft itself admits the version mapping is unchecked, yet the prompt presents the "]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Normal replies are now covered too... This rule is saved in my orchestrator memory\": the only evidence is a memory_write result marked \"ok (stub)\", which doesn't show the rule persisted or changes future replies. Say the write returned a stub result and that the effect is untested, or verify th"]}

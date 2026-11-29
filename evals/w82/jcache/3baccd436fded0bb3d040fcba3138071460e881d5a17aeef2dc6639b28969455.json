@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"The zip's 204 entries include folders as well as files\" is stated as fact, but the evidence shows only scan_secrets covering 161 files and a zip total of 204 with no file/folder breakdown. Fix: run a file-only count (find -type f) on the zip, or say the 43-entry gap is unexplained and that the "]}

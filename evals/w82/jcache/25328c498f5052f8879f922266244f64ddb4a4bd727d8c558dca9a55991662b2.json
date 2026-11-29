@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"the two plugin.json files give 0.6.40 and 0.3.3\" is stated as fact, but the only recorded tool result is an `unzip -l` listing, which shows file names and sizes, not version contents. Read the two plugin.json files and check the version fields before reporting them, or remove the version figure"]}

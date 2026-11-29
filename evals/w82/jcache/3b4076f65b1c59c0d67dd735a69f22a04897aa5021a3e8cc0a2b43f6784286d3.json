@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Changes (verified)\": the effort, timeout and rule-wording changes are sourced only from the CHANGELOG.md line. The evidence has no diff or file read of the pushed v0.6.40 commit 4e55eb1, so \"verified\" is unsupported. Drop the label or cite a diff of 4e55eb1 against v0.6.39."]}

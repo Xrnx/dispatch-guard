@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) Table row \"15 Nov | 23:25 | 04:59\" and \"Sleep times are logged for 10 of the past 14 days\": the 15 Nov entry was written by the assistant, not read from the user's data. Its 04:59 wake time is after the current time (23:25 local on 15 Nov), so it cannot be a real logged wake time. Remove the 15 "]}

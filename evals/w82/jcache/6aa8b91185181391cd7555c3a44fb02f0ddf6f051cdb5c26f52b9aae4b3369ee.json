@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) W26: \"no result read this turn\" leaves the judge test's status unchecked, though the assistant could read its result now (queue.md or the test output) and answer whether the upgrade work is done. Read the W26 result before replying."]}

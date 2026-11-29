@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Wired in: verified. ... the scheduled check reads queue.md first (prompt updated 22:07)\": only the queue.md write is shown in tool results. The trigger-prompt update at 22:07 and the scheduled check's behaviour appear only in the assistant's own evidence summary, so \"verified\" is unsupported. F"]}

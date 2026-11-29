@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Next: trace the flush (not started this turn).\" and \"D1: Should I upload 0.6.41 now, or wait for the flush trace first?\" leave the flush trace undone and hand it back as a question. The hook evidence says to trace the flush before waiting on data, and the assistant has Bash access to do that re"]}

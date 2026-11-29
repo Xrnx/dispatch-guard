@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"the judge now uses medium effort, a 12 s timeout and new rule wording\" is stated as current fact, but the draft's own caveat says the commit check was not confirmed and both reads of register.ts returned no output. Say these are the changes as described in the CHANGELOG, not verified in 4e55eb1"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"All figures above come from the test set only\" contradicts the CHANGELOG 0.6.40 line, which reports the held-out J cases (8 to 12 of 15) as a separate set from the test set. Fix: say the first figures are from the test set and the held-out figures are from a held-out set."]}

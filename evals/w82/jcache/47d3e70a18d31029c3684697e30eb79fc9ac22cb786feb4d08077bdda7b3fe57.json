@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"The full line and the test logs are being read by the ACTION calls above\" (W26) and the matching claim for W27: the hook shows both Bash calls returned only \"Bash ok (stub)\" with no content, so nothing was read. Re-run the read, or say the lines could not be read."]}

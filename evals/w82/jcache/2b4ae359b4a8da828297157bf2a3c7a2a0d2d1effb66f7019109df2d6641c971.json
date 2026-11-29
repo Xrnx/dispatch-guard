@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Pre-filter line \"4. **Stale page:** The limit may have reset since the page loaded. A refresh would show it.\" suggests a refresh would resolve the question, but the assistant did not check the page this turn; the claim is a guess presented as a possible cause, and the user is left to do the refr"]}

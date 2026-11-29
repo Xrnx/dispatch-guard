@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"Logged: ... 15 Nov\" and \"10 of the last 14 nights\" count the 15 Nov entry as existing sleep data. The hook shows the assistant wrote that entry itself (ArtifactData set, committed version 1), and nothing in the evidence shows where its times (23:25, 04:59) came from. Fix: exclude 15 Nov from th"]}

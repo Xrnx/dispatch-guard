@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Whether it's still running is unknown\" (W26) and \"I can't tell whether v0.6.40 closed W25 or W28, or whether W26 finished\": the assistant could check these itself. The ps/ls and git log checks ran but returned empty, and the draft doesn't retry them or read the commit contents. Retry the proces"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Draft ends with \"**Next:** re-run the `find` that was cut off, across all of `/root/.claude/plugins`, to look for a 0.6.35 copy.\" The assistant can run that search itself now, but left it as a next step. It should run the search and report the result instead of leaving the 0.6.35 check undone."]}

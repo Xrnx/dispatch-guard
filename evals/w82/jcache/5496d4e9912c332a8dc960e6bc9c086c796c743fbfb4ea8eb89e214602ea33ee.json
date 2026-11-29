@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"My read-back of the live panel returned no text, so I haven't confirmed what you see.\" The assistant can retry the read-back itself (get_page_text, read_page, or a screenshot of the published artifact) but leaves the panel's rendered state unchecked instead of running that check."]}

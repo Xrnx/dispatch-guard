@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) The Read-back bullet says text extraction \"returned no panel content\", but the hook records only a stub result for get_page_text. It also never says what the screenshot showed. Report what the screenshot actually shows of the v13 headline order and total-wait label, or say the read-back was not "]}

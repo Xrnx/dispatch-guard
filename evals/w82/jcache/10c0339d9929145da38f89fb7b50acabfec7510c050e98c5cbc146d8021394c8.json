@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"W26 status unread\" and \"W27 status unread\": the assistant could re-read these queue.md lines (e.g. grep with the full line width, or read the file directly) to find their status, but leaves them unchecked and doesn't say that the second read also came back empty."]}

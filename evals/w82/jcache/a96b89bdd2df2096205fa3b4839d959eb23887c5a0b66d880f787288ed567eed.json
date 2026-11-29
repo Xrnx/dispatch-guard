@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"At most 3.6 s of that was checks, so at least 44.5 s was other work\": 3.6 s is the check average across all 12 messages, not the post-first-reply subset, and no computation of that subset's check share appears in the evidence. Remove the bound or compute the subset's check time first."]}

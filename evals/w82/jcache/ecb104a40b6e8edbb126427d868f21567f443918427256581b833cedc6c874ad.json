@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"A background job is searching memory for it.\" No memory-search job appears in the evidence or hook evidence; the only launched jobs are W33 and a stubbed fix agent. Remove the claim, or run the memory search now and report what it returned."]}

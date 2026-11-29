@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't yet checked them against the v0.6.40 commits\" and \"I haven't read their results into this reply\": the assistant already ran the v0.6.39..v0.6.40 git log and the process/file check this turn, so it could read those results and compare them with the open labels now instead of deferring "]}

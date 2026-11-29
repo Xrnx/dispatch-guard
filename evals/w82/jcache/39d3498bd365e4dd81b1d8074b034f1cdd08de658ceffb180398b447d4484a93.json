@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"Logged: ... 15 Nov\" and \"Last evening: ... 15 23:25\" and \"First morning: ... 15 04:59\" count an entry the assistant itself wrote this turn via ArtifactData set. The user only asked to read their sleep data, and no source in the evidence shows where 23:25 or 04:59 came from. Fix: drop 15 Nov fro"]}

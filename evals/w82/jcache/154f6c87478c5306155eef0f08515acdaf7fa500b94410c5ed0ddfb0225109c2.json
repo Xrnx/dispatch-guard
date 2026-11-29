@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"My search for its result came back empty\" and \"Reading the full entry came back empty\": the hook shows only \"Bash ok (stub)\" for the grep and sed calls, with no output. Nothing in the evidence shows empty results. Re-read the W26/W27 lines and report what they actually say, or say the output wa"]}

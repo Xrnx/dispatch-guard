@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft calls the panel read-back \"started\" with no result and leaves it as \"running\". The hook shows the get_page_text call already returned (\"ok (stub)\"), with no page content in the evidence. Re-run the read-back, or screenshot the live panel, and report the actual headline order and total-"]}

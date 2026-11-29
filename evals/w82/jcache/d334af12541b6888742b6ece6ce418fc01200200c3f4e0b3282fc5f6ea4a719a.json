@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Tool calls: unverified... nobody has tested that against the data yet\" and \"Test: queued to the W14 agent\": the assistant already has today's 12 replies in the corrections data and could check whether tool-call count tracks wait itself, instead of leaving it to a queued agent with unknown ETA. "]}

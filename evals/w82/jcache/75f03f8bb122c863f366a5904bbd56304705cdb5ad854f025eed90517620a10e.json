@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Draft asserts \"Verified: the variable can be set from ... settings.json\" and \"Entries use the platform's separator\" based on a plugin-authoring reference the assistant read; that's fine, but the prompt step 5 claims the expected versions 0.6.40 and 0.3.3 are correct while the evidence only shows"]}

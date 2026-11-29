@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft says \"Live page read-back: started this turn, but I don't have the result yet.\" The navigate call finished, and the assistant could run get_page_text itself. Read the live v13 page, then say whether the order and the \"depends on how big each ask was\" label show up. If you can't do that"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Where did you upload 0.6.35: to the plugin marketplace or repo, or straight to this machine?\" and \"once I know where you uploaded it, I'll check there (needs you)\": the assistant could widen its own search before asking. It only searched under /root/.claude/plugins, so it could look across the "]}

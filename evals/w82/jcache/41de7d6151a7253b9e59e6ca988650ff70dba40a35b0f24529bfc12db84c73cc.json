@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The user asked whether tool-call count is a good complexity measure. The draft answers \"Not tested, so I can't say yes or no\" and says \"None is a tool-call count per message\" without checking the corrections rows it already pulled. The assistant could test that against the rows, so the question "]}

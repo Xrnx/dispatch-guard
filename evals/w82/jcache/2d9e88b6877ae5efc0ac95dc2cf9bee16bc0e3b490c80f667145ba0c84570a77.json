@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Not verified: The file reported a successful edit, but I haven't opened it to check the wording.\" The assistant could read queue.md itself to confirm the edited line, but left it unchecked. Fix: open the file, confirm the new line, and drop the \"Not verified\" note."]}

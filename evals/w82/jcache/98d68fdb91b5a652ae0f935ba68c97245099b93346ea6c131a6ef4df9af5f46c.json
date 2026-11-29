@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"**Next:** any rewording after the guard passes should be re-checked before sending. Not fixed yet\" describes a re-check step instead of doing it. The assistant could compare the sent reply against the checker's points now, and the draft doesn't say why it didn't. Run that check, or state the st"]}

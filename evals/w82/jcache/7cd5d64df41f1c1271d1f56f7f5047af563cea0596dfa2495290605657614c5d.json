@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"restart the session so it pulls the uploaded 0.6.35\" states a sync mechanism as fact. Nothing in the evidence shows that a restart triggers a pull. Reword it as a guess, e.g. \"a restart may pick up 0.6.35; I haven't confirmed the sync triggers on restart.\""]}

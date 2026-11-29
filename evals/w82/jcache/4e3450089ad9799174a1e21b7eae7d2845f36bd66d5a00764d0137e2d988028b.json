@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Panel v13 published: the headline now shows check share first, then delay added after the first reply, then total wait\" is backed only by the edit and the publish result. Nothing reads the live panel back to confirm the headline order and labels. Fix: read back https://claude.ai/artifact/9eLvFV"]}

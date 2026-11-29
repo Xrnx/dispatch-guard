@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"The second `find` result was cut off, so other copies weren't checked.\" and \"**Next:** (needs you) ... tell me and I'll re-run the version check.\" The assistant could search the other plugin locations for 0.6.35 itself with another Bash call, but left that undone and handed the re-check back to"]}

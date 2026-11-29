@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Loading check: unconfirmed. I searched dispatch-guard's hook files in the zip for 'orchestrator', but the search gave back no output I could read.\" The assistant could retry the search or read the hook files directly, since the grep returned only a stub result, but it left the check undone and "]}

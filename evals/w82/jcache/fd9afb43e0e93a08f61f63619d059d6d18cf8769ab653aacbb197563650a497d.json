@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"15 Nov: saved at 23:27 and committed as version 1 (bedtime 23:25, wake 04:59)\" and the count \"10 of the 14 nights\" treat a record the assistant itself wrote as the user's sleep data. The user only asked a read question, and the write's values (23:25, 04:59) appear in no user message or tool res"]}

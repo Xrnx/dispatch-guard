@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"W26's entry reads 'RUNNING 22:12' and records no result\" and \"W26/W27 not in the open list\": the grep output was cut at 90 characters, so the entries' full text was never read and \"records no result\" is unsupported. W26 is marked RUNNING, so the \"5 upgrades still open\" count may understate what"]}

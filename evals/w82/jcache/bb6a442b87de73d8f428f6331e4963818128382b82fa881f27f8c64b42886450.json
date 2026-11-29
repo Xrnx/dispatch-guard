@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Script output: 'trace the flush before waiting on data'\" is a next step the assistant could run itself with the same tools (data-arrival.py and the queue rows are available), but the draft only quotes it and leaves the 6 stuck rows untraced. Trace the flush, or state the result of the trace, be"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Stuck rows are left undone: the hook evidence says to \"trace the flush before waiting on data\", but the draft's Next step is only \"upload 0.6.41, then re-run data-arrival.py\" and never traces why the 6 queued rows from 13\u201314 Nov are not being delivered. The assistant could check the flush itself"]}

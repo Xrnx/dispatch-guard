@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Tool-call bias left unchecked: the draft says \"Source: reasoning, inferred; not tested against data\" and \"Bias: the count probably reflects how much work Claude chose to do.\" The per-message tool counts and waits for the 12 messages are already in the query results, so the assistant could test w"]}

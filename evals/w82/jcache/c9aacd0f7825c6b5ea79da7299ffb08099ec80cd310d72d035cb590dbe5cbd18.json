@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read the file back yet.\" The assistant has tools this turn and could read `/home/claude/improve/queue.md` to confirm the edit landed, but left the check undone. Fix: read the file back and report what it shows."]}

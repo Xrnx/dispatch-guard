@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"It ships with the new grouping.\" is stated as fact, but the evidence shows the grouping is only queued to an agent (\"ships after tests (plan)\"), with no build or passing tests. Fix: say it is planned and not yet built or tested."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"The two footer lines are 52 of those 119, or 44%\": the evidence gives only \"footers 44%\" (computed 20:33). It never gives a count of 52, and footers are not among the listed top fails (judge 67, efficiency-line 28, leap-line 24), so the 119 denominator doesn't clearly apply. Drop the \"52 of 119"]}

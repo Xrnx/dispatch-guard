@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Whether it finished isn't known yet\" (W26) and \"Its status isn't known yet\" (W27): the assistant could read these queue lines itself, but left them unchecked. The sed read returned only a stub, so it should retry the read or grep the status before answering."]}

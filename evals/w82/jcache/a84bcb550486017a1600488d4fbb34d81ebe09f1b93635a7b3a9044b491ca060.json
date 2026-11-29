@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"Their logs are read by the Bash call above\": the hook evidence shows that tail returned only \"ok (stub)\", with no log contents. The draft implies test2.log and validate.log were checked, but nothing shows their results. Fix: say the logs were not readable in that call, or re-read them and repor"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Neither gave output I could read, so whether 0.6.35 exists elsewhere is unknown.\" The assistant could re-run the two searches with a different command (for example, a plain `grep` over the plugin directories or a `find` for any `plugin.json` mentioning 0.6.35) to settle this, but it left the qu"]}

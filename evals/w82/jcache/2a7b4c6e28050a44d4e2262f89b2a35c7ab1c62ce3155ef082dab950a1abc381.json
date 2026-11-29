@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(g) Prevention repeats the failed fix: \"**Rule written** to /rules/next-step-launch.md\" is the same kind of fix as the \"take the next step this turn\" rule that already missed at 20:24, and the draft never says why this rule would hold when that one didn't. Add a check that fires on a named-but-unlau"]}

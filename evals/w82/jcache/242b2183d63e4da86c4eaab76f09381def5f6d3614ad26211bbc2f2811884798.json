@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Next: W14 switches to grouping by ask type and ships after its tests pass\" states a future switch as fact. The evidence shows only a queued SendMessage that waits for the agent's next tool round, with no test or result for the ask-type grouping. Say the change is requested and not yet confirmed"]}

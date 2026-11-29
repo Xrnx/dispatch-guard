@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"I have entries for 10 of the past 14 days\" and the 15 Nov row (23:25, first morning 04:59) count the entry the assistant itself wrote this turn. The hook shows the 15 Nov value came from a \"set\" call, and the hook time is 23:25 on 15 Nov, so a 04:59 morning has not happened yet. Fix: exclude th"]}

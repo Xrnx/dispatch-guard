@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"The two footer lines are 52 of the top three's 119, which is 43.7%.\" The evidence lists the top fails as judge 67, efficiency-line 28, leap-line 24. Footers are not among them, and 28+24=52 is the efficiency and leap lines, not footers. Fix: remove the footer share calculation or state that 44%"]}

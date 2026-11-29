@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"progress is saved in the handoff file, so a sudden cutoff loses nothing\": the evidence shows a handoff file was written, but nothing shows that a cutoff would lose no work. Say the handoff file holds the last saved state and that unsaved in-flight work could still be lost."]}

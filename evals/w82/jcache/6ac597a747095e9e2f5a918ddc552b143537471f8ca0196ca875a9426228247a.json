@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Prevention: \"It covers any record I write, not just sleep data.\" The only evidence is a memory_write that returned \"ok (stub)\". Nothing shows future turns will load or follow that rule, so the claimed coverage is untested. Say the rule was written to the file and that it has not been tested, or "]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Panel v13 published (not read back yet)\": the assistant can read the published artifact itself, but leaves the check as an unchecked claim. Fix: open the artifact URL and confirm the headline order (check share, then delay added, then total wait) before reporting the panel as showing it."]}

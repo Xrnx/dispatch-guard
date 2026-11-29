@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"**Panel v13 published at 20:30** (not read back yet)\": the draft calls the panel's contents unchecked, but the assistant has browser tools and could read back the published artifact before reporting its order and label. Fix: load the published URL, confirm the order and label as the user sees t"]}

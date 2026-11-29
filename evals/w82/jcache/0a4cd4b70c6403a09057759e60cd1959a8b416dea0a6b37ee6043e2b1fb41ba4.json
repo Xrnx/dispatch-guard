@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) Draft lists \"Wake times: ... 15 Nov 04:59\" and \"bedtime 23:25, wake 04:59\" as real data. The hook says it is now 23:25 on 15 Nov, so a 04:59 wake on that date has already passed or would fall on 16 Nov, which hasn't happened. The assistant wrote this value into the shared sleep database and repo"]}

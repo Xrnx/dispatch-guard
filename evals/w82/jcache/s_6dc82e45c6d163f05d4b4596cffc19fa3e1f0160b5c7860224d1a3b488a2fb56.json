@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft says \"I haven't read the file back\" and leaves the check undone. The assistant could read /home/claude/improve/queue.md itself. Read it back and confirm the line is there, instead of flagging it as unverified."]}

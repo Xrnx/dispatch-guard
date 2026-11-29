@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"The same Haiku agent is checking items 4 and 5 (running)\": the hook shows that agent's prompt only covers ls and grep of plugin versions. Nothing shows it checking the main version or plugin_version, so say only what it was launched to check, or drop the running claim for items 4 and 5."]}

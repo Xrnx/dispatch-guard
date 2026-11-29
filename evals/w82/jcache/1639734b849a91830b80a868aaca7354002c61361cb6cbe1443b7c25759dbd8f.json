@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Efficiency: removed finished items from queue.md (65 \u2192 48 lines), so later reads of it are shorter.\" claims a benefit (shorter later reads) not tested or measured in evidence; the line count change is shown but the efficiency gain is not."]}

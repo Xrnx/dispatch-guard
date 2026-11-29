@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"not checked as you see it\" / \"The read-back I ran returned nothing I could check\": the assistant leaves the published panel's read-back unverified, though it could retry the read-back (the hook shows only a stub response) and report what the user sees. Run the read-back again and report the res"]}

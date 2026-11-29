@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) Item 4 states \"main is on 0.6.36\" and cites \"your note\", but the user never said that. The only source is the assistant's own evidence summary (\"main = 0.6.36\"), and no tool result this turn checked main's version. Fix: run a tool check of main's version, or drop the claim and cite the actual so"]}

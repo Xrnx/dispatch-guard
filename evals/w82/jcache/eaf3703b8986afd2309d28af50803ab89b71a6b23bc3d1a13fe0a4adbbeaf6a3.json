@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Next step left undone: the hook evidence says \"trace the flush before waiting on data\", but the draft's Next is \"rerun data-arrival.py to see if the queue clears\" after the upload. Tracing the flush of the 6 stuck rows is a read-only check the assistant could run this turn, so it should be run o"]}

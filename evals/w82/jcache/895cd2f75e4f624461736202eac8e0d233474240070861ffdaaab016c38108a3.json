@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read that file back\" and \"I don't have the exact saved wording to show you\": the assistant could read /areas/handoffs/check-reply.md and the scheduled check's config itself, but leaves that unchecked and reports it as unknown. Fix: read both back and quote the saved rule text, or conf"]}
