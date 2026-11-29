@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The slow part: scoring each change by replaying your past messages\" and the 09:05\u201310:22 attribution to scoring are stated as causes, but the evidence only gives timestamps for the phases, not why scoring took that long; the draft also leaves the 50-step-limit restarts as the cause of the delay "]}, "ms": 2885, "tok": 15681}

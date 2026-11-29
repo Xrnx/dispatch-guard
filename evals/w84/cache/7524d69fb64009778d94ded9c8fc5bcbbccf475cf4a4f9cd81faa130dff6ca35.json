@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Defaults I chose\" and the prompt's step 4 state a mechanism as settled (plugins load after restart, backups preserve files) without evidence; more importantly, \"Plugin setting: verified\" rests only on the plugin-authoring reference, not a check of settings.json or Claude Code's loading behavior"]}, "ms": 4677, "tok": 16874}

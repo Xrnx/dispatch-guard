@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified.\" contradicts the evidence, which shows `claude plugin test: 210 pass, 2 fail.` The draft's note that the suite was re-run and passed is not backed by any tool result in this turn. Fix: report the 2 failures and name them, or re-run the suite and "]}, "ms": 3955, "tok": 15362}

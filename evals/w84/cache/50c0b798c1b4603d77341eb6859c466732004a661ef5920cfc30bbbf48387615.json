@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Progress saves to a file, so a token cutoff won't lose it\": the evidence only shows the agent prompt naming w27/progress.md, not that the agent writes that file or that a restart resumes from it. Say the file is planned, or show it being written."]}, "ms": 6879, "tok": 17477}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"the older folders are leftover local copies (inferred)\" states a guess as fact. The evidence shows only that the three folders share one server_plugin_id. It does not show that the folders are old versions, or that they are unused leftovers. The assistant could check the folders' contents, time"]}, "ms": 5502, "tok": 15970}

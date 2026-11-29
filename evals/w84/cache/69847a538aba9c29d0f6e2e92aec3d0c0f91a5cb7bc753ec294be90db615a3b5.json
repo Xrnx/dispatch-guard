@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The guard stays on 0.6.38 at 494 words. Your OK covers only that version; future builds still can't make the rules longer.\" The only tool result is an edit to a note in queue.md. Nothing shows the guard's limit was changed or that a rule now blocks longer future builds. Say only that the note w"]}, "ms": 6653, "tok": 16224}

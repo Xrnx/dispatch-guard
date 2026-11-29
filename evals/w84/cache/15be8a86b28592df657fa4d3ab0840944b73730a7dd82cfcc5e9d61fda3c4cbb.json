@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Draft asserts the plugin path setting 'accepts ~' and step 3 relies on it, but the evidence only says ~ is allowed per the reference doc summary; that's acceptable. However, the bullet 'Zip layout: verified' is fine. Main issue: '(e) \"Here's a paste-ready prompt that installs the portable kit\" w"]}, "ms": 3483, "tok": 16417}

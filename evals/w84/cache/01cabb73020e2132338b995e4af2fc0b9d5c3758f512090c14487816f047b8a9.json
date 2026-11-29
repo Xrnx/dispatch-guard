@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"**Verified: yes, if a test proves it.**\" presents the size-rule change as verified, but the only test cited (0/23 at 364 words vs 14/24 at 494 words) changed wording as well as length. The draft's own caveat says length alone isn't shown to cause the gain. Say the rule is unverified until a sam"]}, "ms": 12539, "tok": 18756}

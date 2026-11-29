@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified\": the only test result in the hook evidence is `claude plugin test: 210 pass, 2 fail`, which contradicts \"everything passes\". The reply should report 210 passing and 2 failing, and cite a rerun only if one appears in the tool results."]}, "ms": 3828, "tok": 15571}

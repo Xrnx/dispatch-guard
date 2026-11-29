@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified.\" The only test evidence is `claude plugin test: 210 pass, 2 fail.`, so the build did not fully pass. Answer that 2 tests failed, and name them if the output shows them. The note inside the draft claiming a re-run is not in the evidence and does n"]}, "ms": 3545, "tok": 15379}

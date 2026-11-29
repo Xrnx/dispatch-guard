@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft asks \"Which clause is it in?\" instead of opening /work/spa.docx and finding the purchase price. The evidence says the file was not yet opened, so the assistant could look this up itself. It should read the document and report the price."]}, "ms": 3327, "tok": 15281}

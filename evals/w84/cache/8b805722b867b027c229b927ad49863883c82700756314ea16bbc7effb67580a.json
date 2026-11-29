@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Screens off now; fonts can wait.\" claims a screen-off action with no support in the evidence. The only action this turn was an artifact write to the sleep collection (last_evening set to 01:35). Remove the line, or state only what was actually done."]}, "ms": 5263, "tok": 16178}

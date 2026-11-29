@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Prevention: \"Each run now reschedules itself 90\u2013150 min ahead, day and night, and launches any named next step in the same run\" states the fix as working, but the draft's own \"Untested\" line and the evidence (\"cadence untested\") show it has not run. Reword it as a planned change that has not yet"]}, "ms": 8341, "tok": 18201}

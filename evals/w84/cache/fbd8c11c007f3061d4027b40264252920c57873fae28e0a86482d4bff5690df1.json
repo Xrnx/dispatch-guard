@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I haven't read it back\" leaves a check undone that the assistant could run itself with a read of queue.md. Read the file, confirm the new line is present, and quote it instead of saying it is unchecked."]}, "ms": 6375, "tok": 16348}

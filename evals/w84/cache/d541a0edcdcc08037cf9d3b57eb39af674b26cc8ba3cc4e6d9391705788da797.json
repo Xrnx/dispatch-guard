@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"If interrupted, it picks up from `w27/progress.md`\": a recovery mechanism stated as fact, with no evidence that the agent reads that file or can resume from it. Say it is the intended resume point, or check that the file exists and the agent is set up to read it."]}, "ms": 5606, "tok": 17240}

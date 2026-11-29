@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"**Efficiency:** reading the config before the first reply would have saved a round.\" claims an improvement with no change made or shown this turn, and the evidence doesn't show the config held the missing information. Remove the line, or state only what happened and the concrete change (if any)"]}, "ms": 5457, "tok": 15658}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Scheduled check: now pushes automatically after each upload.\" The evidence shows only that a rule was added to the trigger (update_trigger 09:37). No run or test shows that the check pushes after an upload. The hedge \"I don't know if it works\" does not cover the stated effect. Say the rule was "]}, "ms": 6291, "tok": 16434}

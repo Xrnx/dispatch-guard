@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" is a causal explanation not fully shown: the evidence gives 5 min for a direct build and 0.6.28 scoring time, but never states the replay scoring is the cause of the repeated slow upgrades or that it is the dominant cost across upgrad"]}, "ms": 3065, "tok": 15720}

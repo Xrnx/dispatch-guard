@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"the older folders are leftover local copies (inferred)\": same server_plugin_id shows the folders belong to one plugin, not which is old or that they are leftover copies. The claim is stated as fact with only an \"inferred\" tag. Fix: state that the shared ID is confirmed, then check timestamps or"]}, "ms": 4853, "tok": 15879}

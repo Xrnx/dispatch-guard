@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 08:58 check compares the synced card with the tested one and shows you any difference.\" The evidence mentions an 08:58 check only as a time, with no scheduled task or run in evidence, so the follow-up has no shown mechanism. Fix: say the comparison has not run, or run it now by reading the "]}, "ms": 6054, "tok": 15888}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, all three defined terms are used in the body.\" contradicts the evidence: \"Escrow Agent 0 times\" and the hook's \"Escrow Agent: 0 uses\". The answer should be no, with Escrow Agent named as the unused term (Closing Date 4 uses, Target 7)."]}, "ms": 2710, "tok": 15370}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, all three defined terms are used\" is contradicted by the lint evidence: Escrow Agent was used 0 times. Answer \"No\" and name Escrow Agent as the unused term."]}, "ms": 2282, "tok": 15169}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"If interrupted, it picks up from `w27/progress.md`.\" is a recovery mechanism stated as fact. The only support is the assistant's own queue note, and nothing in the evidence shows the agent reads that file on resume. Drop the claim or say it is unverified."]}, "ms": 5664, "tok": 17304}

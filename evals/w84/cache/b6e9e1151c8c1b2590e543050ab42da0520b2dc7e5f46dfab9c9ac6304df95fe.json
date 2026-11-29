@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"If interrupted, it picks up from `w27/progress.md`\": a recovery mechanism stated as fact. The only support is the assistant's own queue note saying to resume from that file, so the fix is to drop the claim or show the resume step works."]}, "ms": 5992, "tok": 17407}

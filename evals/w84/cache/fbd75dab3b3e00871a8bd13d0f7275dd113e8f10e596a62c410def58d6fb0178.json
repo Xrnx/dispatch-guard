@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The guard stays on 0.6.38 at 494 words... future builds still can't make the rules longer\": the only evidence is an edit to a note in queue.md. No config, check, or enforcement change is shown, so the guard's behavior and the promise about future builds are unsupported. State only what the note"]}, "ms": 5825, "tok": 16192}

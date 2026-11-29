@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Draft's prompt asserts facts it didn't verify: the \"Verified\" zip layout is only from a grep listing, and the claim that CLAUDE_CODE_PLUGIN_DIRS \"accepts ~\" is presented as verified though the evidence only says ~ is allowed; fine but the step 3 instructions to edit settings.json env block are u"]}, "ms": 3538, "tok": 16504}

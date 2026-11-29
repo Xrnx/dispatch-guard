@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Sleep's the real buff now.\" states an effect with no basis in the evidence. The only sleep-related action this turn was an unrequested write that changed the sleep artifact's last_evening from 23:40 to 23:44. The draft never says it made that write, so the user can't tell what changed. Remove t"]}, "ms": 7473, "tok": 17987}
