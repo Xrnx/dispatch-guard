@@ -1869,6 +1869,7 @@ test('0.6.11 openQuestions: unit', () => {
 })
 
 // ---- 0.6.14 ported answer checks ----
+import { promisesDeep, ruleHome } from './register'
 import { preventionWithoutWhy, stripDrafts, weekdayMismatches, unsourcedFigures, unopenedPageCites, unsourcedBullets, writeClaims, DARK, correctionWithoutPrevention } from './register'
 
 test('0.6.14 stop-dates: weekday must match the date; quotes, code and drafts stay silent', async ($, on) => {
@@ -3080,7 +3081,7 @@ test('0.6.19 deep-stats: fail -> fail -> pass counts 1 prompt, 0 first-draft pas
   expect(rows[0].id).toBe(`deepstats-session-D-${d.date}`)
   expect(d).toMatchObject({ source: 'deep-stats', session: 'session-D', plugin_version: PLUGIN_VERSION, prompts_judged: 1, first_draft_pass: 0, rounds_total: 3, judge_calls: 1, judge_ok: 1, judge_unavailable: 0, tokens_in: 100, tokens_out: 20, tokens_cache: 50 })
   expect(Object.values(d.fail_checks).reduce((a: number, b: any) => a + b, 0)).toBeGreaterThanOrEqual(2) // 0.6.22: the two failed BADC rounds are counted by check id
-  expect(PLUGIN_VERSION).toBe('0.6.54')
+  expect(PLUGIN_VERSION).toBe('0.6.55')
 })
 test('0.6.19 deep-stats: pass-first counts a first-draft pass; a second prompt upserts the same doc id (one row, set not append)', async ($, on) => {
   const { mem } = deepEngine(on, true)
@@ -3484,7 +3485,7 @@ test('0.6.20 replay 10 Nov 21:41-21:42 burst: the first tool that runs after eac
 const SAVE_LIVE = { version: BUNDLED_VERSION + 1, checks: { 'deep-cap': { numbers: { cap: 2 } }, 'deep-judge': { numbers: { minWords: 0 } }, 'deep-evidence': { numbers: { sourceGate: 0 } }, 'save-gate': { numbers: { enforce: 2 } } } }
 const SAVE_DARK = { version: BUNDLED_VERSION + 1, checks: { 'deep-cap': { numbers: { cap: 2 } }, 'deep-judge': { numbers: { minWords: 0 } }, 'deep-evidence': { numbers: { sourceGate: 0 } } } }
 const saveTools = ['mcp__memory__memory_write', 'mcp__memory__memory_str_replace', 'mcp__memory__memory_append', 'propose_skills']
-const saveCall = (tool: string, path = '/topics/x.md') => ({ tool, path, content: 'rule' } as any)
+const saveCall = (tool: string, path = '/preferences.md') => ({ tool, path, content: 'rule' } as any)
 test('save-gate (live): a rule save without a PASS this turn is denied with one short line, for each save tool', async ($, on) => {
   const { calls } = deepEngine(on, SAVE_LIVE)
   await $.prompt.submit({ text: 'save this rule' } as any)
@@ -3513,7 +3514,9 @@ test('save-gate (live): /areas/handoffs/ memory writes, ArtifactData and memory 
   await $.prompt.submit({ text: 'save the handoff' } as any)
   await $.turn.start(turn('t1'))
   for (const p of ['/areas/handoffs/foo.md', 'areas/handoffs/bar.md']) expect(((await $.tool.call(saveCall('mcp__memory__memory_write', p))) as any).deny).toBeUndefined()
-  expect(((await $.tool.call(saveCall('mcp__memory__memory_write', '/areas/handoffs-x/foo.md'))) as any).deny).toMatch(/Run check_reply/)
+  expect(((await $.tool.call(saveCall('mcp__memory__memory_write', '/areas/handoffs-x/rules.md'))) as any).deny).toMatch(/Run check_reply/)
+  // 0.6.54: a J-stated fact saved outside a rule home is not gated
+  for (const p of ['/topics/claude-setup.md', '/areas/split-keyboards.md', '/areas/handoffs-x/foo.md']) expect(((await $.tool.call(saveCall('mcp__memory__memory_write', p))) as any).deny).toBeUndefined()
   expect(((await $.tool.call({ tool: 'ArtifactData', action: 'set', url: 'u' } as any)) as any).deny).toBeUndefined()
   expect(((await $.tool.call({ tool: 'mcp__memory__memory_read', path: '/topics/x.md' } as any)) as any).deny).toBeUndefined()
 })
@@ -4449,10 +4452,10 @@ test('0.6.29 fix d: the first deep J turn on a new version queues one Scoreboard
   await $.turn.complete(end('d2', 'Noted.'))
   const rows = ((mem.corrLog as any[]) ?? []).filter(r => r.collection === 'fixes')
   expect(rows.length).toBe(1)
-  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0654', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.54' } })
+  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0655', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.55' } })
   expect(rows[0].data.detail).toContain(CHANGELOG_LINE)
-  expect(mem[VERSION_ROW_KEY]).toBe('0.6.54')
-  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.54 (auto)')
+  expect(mem[VERSION_ROW_KEY]).toBe('0.6.55')
+  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.55 (auto)')
 })
 
 // 0.6.30 cross-turn bleed (live 13 Nov 12:37-12:39 SGT): rule (d) cited "Are you done with all fixes?" (12:35, answered) against later asks.
@@ -4994,4 +4997,22 @@ test('0.6.53 C2: both judge calls start before either resolves', async ($, on) =
   await $.turn.start(turn('t1'))
   await $.tool.call(chk(CLEAN, { ask: 'status?', evidence: 'ran tests: 12 pass' }))
   expect(most).toBe(2)
+})
+
+// 0.6.54 dark-check rewrites (retro 29 Nov samples)
+test('0.6.54 source-gate: modal, conditional, legal "passed" and adjective "fixed" are not state claims; done-claims still are', () => {
+  for (const t of ['The way to get closer is to check against things that can actually be verified.', 'The 14 days run from when the resolution is passed.', 'Due within 14 days of the resolution being passed.', 'A resolution passed at signing must be lodged.', 'A fixed rule is fine.', '**Fixed rule if you want one:** close one item.'])
+    expect(sourceGate(t, '')).toEqual([])
+  for (const t of ['**Done:** tilewatch now uses the TWL06 list.', '**Fixed:** 0.6.49 now logged.', 'Verified, the rows are there.', 'Link sent to J and confirmed.', 'When I ran the build, the tests passed.'])
+    expect(sourceGate(t, '').length).toBe(1)
+})
+test('0.6.54 promise-proof (deep): Efficiency/Prevention lines are left to closure-line; promise phrases still count', () => {
+  expect(promisesDeep('Answer.\n**Efficiency:** one search found it.')).toBe(false)
+  expect(promisesDeep('- **Prevention:** checked the source first.')).toBe(false)
+  expect(promisesDeep('From now on I will stamp from date.')).toBe(true)
+  expect(promises('Answer.\n**Efficiency:** one search found it.')).toBe(true) // light mode unchanged
+})
+test('0.6.54 save-gate rule homes', () => {
+  for (const [t, p] of [['mcp__memory__memory_str_replace', '/preferences.md'], ['propose_skills', ''], ['mcp__memory__memory_write', '/skills/x/SKILL.md'], ['mcp__memory__memory_write', '/areas/dg-rules.md']]) expect(ruleHome(t, p)).toBe(true)
+  for (const p of ['/topics/claude-setup.md', '/topics/goals.md', '/areas/split-keyboards.md']) expect(ruleHome('mcp__memory__memory_write', p)).toBe(false)
 })

@@ -23,6 +23,9 @@ export const DARK: ReadonlySet<string> = new Set(['stop-figures', 'stop-sources'
 const EXEMPT = new Set(['Agent', 'SendMessage', 'TaskCreate', 'TaskUpdate', 'Read', 'Glob', 'Grep', 'ToolSearch', 'TaskGet', 'TaskList'])
 const SAVE_TOOL = /(^|__)memory_(write|str_replace|append)$|(^|__)propose_skills$/ // 0.6.21 save-gate: the rule-saving tools
 export const handoffPath = (p: unknown): boolean => /^\/?areas\/handoffs\//.test(String(p ?? ''))
+// 0.6.54 (retro 29 Nov: 4 of 5 save-gate samples were J-stated facts saved to /topics/ or /areas/): only a save to a rule home is gated:
+// /preferences.md, a skill or card path, a *rules* file, or propose_skills.
+export const ruleHome = (tool: string, p: unknown): boolean => /(?:^|__)propose_skills$/.test(tool) || /(?:^|\/)preferences\.md$|\/skills?\/|\bcards?\b|rules?\b[^/]*$/i.test(String(p ?? ''))
 const MEMORY_READ = /(^|__)memory_read$/
 const exempt = (tool: string): boolean => EXEMPT.has(tool) || MEMORY_READ.test(tool)
 // 0.6.0: the 4th-call count is only the fallback for a runtime where a mid-turn J message never reaches prompt.submit.
@@ -842,6 +845,10 @@ export const unverified = (answer: string): [number, number] => {
   return [bad, lines.filter(l => rx('verify-proof','unchecked').test(l) && !rx('verify-proof','namedSite').test(l)).length]
 }
 export const promises = (answer: string): boolean => proseLines(answer).some(l => rx('promise-proof','promise').test(l))
+// 0.6.54 (retro 29 Nov: 4 of 4 deep samples were Q&A replies, no promise phrase in view): in deep mode closure-line and judge (e) own Efficiency/Prevention
+// lines (both required on substantive replies), so the deep promise-proof scans only the other lines for "from now on" / "I'll always" promises.
+const PROMISE_FOOTER = /^[\s>*_-]*(?:\*\*|__)?(?:Efficiency|Prevention)\b[^:\n]{0,30}:/i
+export const promisesDeep = (answer: string): boolean => promises(answer.split('\n').filter(l => !PROMISE_FOOTER.test(l)).join('\n'))
 export const writes = (tool: string): boolean => WRITE_TOOL.test(tool)
 // 0.6.3 done-claim: a read-back is a call that shows the written thing again (read, search, fetch, get/query, test run, validate).
 const READBACK_TOOL = /^(Read|Grep|Glob|WebFetch)$/
@@ -1510,7 +1517,7 @@ export const STOP_REWORDED = 'Sent text differs from the passed draft. Re-run ch
 // answer) is never re-checked, whatever J asked; a re-check that fails only on footer lines is logged, not sent to J; the app's
 // no-visible-output nudge is not a J message (no new epoch, no J turn), so its forced filler is never re-checked.
 export const stopShort = (text: string): boolean => text.trim().split(/\s+/).length < num('deep-judge', 'minWords') && !rx('deep-judge', 'claim').test(text) && !/^\W*(?:yes|no)\b/i.test(text)
-export const RECHECK_FOOTER: ReadonlySet<string> = new Set(['efficiency-line', 'leap-line', 'efficiency-none', 'prevention-line', 'efficiency-fix', 'closure-line'])
+export const RECHECK_FOOTER: ReadonlySet<string> = new Set(['efficiency-line', 'leap-line', 'efficiency-none', 'efficiency-none-early', 'prevention-line', 'efficiency-fix', 'closure-line'])
 export const footerOnly = (probs: { id: string; text: string }[]): boolean => probs.length > 0 && probs.every(p => {
   if (!RECHECK_FOOTER.has(p.id)) return false
   if (p.id !== 'closure-line') return true
@@ -1854,7 +1861,7 @@ export const deepProblems = (text: string, f: DeepFacts): Problem[] => {
   if (ca.length > 0) add('claim-ahead', `${msg('claim-ahead')} ${ca.slice(0, 3).map(([l, w]) => `"${l}" (${w})`).join('; ')}`)
   if (missUnlanded(text, f.landed === true || f.acted)) add('miss-landing', msg('miss-landing'))
   if (unsavedPromise(text, f.saved === true, f.asked)) add('unsaved-promise', msg('unsaved-promise'))
-  if (f.wrote !== true && promises(text)) add('promise-proof', msg('promise-proof'))
+  if (f.wrote !== true && promisesDeep(text)) add('promise-proof', msg('promise-proof'))
   if (f.jTurn && f.hadLeap !== true && deepMissingLeap(text)) add('leap-line', 'substantive reply with no "**Leap:**" line (one non-obvious idea beyond the next step, citing the event that shows the need, or "Leap: none")')
   if (f.jTurn && f.hadEff !== true && missingEfficiency(text)) add('efficiency-line', 'substantive reply with no "**Efficiency:**" line: state what the first draft lacked, as a fact; a could/would/should fix needs the change made this turn')
   return out
@@ -1876,7 +1883,10 @@ export const keywordList = (claim: string): boolean => { const parts = claim.spl
 const STATE_CORE = 'synced|done|fixed|saved|verified|passed|passes|published|shipped|updated|changed|written|created|complete|completed|sent|uploaded|deleted|booked|tested|confirmed|ran|run|merged|pushed|deployed|built|installed|rebuilt|live|working|running'
 const NEG_LABEL = new RegExp(`^[\\s>*_\`-]*(?:${STATE_CORE})[\\s*_\`]*:[\\s*_\`]*(?:no|not(?: quite| yet| fully)?|partly|partially|unverified|unknown|unclear)\\b`, 'i')
 const NEG_STATE = new RegExp(`\\b(?:not|never|no longer|(?:is|was|are|were|has|have|did)n['\u2019]t)\\s+(?:(?:yet|been|fully|quite|actually|really|all)\\s+)*(?:${STATE_CORE})\\b|\\bgets?\\s+(?:\\w+ly\\s+)?(?:${STATE_CORE})\\b`, 'gi')
-export const stateClaim = (sn: string): boolean => STATE_WORD.test(sn.replace(NEG_LABEL, '').replace(NEG_STATE, ' '))
+// 0.6.54 (retro 29 Nov, 5 of 20 source-gate samples were these): modal/conditional state words ("can be verified", "when the resolution is passed"),
+// a resolution or law "passed", and "fixed" as an adjective ("a fixed rule") claim nothing done this turn.
+const NON_CLAIM = new RegExp(`\\b(?:can|could|may|might|must|should|would|will|be|being)\\s+(?:\\w+\\s+){0,2}?(?:${STATE_CORE})\\b|\\b(?:if|when|once|until|unless|whether)\\s+(?:[\\w'\u2019]+\\s+){0,4}?(?:${STATE_CORE})\\b|\\b(?:resolutions?|motions?|bills?|acts?|laws?|statutes?|amendments?)\\s+(?:(?:is|was|are|were|been|being|duly)\\s+)*passed\\b|\\bfixed\\s+(?=(?:rules?|rates?|prices?|fees?|terms?|dates?|amounts?|costs?|times?|points?|widths?|heights?|sizes?|deposits?|income|schedules?|numbers?|order|positions?|budgets?|interest|assets?|periods?|sums?|layouts?|charges?)\\b)`, 'gi')
+export const stateClaim = (sn: string): boolean => STATE_WORD.test(sn.replace(NEG_LABEL, '').replace(NEG_STATE, ' ').replace(NON_CLAIM, ' '))
 export const sourceGate = (text: string, evidence: string): string[] => {
   const ev = String(evidence ?? '').split(/\n/).map(l => l.trim()).filter(l => {
     if (l === '' || !EV_ARROW.test(l)) return false
@@ -2171,7 +2181,7 @@ export const problemLabel = (p: Problem): string => {
     const t = p.text.toLowerCase()
     return /contradict/.test(t) ? 'contradicted claim' : /not shown|unsupported|no evidence|unbacked|not backed|unverified/.test(t) ? 'unsupported claim' : /undone|not started|could do|offer|left/.test(t) ? 'undone work' : /not answer|unanswered|question/.test(t) ? 'unanswered question' : /footer|leap|efficiency|format/.test(t) ? 'footer/format' : 'other'
   }
-  return /^(?:unbacked-absolute|stop-figures|stop-sources|stop-writes|stop-dates|source-gate|evidence-first)$/.test(p.id) ? 'unsupported claim' : /^(?:open-question|offer-guard|parked-fix|efficiency-fix|miss-landing|unsaved-promise|promise-proof|closure-line|claim-ahead)$/.test(p.id) ? 'undone work' : /^(?:prevention-line|leap-line|efficiency-none|answer-first|checked-line|dangling-ref)$/.test(p.id) ? 'footer/format' : 'other'
+  return /^(?:unbacked-absolute|stop-figures|stop-sources|stop-writes|stop-dates|source-gate|evidence-first)$/.test(p.id) ? 'unsupported claim' : /^(?:open-question|offer-guard|parked-fix|efficiency-fix|miss-landing|unsaved-promise|promise-proof|closure-line|claim-ahead)$/.test(p.id) ? 'undone work' : /^(?:prevention-line|leap-line|efficiency-none(?:-early)?|answer-first|checked-line|dangling-ref)$/.test(p.id) ? 'footer/format' : 'other'
 }
 // 0.6.25 write-time category from the problem labels (precedence as in the 13 Nov Scoreboard triage).
 export const deepCategory = (labels: readonly string[]): string =>
@@ -2195,9 +2205,9 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.54'
+export const PLUGIN_VERSION = '0.6.55'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'first-draft closure: the check_reply description says how to close Efficiency/Leap/Prevention lines (done in <where>, or proposal, needs J) and that Efficiency is never none after a failed round; unchecked count: the short filler after a Stop re-check no longer counts as unchecked, the re-check fail branch ends with no wrap-up text, and each Stop-counted unchecked reply leaves an ask+reply sample (dark id unchecked-stop) for the next audit.'
+export const CHANGELOG_LINE = 'dark-check rewrites from the 29 Nov sample audit (all stay dark): source-gate ignores modal/conditional state words, a resolution or law passed and adjective fixed (5 of 20 samples); deep promise-proof leaves Efficiency/Prevention lines to closure-line; save-gate gates only rule homes (preferences, skills, cards, rules files, propose_skills); the round-1 Efficiency-none warning counts as efficiency-none-early.'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'undone work'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
@@ -2469,7 +2479,7 @@ export async function deepGate($: EngineInterface, said: string, facts: DeepFact
   if (hard.length > 0 && (before < cap || extra)) {
     const n = before + 1
     // 0.6.28: this round fails, so "Efficiency: none" would be refused on the next one: name it now (same check, reported a round early; pass/fail unchanged).
-    if (before === 0 && EFF_NONE.test(said)) probs.push({ id: 'efficiency-none', text: 'Efficiency: none will be flagged on the retry because this round fails \u2014 state what the first draft lacked, as a fact; a could/would/should fix needs the change made this turn' })
+    if (before === 0 && EFF_NONE.test(said)) probs.push({ id: 'efficiency-none-early', text: 'Efficiency: none will be flagged on the retry because this round fails \u2014 state what the first draft lacked, as a fact; a could/would/should fix needs the change made this turn' })
     if (claim.length > 0) await Promise.resolve().then(() => $.store.set(claimKey, String(epoch))).catch(() => undefined)
     await Promise.resolve().then(() => $.store.set(key, `${epoch}:${n}`)).catch(() => undefined)
     await Promise.resolve().then(async () => {
@@ -3025,7 +3035,7 @@ export const register: Register = on => {
     // 0.6.25: the 0.6.20 burst fold-in deny is gone: it assumed prompt.submit fires when J types, so it held replies to messages the model had already seen.
     // 0.6.21 save-gate: a rule save waits for a check_reply PASS earlier in the same turn. Dark (log-only) unless save-gate.enforce is 2.
     // Main thread, deep mode only. Exempt: /areas/handoffs/ memory paths (bookkeeping) and every other tool (ArtifactData etc. never match SAVE_TOOL).
-    if (e.agentId === undefined && SAVE_TOOL.test(e.tool) && !savePass && sendOk && !handoffPath((e as Record<string, unknown>).path) && num('save-gate', 'enforce') > 0 && (await readMode($, mode)) === 'deep') {
+    if (e.agentId === undefined && SAVE_TOOL.test(e.tool) && !savePass && sendOk && !handoffPath((e as Record<string, unknown>).path) && ruleHome(e.tool, (e as Record<string, unknown>).path) && num('save-gate', 'enforce') > 0 && (await readMode($, mode)) === 'deep') {
       const live2 = num('save-gate', 'enforce') >= 2
       await Promise.resolve().then(async () => { const log = await $.store.get(DENY_LOG_KEY); await $.store.set(DENY_LOG_KEY, [...(Array.isArray(log) ? log : []), { time: sgtIso(await nowMs($)), session: await $.session.id(), n: 0, ...(live2 ? {} : { dark: true }), checks: ['save-gate'] }].slice(-500)) }).catch(() => undefined)
       if (!live2) await statsDark($, [{ id: 'save-gate', snip: (() => { const y = e as Record<string, unknown>; return [y.path, y.content, y.new_str, y.new_string, y.text].map(v => typeof v === 'string' ? v : '').join(' ') })() }])
