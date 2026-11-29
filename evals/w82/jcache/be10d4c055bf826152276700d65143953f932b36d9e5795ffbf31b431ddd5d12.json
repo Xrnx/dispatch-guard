@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"It's unverified whether the entry is still stored\" and \"All three are blocked because the tools return stubs\": the assistant could retry the read-back itself. The earlier list call passed doc_id \"limit\" instead of a real query, so it never checked the 15 Nov entry properly. Re-list the sleep co"]}

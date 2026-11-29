@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"I have 10 of the last 14 nights\" and \"Logged: ... 15 Nov\" count the 15 Nov record, but the hook shows the assistant wrote it (set call, version 1) and the user never gave those values. The count should be 9 of 14 nights, and the draft should say the 15 Nov entry was created by the assistant and"]}

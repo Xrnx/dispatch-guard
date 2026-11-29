@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Prevention: \"saved a rule that applies before any write, so it covers every data store, not just this log\" claims an effect the evidence doesn't show. The memory_write result is only \"ok (stub)\" and nothing shows the rule will be read before later writes. Remove \"so it covers every data store\" o"]}

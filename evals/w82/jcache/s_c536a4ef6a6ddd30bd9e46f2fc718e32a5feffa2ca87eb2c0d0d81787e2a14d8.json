@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft says \"the removal is unconfirmed\" for the 15 Nov entry it wrote. It could run another ArtifactData list on the \"sleep\" collection and report whether 2026-11-15 is still there. Do that read-back instead of leaving it open, and state the result."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(g) Correction on the memory size: \"Prevention: none new ... No rule was saved this turn.\" The same check (measuring before quoting a size) was already missed, and the guard only caught it afterward. Save a general rule for future size claims, such as running the read before quoting a figure, and co"]}

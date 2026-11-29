@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"saved a rule that applies before any write, so it covers every data store\": the stated coverage is an effect of a written memory note that was never tested, and the draft itself says it is \"not an automatic check\". Say only that a written rule was saved, and that it has not been tested against "]}

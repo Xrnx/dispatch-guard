@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Deletion left unconfirmed: \"I've sent a delete and a re-read to confirm it's gone\" and \"Closed once the re-read shows no 15 Nov entry\". The hook shows only stub \"ok\" results, with no read-back showing that 2026-11-15 is gone. The assistant can run the list itself. Do the read-back, then report w"]}
