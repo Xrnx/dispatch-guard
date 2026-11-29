@@ -1315,17 +1315,59 @@ const REPLAY_KEEP = 100
 const CHECK_EV_KEEP = 10
 type Replay = { prev_reply?: string; prev_ask?: string; prev_evidence?: string }
 const arr = (v: unknown): any[] => (Array.isArray(v) ? v : [])
-async function replayOf($: EngineInterface, msgs: readonly { role?: string; text?: unknown }[]): Promise<Replay> {
+// 0.6.57: the app can shorten a long message in the session list ("... (full text in session transcript)"); the full text is then taken
+// from the check_reply draft stored for it (CHECK_EV_KEY `t`, matched by the shortened text's opening), so neither reply nor evidence is lost.
+const SHORTENED = /\s*\(full text in session transcript\)\s*$/
+const norm = (t: string): string => t.replace(/\s+/g, ' ').trim()
+async function replayOf($: EngineInterface, msgs: readonly { role?: string; text?: unknown }[], full = false): Promise<Replay> {
   let i = msgs.length - 1
   while (i >= 0 && !(msgs[i].role === 'assistant' && typeof msgs[i].text === 'string' && (msgs[i].text as string).trim() !== '')) i--
   if (i < 0) return {}
-  const reply = (msgs[i].text as string).trim()
-  const out: Replay = { prev_reply: reply.slice(0, 4000) }
+  const cap = (s: string, n: number): string => (full ? s : s.slice(0, n)) // 0.6.57: the manual-row path keeps every field whole
+  let reply = (msgs[i].text as string).trim()
+  const evs = [...arr(await $.store.get(CHECK_EV_KEY))].reverse()
+  let ev = evs.find(x => x?.h === replyHash(reply))
+  if (ev === undefined && SHORTENED.test(reply)) {
+    const head = norm(reply.replace(SHORTENED, ''))
+    const whole = head === '' ? undefined : evs.find(x => typeof x?.t === 'string' && norm(x.t).startsWith(head))
+    if (whole !== undefined) { reply = String(whole.t).trim(); ev = whole }
+  }
+  const out: Replay = { prev_reply: cap(reply, 4000) }
   const ask = msgs.slice(0, i).reverse().find(m => m.role === 'user' && typeof m.text === 'string' && isJ(m.text))
-  if (ask !== undefined) out.prev_ask = jText(ask.text as string).slice(0, 1000)
-  const ev = [...arr(await $.store.get(CHECK_EV_KEY))].reverse().find(x => x?.h === replyHash(reply))
-  if (typeof ev?.ev === 'string' && ev.ev !== '') out.prev_evidence = ev.ev.slice(0, 2000)
+  if (ask !== undefined) out.prev_ask = cap(jText(ask.text as string), 1000)
+  if (typeof ev?.ev === 'string' && ev.ev !== '') out.prev_evidence = cap(ev.ev, 2000)
   return out
+}
+// 0.6.57 manual J rows (D1, J 27 Nov): a main-thread ArtifactData set/batch that writes a "corrections" row to the Scoreboard with source "J",
+// not auto-logged and no prev_reply gets the same replay evidence as the auto-logged row, in full: the last visible reply before J's latest
+// message, the J ask before that reply, and that reply's check_reply evidence. Only missing keys are added (each prev_* on its own, plus
+// prev_by "hook"); a field Claude supplied is never changed or dropped. A row dated other than today (SGT) is a back-filled older flag and is
+// left alone, since the latest reply is not the one it flags. Returns the rewritten input, or undefined when nothing changes.
+type Msg = { role?: string; text?: unknown }
+const isCorrJ = (d: unknown): d is Record<string, unknown> => typeof d === 'object' && d !== null && !Array.isArray(d)
+  && (d as Record<string, unknown>).source === 'J' && (d as Record<string, unknown>).auto !== true && !('prev_reply' in (d as Record<string, unknown>))
+export async function manualReplay($: EngineInterface, input: Record<string, unknown>): Promise<Record<string, unknown> | undefined> {
+  if (String(input.url ?? '').replace(/[?#].*$/, '').replace(/\/+$/, '') !== SCOREBOARD_URL) return undefined
+  const action = String(input.action ?? '')
+  const today = sgtIso(Number(await $.clock.now()) || Date.now()).slice(0, 10)
+  const wants = (coll: unknown, d: unknown): boolean => String(coll ?? '') === 'corrections' && isCorrJ(d) && (typeof d.date !== 'string' || d.date === today)
+  const hit = action === 'set' ? wants(input.collection, input.data)
+    : action === 'batch' && Array.isArray(input.writes) ? input.writes.some(w => isCorrJ(w?.data) && String(w?.op ?? '') === 'set' && wants(w?.collection ?? input.collection, w.data)) : false
+  if (!hit) return undefined
+  const msgs = await $.session.messages()
+  if (!Array.isArray(msgs)) return undefined
+  let j = msgs.length - 1
+  while (j >= 0 && !((m => m?.role === 'user' && typeof m.text === 'string' && isJ(m.text))(msgs[j] as Msg | undefined))) j--
+  const replay = await replayOf($, j < 0 ? msgs as Msg[] : (msgs as Msg[]).slice(0, j), true)
+  if (replay.prev_reply === undefined) return undefined
+  const fill = (d: Record<string, unknown>): Record<string, unknown> => {
+    const add: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(replay)) if (v !== undefined && !(k in d)) add[k] = v
+    if (!('prev_by' in d)) add.prev_by = 'hook'
+    return { ...d, ...add }
+  }
+  if (action === 'set') return { ...input, data: fill(input.data as Record<string, unknown>) }
+  return { ...input, writes: (input.writes as Record<string, unknown>[]).map(w => String(w?.op ?? '') === 'set' && wants(w?.collection ?? input.collection, w?.data) ? { ...w, data: fill(w.data as Record<string, unknown>) } : w) }
 }
 async function corrLog($: EngineInterface, text: string): Promise<boolean> {
   if (!isJ(text) || !correcting(text)) return false
@@ -2213,9 +2255,9 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.56'
+export const PLUGIN_VERSION = '0.6.57'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'bug fixes, no new check and none loosened: closure-line reads a deferral word inside a file name or path ("done in queue.md") as a place, not a deferral, while a file named as a parking place (backlog, todo, parked, pending, handoff, follow-up, open-items) still defers; an edit made by inline Python or Node in Bash (open(p, "w"), write_text, writeFileSync and the like) now counts as a write when the command names the file, so "done in <file>" can close; a script that only reads a file is not a write.'
+export const CHANGELOG_LINE = 'bug fix, no new check and none loosened: a Scoreboard corrections row written by hand (ArtifactData set/batch, source "J", not auto-logged, no prev_reply, dated today) now gets prev_reply, prev_ask and prev_evidence in full, plus prev_by "hook", from the same replay state as the auto-logged row; fields Claude supplied are never changed; check_reply evidence is stored whole with its draft, so a reply the app shortened ("full text in session transcript") is restored in full on both paths.'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'undone work'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
@@ -2906,7 +2948,7 @@ export const register: Register = on => {
       const text = String((e as Record<string, unknown>).text ?? '')
       if (e.agentId !== undefined) return { result: `PASS ${replyHash(text)}` } // a subagent never touches the main thread's counts, logs or judge
       if (text.trim() === '') return { result: 'Deep mode: text is empty; pass the full draft reply as text.' }
-      { const ev = String((e as Record<string, unknown>).evidence ?? ''); if (ev.trim() !== '') await Promise.resolve().then(async () => $.store.set(CHECK_EV_KEY, [...arr(await $.store.get(CHECK_EV_KEY)), { h: replyHash(text), ev: ev.slice(0, 2000) }].slice(-CHECK_EV_KEEP))).catch(() => undefined) } // 0.6.51: replay evidence for a later correction row
+      { const ev = String((e as Record<string, unknown>).evidence ?? ''); await Promise.resolve().then(async () => $.store.set(CHECK_EV_KEY, [...arr(await $.store.get(CHECK_EV_KEY)), { h: replyHash(text), ev, t: text }].slice(-CHECK_EV_KEEP))).catch(() => undefined) } // 0.6.51: replay evidence for a later correction row; 0.6.57: kept whole, with the draft text (a shortened reply is matched back to it)
       if (!sendOk || (await readMode($, mode)) !== 'deep') return { result: `PASS ${replyHash(text)}` }
       const x = e as Record<string, unknown>
       // 0.6.25 evidence-first: the turn's first check_reply is refused once when the draft states current state or answers a correction/re-ask before any evidence call.
@@ -3157,6 +3199,11 @@ export const register: Register = on => {
     if (e.agentId === undefined && savesClaudeWide(e as unknown as Record<string, unknown>)) savedWide = true
     if (WRITE_TOOLS.has(e.tool) || LANDING_TOOL.test(e.tool)) landed = true
     if (e.agentId === undefined) { const cn = await takeCompactNote($); if (cn !== undefined) notes.push(cn) }
+    if (e.agentId === undefined && !corrBusy && ARTIFACT_DATA.test(e.tool)) { // 0.6.57: a hand-written J correction row gets its replay evidence
+      const { tool: _t, agentId: _a, tool_use_id: _u, ...inp } = e as Record<string, unknown>
+      const filled = await manualReplay($, inp).catch(() => undefined)
+      if (filled !== undefined) e = { ...e, ...filled } as typeof e
+    }
     const startedAt = timed ? await nowMs($) : 0
     const ran = await next(e)
     const endedAt = timed ? await nowMs($) : 0

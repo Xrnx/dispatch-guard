@@ -807,7 +807,82 @@ test('check_reply 0.6.51: the evidence is stored against the draft hash, capped 
   const { mem } = deepEngine(on)
   await $.turn.start(turn('t1'))
   await $.tool.call({ tool: CHECK_TOOL, text: CLEAN, evidence: 'x'.repeat(2500) } as any)
-  expect(mem.checkEvidence).toEqual([{ h: replyHash(CLEAN), ev: 'x'.repeat(2000) }])
+  expect(mem.checkEvidence).toEqual([{ h: replyHash(CLEAN), ev: 'x'.repeat(2500), t: CLEAN }]) // 0.6.57: stored whole, with the draft; the auto row still caps at 2000
+})
+
+// 0.6.57 manual J rows: a hand-written corrections row (source J, not auto, no prev_reply) gets the replay fields in full.
+const MLONG = 'L'.repeat(6000)
+const manualMsgs = [{ role: 'user', text: 'Q'.repeat(1500) }, { role: 'assistant', text: MLONG }, { role: 'tool', text: 'FILE-SECRET' }, { role: 'user', text: 'that is wrong, the clause says 30 days' }, { role: 'assistant', text: 'Correction: noted, logging it.' }]
+const jData = (x: Record<string, unknown> = {}) => ({ source: 'J', auto: false, date: '2026-11-07', chat: 'SPA', category: 'unverified claim', wrong: 'stated 14 days', rule: 'prefs Accuracy', covered: false, count: 1, ...x })
+const sent = (calls: any[]) => calls.filter(c => c.tool === 'ArtifactData').at(-1)
+
+test('0.6.57 manual J row (set): gets prev_reply, prev_ask and prev_evidence in full from before J\'s latest message; Claude\'s fields kept', async ($, on) => {
+  const { mem, calls } = corrEngine(on, 'allow', manualMsgs)
+  mem.checkEvidence = [{ h: replyHash(MLONG), ev: 'E'.repeat(3000), t: MLONG }]
+  const data = jData()
+  await $.tool.call({ tool: 'ArtifactData', action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: '2026-11-07-spa-1', data } as any)
+  const w = sent(calls)
+  expect(w.data).toEqual({ ...data, prev_reply: MLONG, prev_ask: 'Q'.repeat(1500), prev_evidence: 'E'.repeat(3000), prev_by: 'hook' })
+  expect(w).toMatchObject({ action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: '2026-11-07-spa-1' })
+  expect(JSON.stringify(w)).not.toContain('FILE-SECRET')
+})
+
+test('0.6.57 manual J row (batch): only the J corrections row is filled; a hook row, an auto row and another collection are untouched', async ($, on) => {
+  const { calls } = corrEngine(on, 'allow', manualMsgs)
+  const other = [
+    { op: 'set', collection: 'corrections', doc_id: 'h1', data: { source: 'hook', check: 'x', date: '2026-11-07' } },
+    { op: 'set', collection: 'corrections', doc_id: 'a1', data: { source: 'J', auto: true, date: '2026-11-07' } },
+    { op: 'set', collection: 'fixes', doc_id: 'f1', data: { source: 'J', date: '2026-11-07' } },
+    { op: 'set', collection: 'corrections', doc_id: 'c1', data: { category: 'x', date: '2026-11-07' } },
+  ]
+  const writes = [...other, { op: 'set', collection: 'corrections', doc_id: 'j1', data: jData() }]
+  await $.tool.call({ tool: 'ArtifactData', action: 'batch', url: SCOREBOARD_URL, writes } as any)
+  const w = sent(calls)
+  expect(w.writes.slice(0, 4)).toEqual(other)
+  expect(w.writes[4].data).toMatchObject({ ...jData(), prev_reply: MLONG, prev_ask: 'Q'.repeat(1500), prev_by: 'hook' })
+  expect('prev_evidence' in w.writes[4].data).toBe(false) // no check_reply evidence stored for that reply
+})
+
+test('0.6.57 manual J row: an existing prev_reply is never overwritten, and a row with one gets nothing added', async ($, on) => {
+  const { calls } = corrEngine(on, 'allow', manualMsgs)
+  const data = jData({ prev_reply: 'mine' })
+  await $.tool.call({ tool: 'ArtifactData', action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'j2', data } as any)
+  expect(sent(calls).data).toEqual(data)
+})
+
+test('0.6.57 manual J row: non-J rows, other boards, update/get, back-dated rows and subagent writes are untouched', async ($, on) => {
+  const { calls } = corrEngine(on, 'allow', manualMsgs)
+  const cases: any[] = [
+    { action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'n1', data: { ...jData(), source: 'hook' } },
+    { action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'n2', data: { category: 'x', date: '2026-11-07' } },
+    { action: 'set', url: 'https://claude.ai/artifact/other', collection: 'corrections', doc_id: 'n3', data: jData() },
+    { action: 'set', url: SCOREBOARD_URL, collection: 'fixes', doc_id: 'n4', data: jData() },
+    { action: 'update', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'n5', data: jData() },
+    { action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'n6', data: jData({ date: '2026-11-05' }) },
+    { action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'n7', data: jData(), agentId: 'a1' },
+  ]
+  for (const c of cases) {
+    await $.tool.call({ tool: 'ArtifactData', ...c } as any)
+    const { agentId: _a, ...want } = c
+    const { tool: _t, agentId: _b, ...got } = sent(calls)
+    expect([c.doc_id, got.data]).toEqual([c.doc_id, want.data])
+  }
+})
+
+test('0.6.57 replay: a reply the app shortened is restored in full from the stored check_reply draft, with its evidence (both paths)', async ($, on) => {
+  const full = 'Yes, inferred: one judge candidate passed. ' + 'D'.repeat(5000)
+  const short = 'Yes, inferred: one judge candidate passed. DDDD (full text in session transcript)'
+  const { mem, calls } = corrEngine(on, 'allow', [{ role: 'user', text: 'status?' }, { role: 'assistant', text: short }, { role: 'user', text: 'are you sure' }])
+  mem.checkEvidence = [{ h: replyHash(full), ev: 'EV', t: full }]
+  await $.tool.call({ tool: 'ArtifactData', action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'j3', data: jData() } as any)
+  expect(sent(calls).data).toMatchObject({ prev_reply: full, prev_ask: 'status?', prev_evidence: 'EV' })
+})
+
+test('0.6.57 manual J row: no prior reply leaves the row as written', async ($, on) => {
+  const { calls } = corrEngine(on, 'allow', [{ role: 'user', text: 'that is wrong' }])
+  const data = jData()
+  await $.tool.call({ tool: 'ArtifactData', action: 'set', url: SCOREBOARD_URL, collection: 'corrections', doc_id: 'j4', data } as any)
+  expect(sent(calls).data).toEqual(data)
 })
 
 test('corr-log: a main-thread ArtifactData write flushes the queue', async ($, on) => {
@@ -3081,7 +3156,7 @@ test('0.6.19 deep-stats: fail -> fail -> pass counts 1 prompt, 0 first-draft pas
   expect(rows[0].id).toBe(`deepstats-session-D-${d.date}`)
   expect(d).toMatchObject({ source: 'deep-stats', session: 'session-D', plugin_version: PLUGIN_VERSION, prompts_judged: 1, first_draft_pass: 0, rounds_total: 3, judge_calls: 1, judge_ok: 1, judge_unavailable: 0, tokens_in: 100, tokens_out: 20, tokens_cache: 50 })
   expect(Object.values(d.fail_checks).reduce((a: number, b: any) => a + b, 0)).toBeGreaterThanOrEqual(2) // 0.6.22: the two failed BADC rounds are counted by check id
-  expect(PLUGIN_VERSION).toBe('0.6.56')
+  expect(PLUGIN_VERSION).toBe('0.6.57')
 })
 test('0.6.19 deep-stats: pass-first counts a first-draft pass; a second prompt upserts the same doc id (one row, set not append)', async ($, on) => {
   const { mem } = deepEngine(on, true)
@@ -4477,10 +4552,10 @@ test('0.6.29 fix d: the first deep J turn on a new version queues one Scoreboard
   await $.turn.complete(end('d2', 'Noted.'))
   const rows = ((mem.corrLog as any[]) ?? []).filter(r => r.collection === 'fixes')
   expect(rows.length).toBe(1)
-  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0656', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.56' } })
+  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0657', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.57' } })
   expect(rows[0].data.detail).toContain(CHANGELOG_LINE)
-  expect(mem[VERSION_ROW_KEY]).toBe('0.6.56')
-  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.56 (auto)')
+  expect(mem[VERSION_ROW_KEY]).toBe('0.6.57')
+  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.57 (auto)')
 })
 
 // 0.6.30 cross-turn bleed (live 13 Nov 12:37-12:39 SGT): rule (d) cited "Are you done with all fixes?" (12:35, answered) against later asks.
