@@ -1,4 +1,5 @@
-import type { EngineInterface, Register } from 'claude-code'
+import type { EngineInterface, Register, TurnStepChunk, TurnStepResult } from 'claude-code'
+type TurnStopReason = TurnStepResult['stopReason']
 import { CARD } from './orchestrator-card'
 import { registerGuards, takeCompactNote } from './guards'
 import { PACK_URL, JUDGE_RULES, PACK_TIMEOUT_MS, BUNDLED_VERSION, bundledRules, fill, mergePack, validatePack, type Compiled, type Pack } from './rulepack'
@@ -1561,6 +1562,19 @@ export const ROUTE_LINE = `Send every reply to J with SendUserMessage: it runs t
 export const STOP_RECHECK = `Deep mode: this reply reached J without a check_reply PASS. Call ${CHECK_TOOL} now with this exact reply as text. If it passes, end the turn with no text: J already has it, so never write it again as your final reply or send it with SendUserMessage (if the app then asks for visible output, one line of at most 8 words with no claims, e.g. "Nothing to add."; it is not checked again). If it fails, send J only the correction (what was wrong, the fixed line) with SendUserMessage, then end the turn with no text (no "I sent a correction" wrap-up); never repeat the reply.`
 // W24 (0.6.39): a final reply that differs (whitespace-normalised) from every text check_reply passed this turn is blocked with this instead.
 export const STOP_REWORDED = 'Sent text differs from the passed draft. Re-run check_reply on the exact text you sent; from now on the final reply must be the passed text verbatim.'
+// cand-autosend (Scoreboard 2026-11-27-verbatim, 9 cases): the final reply J sees is the last draft check_reply passed, verbatim. A `turn.step` hook holds a main-loop
+// response's chunks from its first text chunk on; when the response ends with no tool call and its text differs from that draft, the text is rewritten to the draft
+// before it is shown or recorded (turn.step text chunks are both). Only a passed text is ever substituted; every check is unchanged. Matching, tool-calling,
+// interrupted and no-PASS steps go out as streamed.
+const AUTOSEND_STOPS = new Set<TurnStopReason>(['end_turn', 'max_tokens', 'stop_sequence'])
+export const stepText = (cs: readonly TurnStepChunk[]): string => cs.filter(c => c.kind === 'text').map(c => (c as { text: string }).text).join('')
+/** The held chunks with the response's visible text replaced by `passed`: the first text chunk carries it, every other text chunk is dropped. Undefined when the step is not a final answer (a tool call, no text, an interrupted or refused stop) or its text already equals `passed`. */
+export const autoSendChunks = (cs: readonly TurnStepChunk[], passed: string, stop: TurnStopReason): TurnStepChunk[] | undefined => {
+  if (!AUTOSEND_STOPS.has(stop) || cs.some(c => c.kind === 'tool' || c.kind === 'input')) return undefined
+  if (!cs.some(c => c.kind === 'text') || stepText(cs).trim() === passed.trim()) return undefined
+  let first = true
+  return cs.flatMap(c => c.kind !== 'text' ? [c] : first ? (first = false, [{ ...c, text: passed }]) : [])
+}
 // 0.6.58 post-send phase (J 29 Nov: "send the main message first (no efficiency or leap)"): once per J prompt, after J has the passed reply, the Stop hook
 // blocks once with this. Footer questions only for a substantive deep reply; the sleep-log write (night-nudge) rides along whenever one is pending.
 export const POSTSEND_NONE = 'If there is nothing worth sending, end the turn with no text (no "none" line; if the app then asks for visible output, one line of at most 8 words with no claims, e.g. "Nothing to add.").'
@@ -2703,6 +2717,7 @@ export const register: Register = on => {
   let lastFacing: string[] = [] // 0.6.25: J-facing texts of the last main turn (sent messages + final reply)
   let priorFacing: string[] = [] // 0.6.25: in a Stop-hook continuation turn, what J already saw in the turn it blocked
   const finalPassed = new Set<string>() // hashes check_reply passed this turn: the final reply should be one of them
+  let autoSend: { h: string; t: string } | undefined // cand-autosend: the last draft check_reply passed this turn and not yet sent; the turn's final text is made this text
   const passed = new Map<string, string>() // 0.6.16: hashes of drafts check_reply passed -> note (sent-with-open-problems), consumed by the matching SendUserMessage
   const facts = (): DeepFacts => ({ asked, corpus: `${corpus} ${turnCorpus}`, looked, anyTool, jTurn, acted: acted || landed || wrote, landed, saved: savedWide, askTool, wrote, hadLeap, hadEff, launch: proof, changed, acts, open: openNow })
   const capNote = (probs: Problem[], c = denyCap()): string => `Deep mode: sent after ${c} failed checks with open problems (${probs.map(x => x.text).join('; ')}).`
@@ -2879,6 +2894,28 @@ export const register: Register = on => {
     return next(e)
   })
 
+  // cand-autosend: see autoSendChunks. Consumed by the first final-answer step it reaches (matched or rewritten), so a post-send follow-up is never rewritten.
+  on('turn.step', async function* ($, e, next) {
+    const cand = autoSend
+    if (e.agentId !== undefined || cand === undefined) return yield* next(e)
+    const s = next(e)
+    const held: TurnStepChunk[] = []
+    let x: IteratorResult<TurnStepChunk, TurnStepResult>
+    try {
+      while (!(x = await s.next()).done) {
+        if (held.length === 0 && x.value.kind !== 'text') { yield x.value; continue }
+        held.push(x.value)
+      }
+    } catch (err) { yield* held; throw err }
+    const r = x.value
+    const out = autoSendChunks(held, cand.t, r.stopReason)
+    if (held.length > 0 && r.toolUses.length === 0 && AUTOSEND_STOPS.has(r.stopReason) && autoSend === cand) autoSend = undefined
+    if (out === undefined || r.toolUses.length > 0) { yield* held; return r }
+    yield* out
+    await statsDark($, [{ id: 'autosend-replaced', snip: stepText(held) }]).catch(() => undefined)
+    return { ...r, answer: cand.t }
+  })
+
   // Main loop only: a new main turn (user message or agent notification) resets the count.
   on('turn.start', async ($, e, next) => {
     if (e.agentId === undefined) {
@@ -2921,6 +2958,7 @@ export const register: Register = on => {
       delivered = []
       turnSends = []
       finalPassed.clear()
+      autoSend = undefined
       savePass = false
       checkN = 0
       changed = false
@@ -3047,6 +3085,7 @@ export const register: Register = on => {
       const holdNote = atCap && jr === undefined && !g.capped ? `Deep mode: sent at the ${cap}-failure cap; the judge was skipped for this draft.` : ''
       passed.set(replyHash(text), g.capped ? capNote(g.probs, cap) : holdNote)
       finalPassed.add(replyHash(text))
+      autoSend = recheck ? undefined : { h: replyHash(text), t: text } // a Stop re-check's text J already has: never substituted
       if (recheck) stopChainDone = true // 0.6.29: re-check passed: nothing after it in this chain is re-checked
       savePass = true
       if (passed.size > 50) passed.delete(passed.keys().next().value!)
@@ -3135,6 +3174,7 @@ export const register: Register = on => {
         const pass = passed.get(h)
         if (pass !== undefined) {
           passed.delete(h)
+          if (autoSend?.h === h) autoSend = undefined // sent mid-turn: J has it, the final text is not made a second copy
           preChecked = true
           if (pass !== '') notes.push(pass)
         } else {
