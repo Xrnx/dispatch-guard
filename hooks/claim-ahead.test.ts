@@ -89,13 +89,11 @@ test('claim-ahead is a deepProblems id and enforce < 2 makes it log-only', async
   setRules(bundledRules())
 })
 
-test('footer-first: both Prevention-line misses are reported in one call', async () => {
+test('0.6.58 footer-first: Prevention-line misses are no longer pre-send problems (post-send ask covers them)', async () => {
   setRules(bundledRules())
   const p = deepProblems('Fixed.\nCorrection: the date was wrong.\nPrevention: added a check.', { ...F })
-  const t = p.filter(x => x.id === 'prevention-line').map(x => x.text).join('|')
-  expect(t).toMatch(/Why you caught it/)
-  const q = deepProblems('Correction: the date was wrong.', { ...F }).filter(x => x.id === 'prevention-line')
-  expect(q.length).toBeGreaterThan(0)
+  expect(p.filter(x => x.id === 'prevention-line')).toEqual([])
+  expect(deepProblems('Correction: the date was wrong.', { ...F }).filter(x => x.id === 'prevention-line')).toEqual([])
 })
 
 test('footer-first: a closure miss and the parked-fix miss on the same Efficiency line are both reported in one round', async () => {

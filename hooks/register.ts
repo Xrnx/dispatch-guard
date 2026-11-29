@@ -1482,13 +1482,19 @@ export const nightLine = (ms: number): string | undefined => {
   const [a, b, c, z] = ['startMin', 'tier2Min', 'tier3Min', 'endMin'].map(k => num('night-nudge', k))
   if (!inMin(t, a, z)) return undefined
   const tier = inMin(t, a, b) ? 'tier1' : inMin(t, c, z) ? 'tier3' : 'tier2'
-  const base = msg('night-nudge', 'context', { line: msg('night-nudge', tier) })
-  // 0.6.2: sleep log. Night date = the evening the night began (before noon SGT → previous day); 05:00+ = first_morning.
+  return msg('night-nudge', 'context', { line: msg('night-nudge', tier) })
+}
+// 0.6.2: sleep log. Night date = the evening the night began (before noon SGT → previous day); 05:00+ = first_morning.
+// 0.6.58: computed at prompt.submit (J's message time) but sent from the post-send Stop block, so the write never delays the reply.
+export const nightLog = (ms: number): string | undefined => {
+  if (nightLine(ms) === undefined) return undefined
+  const d = new Date(ms + 8 * 3_600_000)
+  const t = d.getUTCHours() * 60 + d.getUTCMinutes()
   const pad = (n: number): string => String(n).padStart(2, '0')
   const nd = new Date(ms + 8 * 3_600_000 - (t < 720 ? 86_400_000 : 0))
   const morning = t >= 300 && t < 720
   const log = msg('night-nudge', 'log', { date: `${nd.getUTCFullYear()}-${pad(nd.getUTCMonth() + 1)}-${pad(nd.getUTCDate())}`, field: morning ? 'first_morning' : 'last_evening', time: `${pad(Math.floor(t / 60))}:${pad(t % 60)}`, rule: msg('night-nudge', morning ? 'logMorning' : 'logEvening') })
-  return `${base}\n${log}`
+  return log
 }
 const addedHits = (on: 'answer' | 'prompt' | 'tool', text: string): { id: string; message: string }[] => RULES.add.filter(a => a.on === on && live(a.id) && a.re.test(text)).map(a => ({ id: a.id, message: a.message }))
 const added = (on: 'answer' | 'prompt' | 'tool', text: string): string[] => addedHits(on, text).map(a => a.message)
@@ -1555,6 +1561,15 @@ export const ROUTE_LINE = `Send every reply to J with SendUserMessage: it runs t
 export const STOP_RECHECK = `Deep mode: this reply reached J without a check_reply PASS. Call ${CHECK_TOOL} now with this exact reply as text. If it passes, end the turn with no text: J already has it, so never write it again as your final reply or send it with SendUserMessage (if the app then asks for visible output, one line of at most 8 words with no claims, e.g. "Nothing to add."; it is not checked again). If it fails, send J only the correction (what was wrong, the fixed line) with SendUserMessage, then end the turn with no text (no "I sent a correction" wrap-up); never repeat the reply.`
 // W24 (0.6.39): a final reply that differs (whitespace-normalised) from every text check_reply passed this turn is blocked with this instead.
 export const STOP_REWORDED = 'Sent text differs from the passed draft. Re-run check_reply on the exact text you sent; from now on the final reply must be the passed text verbatim.'
+// 0.6.58 post-send phase (J 29 Nov: "send the main message first (no efficiency or leap)"): once per J prompt, after J has the passed reply, the Stop hook
+// blocks once with this. Footer questions only for a substantive deep reply; the sleep-log write (night-nudge) rides along whenever one is pending.
+export const POSTSEND_NONE = 'If there is nothing worth sending, end the turn with no text (no "none" line; if the app then asks for visible output, one line of at most 8 words with no claims, e.g. "Nothing to add.").'
+export const postSendAsk = (o: { footers: boolean; prevention?: boolean; sleep?: string }): string | undefined => {
+  const parts: string[] = []
+  if (o.footers) parts.push(`Post-send: J already has your reply; never repeat it. Does it have an efficiency upgrade (what the first draft or the work lacked, as a fact) or a leap (one non-obvious idea beyond the next step, citing the event that shows the need) worth J's time?${o.prevention === true ? ' It has a Correction with no Prevention: send "Prevention:" (the change made, or none + why) and "Why you caught it:".' : ''} If yes, send ONE short follow-up message with only those lines (**Efficiency:** / **Leap:**); a change ends "done in <where>" only if made this turn, an idea not built ends "(proposal, needs J)". ${POSTSEND_NONE}`)
+  if (o.sleep !== undefined) parts.push(`${o.footers ? '' : 'Post-send: '}${o.sleep} Do this write now, silently${o.footers ? '' : `; ${POSTSEND_NONE}`}`)
+  return parts.length === 0 ? undefined : parts.join(' ')
+}
 // 0.6.29 (J 12:40, repeat loop): the Stop re-check's own exemptions. A short text (under deep-judge minWords, no claim word, not a yes/no
 // answer) is never re-checked, whatever J asked; a re-check that fails only on footer lines is logged, not sent to J; the app's
 // no-visible-output nudge is not a J message (no new epoch, no J turn), so its forced filler is never re-checked.
@@ -1567,7 +1582,7 @@ export const footerOnly = (probs: { id: string; text: string }[]): boolean => pr
   return snips.length > 0 && snips.every(l => /^[\s*_>#-]*(?:efficiency|leap|prevention)\b/i.test(l)) // a Correction line's closure is substantive
 })
 export const NO_OUTPUT_NUDGE = /^\s*\[?\s*Your previous response had no visible output\b/i
-export const DEEP_LINE = `Deep mode: draft the reply, call ${CHECK_TOOL} with {text, ask, evidence} (ask = J's message this turn, verbatim; evidence = one line per claim: <claim> ← <source: tool + time, agent report + time, J's words, or inferred/estimate>) and fix every listed problem until it returns PASS <hash>, then write that exact text as your final reply: nothing before or after it. Write the draft only inside the check_reply call; no visible text before the final reply. A mid-turn message to J goes out with the SendUserMessage tool, only after check_reply passed that exact text. Rule checks require: **Efficiency:** and **Leap:** lines on substantive replies; Correction with Prevention and "Why you caught it:"; every figure and done-claim in evidence or labelled inferred/estimate/requested; no unchecked absolutes, open questions or offers.`
+export const DEEP_LINE = `Deep mode: draft the reply, call ${CHECK_TOOL} with {text, ask, evidence} (ask = J's message this turn, verbatim; evidence = one line per claim: <claim> ← <source: tool + time, agent report + time, J's words, or inferred/estimate>) and fix every listed problem until it returns PASS <hash>, then write that exact text as your final reply: nothing before or after it. Write the draft only inside the check_reply call; no visible text before the final reply. A mid-turn message to J goes out with the SendUserMessage tool, only after check_reply passed that exact text. No **Efficiency:**/**Leap:**/Prevention footers in the draft: the guard asks for them after the reply is sent. Rule checks require: every figure and done-claim in evidence or labelled inferred/estimate/requested; no unchecked absolutes, open questions or offers.`
 export const replyHash = (t: string): string => { const n = String(t ?? '').replace(/\s+/g, ' ').trim(); return `${fnv8(n)}${n.length.toString(36)}` }
 export const modeSwitchLine = (m: ReplyMode): string => m === 'deep'
   ? 'Mode switched to deep: replies are checked before J sees them (a few seconds slower).'
@@ -1890,8 +1905,7 @@ export const deepProblems = (text: string, f: DeepFacts): Problem[] => {
   if (!f.looked) { const a = absoluteClaims(text, f.asked); if (a.length > 0) add('unbacked-absolute', `unbacked absolute claim (check it with a tool or soften it): ${a.slice(0, 3).join('; ')}`) }
   const wd = weekdayMismatches(text, f.asked)
   if (wd.length > 0) add('stop-dates', `weekday/date mismatch: ${wd.slice(0, 3).join('; ')}`)
-  if (correctionWithoutPrevention(text, f.asked)) add('prevention-line', 'Correction without a "Prevention:" line (change made, or "Prevention: none \u2014 why")')
-  if (preventionWithoutWhy(text, f.asked)) add('prevention-line', 'Prevention/Correction without "Why you caught it:" (why J, not Claude, caught it)')
+  // 0.6.58: prevention-line, leap-line and efficiency-line (footer presence) left pre-send; the post-send Stop block (postSendAsk) asks for them instead.
   if (f.anyTool || !f.jTurn) { const u = unsourcedFigures(text, f.corpus, f.asked); if (u.length > 0) add('stop-figures', `figures with no source in this turn: ${u.slice(0, 4).join(', ')}`) }
   const b = unsourcedBullets(text, f.asked)
   if (b >= 3) add('stop-sources', `${b} bullets with no source marker (add the source or tag unverified/inferred)`)
@@ -1907,8 +1921,6 @@ export const deepProblems = (text: string, f: DeepFacts): Problem[] => {
   if (missUnlanded(text, f.landed === true || f.acted)) add('miss-landing', msg('miss-landing'))
   if (unsavedPromise(text, f.saved === true, f.asked)) add('unsaved-promise', msg('unsaved-promise'))
   if (f.wrote !== true && promisesDeep(text)) add('promise-proof', msg('promise-proof'))
-  if (f.jTurn && f.hadLeap !== true && deepMissingLeap(text)) add('leap-line', 'substantive reply with no "**Leap:**" line (one non-obvious idea beyond the next step, citing the event that shows the need, or "Leap: none")')
-  if (f.jTurn && f.hadEff !== true && missingEfficiency(text)) add('efficiency-line', 'substantive reply with no "**Efficiency:**" line: state what the first draft lacked, as a fact; a could/would/should fix needs the change made this turn')
   return out
 }
 // 0.6.19 source gate (deterministic, pre-judge, deep-evidence.sourceGate: 0 off, 1 log-only (default; 'source-gate' is in DARK), 2 live). Each draft sentence with a state/done word
@@ -1959,7 +1971,7 @@ export const CAUGHT_KEY = 'deepCaught' // running count of messages denied befor
 // 0.6.16: deep mode needs check_reply in the session's tool list; where the list is unreadable it is assumed present.
 export const CHECK_SPEC = {
   name: 'check_reply',
-  description: 'Deep mode pre-send check. Pass the full draft reply as text, plus ask (the user message, verbatim) and evidence (short summary of tool results backing its claims); returns "PASS <hash>" or a numbered problem list to fix. Fix and recheck until PASS, then write that exact text as your final reply (mid-turn messages: SendUserMessage with the passed text). A substantive draft ends with its **Efficiency:** and **Leap:** lines before the first call (missing footers cost a whole round). Close each Efficiency/Leap/Prevention line in the first draft: a change ends "done in <where>" only if made this turn; an idea not built ends "(proposal, needs J)"; never "will/should/next time". After a failed round, Efficiency states what the failed draft lacked, as a fact, never "none".',
+  description: 'Deep mode pre-send check. Pass the full draft reply as text, plus ask (the user message, verbatim) and evidence (short summary of tool results backing its claims); returns "PASS <hash>" or a numbered problem list to fix. Fix and recheck until PASS, then write that exact text as your final reply (mid-turn messages: SendUserMessage with the passed text). Leave **Efficiency:**/**Leap:**/Prevention footers out of the draft: after the reply is sent the guard asks once whether a follow-up is worth sending.',
   inputSchema: { type: 'object', properties: {
     text: { type: 'string', description: 'The full draft reply, exactly as it will be sent.' },
     ask: { type: 'string', description: "The user's message this turn, verbatim." },
@@ -2255,11 +2267,11 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.57'
+export const PLUGIN_VERSION = '0.6.58'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'bug fix, no new check and none loosened: a Scoreboard corrections row written by hand (ArtifactData set/batch, source "J", not auto-logged, no prev_reply, dated today) now gets prev_reply, prev_ask and prev_evidence in full, plus prev_by "hook", from the same replay state as the auto-logged row; fields Claude supplied are never changed; check_reply evidence is stored whole with its draft, so a reply the app shortened ("full text in session transcript") is restored in full on both paths.'
+export const CHANGELOG_LINE = 'footer lines move post-send (J 29 Nov): check_reply no longer fails a draft for a missing Leap, Efficiency, Prevention or "Why you caught it" line or for "Efficiency: none" (factual-claim, evidence, done-claim and dangling-ref checks unchanged); after J has a passed reply the Stop hook blocks once to ask whether an Efficiency upgrade or Leap is worth one short follow-up message (yes: send it; no: end with no text), and the night-nudge sleep-log write is sent from that post-send step instead of the prompt context, so the reply is not delayed.'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
-export const FIX_CATEGORY = 'undone work'
+export const FIX_CATEGORY = 'footer/format'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
 export const versionRow = (date: string, time: string): { id: string; collection: string; data: Record<string, unknown> } => ({ id: `f-auto-dg${PLUGIN_VERSION.replace(/\./g, '')}`, collection: 'fixes', data: { category: FIX_CATEGORY, date, kind: 'hook', status: 'landed', title: `dispatch-guard ${PLUGIN_VERSION} (auto)`, detail: `dispatch-guard ${PLUGIN_VERSION} first deep turn ${date} ${time} SGT: ${CHANGELOG_LINE}`, plugin_version: PLUGIN_VERSION, auto: true } })
 // Queued once per version (store key), flushed with the corrections rows; a store failure skips it (logging never affects a turn).
@@ -2510,11 +2522,8 @@ export async function deepGate($: EngineInterface, said: string, facts: DeepFact
   const dark = (id: string): boolean => logOnly(id) || (judged !== undefined && DEEP_DARK.has(id))
   const before = await failCount($, deniedSoFar, epoch)
   const claimKey = `deepClaim:${await Promise.resolve().then(() => $.session.id()).catch(() => '?')}`
-  const claimRound = String(await Promise.resolve().then(() => $.store.get(claimKey)).catch(() => '') ?? '') === String(epoch) // an earlier judged (a)/(b) round failed in this prompt: effective cap is one higher
-  // 0.6.17: after a failed round in this prompt, "Efficiency: none" is not accepted. It counts (denies) only when the effective cap is at least 2; else it goes into the note.
-  const effOk = cap >= 2 || (cap === 1 && claimRound)
-  const effNone: Problem[] = before > 0 && EFF_NONE.test(said) ? [{ id: 'efficiency-none', weak: !effOk, text: `Efficiency: none after ${before} failed check round${before === 1 ? '' : 's'} — state what the first draft lacked, as a fact; a could/would/should fix needs the change made this turn` }] : []
-  const probs = [...all.filter(x => !dark(x.id)), ...effNone, ...pre, ...(judged?.problems ?? [])]
+  // 0.6.58: the 0.6.17 efficiency-none check is gone with the pre-send footers (an Efficiency line is a post-send follow-up now).
+  const probs = [...all.filter(x => !dark(x.id)), ...pre, ...(judged?.problems ?? [])]
   const soft = all.filter(x => dark(x.id))
   if (soft.length > 0) await Promise.resolve().then(async () => {
     const log = await $.store.get(DENY_LOG_KEY)
@@ -2525,11 +2534,9 @@ export async function deepGate($: EngineInterface, said: string, facts: DeepFact
   // 0.6.17 caps: any hard problem fails up to denyCap(); a judge problem tagged (a) contradicted / (b) unsupported claim, or Efficiency-none after such a round, gets one more round.
   const hard = probs.filter(x => x.weak !== true)
   const claim = probs.filter(x => x.id === 'judge' && /^judge:\s*\(?[ab](?:\|[ab])?\)/i.test(x.text))
-  const extra = maxCap === undefined && cap > 0 && before < cap + 1 && (claim.length > 0 || (claimRound && cap === 1 && effNone.length > 0 && !effNone[0].weak))
+  const extra = maxCap === undefined && cap > 0 && before < cap + 1 && claim.length > 0
   if (hard.length > 0 && (before < cap || extra)) {
     const n = before + 1
-    // 0.6.28: this round fails, so "Efficiency: none" would be refused on the next one: name it now (same check, reported a round early; pass/fail unchanged).
-    if (before === 0 && EFF_NONE.test(said)) probs.push({ id: 'efficiency-none-early', text: 'Efficiency: none will be flagged on the retry because this round fails \u2014 state what the first draft lacked, as a fact; a could/would/should fix needs the change made this turn' })
     if (claim.length > 0) await Promise.resolve().then(() => $.store.set(claimKey, String(epoch))).catch(() => undefined)
     await Promise.resolve().then(() => $.store.set(key, `${epoch}:${n}`)).catch(() => undefined)
     await Promise.resolve().then(async () => {
@@ -2672,8 +2679,10 @@ export const register: Register = on => {
   let early = '' // 0.6.10: text known before the first work call — the turn's opening text plus SendUserMessage texts sent at work 0
 
   let epoch = '0' // one per J prompt (time + random, survives a reload): the per-draft failure count in the store belongs to one epoch
-  const newEpoch = (): void => { epoch = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; denied = 0; countedUnchecked.clear(); stopBlocked.clear(); stopTexts = []; stopChainDone = false }
+  const newEpoch = (): void => { epoch = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; denied = 0; countedUnchecked.clear(); stopBlocked.clear(); stopTexts = []; stopChainDone = false; postAsked = false }
   const countedUnchecked = new Set<string>() // 0.6.28: hashes of unchecked replies already counted this prompt (Stop and turn end see the same text)
+  let postAsked = false // 0.6.58: the post-send Stop block (postSendAsk) already went out for this J prompt
+  let sleepPending: string | undefined // 0.6.58: night-nudge sleep-log write, computed at the J message, sent post-send
   let stopChainDone = false // 0.6.29: a Stop re-check passed, was footer-only or got its correction sent: no further Stop re-check until J's next prompt
   let stopTexts: string[] = [] // 0.6.49: texts the Stop re-check blocked this prompt (J already saw them): a later send or draft may not repeat them
   const stopBlocked = new Set<string>() // 0.6.28: hashes the Stop re-check already blocked once this prompt (never twice: no loop)
@@ -2778,8 +2787,10 @@ export const register: Register = on => {
       if (ph.length > 0) promptRows = hookLog($, ph.map(h => h.id))
       for (const h of ph) e = { ...e, context: [...(e.context ?? []), h.message] }
     }
-    const night = !e.isMeta && isJ(e.text) ? nightLine(await nowMs($)) : undefined
+    const nightMs = !e.isMeta && isJ(e.text) ? await nowMs($) : undefined
+    const night = nightMs === undefined ? undefined : nightLine(nightMs)
     if (night !== undefined) e = { ...e, context: [...(e.context ?? []), night] }
+    if (nightMs !== undefined) { const lg = nightLog(nightMs); if (lg !== undefined) sleepPending = lg } // 0.6.58: the write goes out post-send (classic.Stop), not before the reply
     // one row per J prompt; 0.6.10: a logged J correction marks this session's pending firing rows fixed: false
     if (!e.isMeta && ((await corrLog($, e.text).catch(() => false)) || (await jCorrLog($, e.text).catch(() => false)))) await markCorrected($, promptRows).catch(() => undefined)
     if (!e.isMeta && e.agentId === undefined && !isJ(e.text)) { // W13: queued Scoreboard rows the hook may not send go to the main model; 0.6.37: only on non-J (task/notification) turns, never while J waits
@@ -2841,8 +2852,19 @@ export const register: Register = on => {
   on('classic.Stop', async ($, e, next) => {
     const last = String((e as Record<string, unknown>).last_assistant_message ?? '')
     if (last.trim() !== '') replyDelivered(last) // 0.6.30: this text reached J; the asks pending now are answered by it
-    if (last.trim() !== '' && finalPassed.has(replyHash(last))) return {}
-    if (stopChainDone) return {} // 0.6.29: the re-check already ran in this chain; a forced closing line is never re-blocked
+    // 0.6.58 post-send phase: the first Stop after a passed reply asks once for a follow-up (Efficiency/Leap, Prevention) and carries the pending sleep log.
+    const sleepOnly = (): { block?: string } => { const s = sleepPending; sleepPending = undefined; const b = s === undefined ? undefined : postSendAsk({ footers: false, sleep: s }); if (b !== undefined) stopChainDone = true; return b === undefined ? {} : { block: b } }
+    if (last.trim() !== '' && finalPassed.has(replyHash(last))) {
+      if (postAsked) return sleepOnly()
+      postAsked = true
+      const footers = jTurn && sendOk && substantive(last) && (await readMode($, mode)) === 'deep'
+      const b = postSendAsk({ footers, prevention: footers && (correctionWithoutPrevention(last, asked) || preventionWithoutWhy(last, asked)), sleep: sleepPending })
+      sleepPending = undefined
+      if (b === undefined) return {}
+      stopChainDone = true // the follow-up (or no text) ends the chain: never re-checked
+      return { block: b }
+    }
+    if (stopChainDone) return sleepOnly() // 0.6.29: the re-check already ran in this chain; a forced closing line is never re-blocked
     if (last.trim() !== '' && jTurn && sendOk && !stopShort(last) && (await readMode($, mode)) === 'deep') {
       const h = replyHash(last)
       who ??= await sessionWho($)
@@ -2853,6 +2875,7 @@ export const register: Register = on => {
       if (stopTexts.length > 0 && !finalPassed.has(h) && (stopBlocked.has(h) || repeatedLines(last, stopTexts.join('\n')).length > 0)) await statsDark($, [{ id: 'stop-repeat-leak', snip: last }])
       if (!wh.unattended && !stopBlocked.has(h)) { stopBlocked.add(h); stopTexts = [...stopTexts, last.slice(0, 3000)].slice(-5); return { block: reworded ? STOP_REWORDED : STOP_RECHECK } }
     }
+    if (sleepPending !== undefined) return sleepOnly() // 0.6.58: light mode / unchecked short reply: the sleep log still goes out post-send
     return next(e)
   })
 
@@ -3310,7 +3333,7 @@ export const register: Register = on => {
     if (isDeep) await queueVersionRow($) // 0.6.29: first deep J turn on a new version writes its Scoreboard fixes row
     if (skipDeep) markLines(e.answer)
     // 0.6.54: STOP_RECHECK allows one short no-claim line after a passed re-check ("Nothing to add."; not checked again): never counted unchecked, even when J asked yes/no.
-    const recheckFiller = stopBlocked.size > 0 && finalText && stopShort(String(e.answer ?? ''))
+    const recheckFiller = (stopBlocked.size > 0 && finalText && stopShort(String(e.answer ?? ''))) || (postAsked && stopChainDone && !skipDeep) // 0.6.58: the post-send follow-up is never counted unchecked
     if (isDeep && !skipDeep && !recheckFiller && !countedUnchecked.has(replyHash(String(e.answer ?? '')))) { // W44: a reply already logged at its Stop is not logged twice
       await Promise.resolve().then(async () => {
         const log = await $.store.get(DENY_LOG_KEY)
@@ -3403,7 +3426,7 @@ export const register: Register = on => {
     const wd = weekdayMismatches(said, asked)
     if (!skipDeep && wd.length > 0) extra.push(msg('stop-dates', 'line', { list: wd.join('; ') }))
     const pc = unopenedPageCites(said, `${asked} ${turnInputs} ${turnCorpus.slice(0, 20_000)}`, asked)
-    if (skipDeep) { /* pre-send check ran the Correction/Prevention/Why lines */ } else if (correctionWithoutPrevention(said, asked)) extra.push(msg('prevention-line'))
+    if (skipDeep || recheckFiller) { /* 0.6.58: the post-send block asked for the Prevention/Why lines */ } else if (correctionWithoutPrevention(said, asked)) extra.push(msg('prevention-line'))
     else if (preventionWithoutWhy(said, asked)) extra.push(msg('prevention-line', 'why'))
     if (pc.length > 0) extra.push(msg('page-cite', 'line', { list: pc.slice(0, 4).join(', ') }))
     if (!skipDeep && (anyTool || !jTurn) && unsourcedFigures(said, `${corpus} ${turnCorpus}`, asked).length > 0) darkIds.push('stop-figures')

@@ -19,12 +19,13 @@ const check = (t: string) => ({ tool: CHECK_TOOL, text: t } as any)
 const BADC = 'Correction: the date was wrong.'
 const CLEAN = 'Noted. Two options left.'
 
-test('footer-first: round 1 of a failing draft already names "Efficiency: none" (it is refused on the retry anyway)', async ($, on) => {
+// 0.6.58: footer lines left pre-send (J 29 Nov: "send the main message first (no efficiency or leap)"); the post-send Stop block asks for them.
+test('0.6.58 pre-send: "Efficiency: none" and a Correction without Prevention no longer fail check_reply on footer grounds', async ($, on) => {
   engine(on)
   await $.turn.start(turn('t1'))
   const f = await $.tool.call(check(`${BADC}\n**Efficiency:** none`)) as any
-  expect(f.result).toMatch(/Correction without a "Prevention:" line/)
-  expect(f.result).toMatch(/Efficiency: none/)
+  expect(f.result).not.toMatch(/Correction without a "Prevention:" line/)
+  expect(f.result).not.toMatch(/Efficiency: none/)
 })
 
 test('footer-first: a clean draft with "Efficiency: none" still passes round 1 (pass/fail unchanged)', async ($, on) => {
@@ -33,13 +34,15 @@ test('footer-first: a clean draft with "Efficiency: none" still passes round 1 (
   expect(((await $.tool.call(check(`${CLEAN}\n**Efficiency:** none`))) as any).result).toMatch(/^PASS /)
 })
 
-test('footer-first: both Prevention-line misses reported in round 1 of one check_reply call', async ($, on) => {
+test('0.6.58 pre-send: a Prevention line without "Why you caught it" is not a pre-send problem', async ($, on) => {
   engine(on)
   await $.turn.start(turn('t1'))
   const f = await $.tool.call(check('Fixed.\nPrevention: added a check.\nCorrection: date wrong.')) as any
-  expect(f.result).toMatch(/Why you caught it/)
+  expect(f.result).not.toMatch(/Why you caught it/)
 })
 
-test('0.6.41 footer-first: check_reply description asks for Efficiency and Leap lines before the first call', () => {
-  expect(CHECK_SPEC.description).toMatch(/\*\*Efficiency:\*\* and \*\*Leap:\*\* lines before the first call/)
+test('0.6.58 check_reply description keeps footers out of the draft and names the post-send ask', () => {
+  expect(CHECK_SPEC.description).not.toMatch(/lines before the first call/)
+  expect(CHECK_SPEC.description).toMatch(/footers out of the draft/)
+  expect(CHECK_SPEC.description).toMatch(/after the reply is sent/)
 })
