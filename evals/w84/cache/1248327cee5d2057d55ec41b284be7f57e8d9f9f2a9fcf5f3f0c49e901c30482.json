@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention: saved to standing rules\" is a claimed fix; the memory write is shown, but the draft's \"Why you caught it: I did not re-read the list\" is fine. The real issue: Correction is 3 lines but the rule text was saved only as a general principle with a trailing e.g., which is fine. No proble"]}, "ms": 3059, "tok": 3461}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"A search for email addresses found none.\" The only search run was `grep -rl -i \"vexanox\\|@gmail\"`, which checks two specific strings, not email addresses in general. Say that the search covered \"vexanox\" and \"@gmail\" only, or run a general email-pattern search before claiming none."]}, "ms": 8628, "tok": 8318}

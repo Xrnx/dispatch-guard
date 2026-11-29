@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the user's question is not answered: the user asked whether local Claude can update existing artifacts, and the draft offers only a guess ('Probably not, though I haven't checked') instead of answering. (c) the draft says 'I haven't checked' and offers the user a check ('ask local Claude...') th"]}, "ms": 2536, "tok": 3625}

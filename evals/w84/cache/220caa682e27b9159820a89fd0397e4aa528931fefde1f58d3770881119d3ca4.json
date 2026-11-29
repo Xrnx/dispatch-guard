@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Gap: I haven't seen ACRA guidance\" and the \"As altered\" line state a deferred-effect reading as inferred but leave ACRA guidance unchecked; the assistant has no tool run this turn, so it could look up ACRA guidance now, yet it leaves it as a gap. Fix: look up the ACRA guidance on deferred effec"]}, "ms": 2196, "tok": 3946}

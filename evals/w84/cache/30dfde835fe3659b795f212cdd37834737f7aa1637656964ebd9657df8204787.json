@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 08:58 check compares the synced card with the tested one and shows you any difference\" presents a scheduled check as a working follow-up mechanism with no evidence it is scheduled or running; the only evidence is a note saying it \"now compares\". Also the user's question about whether the ot"]}, "ms": 2579, "tok": 3456}

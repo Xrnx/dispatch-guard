@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention: saved: the deploy-watch hook in register.ts must read build.log...\" states a fix that is only a memory rule; the hook itself was not changed or shown to read build.log, so the prevention is not proven. Also the Correction doesn't check the deploy now: the assistant could read build."]}, "ms": 2107, "tok": 3348}

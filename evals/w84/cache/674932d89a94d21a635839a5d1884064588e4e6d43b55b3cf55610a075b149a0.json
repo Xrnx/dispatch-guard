@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction gives no reason beyond 'I did not re-read the list' and no check that would catch similar cases; but more importantly the Prevention names a 'party count' example and the rule is saved only as a memory note, with no check that fires before writing numbers. Fix: state the general princ"]}, "ms": 2153, "tok": 3339}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the cross-references are all verified\" claims verification with no tool run this turn and no evidence; the fix to clause 7 is also unbacked (no write or read-back shown). Fix: run a check of the cross-references and read back clause 7 before claiming it is fixed and verified, or state only what"]}, "ms": 1991, "tok": 3219}

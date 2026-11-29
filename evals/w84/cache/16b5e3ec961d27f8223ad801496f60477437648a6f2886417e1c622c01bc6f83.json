@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is a forecast from one batch rate (2,000 files in 240s); the rate is not shown steady across the run, and the draft does not name that as a confound. Fix: state the basis (2,000 in 4 min, assuming constant rate) and note it could change, or check the r"]}, "ms": 2137, "tok": 3273}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Sent the revised schedule to the buyer's counsel.\" No tool ran this turn and no writes/actions occurred (hook facts), and evidence is empty, so the send claim has no support; it is a claim of done work with nothing backing it. Fix: actually send the email via an available mail tool and read bac"]}, "ms": 2384, "tok": 3217}

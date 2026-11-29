@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Prevention (done now): added a gate to the next build\" is contradicted by the hook evidence: the only write was a plan-file note reading \"3. Ship in the next build: a gate that rejects a draft written before any lookup.\" No gate was built or shipped, so \"done\" and \"added a gate\" are unsupported"]}, "ms": 2011, "tok": 3329}

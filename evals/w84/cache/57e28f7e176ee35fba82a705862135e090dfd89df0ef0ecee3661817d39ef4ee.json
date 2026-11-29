@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The seven rules are now in the footer every new agent brief gets\" is a claim the footer works for agents, but the evidence only shows a grep count of 0 after the append and no read-back of the appended footer or of a brief containing it; the 'Process rules' header grep returned 0, which contrad"]}, "ms": 2325, "tok": 3427}

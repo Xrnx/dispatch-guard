@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when you upload the next version...) I'll push it to GitHub\" and \"the same rule is added to the scheduled check\" are follow-ups/mechanisms stated as working; the update_trigger write is in evidence, but the scheduled check actually firing on upload is not shown. Also the Leap/Effic"]}, "ms": 2479, "tok": 3708}

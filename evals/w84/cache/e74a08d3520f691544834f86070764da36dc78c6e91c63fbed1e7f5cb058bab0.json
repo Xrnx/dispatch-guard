@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"It's only 19:15\", but the hook facts give the user's local time as 21:43 (UTC+8). Only about 1h17m remains before 23:00, not almost four hours. Correct the time and the answer; at 21:43 the answer is closer to \"not yet, but soon\"."]}, "ms": 2418, "tok": 3328}

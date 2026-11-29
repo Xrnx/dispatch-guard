@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is a forecast presented as an estimate with the 500/min rate assumed linear; the evidence shows only one batch (2,000 in 240s), so the rate is unverified for the remaining files. Fix: name that the estimate assumes constant throughput from one measurem"]}, "ms": 2376, "tok": 3278}

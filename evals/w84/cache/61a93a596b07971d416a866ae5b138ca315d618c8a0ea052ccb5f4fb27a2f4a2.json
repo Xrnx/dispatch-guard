@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Efficiency line claims an effect: \"reading the config before the first reply would have saved a round.\" Nothing in the evidence shows the config contents or that reading it would have changed the first draft. Drop the counterfactual or state it as an unverified guess."]}, "ms": 4385, "tok": 3897}

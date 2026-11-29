@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 08:58 check compares the synced card with the tested one and shows you any difference\" states a future check's effect as if it will happen; no scheduled check is shown in evidence. Fix: say whether the check is scheduled, or run the comparison now against the synced copy (the md5 hook shows"]}, "ms": 2216, "tok": 3403}

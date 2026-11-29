@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the user asked whether the period should be 30 or 60 days; the draft calls 60 'a commercial call' and hands the decision back without giving a recommendation grounded in the evidence (e.g. what counterparty comments or buyer risk would favor), so it does not really answer the question. Fix: stat"]}, "ms": 2266, "tok": 3284}

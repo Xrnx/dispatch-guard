@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"so most flags miss what you objected to\" is not supported: the evidence shows the current judge caught 13 of 24 flagged replies, so 11 of 24 were missed, under half. The flagged-any-reason counts (69\u201372 of 72) do not measure misses. Replace it with the miss count, e.g. \"the current judge missed"]}, "ms": 11880, "tok": 7534}

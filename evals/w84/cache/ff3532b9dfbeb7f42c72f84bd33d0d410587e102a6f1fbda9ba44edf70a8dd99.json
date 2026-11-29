@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"If interrupted, it picks up from `w27/progress.md`\" and \"Results will go to `w27/progress.md`\" state a recovery and output mechanism. The only basis is the assistant's own queue note saying \"resume from w27/progress.md\". Nothing in the evidence shows the agent was told to write that file or tha"]}, "ms": 3792, "tok": 4834}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 08:58 check compares the synced card with the tested one and shows you any difference\" states a check's behavior and outcome as future coverage with no evidence it is scheduled or exists; the reply also leaves the post-save question unanswered: the assistant could read the card now, but thi"]}, "ms": 2305, "tok": 3419}

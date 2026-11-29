@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the user asked why the version was wrong and the draft gives a guess about a hook firing, not the actual cause; it doesn't name what the version was or check the version file. (e) \"Prevention: added ... flag 'inferred' on any fact a tool could check\" is a rule added to an open item, not a fix sh"]}, "ms": 2552, "tok": 3396}

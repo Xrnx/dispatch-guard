@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Ships: in the next build, once tests pass\" and \"Redesign... effect is unknown\" are plans presented as the fix's path without test; more importantly \"Good measure of complexity? Inferred: no\" is fine, but the draft states the redesign is sent and queued while the hook shows it only queued for ne"]}, "ms": 2806, "tok": 4815}

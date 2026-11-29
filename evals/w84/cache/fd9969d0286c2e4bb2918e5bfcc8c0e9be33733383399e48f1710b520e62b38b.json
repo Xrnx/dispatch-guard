@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started\" leaves the work undone: the assistant has already opened the cap table and could start the comparison now instead of describing the next step; the draft should just do Class A (and the rest) or report results."]}, "ms": 2014, "tok": 3210}

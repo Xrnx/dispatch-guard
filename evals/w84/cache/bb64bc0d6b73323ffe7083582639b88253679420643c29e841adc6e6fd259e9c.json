@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I guessed from a hook firing instead of reading the version file\" is a causal claim about the miss not shown by the evidence, which only shows a memory edit to open-items; the draft gives no check that the version file was not read. Also \"Prevention: added to the open dispatch-guard item\" is a "]}, "ms": 2563, "tok": 3407}

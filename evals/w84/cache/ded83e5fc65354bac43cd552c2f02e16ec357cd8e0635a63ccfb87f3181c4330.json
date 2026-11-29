@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: variant search (running, ETA unknown)\" and \"Board: 12 stale rows closed\" / \"Plugin fix ... fixed on a branch\" are fine as evidenced, but \"Why you saw nothing: I'm holding results until 08:15 while you sleep\" states a schedule ('08:15') with no evidence of any such hold, and \"04:30 check-i"]}, "ms": 2814, "tok": 6698}

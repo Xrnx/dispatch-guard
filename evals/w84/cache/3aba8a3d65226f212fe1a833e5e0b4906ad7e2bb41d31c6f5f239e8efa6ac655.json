@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the user asked whether local Claude can update artifacts; the draft says \"Probably not, though I haven't checked\" and offers a test for the user to run, but the assistant could answer from its own tool setup or check it directly. (c) \"To confirm: ask local Claude...\" hands the check to the user "]}, "ms": 2154, "tok": 3599}

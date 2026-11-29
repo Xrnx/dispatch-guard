@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Doesn't carry over: memory, the Scoreboard and scheduled tasks only work on claude.ai\" and \"the secret scan found no keys or tokens\" are fine, but \"Next: ... start a new local chat to check that dispatch-guard loads the orchestrator card\" is a verification the assistant could do itself or leave"]}, "ms": 2360, "tok": 6645}

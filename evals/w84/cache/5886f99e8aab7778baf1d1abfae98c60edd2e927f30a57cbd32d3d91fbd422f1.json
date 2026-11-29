@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'm holding results until 08:15 while you sleep\" states a plan and a deadline that appear nowhere in the evidence or hook results. Remove it, or back it with the scheduled task or instruction that sets 08:15."]}, "ms": 6860, "tok": 7762}

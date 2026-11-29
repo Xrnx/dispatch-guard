@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Done in the scoreboard.\" after the ArtifactData batch, which confirmed 6 writes; OK for those 6 rows, but the draft says \"When it next asks: on your next message\" and \"I'm writing the rest now\" with no write of the remaining ~124 rows in evidence (c/e): the rest of the backlog is left undone an"]}, "ms": 2416, "tok": 6370}

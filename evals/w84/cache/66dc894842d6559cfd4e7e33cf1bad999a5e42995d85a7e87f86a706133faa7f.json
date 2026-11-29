@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" and \"mostly that scoring\" give a cause for the slow upgrades, but the evidence only gives timestamps (09:05-10:18 scoring, 10:18-10:22 build) and relaunch counts; it does not show the scoring is the main cause versus the relaunches an"]}, "ms": 2245, "tok": 3716}

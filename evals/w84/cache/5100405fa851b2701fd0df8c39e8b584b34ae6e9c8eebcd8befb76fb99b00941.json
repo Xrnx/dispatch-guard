@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better\" credits the gain to length. The evidence compares a 364-word version with a 494-word version on slightly different sets (23 vs 24), and no same-size variant was tested. The 494-word false-positive rate is not given, though the 364-word one is (26/78). Say the 494 ver"]}, "ms": 7257, "tok": 4918}

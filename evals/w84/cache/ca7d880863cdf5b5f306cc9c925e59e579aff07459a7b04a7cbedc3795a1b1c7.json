@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"so the older folders are leftover local copies (inferred)\": the meta.json check shows shared plugin IDs but not that the folders are leftover local copies; the user's point about uploads overriding older ones is not tested. Fix: state only that all three folders share plugin_X, or list the fold"]}, "ms": 2151, "tok": 3361}

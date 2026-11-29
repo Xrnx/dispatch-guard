@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Leap: the status board now has a goals list with 3 drafts\": the evidence shows only a batch write committed to the goals collection, with no read-back of the status board as the user sees it. Read the board back before saying it is there."]}, "ms": 6991, "tok": 8076}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 21:20 scheduled check confirms 0.6.35 arrives and that stats start uploading\" presents a follow-up as running, but no scheduled task or launch appears in the evidence, and no writes or actions were made this turn. Either set up the check and show it, or drop the claim. It also states as fac"]}, "ms": 3814, "tok": 3652}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Prevention: the seven rules agents need are now in that footer, which every new agent brief gets\" asserts agents now receive the rules, but the evidence only shows the footer text was appended to the file (grep count 1); no agent brief was generated or read back to confirm the rules reach agent"]}, "ms": 2291, "tok": 3454}
