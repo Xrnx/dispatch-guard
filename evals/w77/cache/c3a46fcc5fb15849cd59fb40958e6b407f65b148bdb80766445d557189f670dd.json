@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"**Verified: yes, if a test proves it.** \u2026 Done in /home/claude/improve/queue.md.\": the evidence backs only that the new Size text is in the file (grep read-back). Nothing shows the rule works, and the hook records no writes this turn. Say the text was read back and that its effect is untested."]}, "ms": 11646, "tok": 18663}

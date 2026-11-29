@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"Test not run: I didn't compare tool-call counts with wait times on the 12 messages this turn.\" The assistant has the 12-message rows in its scratchpad and could run that comparison itself. Run it now and report the result, instead of deferring it to the W14 agent."]}

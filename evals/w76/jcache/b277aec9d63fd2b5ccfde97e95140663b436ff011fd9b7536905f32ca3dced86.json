@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Panel v13 published: the headline now shows check share first, then delay added after the first reply, then total wait labelled...\" The evidence shows only a python string edit and a publish call returning Version 13. Nothing reads back the rendered headline as the user sees it. Fix: read back "]}

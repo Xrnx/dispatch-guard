@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Paste-ready prompt that installs the portable kit\" and step 3's claim that the plugin path setting works as written are backed only by a reference doc read, not tested; more pressing, \"Zip layout: verified\" is supported by unzip -l, so that's fine, but \"Plugin path setting: verified\" rests on r"]}, "ms": 4184, "tok": 16345}

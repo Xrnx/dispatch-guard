@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: the draft ends with \"Next: rerun the full search without `head` or `2>/dev/null`, plus a search for any file named \"0635\". Not launched yet.\" Both searches are read-only Bash commands the assistant could run now to settle whether 0.6.35 exists, so it should run them and report "]}

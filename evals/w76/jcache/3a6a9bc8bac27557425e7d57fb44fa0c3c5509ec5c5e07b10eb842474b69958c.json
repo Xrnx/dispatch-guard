@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Blocked: I reran the search across all of `/root/.claude/plugins`, but it gave back nothing at all\" and \"Next: (needs you) D1 below ... Where did you upload 0.6.35?\" The assistant could widen the search itself (e.g., `find /root -path '*dispatch-guard*'` or other plugin locations) before asking"]}

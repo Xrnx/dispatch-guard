@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"The top figures now appear in this order\" presents the scoreboard panel as showing the new order, but the only evidence is the publish step. The draft admits \"(not read back)\", so the panel's contents as the user sees them are unverified. Fix: read the published URL back and confirm the order b"]}

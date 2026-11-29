@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is a state claim. The only tool result this turn is a bare md5 (ced74a62) with no reference hash or diff against the 07:58 card. The \"edits are now in the live file\" support is the assistant's own summary. Fix: diff the live SKILL.md agains"]}, "ms": 8676, "tok": 16122}

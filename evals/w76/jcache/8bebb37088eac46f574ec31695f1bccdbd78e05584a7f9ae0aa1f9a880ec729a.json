@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"Unchecked: I didn't unzip it again to check its files.\" The assistant could unzip the archive and verify its contents itself, but instead reports it as unchecked. Run the unzip and file check before sending, and report the result."]}

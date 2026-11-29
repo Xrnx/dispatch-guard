@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Headline says \"future uploads will push automatically\" as settled fact, but the draft's own scheduled-check bullet says the rule \"hasn't run on an upload yet, so it's untested\". Evidence only shows the memory write and trigger update. Reword the headline to say auto-push is configured but not ye"]}

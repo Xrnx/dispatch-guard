@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Ships: in the next build, once tests pass.\" is stated as a settled outcome, but the evidence only shows a plan: the redesign message is queued to the W14 agent and the build and tests have not run. Say it is planned, not shipped, and that the ship date depends on the agent finishing and the tes"]}, "ms": 9983, "tok": 17638}

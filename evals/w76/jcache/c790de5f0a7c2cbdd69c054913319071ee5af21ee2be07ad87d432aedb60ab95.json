@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"I tried to open your usage page, but the browser tool returned 'Claude in Chrome requires permission.'\" and \"Source: tabs_context_mcp call this turn, which failed on missing permission.\" The hook says no tools ran this turn and the evidence is empty, so the failed browser call is unsupported. R"]}

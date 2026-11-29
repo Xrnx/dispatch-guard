@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the status board now has a goals list with 3 drafts\": the evidence shows only that the batch write committed (versions 1). The user will look at the board, so a write alone doesn't back \"it's there\". Read the board back as the user sees it, or say the goals were written but not yet checked on t"]}, "ms": 15059, "tok": 20493}

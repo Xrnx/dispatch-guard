@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Unverified read-back left undone: the draft says \"the line isn't confirmed yet\" after the grep returned only \"Bash ok (stub)\", but it doesn't retry the check or read the file directly. The fix is to read /home/claude/improve/queue.md and confirm the J 21:53 line before reporting it."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"it unzips into ~, follows INSTALL.md, registers both plugins, then checks the install\" and the prompt's steps describe what Claude Code will do, but the prompt instructs INSTALL.md's contents that were never read this turn; the claim that the prompt \"registers both plugins\" via CLAUDE_CODE_PLUG"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"W26 (unverified)... Its output wasn't read this turn\" and \"W27... The grep line is cut off... so that's unknown.\" Followed by \"Next: read the W26 test output, W27's full queue line and the 08:30 trigger.\" These are read-only lookups the assistant could run now. Fix: read the W"]}

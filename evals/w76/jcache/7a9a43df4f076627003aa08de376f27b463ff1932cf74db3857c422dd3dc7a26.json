@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I've sent a delete for it but haven't read the log back to confirm it's gone\": the assistant can run the same ArtifactData list call itself to check that the 15 Nov entry is gone, but left that check undone and handed the uncertainty to the user. The fix is to list the sleep collection now and "]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"Tell me where you uploaded 0.6.35 so I can check it there (needs you)\". The assistant could search for 0.6.35 itself first, for example by grepping for \"0.6.35\" under /root/.claude and the plugin marketplace caches, and only ask for a location if that finds nothing."]}

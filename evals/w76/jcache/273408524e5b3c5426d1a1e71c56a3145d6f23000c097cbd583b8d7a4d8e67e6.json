@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Next: I'll re-run the 3 blocked checks and make sure their output comes back.\" The assistant could run those checks now in this turn but left them undone and described them as a next step. Fix: run the checks now and report their output, or state the specific reason they cannot run."]}

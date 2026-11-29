@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Exception logged (unverified)\" and \"the new line isn't confirmed\": the assistant called the edit's result unchecked but could re-read `/home/claude/improve/queue.md` itself to confirm the 0.6.38 line. Run the read-back and report what it shows instead of leaving it unverified."]}

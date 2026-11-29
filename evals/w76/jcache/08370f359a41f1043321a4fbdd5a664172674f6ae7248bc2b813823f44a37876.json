@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft leaves the check undone: \"the search that prints each file's path and version hasn't run yet\" and gives the command to run. The assistant can run that search itself, so it should run it and report the result rather than hand it to the user."]}

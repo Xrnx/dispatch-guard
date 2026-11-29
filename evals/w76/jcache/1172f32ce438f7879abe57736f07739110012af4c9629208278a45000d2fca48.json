@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(g) Correction: \"the check reported the missing lines but still passed, so the reply was sent anyway\" admits a check fired and was ignored, yet \"Prevention: none\" saves no fix for future replies. Add a change that makes the check block a reply missing these lines, or state that none was made and why"]}

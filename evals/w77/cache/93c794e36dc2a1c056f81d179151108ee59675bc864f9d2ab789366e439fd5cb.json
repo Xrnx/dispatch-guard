@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked why the usage page shows a limit hit while replies still work; the draft offers unverified causes and asks the user for a screenshot instead of answering from what the assistant can establish. (c) The assistant could check the session's own billing/usage state itself but leaves it"]}, "ms": 4580, "tok": 15479}

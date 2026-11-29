@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone that the assistant could do itself: \"I haven't opened INSTALL.md, so the prompt follows it wherever the two disagree\" and \"I haven't checked which belongs to which plugin.\" The zip is local and readable with the same tools, so it could extract to the scratchpad, read INSTALL.md "]}

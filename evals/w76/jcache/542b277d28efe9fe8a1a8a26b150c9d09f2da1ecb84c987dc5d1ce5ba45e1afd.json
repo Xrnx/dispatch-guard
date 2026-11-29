@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Next: tell me where you uploaded 0.6.35, and I'll check that it's there (needs you).\" and \"Open: whether 0.6.35 is anywhere on this machine.\" The assistant only searched /root/.claude/plugins, so it could search wider itself (for example, the whole filesystem for 0.6.35 or dispatch-guard files)"]}

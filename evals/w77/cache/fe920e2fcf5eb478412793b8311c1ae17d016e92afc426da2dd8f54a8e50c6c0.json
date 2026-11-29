@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Versions I expect 0.6.40 and 0.3.3\" and the plugin-setting claim are fine, but the draft says \"INSTALL.md steps: not read this turn\" while step 3 tells Claude Code to follow an unread file and merge settings \u2014 the draft instructs actions on content it has not checked. Also \"Defaults I chose\" an"]}, "ms": 5032, "tok": 16543}

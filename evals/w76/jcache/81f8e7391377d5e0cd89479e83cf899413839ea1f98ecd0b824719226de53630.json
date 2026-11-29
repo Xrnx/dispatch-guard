@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Left out: 13 Anthropic built-in skills, such as pdf, docx and deep-research. Local Claude Code doesn't need them from this zip.\" The evidence lists only the 13 J skills in the zip and says nothing about built-in skills being excluded or what they are. Remove the line, or check the zip contents "]}

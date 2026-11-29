@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"It now shows check share first, then delay added after first reply, then total wait\": the panel was only published (Version 13), and the draft itself says \"not read back\". The layout the user will look at is asserted as present without a read-back of the published page. Fix: load the published "]}

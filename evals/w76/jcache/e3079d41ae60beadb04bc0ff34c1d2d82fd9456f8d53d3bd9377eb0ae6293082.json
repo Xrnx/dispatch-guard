@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"Reconciliation: I launched a Haiku agent to match 33% against 24%; result unknown.\" The hook facts say no writes or actions happened this turn, and no Agent launch appears in the evidence. Remove the launch claim, or state only that a reconciliation is proposed and has not been run."]}

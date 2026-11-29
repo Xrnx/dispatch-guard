@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Draft says \"Not checked: which version belongs to which plugin, and whether CLAUDE_CODE_PLUGIN_DIRS wants each plugin folder or the parent folder.\" The assistant could check both itself: read the two plugin.json files with unzip -p, and read reference.md for the directory format. Fix: do those l"]}

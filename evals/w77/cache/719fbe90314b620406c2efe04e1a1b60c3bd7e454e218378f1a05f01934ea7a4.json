@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 08:58 check compares the synced card with the tested one and shows you any difference\": the evidence mentions an 08:58 check but shows no scheduled task or mechanism that will run it or report back. (c) The assistant could check the synced copy now with its file tools instead of deferring t"]}, "ms": 4511, "tok": 15717}

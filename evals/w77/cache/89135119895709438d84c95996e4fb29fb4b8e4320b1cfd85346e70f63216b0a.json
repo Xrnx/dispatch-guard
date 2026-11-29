@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"INSTALL.md steps: not read this turn, which is why step 3 tells Claude Code to follow that file\" leaves the check undone. The assistant could run `unzip -p` on the zip to read INSTALL.md and summarize its steps. Instead the prompt has Claude Code execute an unread file on the user's machine. Fi"]}, "ms": 13778, "tok": 18542}

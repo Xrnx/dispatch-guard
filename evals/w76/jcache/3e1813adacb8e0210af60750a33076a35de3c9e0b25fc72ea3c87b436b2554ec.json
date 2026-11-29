@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"tell me where you uploaded 0.6.35 so I can check that location (needs you)\": the assistant could search likely upload locations itself, such as the uploads folders or a broader find for 0635 or 0.6.35, but it only searched /root/.claude/plugins. Run that search before asking the user."]}

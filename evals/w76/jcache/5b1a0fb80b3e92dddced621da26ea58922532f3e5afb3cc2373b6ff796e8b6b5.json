@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read it back, so it's unknown whether it runs the Fisher test.\" and \"Next: read back the scheduled check's prompt... Not run yet.\" Reading the prompt back is a lookup the assistant can do itself, but it is left undone and offered as a next step. Fix: read the scheduled check's prompt "]}

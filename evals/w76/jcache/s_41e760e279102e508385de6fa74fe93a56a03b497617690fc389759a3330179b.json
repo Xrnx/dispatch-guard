@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) The draft says \"Read back: The file now says\u2026\", but the only tool call this turn was the Edit. The quoted text is the edit's own new_string, not a read of the file. Either read queue.md and quote what it shows, or drop the \"Read back\" label."]}

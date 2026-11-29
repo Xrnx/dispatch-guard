@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"your email address isn't in any of the files\" goes beyond the check run. The grep only searched for \"vexanox\" and \"@gmail\", not the user's actual address. Fix: say the scan found no `@gmail` or `vexanox` strings, or grep for the real address before claiming it is absent."]}

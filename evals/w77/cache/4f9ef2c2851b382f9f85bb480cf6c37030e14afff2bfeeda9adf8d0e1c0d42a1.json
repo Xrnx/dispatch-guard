@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Panel v13 published\" is supported by the hook (publish succeeded), but the first hook result shows a publish that was refused, and the draft's \"Size buckets... Effect unknown\" is fine; however \"Agreed (inferred)\" aside, the Efficiency line says the draft \"left out the source\" and \"It's added ab"]}, "ms": 4235, "tok": 16308}

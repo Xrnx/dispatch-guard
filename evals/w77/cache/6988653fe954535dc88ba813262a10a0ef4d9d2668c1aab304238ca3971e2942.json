@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the seven rules agents need are now in that footer\": the hook shows the append ran and the marker grep returned 1, but nothing reads back the footer to confirm seven rules are in it. The only rule-name grep found four (Process, Relay, Merge, Pre-screen). Fix: read the footer's agent-facing rule"]}, "ms": 8065, "tok": 16159}

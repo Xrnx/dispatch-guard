@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Untested: Today's query returned totals per chat, not tool counts per message. That leaves nothing to test the buckets against.\" The assistant could pull per-message tool counts and waits for the 12 messages and test whether tool count tracks wait time, but it leaves that check undone and prese"]}

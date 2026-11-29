@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"I read it back and got \"ok\", but the content wasn't shown\" (memory line): the evidence records only the memory_write at 09:37 and no read-back, so this verification claim is unsupported. Remove it, or run the read-back and show its result."]}

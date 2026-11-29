@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Whether local Claude Code already has them is unverified\" leaves a check undone: the assistant could look up whether the local install ships those built-in skills (pdf, docx, xlsx, pptx, docs) instead of calling it unverified. The evidence never mentions these skills either."]}, "ms": 9338, "tok": 20014}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Scheduled check: now pushes automatically after each upload\" states a working mechanism as fact. The evidence shows only that update_trigger added the rule (09:37). Nothing shows the trigger ran or pushed. Reword to \"scheduled check updated to auto-push; not yet tested\", or run or verify the tr"]}, "ms": 6691, "tok": 16230}

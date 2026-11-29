@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) Work left undone: the draft says the save \"hasn't synced to this chat's copy\" and defers the answer to \"the 08:58 check\". The assistant could check the synced card now (the md5sum run this turn shows it can read the file), but it did not. It should compare the current card with the tested versio"]}, "ms": 5826, "tok": 15638}

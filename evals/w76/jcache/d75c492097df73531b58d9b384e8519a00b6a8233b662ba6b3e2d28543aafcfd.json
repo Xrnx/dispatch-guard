@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"this chat is a Claude Code session running Opus 5.5\" contradicts the environment, which says the model is Haiku 5.5 (claude-haiku-5-5). Replace \"Opus 5.5\" with \"Haiku 5.5\"."]}

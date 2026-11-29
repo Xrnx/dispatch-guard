@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"My follow-up read of the full line and output files came back empty\" and \"follow-up Bash read (empty)\": the hook evidence for that Bash call shows only \"Bash ok (stub)\" with no output, so the claim that the files came back empty is not supported. State only what the read returned, or say the ou"]}

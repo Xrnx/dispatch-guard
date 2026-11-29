@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"your email isn't in any file\" overstates the check: the only grep run searched for \"vexanox\" or \"@gmail\". Reword to say those two patterns were not found, or run a broader email search before claiming it."]}, "ms": 7931, "tok": 19356}

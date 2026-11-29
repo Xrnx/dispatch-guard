@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read it back yet\" and \"A read-back check is running now and its result isn't back yet\": the assistant could read back the 15 Nov entry itself, but left it undone. The hook shows only a stub result (\"ArtifactData ok (stub)\"), so \"running now\" is unsupported. Fix: run the read-back of s"]}

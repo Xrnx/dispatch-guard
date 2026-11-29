@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"the VIMA chat shows it because its last update was over 2 h ago\" is contradicted by the evidence. The VIMA row's `updated` is 2026-11-13T18:07, about two weeks before now, not 2 h. The evidence also never shows how the \"Stale\" label is computed. Correct the age, and either read how the label wo"]}, "ms": 7675, "tok": 17262}

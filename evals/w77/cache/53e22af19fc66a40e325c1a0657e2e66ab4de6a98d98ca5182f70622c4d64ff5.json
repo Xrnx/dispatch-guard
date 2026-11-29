@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"future builds still can't make the rules longer\": the only edit shown is a note in queue.md recording the one-off exception. No check or mechanism that blocks longer rules in future builds appears in the evidence, so the promise is unsupported. State only what the note records, e.g. \"the except"]}, "ms": 9082, "tok": 16222}

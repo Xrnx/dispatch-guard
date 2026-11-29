@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) W26: \"I'm searching for its output files now, effect unknown.\" The hook shows no search for those files this turn, only the queue grep. The draft describes a check it hasn't run and leaves the test's result unknown when the output files could be looked up now. Run the search, then report what it"]}

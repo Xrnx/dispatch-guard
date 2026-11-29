@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Leap claims a payoff, \"payoff: both readable and checked\", with no test showing the reordered process would produce a plain version that the guard still checks. Remove the payoff or mark it as untested."]}, "ms": 5035, "tok": 16101}

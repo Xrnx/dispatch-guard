@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"this chat only has browser tools. I can't open memory files or the Scoreboard\" and \"Next: in a chat with file access, compare Scoreboard rows\": the environment lists a bash shell and a working directory, so the assistant may be able to read the Scoreboard itself. It should check the rows, or co"]}

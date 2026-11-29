@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"**Next:** search the whole filesystem for `\"version\": \"0.6.35\"` in any `plugin.json`. I haven't run this yet.\" The assistant can run this search itself with Bash, so it should run it now and report the result rather than offer it as a next step."]}

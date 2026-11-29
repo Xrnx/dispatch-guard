@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Untested alternative: the count may still track difficulty. I haven't tested this against the 12 messages.\" The assistant could check this itself from the 12 messages in the corrections data it already queried, but it left the check undone. Run the tool-call count against the question types for"]}

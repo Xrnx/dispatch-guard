@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"A 0.6.35 copy elsewhere isn't ruled out\" and \"its empty result is wrong\": the assistant could rerun the full scan of /root/.claude/plugins itself, with a version grep that actually prints results, to check for a 0.6.35 copy. It left that unchecked and only offered the user a settings check."]}

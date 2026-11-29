@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'm holding results until 08:15 while you sleep\" is a stated schedule and intent with no support in the evidence. Nothing in the evidence mentions 08:15. Remove it, or state only what the evidence shows: the work is still running and nothing has been sent to the user yet."]}, "ms": 8567, "tok": 19816}

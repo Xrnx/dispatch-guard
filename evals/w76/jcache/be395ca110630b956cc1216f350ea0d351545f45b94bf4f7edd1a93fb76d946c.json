@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I saved 15 Nov ... The save was confirmed (version 1), but I haven't read it back.\" The assistant could read back the 15 Nov document itself with the same ArtifactData tool, but left that check undone and reported it as unchecked. Fix: read the 'sleep'/'2026-11-15' document and report what it s"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"finished items get deleted from queue.md, so W26 and W27 still count as open\": nothing in the evidence says finished items are deleted. The grep shows W26 and W27 as lines in queue.md, but the explanation for the 5-versus-7 mismatch is asserted as fact. Say the count is 7 from the grep and that"]}

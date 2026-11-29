@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Verified: yes, it's bad.\" and \"Source: the 21:41 sent reply compared with the draft that passed\" claim a verified mismatch, but no tool ran this turn and the hook evidence is empty. The only support is the assistant's own evidence summary. Fix: state the mismatch as the assistant's own comparis"]}

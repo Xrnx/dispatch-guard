@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Unchecked claim left for the user: \"the edit to `/home/claude/improve/queue.md` reported success, but I haven't read the file back to confirm it.\" The assistant has file-read tools and could read the file back now to confirm the note was written, instead of leaving the check undone."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Verified, zip layout: ... holds INSTALL.md, CLAUDE.md and both plugin.json files\" is supported, but the draft's prompt tells Claude Code to expect versions 0.6.40 and 0.3.3 and that plugin folders must be found, while the evidence shows only the zip layout was checked; the plugin.json versions "]}

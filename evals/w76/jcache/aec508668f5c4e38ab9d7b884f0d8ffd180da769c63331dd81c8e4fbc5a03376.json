@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read back the live page yet\" and \"(published, not read back yet)\": the assistant could read back the live panel now with its browser tools, but defers it. Fix: load the published panel, check the headline order and the total-wait label, then report what is shown."]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) \"the cross-references are all verified\" claims verification with no tools run this turn and no evidence of any check; no read-back supports it. Fix: either run and show the checks, or state only that clause 7 was changed to point to 12.3 and mark other references as unchecked."]}, "ms": 4638, "tok": 14870}

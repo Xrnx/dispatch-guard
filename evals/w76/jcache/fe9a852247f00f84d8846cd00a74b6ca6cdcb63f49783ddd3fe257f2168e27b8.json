@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I've started reading it back, but don't have the result yet\" leaves the scheduled-check read-back undone, though the assistant can run it now. Fix: read the trigger and memory file back, then report what they show."]}

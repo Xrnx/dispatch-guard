@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"**Read back:** The file now says: ...\" presents a read-back, but the only tool result is the Edit's \"updated successfully\" message. Nothing read the file after the write. Re-read /home/claude/improve/queue.md and quote the line from that read, or drop the \"Read back\" label and say only that the"]}

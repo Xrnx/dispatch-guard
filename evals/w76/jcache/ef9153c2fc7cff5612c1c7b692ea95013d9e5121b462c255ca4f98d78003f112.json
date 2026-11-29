@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I don't have W14's or W16's targets\" and \"nothing I read targets them\": the assistant could read queue.md and w14/progress.md to check what W14 and W16 target, but doesn't. Read those files and report their targets for the judge fails."]}

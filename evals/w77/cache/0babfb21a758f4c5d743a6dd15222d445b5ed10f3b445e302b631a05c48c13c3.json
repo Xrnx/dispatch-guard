@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Leap: do the tidy-up before the check, so the guard checking the plain version \u2014 payoff: both readable and checked\" claims a payoff with no test showing that moving the step achieves it. The Cause is also only a guess (\"inferred\") about a tidy-up pass, and the evidence doesn't show one. Either "]}, "ms": 4503, "tok": 15302}

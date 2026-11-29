@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Next: re-read the W26 and W27 lines and the 08:30 check's settings. Neither read has been run yet.\" and \"I haven't read what it covers\" leave work undone that the assistant can do now with read-only commands. It should run those reads and report what they show, not offer them as a next step."]}

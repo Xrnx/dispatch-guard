@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't loaded the live panel to confirm it.\" The assistant could load the published panel (v13) and read back the headline order itself, but it leaves that check undone and presents the result as unverified. Fix: load the live panel, confirm the headline order and total-wait label, then repo"]}

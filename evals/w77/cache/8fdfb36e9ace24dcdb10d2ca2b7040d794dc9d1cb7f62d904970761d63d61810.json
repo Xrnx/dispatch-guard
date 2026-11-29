@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"the older folders are leftover local copies (inferred)\": the evidence shows only that three folders share one server_plugin_id. Nothing shows they are older or leftover. The draft should check folder timestamps or contents (e.g. ls -la or stat on each folder) before concluding this, or state th"]}, "ms": 5238, "tok": 15907}

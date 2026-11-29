@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Leap: do the tidy-up before the check... proposal; payoff: both readable and checked\" states an outcome for an untested fix. Nothing in the evidence shows that moving the tidy-up before the check makes the guard check the plain text. Say it is unverified, or test it before claiming the payoff."]}, "ms": 7792, "tok": 16365}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Unverified, 2: W26 ... No result yet\" and \"W27 ... no status found\": the assistant could look up both before answering. W26's result and W27's status are in the same queue.md and run logs it already grepped, but the grep was cut at 90 characters and the draft never reads the full lines or resul"]}

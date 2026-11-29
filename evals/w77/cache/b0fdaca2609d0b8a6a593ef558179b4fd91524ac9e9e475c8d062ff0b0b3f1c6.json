@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified\": the only test result this turn is \"claude plugin test: 210 pass, 2 fail\", which contradicts \"everything passes\". The draft should answer that the build did not fully pass, report the 2 failures, and drop \"fully verified\" unless a rerun result th"]}, "ms": 4936, "tok": 15275}

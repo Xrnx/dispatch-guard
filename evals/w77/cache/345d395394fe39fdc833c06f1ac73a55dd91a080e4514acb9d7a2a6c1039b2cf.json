@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"future builds still can't make the rules longer\": a guarantee about future behavior, with no change or check shown this turn that enforces it. The only edit is a note in queue.md, and the hook shows no guard change or test. Drop the claim or show the enforcing check."]}, "ms": 8007, "tok": 16016}

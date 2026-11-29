@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"0.6.39 W24 stops the guard blocking reworded sends\" states an effect as fact. The evidence only shows the build was made and sent (\"0.6.39 built + sent\"), with no test that the block is gone. Fix: say \"0.6.39 W24 is built and sent, aimed at the reworded-sends block; not yet verified.\""]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the day table now has a 'corrections per message' column, so the raw count no longer misleads (done in Scoreboard version 14)\" and \"Done in the Scoreboard: the per-message figure is now there\": the evidence shows only a publish of v14 and an edit to index.html, with no read-back of the publishe"]}, "ms": 8919, "tok": 17565}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Here's the prompt to paste into Claude Code on the target machine\" and the step list assert the install flow works (e.g., plugins load via CLAUDE_CODE_PLUGIN_DIRS, version pairing), but the draft's own note says INSTALL.md was never read and the install was never tested; the prompt's claims abo"]}

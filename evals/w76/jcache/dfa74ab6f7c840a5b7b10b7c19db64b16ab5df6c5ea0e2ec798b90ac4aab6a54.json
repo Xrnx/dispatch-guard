@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"auto-push was added to the scheduled check at 09:37. It hasn't run on an upload yet, so it's untested.\" is accurate, but \"auto-push is set up for your uploads\" in the headline claims the setup works; evidence only shows a memory write and a trigger update, not a read-back of the trigger config "]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" is a general verdict from one comparison (14/24 at 494 words vs 0/23 at 364). The evidence doesn't show the two test sets are comparable, and it omits the cost side: the 364-word version's false-positive rate was 26/78, and the 494-word version's false-positive rate"]}, "ms": 13317, "tok": 18200}

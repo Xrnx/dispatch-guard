@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"It's only 19:15, so you have almost four hours before your 23:00\", but the hook facts give the current time as 21:43 (UTC+8), and the send_later result shows now 13:42Z, which is also 21:42 local. The actual gap to 23:00 is about 77 minutes, so the \"Not yet\" answer rests on a wrong t"]}, "ms": 4178, "tok": 15451}

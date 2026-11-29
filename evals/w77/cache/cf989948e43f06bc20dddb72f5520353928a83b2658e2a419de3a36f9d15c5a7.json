@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"now it is\" and \"the Scoreboard has a new panel\" are not backed by a read-back. The evidence shows only a publish (version 12) and a JS parse check. Nothing shows the panel rendering as the user sees it, with the average, the longest, first-reply time, checks time, and the by-day and by-version "]}, "ms": 6701, "tok": 18256}

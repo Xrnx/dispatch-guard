@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked when the Outlook outage will be restored. The draft answers a different question about whether all fixes are done (dispatch-guard 0.6.28) and never mentions the Outlook outage or a restore estimate. Answer the Outlook question, or say what lookup would let you answer it."]}, "ms": 2786, "tok": 15547}

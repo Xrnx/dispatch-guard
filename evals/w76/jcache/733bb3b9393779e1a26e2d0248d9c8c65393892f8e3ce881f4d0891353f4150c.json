@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) Draft says \"my environment info for this session says 'Opus 5.5' and 'claude-opus-5-5'\" and that a recheck \"still says Opus 5.5\". The environment in this session says the model is Haiku 5.5 (claude-haiku-5-5). Fix: correct the model name to Haiku 5.5 and drop the claim that the environment info "]}

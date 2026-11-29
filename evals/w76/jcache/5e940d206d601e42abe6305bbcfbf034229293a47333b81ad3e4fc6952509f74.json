@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"the panel no longer puts total wait first\" states what the user will see on the panel, but the only evidence is the publish result (Version 13) and the python edit. No read-back of the rendered panel is in the evidence. Fix: read back the published page and confirm the headline order before sta"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Step 3 and the draft assert the plugin paths and CLAUDE_CODE_PLUGIN_DIRS setup as the correct install method, but the evidence only shows the zip's top-level contents and a plugin-authoring reference; it does not confirm that step 3's settings.json approach is right for this install. Fix: say th"]}

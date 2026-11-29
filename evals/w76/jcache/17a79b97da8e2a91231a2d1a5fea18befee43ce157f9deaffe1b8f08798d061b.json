@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't checked the guard's code yet, so I can't say whether this can happen again\" and \"the guard's files not searched yet\": the assistant could read the guard's code itself to answer whether the mismatch can recur. Fix: search the guard's code now and report what it shows, instead of deferr"]}

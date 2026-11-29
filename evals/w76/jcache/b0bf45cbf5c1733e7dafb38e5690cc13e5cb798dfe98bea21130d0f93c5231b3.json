@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Unverified: my read-back ... the line isn't confirmed yet\" leaves a check undone. The assistant could re-read /home/claude/improve/queue.md itself (e.g. with a file read rather than grep through the stub) to confirm the entry, but it only reports the gap."]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Not read back: I haven't reopened the file to confirm the edit took.\" The assistant can read queue.md itself to check the edit, but leaves it unchecked and reports it as unverified. It should read the file back before reporting."]}, "ms": 6706, "tok": 16027}

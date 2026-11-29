@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Defaults I chose\" and the prompt's step 1 assert ~/Downloads as the zip location and ~ as search fallback, but none of this was checked; the zip's location was never found in evidence. Also, \"Zip: verified\" and \"Plugin setting: verified\" are claims beyond the evidence only for location, not the"]}, "ms": 4817, "tok": 16729}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Verified, zip layout\" is backed by the unzip -l listing, which is fine, but \"Launched, results not in yet\" reads and the plugin-authoring lookup are only stub results with no output, so the draft is not contradicted, yet the draft's bullet on plugin.json and reference checks presents them as in"]}

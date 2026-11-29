@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I can't write to memory, skills or files in this session, so I can't add a re-check or a Scoreboard row\" and \"Next: (needs you) in a session that can write files\": the environment gives a writable scratchpad and a working directory, and nothing in the evidence shows file writes are unavailable."]}

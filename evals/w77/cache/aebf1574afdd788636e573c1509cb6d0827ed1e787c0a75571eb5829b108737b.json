@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"**Next:** make the guard confirm the sent text matches the passed draft. Not started.\" describes a fix the assistant could start now instead of leaving it undone. Do the check or the change, or say why it cannot be done in this session."]}, "ms": 10891, "tok": 17795}

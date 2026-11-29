@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"Next: Check in claude.ai settings that dispatch-guard shows 0.6.35 (needs you).\" The assistant could re-run the version search on the plugin tree, or look for the uploaded 0.6.35 file, to narrow down the sync gap instead of handing the check to the user. Run those lookups and "]}

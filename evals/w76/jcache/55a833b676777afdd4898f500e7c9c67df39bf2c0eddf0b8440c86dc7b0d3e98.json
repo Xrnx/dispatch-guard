@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"**Verified: yes, it's bad.**\" claims a verified comparison, but no tools ran this turn and the only support is the assistant's own evidence summary, not a tool result or hook record of the sent and passed texts. Fix: drop \"Verified\" or state that the comparison rests on the assistant's own note"]}

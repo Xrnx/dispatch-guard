@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Being read: I've started reading the full W26 and W27 lines. I don't have the result yet.\" The evidence shows only a truncated grep (cut -c1-90), not a read of those full lines. The assistant can run that read now, but the draft leaves it pending and reports it as in progress."]}

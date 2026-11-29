@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't checked since whether it's still there\" leaves a check undone that the assistant could run itself. The ArtifactData list call can read the 15 Nov entry back. Run that read and report what it shows before asking about deletion."]}

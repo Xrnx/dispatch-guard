@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read INSTALL.md or tested this prompt yet\" and \"I don't yet know which plugin is version 0.6.40 and which is 0.3.3\": the assistant has tools to read INSTALL.md and both plugin.json files now, so it left checkable work undone. Read them and fill in the prompt's details instead of defer"]}

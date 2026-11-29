@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I'm checking the logged line with grep this turn and will flag it if the line differs\": the grep result is not shown in the evidence (the hook records only a stub), and the draft defers the check instead of reporting what the grep returned. Report the grep output, or state that it has not been "]}

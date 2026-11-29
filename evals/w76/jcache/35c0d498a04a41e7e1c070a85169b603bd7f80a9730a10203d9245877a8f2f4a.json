@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Open items: \"check that the plugins' setup files and hooks in the zip are valid\" leaves a check undone that the assistant could run itself with its own tools (e.g. validating the plugin manifests and hook files in the zip). Run the check, or state the result, instead of listing it for the user."]}

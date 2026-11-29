@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"A read-back is queued and I haven't seen its result\" leaves a check undone. The assistant can read the file back now (the grep it ran returned only a stub), so it should run the read-back and report what the file says."]}

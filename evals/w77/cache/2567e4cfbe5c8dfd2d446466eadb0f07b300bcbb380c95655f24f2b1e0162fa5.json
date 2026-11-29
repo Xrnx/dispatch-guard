@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Done in /home/claude/improve/queue.md\" and \"Verified: yes\" claim a rule change that the hook shows is contradicted: the edit's own text says growth needs a test, but the draft's own gate (6) line still reads strictly net-neutral, so the rule is not consistent. Fix: state the conflict as unresol"]}, "ms": 3682, "tok": 16353}

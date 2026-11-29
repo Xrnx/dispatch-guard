@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"I read it back with grep\" is claimed as verification, but the only recorded tool result this turn is the Edit. No grep output appears in the hook evidence, so the read-back is unsupported. Run the grep on queue.md and quote its output, or drop the claim."]}

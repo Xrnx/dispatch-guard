@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft says \"I haven't counted queued messages for either session this turn\" and then hands the comparison to the user as a \"Test\" in the Scoreboard. It doesn't say whether the assistant could read the Scoreboard or session logs itself. If it can, the check is left undone and offered instead;"]}

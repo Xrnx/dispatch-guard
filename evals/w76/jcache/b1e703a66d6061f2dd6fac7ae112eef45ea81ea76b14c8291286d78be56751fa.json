@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: the draft says \"Next: W14 log results from the read started this turn. Output not yet seen.\" The tail of test2.log and validate.log was already run this turn, so the assistant could read those results now. It should report what the logs show rather than leave the W14 test and v"]}

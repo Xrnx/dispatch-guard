@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Draft asserts the prompt's steps will work (e.g., \"CLAUDE_CODE_PLUGIN_DIRS\" env setup and merging into settings.json) with no evidence the env var is the right mechanism; the evidence only says plugin-authoring reference lists it as a source, so the plugin-folder vs parent-folder choice is a gue"]}

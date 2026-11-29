@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Open items the assistant could check itself are left unchecked: \"Branch read-back: 0.6.33\u20130.6.39 not read back, unverified\", \"W25 status: queued, not checked\", and \"24% vs 33%: not reconciled\". It has tools running this turn, so it should read back the branches, check W25's status, and reconcile"]}

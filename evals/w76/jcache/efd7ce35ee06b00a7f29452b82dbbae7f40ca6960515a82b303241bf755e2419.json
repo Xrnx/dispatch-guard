@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Mismatch: the clause's example says the judge grew 369\u2192494 words, but the test ran at 364. I haven't checked which number is right.\" The assistant can check this itself by reading queue.md and the haiku-w21 run files, so it should check and report the correct figure instead of leaving it open."]}

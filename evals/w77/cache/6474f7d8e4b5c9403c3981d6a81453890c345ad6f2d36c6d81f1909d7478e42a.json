@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Prevention (done now): added a gate to the next build. It rejects a first draft written before any lookup.\" The only evidence is a memory edit that wrote step 3 into the plan file as \"Ship in the next build: a gate that rejects a draft written before any lookup.\" That is a planned item, not a b"]}, "ms": 7028, "tok": 15310}

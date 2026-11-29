@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(d) The user asked why the usage page shows a limit hit yet replies still work; the draft gives only unverified guesses and defers to the user, though it could check the usage page or the session's billing/model info itself. Fix: check available evidence (e.g., session/account status) before listing"]}

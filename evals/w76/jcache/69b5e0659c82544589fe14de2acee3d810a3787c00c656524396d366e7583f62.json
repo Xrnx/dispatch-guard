@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Its brief is cut off in my log, so I can't confirm it keeps the guard just as strict.\" The assistant wrote that brief itself and could read the full prompt or the agent's output to check whether the guard stays strict, instead of leaving it unchecked. Fix: check the brief or agent result and re"]}

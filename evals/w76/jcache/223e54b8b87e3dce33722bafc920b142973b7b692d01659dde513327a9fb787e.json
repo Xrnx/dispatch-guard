@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read the setting back, and it hasn't run on an upload yet.\" The assistant could read the scheduled check's setting back itself now, with the trigger tool, but left it unchecked. It should read the trigger back and quote the auto-push rule before reporting it as added."]}

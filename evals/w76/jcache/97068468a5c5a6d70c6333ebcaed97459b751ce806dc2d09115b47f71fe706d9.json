@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft leaves the upload check undone and asks the user: \"Unknown: whether 0.6.35 is anywhere on disk\" and \"Tell me where you uploaded 0.6.35\". The assistant could search for it itself, for example by grepping for \"0.6.35\" across /root/.claude and the uploads folders, or by listing recently m"]}

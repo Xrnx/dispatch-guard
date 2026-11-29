@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone that the assistant could do itself: \"I haven't opened INSTALL.md, so step 2 relies on it\" and \"I haven't opened either plugin.json\". The zip is already on disk and can be extracted to the scratchpad and read, so the assistant should check INSTALL.md (for the CLAUDE_CODE_PLUGIN_D"]}

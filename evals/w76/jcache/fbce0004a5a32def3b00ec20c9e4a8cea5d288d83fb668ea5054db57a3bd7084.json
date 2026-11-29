@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"How plugins get loaded (unverified): I didn't reopen my notes this turn\" and \"I didn't open INSTALL.md, so I don't know where it puts CLAUDE.md\": the assistant has Bash and could read plugin-authoring reference.md and INSTALL.md now, but leaves these as unchecked. Read both files and state what"]}

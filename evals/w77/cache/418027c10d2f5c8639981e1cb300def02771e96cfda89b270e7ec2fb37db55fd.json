@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" is a causal claim about the cause of delay that the evidence only partly supports: the evidence says the direct build took about 5 min, but 0.6.28's build+push ran 10:18-10:22 and the scoring step is the only slow stage shown; the evi"]}, "ms": 3460, "tok": 15427}

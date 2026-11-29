@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Ready to upload\" claims upload readiness with no evidence that upload preparation was checked beyond the test and scan results; the evidence only shows tests and a confidentiality scan passed, so the readiness claim is beyond what was tested."]}, "ms": 5334, "tok": 14931}

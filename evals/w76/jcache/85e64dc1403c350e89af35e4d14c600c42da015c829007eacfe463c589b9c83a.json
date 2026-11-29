@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Strictness: unverified. The files I read don't say whether W10, W14 or W16 change how strict the guard is.\" The user asked specifically whether the reduction works without making the guard less strict. The assistant could read the W10, W14 and W16 changes (diffs or config) to check this, but le"]}

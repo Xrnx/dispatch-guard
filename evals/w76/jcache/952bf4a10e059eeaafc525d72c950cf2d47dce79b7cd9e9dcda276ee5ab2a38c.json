@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't checked the overlap yet\" and \"I'll hand the check for w14/0.6.36 overlap to an agent\" leave a check undone that the assistant could look up. The hook block stops tools only until this reply sends, so the draft should say what it will check next and why it is blocked, not present the c"]}

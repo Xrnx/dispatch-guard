@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Judge: it says \"status unknown\" and that the search \"came back empty (stub)\". The hook shows that grep result as a stub, which means the output wasn't seen, not that it was empty. Re-run the grep or read queue.md and the other files for judge work, then report what is there. Judge is the biggest"]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"check the orchestrator card loads at the start. That confirms the guard is running.\" Nothing in the evidence shows that the orchestrator card loading means the dispatch guard is active locally. The evidence also says the card is hook-loaded on claude.ai. Either name a check that tests the guard"]}, "ms": 5802, "tok": 18931}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"0.6.36: Noted. An agent is launched to check whether 0.6.36 clashes with w14; effect unknown.\" The only Agent call in the evidence is for W16 (cutting done-claim denials). The git ls-remote check for v0.6.35\u201339 was blocked and returned an error, so no agent was launched to check 0.6.36. Remove "]}

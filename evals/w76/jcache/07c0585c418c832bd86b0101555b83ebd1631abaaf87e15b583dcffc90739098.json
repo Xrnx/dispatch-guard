@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't checked tool calls against wait time in the data yet.\" The assistant could run that check itself from the same data it already queried, but leaves it undone and offers the answer as \"probably not\" instead of testing the user's question."]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Your OK covers only that version; future builds still can't make the rules longer.\" The hook evidence shows only a note added to queue.md. No rule, guard, or check that blocks longer rules in future builds was changed or tested, so the guarantee about future builds is unsupported. Remove it or "]}, "ms": 7965, "tok": 16127}

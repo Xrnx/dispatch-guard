@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Live effect: untested\" is fine, but the bullet on the judge's effort and timeout and the 'Efficiency: none' etc. are fine; the real issue: the draft states the 08:30 check 'checks the judge log against progress.md' as a follow-up with ETA, and the evidence only says the scheduled check's prompt"]}, "ms": 5770, "tok": 16364}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Possible causes (inferred): the sync hasn't caught up yet, or the upload didn't go through.\" The assistant could test these with a lookup it did not run: search the wider filesystem or other plugin and cache directories for 0.6.35, or check the synced file's mtime against the upload time. Run t"]}

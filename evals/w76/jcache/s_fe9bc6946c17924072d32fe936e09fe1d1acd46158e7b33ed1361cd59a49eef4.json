@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft says \"whether call count tracks wait isn't checked yet\" and gives \"inferred: no\" as its answer on tool calls as a complexity measure. The assistant already pulled the corrections documents and could compute per-message tool-call counts against wait times. Run that check and report the "]}

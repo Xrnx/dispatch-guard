@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Verified from the artifact, 23:21 SGT\" and the itemised total are presented as checked, but the artifact read was at 23:17/23:22 and the draft's S$4.35 figure and 0.64 remainder come from the assistant's own prior reply, not the artifact; the 'Verified' label overstates that. Fix: say the figur"]}, "ms": 2896, "tok": 15834}

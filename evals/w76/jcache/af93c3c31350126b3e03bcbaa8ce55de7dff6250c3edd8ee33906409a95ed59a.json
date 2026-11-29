@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Unchecked write left unread: \"I haven't read it back yet\" about the 15 Nov entry saved at 23:27. The assistant can read that entry back itself with the same ArtifactData tool, but does not do it or offer it as a next step. Fix: read the 15 Nov document back and report what it shows."]}

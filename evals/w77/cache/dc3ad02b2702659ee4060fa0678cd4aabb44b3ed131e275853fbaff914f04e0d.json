@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, all three defined terms are used in the body.\" contradicts the evidence: Escrow Agent has 0 uses (Lint line and hook result). The reply should say no, and that Escrow Agent is defined but never used, while Closing Date (4) and Target (7) are used."]}, "ms": 2868, "tok": 15058}

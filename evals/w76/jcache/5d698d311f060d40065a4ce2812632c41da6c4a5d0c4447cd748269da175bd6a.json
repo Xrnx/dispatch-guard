@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"The status of 2 more is unknown\" and \"W26 and W27 are still unsettled.\" The assistant could settle these itself. The W26 line was cut at 90 characters, and the sed read returned an empty stub. It should re-read queue.md lines 43-52 without the cut, or with the Read tool, and r"]}

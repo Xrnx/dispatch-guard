@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"I have no file, memory or code tools here\" and \"blocked\" for the Scoreboard row and guard fix: the environment lists Bash and Read tools, and the hook facts only say no tools ran this turn. Check which tools are available, or state that the tools are unavailable and cite why, before leaving the"]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"It's only 19:15, so you have almost four hours before your 23:00 lights-out\": the hook gives the current time as 21:43 (+08:00), so it's about 77 minutes to 23:00, not almost four hours. The \"Not yet\" answer rests on the wrong time; state 21:43 and correct the countdown."]}, "ms": 3808, "tok": 15405}

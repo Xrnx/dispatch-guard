@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"Time now: 23:21 SGT, 17 Nov.\" The hook facts give the local time as 2026-11-16T23:21+08:00, so the date is 16 Nov, not 17 Nov. Change it to 16 Nov. The draft also says the artifact was read at 23:22, which is after the stated current time of 23:21; drop the time reference or correct it."]}

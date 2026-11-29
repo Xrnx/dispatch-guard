@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Not checked: the plugin-path format, where CLAUDE.md goes, and which version belongs to which plugin. Steps 2 and 5 have Claude Code read these from the files.\" The assistant has Bash and could run `unzip -p` on INSTALL.md and the plugin.json files itself, then write those details into the prom"]}

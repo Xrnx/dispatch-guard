@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked whether the dispatch guard is too big; the draft answers only partly, calling it 'not too big to install' without a clear yes/no on size. (c) The fix is left undone: the 0.6.29 build is still running and the draft offers no check that it excluded the cache before reporting it."]}, "ms": 6358, "tok": 15668}

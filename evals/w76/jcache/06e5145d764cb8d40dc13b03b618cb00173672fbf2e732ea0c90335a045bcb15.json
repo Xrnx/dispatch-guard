@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"I can't see 0.6.35 here yet\" and \"Next: blocked until the rerun prints readable output\" \u2013 the evidence shows the rerun returned a stub with no output, but the draft's claim that the rerun 'should at least have listed the 0.6.34 copy' is a conclusion about the tool's behavior; the stronger issue"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Differs from branch: ... I haven't checked whether that difference is intended.\" The assistant could run `git diff origin/v0.6.47 origin/main` on the README line and answer this itself. Run the diff and report whether the change is the intended version bump."]}

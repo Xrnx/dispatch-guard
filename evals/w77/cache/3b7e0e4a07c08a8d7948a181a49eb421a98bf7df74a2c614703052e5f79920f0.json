@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the seven rules agents need are now in that footer\": the only check was `grep -c` for the block header, which returned 1. Nothing shows all seven rules are in the footer, and the earlier grep listed only four rule names. Read back the footer's rule lines and count them before claiming seven."]}, "ms": 9896, "tok": 16025}

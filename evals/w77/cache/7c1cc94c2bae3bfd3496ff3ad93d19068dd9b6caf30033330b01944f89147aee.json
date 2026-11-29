@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the footer is fixed and verified\" is a claim of completed and verified work, but no tools ran this turn and the evidence summary is empty, so nothing supports that the footer was fixed or checked as the user sees it."]}, "ms": 4107, "tok": 14828}

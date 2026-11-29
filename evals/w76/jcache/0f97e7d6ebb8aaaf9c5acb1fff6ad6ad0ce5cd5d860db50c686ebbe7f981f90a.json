@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read the file back to check\" leaves a check undone: the assistant can read /home/claude/improve/queue.md now to confirm the edit and report the result, instead of saying it is unchecked."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Zip location: I assumed ~/Downloads\" and \"Defaults I picked\" are fine, but \"Existing files: they get backed up, or merged after you see a diff. Nothing is silently overwritten.\" and the prompt's step 1 backup instruction are beyond the evidence; the assistant never inspected the user's machine."]}

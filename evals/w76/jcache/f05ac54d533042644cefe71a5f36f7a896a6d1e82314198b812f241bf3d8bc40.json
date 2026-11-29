@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone that the assistant could check itself: \"W26's result and W27's status are still unconfirmed\" and \"I haven't read the trigger back to confirm it.\" The shell read of queue.md lines 43-52 returned only a stub, and the trigger was not read back. The assistant could retry those reads"]}

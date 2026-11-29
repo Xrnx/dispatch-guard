@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Likely biased: the count probably depends on how I work (retries, batching, extra checks) more than on how hard your ask is. I haven't tested this.\" This is a guessed cause, and the corrections data in the hook evidence (per-message tool counts and waits) could test it. Check tool-call counts a"]}

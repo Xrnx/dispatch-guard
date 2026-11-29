@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Verified, what's in the zip\" and the file list are supported by hook_evidence, but the draft's step 3 and step 5 assert plugin paths and plugin.json contents the assistant never read; more importantly, \"(e) Verified, plugin setting\" cites reference.md, which the assistant did read per evidence,"]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"0.6.50 makes the scoreboard writes work again. 0.6.51 saves my replies with the corrections you flag\" states a working effect, but the evidence only lists these as shipped fixes (\"0.6.50 scoreboard write fix\", \"0.6.51 saves reply/ask/evidence\"). No test or read-back shows the writes or saves wo"]}, "ms": 9324, "tok": 17092}

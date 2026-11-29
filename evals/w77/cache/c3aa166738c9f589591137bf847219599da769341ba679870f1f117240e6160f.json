@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) \"Prevention: none beyond measuring, since it was a one-off\": the miss was estimating instead of measuring, and no rule was saved for future estimates. \"One-off\" is asserted with no check that similar estimates elsewhere were covered. Save the measure-before-quoting rule, or check for other estim"]}, "ms": 9783, "tok": 17751}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Not yet read back\" and \"Both files are being read back now\": the read-back is work the assistant can do itself, and the reply ends without its result. The hook shows the two `cat` calls returned only stub output, so the project and Claude-wide permissions are still unconfirmed. Run the read-bac"]}

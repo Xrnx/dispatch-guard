@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"now it is\" and \"the Scoreboard has a new panel\" rest on a publish (version 12) and a JS parse check. Nothing shows the page was read back as the user sees it. The same applies to the \"Shows: average and longest wait, time to my first reply, time spent in checks, by day and by version\" descripti"]}, "ms": 4584, "tok": 18153}

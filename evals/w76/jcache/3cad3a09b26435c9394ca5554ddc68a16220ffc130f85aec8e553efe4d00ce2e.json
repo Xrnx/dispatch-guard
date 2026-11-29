@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"The two versions should be 0.6.40 and 0.3.3\" and step 5 states expected versions, but the evidence only shows versions read from plugin.json files built this session; the draft also says the default is ~/Downloads and assumes the zip location without confirming it, which is labeled as assumed, "]}

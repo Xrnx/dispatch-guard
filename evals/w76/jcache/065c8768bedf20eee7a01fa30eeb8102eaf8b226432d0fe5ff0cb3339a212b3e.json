@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Unchecked claim the assistant could look up itself: \"I haven't checked whether anything queued targets them. I only searched queue.md for the W10 and W16 lines and didn't read the whole file.\" Fix: read all of queue.md, then state whether any queued item targets the 67 judge fails."]}

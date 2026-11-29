@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Total-wait label: now reads 'depends on how big each ask was.'\" The evidence shows a Python string edit and a publish (Version 13), but no read-back of the published panel showing that label. Fix: read back the published artifact, or reword as \"edited and published; not yet checked on the page."]}

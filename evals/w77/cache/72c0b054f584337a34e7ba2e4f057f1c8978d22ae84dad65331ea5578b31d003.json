@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick\" and the reason given for slowness (scoring by replay) are stated as causes, but the evidence gives only durations and does not show the scoring step is the cause or that the builds are quick compared with other steps; the 0.6.26 vs 0.6.28 timing comparison is no"]}, "ms": 5134, "tok": 15594}

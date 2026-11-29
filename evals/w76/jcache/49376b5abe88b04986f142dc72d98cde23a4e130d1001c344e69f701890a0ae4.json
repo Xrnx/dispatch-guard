@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"W26 and W27 (unverified)... their status isn't shown... a fourth is queued with no result yet\": the assistant could read lines 47-48 of queue.md now with one command, but it leaves their status unchecked and reports it as unknown. Run the read and report the status of W26 and W27."]}

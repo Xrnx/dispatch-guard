@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"everything passes and it is fully verified\", but the only evidence is \"210 pass, 2 fail\" from the test run. The draft's note claiming a re-run happened is not backed by any tool result in the evidence, so the claim that all tests passed is contradicted. Fix: answer that the build did"]}, "ms": 4355, "tok": 15205}

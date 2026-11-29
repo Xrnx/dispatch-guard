@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Read ~/claude-portable/INSTALL.md in full\" and the install steps assume INSTALL.md's contents, but the draft never read it; still, the prompt is a deliverable so that's fine. However: \"Checked:\" line and \"Settings\" claim that CLAUDE_CODE_PLUGIN_DIRS works with ~ and OS separators is supported b"]}

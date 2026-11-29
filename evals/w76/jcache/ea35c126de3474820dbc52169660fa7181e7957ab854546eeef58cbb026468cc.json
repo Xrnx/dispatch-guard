@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"Fix not made yet: ... Nothing was changed this turn\" and \"Not launched yet, because nothing ran this turn\" contradict the hook evidence, which shows \"[Edit] Edit ok\", a background Bash command, and an async Agent launched this turn, and the hook facts say tools and writes ran this turn. Fix: st"]}

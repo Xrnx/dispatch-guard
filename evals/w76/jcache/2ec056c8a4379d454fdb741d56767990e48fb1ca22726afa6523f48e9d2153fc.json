@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"W26: ... No result is logged in that queue line\" and \"none of the 7 queue items ... is marked done\": the grep output was cut at 90 characters and the follow-up sed read returned only a stub, so the full W26 and W27 lines were never seen. Read queue.md lines 47-48 in full before claiming no resu"]}

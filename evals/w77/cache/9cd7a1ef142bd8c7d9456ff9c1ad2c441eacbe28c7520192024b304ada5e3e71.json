@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26: \"unverified whether it finished\" leaves a check undone. The judge effort test's status is one lookup away (the RUNNING entry, its results file, or the test process), so the draft should check it and report the result rather than flag it as unknown."]}, "ms": 6081, "tok": 17046}

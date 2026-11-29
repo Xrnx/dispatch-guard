@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I need to open your usage page in the browser to see which limit is hit\" leaves work undone that the assistant could do itself via browser tools, then asks the user \"Can I open your usage page\" instead of checking; the question is one the assistant could answer by looking."]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26: \"unverified whether it finished\" is left as an open question the assistant could check. The judge test was logged as RUNNING at 22:12, so the assistant should read its output or status now and report whether it finished, rather than leave it unknown."]}, "ms": 7672, "tok": 17244}

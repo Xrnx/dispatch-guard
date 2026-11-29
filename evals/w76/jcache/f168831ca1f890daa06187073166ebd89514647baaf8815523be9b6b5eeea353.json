@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) W26: \"unclear... No result is recorded in the queue.\" The assistant only grepped queue.md and did not check whether the RUNNING judge effort test finished, though it could look for the test's output. Check that output before reporting W26 as unclear."]}

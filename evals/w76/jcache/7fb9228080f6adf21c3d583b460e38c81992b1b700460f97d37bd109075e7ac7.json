@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Circular risk: ... I haven't checked this against data\" and \"I haven't checked that question type tracks complexity any better\": the 12 messages with tool-call counts and wait times are already in the query results, so the assistant could compute whether tool calls track wait time instead of le"]}

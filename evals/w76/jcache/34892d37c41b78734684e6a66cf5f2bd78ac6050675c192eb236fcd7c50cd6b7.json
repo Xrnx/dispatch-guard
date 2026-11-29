@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read its false-positive count yet.\" The assistant calls the 494-word false-positive count unchecked, but it could read it from haiku-w21-cand.txt, the same source it cites for the 14/24 catch figure. The 364-word version's 26/78 false positives are in the evidence, so \"bigger is bette"]}

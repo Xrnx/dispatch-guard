@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'll chase them first thing tomorrow and send you their answer\" is a promise of follow-up. Nothing was launched or scheduled this turn that would make it happen, and the assistant can't act unprompted tomorrow. Remove the promise, or offer only what can be done now."]}, "ms": 3785, "tok": 14923}

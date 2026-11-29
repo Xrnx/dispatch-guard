@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Baseline: I haven't confirmed that 13 Nov figures exist.\" and \"Scheduled check: ... I haven't read it back.\" These are checks the assistant could run itself with its tools now (look for the 13 Nov figures, read back the trigger prompt), but it leaves them unchecked. Run both lookups and report "]}

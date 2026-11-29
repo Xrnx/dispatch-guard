@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I've queued a read-back to check it and haven't seen the result yet.\" The assistant can run that read-back itself. The hook shows the get call returned only a stub, so the check was left undone. Run the read-back and report what it returns, or drop the claim."]}

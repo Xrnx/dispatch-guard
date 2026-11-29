@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"I've launched a read of the full entry and its output, and the result isn't in yet\" contradicts the hook evidence, which shows that Bash read returned \"ok (stub)\" with no line 47-48 content and no grep matches for W26 or effort low. Say the read came back empty, not pending, and either re-run i"]}

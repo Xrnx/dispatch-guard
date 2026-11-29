@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Screens off now; fonts can wait.\" asserts the user has put their screens away, which nothing in the evidence shows. The only tool activity is a sleep-record edit (last_evening 01:34 to 01:35), not a check on the user's device use. Remove the line or label it as a guess."]}, "ms": 6120, "tok": 16266}

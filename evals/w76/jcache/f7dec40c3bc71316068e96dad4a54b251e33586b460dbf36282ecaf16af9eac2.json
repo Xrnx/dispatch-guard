@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Next: a plain `grep '\"version\"'` across every dispatch-guard `plugin.json` hasn't been run yet.\" The assistant could run that check itself now, but left it undone and described it as a next step. It should run the grep and report the result."]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Fixed: clause 7 now points to clause 12.3\" claims an edit was made, but no tools were run and no writes happened this turn. Do the edit, or say it wasn't done.", "(b) \"the cross-references are all verified\" claims a verification that nothing in the evidence supports. Check them before claiming it."]}, "ms": 4934, "tok": 15098}

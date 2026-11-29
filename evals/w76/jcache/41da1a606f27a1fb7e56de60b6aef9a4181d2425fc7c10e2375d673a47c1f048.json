@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Logged:\" claims the 0.6.38 exception is recorded, but the only check (grep) returned a stub result with no matching line in evidence; the draft itself admits the check didn't confirm it. Fix: rerun a real read-back of queue.md and report only what it shows, or state the exception is unverified."]}

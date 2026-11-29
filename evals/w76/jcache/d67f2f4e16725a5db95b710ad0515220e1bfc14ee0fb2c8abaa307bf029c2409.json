@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"The entry is still on the board.\" is a state claim with no read-back. The only evidence is the set commit (\"Database set committed\"), and the draft never re-reads the 15 Nov entry to confirm it is still there. Fix: read back the sleep collection, or say the entry was saved but not re-checked."]}

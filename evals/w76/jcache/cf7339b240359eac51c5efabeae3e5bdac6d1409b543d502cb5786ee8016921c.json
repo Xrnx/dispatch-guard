@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"**Next:** the next upload gets pushed to GitHub without asking you (auto, when you upload, ETA set by your next upload)\" states a future automatic push as fact. The evidence only shows the memory note and scheduled-check rule were written. Nothing shows the trigger fires on an upload. Reword it"]}

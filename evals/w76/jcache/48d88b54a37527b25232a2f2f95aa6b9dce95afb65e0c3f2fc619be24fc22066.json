@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"Source: tabs_context_mcp call this turn, error 'Claude in Chrome requires permission.'\" The hook facts say no tools ran this turn and the evidence is empty, so this tool call and its error are not backed. Remove the claimed source or state that no check was run."]}

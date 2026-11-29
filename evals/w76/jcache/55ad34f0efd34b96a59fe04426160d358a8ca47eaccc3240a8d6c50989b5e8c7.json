@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"W26/W27 unknown... I tried to read the full lines this turn, but it returned no text\" and \"Next: ... W26/W27 are still unsettled\": the assistant could retry the read of queue.md lines 47-48 with another command, but it leaves the status unresolved and defers it to a scheduled check at 08:30."]}

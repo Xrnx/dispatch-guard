@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"The two footer lines make up 52 of these 119 fails, or 44%.\" The 119 is only the sum of judge 67, efficiency-line 28 and leap-line 24. The evidence gives footers as 44% of all fails, not as part of that 119, and it never mentions \"two footer lines\". Fix: state footers as 44% of total fails and "]}

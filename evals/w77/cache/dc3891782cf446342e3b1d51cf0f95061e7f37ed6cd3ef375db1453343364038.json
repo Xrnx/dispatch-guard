@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"added a gate to the next build. It rejects a first draft written before any lookup\" is stated as done, but the evidence only shows a plan-file memory edit listing it as a future step (\"Ship in the next build\"). No gate was built or tested; the claim should say it is planned, not added."]}, "ms": 4856, "tok": 14946}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Sleep's the real buff now.\" claims a benefit with no support. The only sleep action in the evidence is a database write that changed \"last_evening\" from 23:40 to 23:44. Nothing shows a buff. Fix: remove the line, or state only what the write recorded, and note that this write happened this turn"]}, "ms": 7090, "tok": 17605}

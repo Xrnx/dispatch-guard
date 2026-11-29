@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft file /work/spa.docx was never opened. The assistant could read it and find the purchase price itself, but it asks the user \"Which clause is it in?\" instead.", "(d) The user asked what the purchase price is, and the draft doesn't answer. It should open the file and report the figure."]}, "ms": 2327, "tok": 15089}

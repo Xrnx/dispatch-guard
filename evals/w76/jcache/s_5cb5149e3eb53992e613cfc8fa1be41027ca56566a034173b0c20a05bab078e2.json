@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft says CLAUDE.md \"hasn't been compared against the memory copy since.\" The assistant retyped the text by hand and could diff it against /preferences.md itself. Run that comparison, then report the result or fix any differences."]}

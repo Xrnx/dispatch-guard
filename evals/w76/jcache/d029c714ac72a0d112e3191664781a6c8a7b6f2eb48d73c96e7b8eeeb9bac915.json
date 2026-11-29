@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Left out on purpose: the stock Anthropic skills (pdf, docx, xlsx and similar), since local Claude Code has its own.\" The evidence lists only the 13 user skills and the dispatch-guard and legal-kit plugins, and never mentions stock skills being excluded or a decision to exclude them. Remove the "]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Leap: ... proposal; payoff: both readable and checked\" states an effect (the guard would then check the plain version) that was never tested. Mark the payoff as unverified, or drop it."]}, "ms": 7930, "tok": 16235}

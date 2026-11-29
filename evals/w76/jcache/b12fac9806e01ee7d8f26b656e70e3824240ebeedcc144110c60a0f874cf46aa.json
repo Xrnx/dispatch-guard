@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Next step left undone: \"**Next:** run `cat` on every dispatch-guard `plugin.json` under `/root/.claude/plugins`. This is blocked for now because the search tool gave no readable output.\" The assistant has Bash and can run that read itself with a different command, such as a plain `find` piped to"]}

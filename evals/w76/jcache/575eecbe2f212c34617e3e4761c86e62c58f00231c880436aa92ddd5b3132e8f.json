@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"I couldn't confirm the file's contents afterwards\" and \"I haven't checked whether the 0.6.38 judge is actually 494 words.\" The assistant could read the file back (for example with cat or sed) and check the judge's word count itself, but it only ran a grep that returned nothing"]}

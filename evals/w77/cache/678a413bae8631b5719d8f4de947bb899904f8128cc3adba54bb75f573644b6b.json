@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"On these numbers neither revision clears the ship gate (inferred)\": the gate's criteria never appear in the evidence, so the claim rests on an assumed threshold. The \"(inferred)\" tag doesn't make the conclusion a verified fact. Fix: state the catch counts and say the gate's pass/fail criteria a"]}, "ms": 11779, "tok": 19081}

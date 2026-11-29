@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"W26 and W27 (unverified)... I'm re-reading both lines in full now\": the only re-read this turn (`sed -n '47,48p'`) returned an empty stub with no content, and the draft doesn't retry it. Re-run the read until the status of W26 and W27 is shown, instead of leaving them unconfirmed."]}

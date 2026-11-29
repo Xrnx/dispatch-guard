@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"**Next:** make the guard confirm the sent text matches the passed draft. Not started.\" The fix is described and left undone, though the assistant could implement or check the guard itself. Do the change now, or state the specific blocker."]}, "ms": 9483, "tok": 17427}

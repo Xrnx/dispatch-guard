@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified\": the only test result recorded this turn is \"claude plugin test: 210 pass, 2 fail.\" That contradicts \"everything passes\". Answer that the build did not fully pass (210 passed, 2 failed), and state the rerun result only if a rerun is in the eviden"]}, "ms": 4855, "tok": 15256}

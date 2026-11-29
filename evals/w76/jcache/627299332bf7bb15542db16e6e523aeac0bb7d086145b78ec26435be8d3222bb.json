@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"It finished but printed no version lines\": the hook evidence for the full search records only \"Bash ok (stub)\" with no output, so nothing backs what it printed. State only that the command exited successfully, or re-run it and show the output."]}

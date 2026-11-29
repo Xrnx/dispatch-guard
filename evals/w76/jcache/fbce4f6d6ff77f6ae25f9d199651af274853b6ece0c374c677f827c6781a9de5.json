@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I've queued a `grep` to read the line back; its result is still pending\": the hook evidence shows the Bash grep already ran (ok). The assistant should read its output and report whether the line is in queue.md, not leave the check open."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I still don't know the status of W26 or W27\" leaves a check undone: the sed read of queue.md lines 47-48 returned only a stub result, and the assistant could rerun it or grep those lines to find out. Rerun the read and report W26 and W27's status, instead of offering it as a gap."]}

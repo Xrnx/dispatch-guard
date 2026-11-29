@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) W26 is left unchecked: \"status unverified\" and \"Their status hasn't been checked\" describe a lookup the assistant could run itself (grep the queue or log for the W26 result) instead of reporting it."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Both of tonight's builds fix bugs that the guard itself created.\" W25 is only queued and its effect is unknown (the draft itself says so below). Fix: say W24 is built and sent, and that W25 is queued to target the bug, with no effect shown."]}

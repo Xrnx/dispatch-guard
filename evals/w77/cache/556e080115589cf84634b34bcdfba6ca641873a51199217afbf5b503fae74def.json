@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a)/(b) \"I've added 0.6.49 and read the row back\" has no support. This turn's only fixes call was a get, and it returned an existing row. That row is auto-created, dated 2026-11-25, and last updated 2026-11-26T16:25Z. No write of it appears in the evidence. Say that the row already existed and was n"]}, "ms": 8774, "tok": 18175}

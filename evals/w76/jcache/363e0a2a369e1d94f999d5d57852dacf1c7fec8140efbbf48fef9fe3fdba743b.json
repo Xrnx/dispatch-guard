@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"**Verified: 0.6.35 isn't on this machine yet.**\" has no supporting result. The only search for 0.6.35 (the grep -rl over /root/.claude/plugins) is recorded as a stub with no output, and the draft's own body says \"Results are pending.\" Fix: drop \"Verified\" and report the headline as unconfirmed "]}

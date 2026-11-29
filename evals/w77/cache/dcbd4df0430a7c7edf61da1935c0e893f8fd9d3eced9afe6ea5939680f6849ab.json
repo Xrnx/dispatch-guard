@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Ships: in the next build, once tests pass.\" states a release timeline as fact, but the evidence only shows a redesign message queued to a running agent. No build or test result is in evidence. The fix: say the build is not started and the ship date is unknown."]}, "ms": 10627, "tok": 18098}

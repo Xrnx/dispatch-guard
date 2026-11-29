@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't re-read the file to confirm\" leaves a check undone: the assistant could read `/areas/handoffs/check-reply.md` now to confirm the saved state, but offers the claim unchecked. Re-read the file and report what it contains."]}

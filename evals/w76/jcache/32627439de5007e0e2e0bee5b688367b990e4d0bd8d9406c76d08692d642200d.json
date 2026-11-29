@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Read-back: I'm checking that line in the file now. The result isn't back yet.\" The assistant can run that grep or read itself, but leaves it unfinished and reports it as pending. Run the read-back and report the actual line text in this reply."]}

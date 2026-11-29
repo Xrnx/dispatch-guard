@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Screens off now; fonts can wait.\" states the user's current state with no evidence behind it. The only sleep-related action in the evidence is an unrequested write of last_evening to 01:35, and the draft never mentions that write. Remove the line, or report the write and say it was not requeste"]}, "ms": 7635, "tok": 16437}

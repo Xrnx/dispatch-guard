@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) W26 and W27 are left as \"unverified\" and the v0.6.40 tag as \"unverified now\" because the re-reads came back empty. The assistant could re-run those reads (e.g. grep or sed on queue.md with a wider range, or git ls-remote again) instead of handing the uncertainty back to the user. Retry the looku"]}

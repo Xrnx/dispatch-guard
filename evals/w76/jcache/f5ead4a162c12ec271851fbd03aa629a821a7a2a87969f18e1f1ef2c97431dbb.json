@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Step 3 and the Verify step describe Claude Code confirming CLAUDE_CODE_PLUGIN_DIRS behavior and the plugin setup, but the draft states the setting's env-block location as relayed from notes, not checked; the prompt asserts that the 'env' block works and that multiple values use the platform sepa"]}

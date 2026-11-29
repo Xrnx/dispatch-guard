@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) Draft says \"It's being read back now\" about the permission in /preferences.md, but the hook shows the read already ran and returned empty (`memory_read ... \"content\": \"\"`). Say the read-back came back empty, so the permission is not confirmed saved."]}

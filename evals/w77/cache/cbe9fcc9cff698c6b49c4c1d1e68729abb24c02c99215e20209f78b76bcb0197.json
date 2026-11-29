@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Pushed: 0.6.47 is on GitHub as origin/main commit 50bc6da\" is backed by the evidence (git push at 09:37), so that is fine, but \"Scheduled check: now pushes automatically after each upload\" is stated as working when the update_trigger write only adds the rule; no read-back of the trigger was don"]}, "ms": 3946, "tok": 15324}

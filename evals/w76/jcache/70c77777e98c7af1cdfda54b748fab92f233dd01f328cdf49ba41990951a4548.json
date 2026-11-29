@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Panel v13 line: \"Published at 20:30 but not read back... not yet checked live.\" The assistant could read back the published panel itself, but left that check undone. It should load the artifact URL and confirm the headline order and total-wait label before reporting."]}

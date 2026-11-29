@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Scheduled check: now pushes automatically after each upload\" is stated as fact, but the evidence only shows update_trigger adding the rule. The check has not run, and the draft itself says \"I don't know if it works\". Reword to \"the scheduled check is updated to push after each upload; not yet r"]}, "ms": 4724, "tok": 16085}

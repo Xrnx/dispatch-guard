@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"I added your approval to `/home/claude/improve/queue.md` and read it back.\" The hook evidence shows only a successful Edit result. No read of the file appears this turn, so the read-back claim is unsupported. Read the file back, or drop \"and read it back\"."]}

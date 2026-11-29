@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) W26 is left unresolved: \"Its queue.md line still says 'RUNNING 22:12'. The full line, read above, shows whether it finished.\" The earlier sed read returned only a stub, so the line was never shown. The assistant should re-read queue.md lines 47-48 and report W26's actual status instead of pointi"]}

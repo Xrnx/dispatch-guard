@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Screens off now; fonts can wait.\" claims the screens are off, but nothing in the evidence shows that. The only action this turn was a sleep-artifact update (last_evening set to 01:35). Remove the claim or limit it to what was recorded: the sleep log was updated."]}, "ms": 5788, "tok": 15894}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"I've run the search again across `/root/.claude/plugins`... The result isn't back yet.\" The hook evidence shows only one Bash search this turn, with output of 0.6.34. Nothing shows a second run, so remove the claim or run the search and report its actual result."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work the assistant could do itself is left undone: \"I didn't read test2.log or validate.log this turn, so I have no ETA\" and \"Estimate test (W16): 1 entry queued, effect unknown. I didn't read its status this turn.\" The logs, queue status and guard config were all readable with the tools availab"]}

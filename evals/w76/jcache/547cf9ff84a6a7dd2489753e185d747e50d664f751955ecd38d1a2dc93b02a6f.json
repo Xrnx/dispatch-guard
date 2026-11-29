@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"it has run 7 hours without a recorded result\": the grep cut line 47 to 90 characters, so the full queue entry was never read, and the only follow-up result is a stub. The draft states as fact that no result is recorded. Fix: say the queue line showed only \"RUNNING 22:12\" in a truncated view, an"]}

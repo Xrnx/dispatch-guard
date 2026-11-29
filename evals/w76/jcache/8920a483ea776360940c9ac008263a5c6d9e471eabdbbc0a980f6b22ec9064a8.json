@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"I read it back, but the read returned no content\" and \"read-back returned a stub\": the evidence has only the 23:27 set confirmation for 2026-11-15 and the earlier 23:26 list. No read-back call or result for that document appears, so the claim is unsupported. Remove it, or run the read-back and "]}

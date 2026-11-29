@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Step 3 presents a fallback that the assistant made up, \"Then set CLAUDE_CODE_PLUGIN_DIRS in its env block...\", as settled setup; it is from plugin-authoring notes and was never checked against the real environment or INSTALL.md, yet the draft tells the target agent to edit settings.json anyway. "]}

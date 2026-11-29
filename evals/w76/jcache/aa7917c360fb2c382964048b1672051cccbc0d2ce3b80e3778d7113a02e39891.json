@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't compared tool-call counts with wait times, so this verdict is a guess\": the 12 message rows are already in the evidence, so the assistant could compare them itself. It should run that check before calling the measure's validity a guess."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't checked whether it overlaps 0.6.36 because the guard blocked that check mid-turn\": this is a check the assistant could retry itself, and it is left undone and framed as unknown. Retry the check (for example, the git ls-remote for v0.6.35 to v0.6.39 and the /home/claude/improve/dg dire"]}

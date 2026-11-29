@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Versions: 0.6.40 and 0.3.3 from plugin.json\" and the plugin-setting claim are fine, but the draft says \"Zip: verified\" while only the zip listing was run and plugin.json contents were never read; the prompt's expected versions are unverified guesses presented as expectations. (c) Step 1 leaves "]}, "ms": 5334, "tok": 16776}

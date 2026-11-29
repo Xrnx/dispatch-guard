@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"copies outside that 30-minute window are still unchecked\": the assistant could run a broader search of the plugin folders itself, but leaves that check undone. Run the search across all dispatch-guard plugin.json copies and report the versions found."]}

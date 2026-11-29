@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"Next: read the full W26 and W27 lines at the next scheduled check\" defers a read the assistant can do now with another grep of queue.md. The draft says those lines were \"cut at 90 characters\" and marks them \"(not read)\", so it should run the read and report their status."]}

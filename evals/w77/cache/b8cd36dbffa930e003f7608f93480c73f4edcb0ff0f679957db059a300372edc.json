@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\": the only support is the assistant's own evidence line, which doesn't back a state claim. The hook shows just one md5 (ced74a62) with no reference hash, so nothing shows the live file matches the tested round-1 card. Fix: compare the live S"]}, "ms": 7287, "tok": 16044}

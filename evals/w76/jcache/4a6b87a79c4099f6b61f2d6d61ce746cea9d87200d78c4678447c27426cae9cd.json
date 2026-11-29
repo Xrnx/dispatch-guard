@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I'm reading both plugin.json files ... and reading reference.md to see whether CLAUDE_CODE_PLUGIN_DIRS wants each plugin folder or the parent folder. Until I have those answers, steps 3 and 5 have Claude Code check both.\" The assistant can read reference.md itself to settle the folder-versus-pa"]}

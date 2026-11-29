@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Launched: a fresh search ... I don't have its result yet.\" and \"Next: read that search's result\" present a running search as pending work the assistant could simply wait for and read, instead of completing the check this turn; the user's 0635 upload is left unverified."]}

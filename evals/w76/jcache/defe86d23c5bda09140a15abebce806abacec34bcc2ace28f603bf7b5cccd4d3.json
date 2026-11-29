@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Tonight's 0.6.39 fix repairs a bug that the guard itself created\" and \"W24 stops reworded messages from being sent\": the evidence shows only that 0.6.39 was built and sent, with no test or read-back showing the block works. Say it was shipped and not yet verified, or cite a test result."]}

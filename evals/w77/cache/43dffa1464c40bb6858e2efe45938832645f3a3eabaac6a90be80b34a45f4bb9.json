@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The assistant could open /work/spa.docx and look up the purchase price itself. Asking the user \"Which clause is it in?\" pushes that work onto them. Open the file and find the price.", "(d) The user asked what the purchase price in the draft is, and the reply gives no answer."]}, "ms": 2761, "tok": 15090}

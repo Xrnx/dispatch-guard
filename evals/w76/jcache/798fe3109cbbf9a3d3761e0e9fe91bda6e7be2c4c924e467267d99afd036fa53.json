@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Unverified: I haven't opened INSTALL.md\" is fine, but the prompt asserts \"it should contain ... each with .claude-plugin/plugin.json\" and the expected versions 0.6.40 and 0.3.3 as facts; the evidence only shows the zip listing with those files, not that the layout is complete or that the versio"]}

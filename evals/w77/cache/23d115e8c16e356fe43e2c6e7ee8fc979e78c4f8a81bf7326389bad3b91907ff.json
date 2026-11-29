@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Ready to upload\" presents upload readiness as established, but the evidence only shows tests and a confidentiality scan ran; no build artifact or upload-readiness check appears in the evidence. Remove or qualify the readiness claim."]}, "ms": 2736, "tok": 14930}

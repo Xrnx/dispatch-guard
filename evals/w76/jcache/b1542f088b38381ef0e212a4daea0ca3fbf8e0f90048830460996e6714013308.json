@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"gave no gain\" understates the result: queue.md shows first-draft pass fell 27.8%\u219225.8% and rounds rose 1.44\u21921.48, which is a regression. Say it made the pass rate worse and rounds higher. The parenthetical \"(it didn't loosen the guard)\" is also not in the evidence, so drop it or show the check."]}

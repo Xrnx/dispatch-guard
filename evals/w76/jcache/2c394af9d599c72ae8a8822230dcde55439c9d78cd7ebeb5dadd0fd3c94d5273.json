@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"W25 (queued, relay re-sends rows) both fix bugs the guards created\": W25 is only queued and its effect is unknown, as the draft's own \"W25 effect: queued, effect unknown\" line says. Reword the bullet to say W25 is intended to fix the bug, and that it is unverified until a run shows it working."]}

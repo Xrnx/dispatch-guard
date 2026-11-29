@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"the oldest is from 13 Nov 15:53\" and the flush claim: evidence shows row timestamp 2026-11-13T15:53:38+08:00, fine, but \"Six rows\" conflicts with hook output reporting \"STUCK 6 queued rows\" only partly; minor. More clearly (c): \"Chisle ... I didn't re-check it this turn\" and items 4\u20137 are unche"]}

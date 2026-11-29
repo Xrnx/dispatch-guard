@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Not read back: I haven't reopened the file to confirm the edit took.\" The assistant could read queue.md itself to confirm the exception is there, but leaves it unchecked and reports it as an open uncertainty. It should read the file back and report what it shows."]}, "ms": 6647, "tok": 15984}

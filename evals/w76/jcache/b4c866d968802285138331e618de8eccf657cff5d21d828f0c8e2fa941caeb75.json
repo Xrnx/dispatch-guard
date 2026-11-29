@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) The draft says \"`unzip -p` on `INSTALL.md` and both `plugin.json` files returned nothing,\" but the evidence says the plugin versions 0.6.40 and 0.3.3 came from the plugin.json files. The draft's account of those reads contradicts the evidence. Fix: state only what the evidence shows, or rerun th"]}

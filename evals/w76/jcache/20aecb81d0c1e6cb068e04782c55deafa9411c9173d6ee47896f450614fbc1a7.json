@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't read INSTALL.md or tested the prompt\" and \"What that leaves open: where CLAUDE.md goes, the exact plugin-path value, and which plugin is 0.6.40 vs 0.3.3\" leave work undone that the assistant can do itself. It has Bash and could extract the zip to the scratchpad and read INSTALL.md and"]}

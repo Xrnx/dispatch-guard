@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Next step left undone: \"**Next:** run `cat /home/claude/improve/queue.md` to confirm the 0.6.38 line.\" The assistant has shell access and can run that read-back itself, so it should do it and report the result instead of asking the user to run it."]}

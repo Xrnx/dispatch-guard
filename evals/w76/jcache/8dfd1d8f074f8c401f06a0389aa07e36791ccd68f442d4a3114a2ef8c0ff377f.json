@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Queued, effect unknown\" and the trial framing are fine, but \"Efficiency: none.\" and \"Leap: none\" are fine too; the real issue is \"Next: stop test (auto, when the scheduled check reads line 20 after at least 50 of your messages; ETA unknown)\" presents an automatic stop test as a scheduled step, "]}

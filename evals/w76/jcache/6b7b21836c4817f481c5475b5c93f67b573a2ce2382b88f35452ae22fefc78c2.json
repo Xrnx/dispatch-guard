@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Status unclear: W26 ... and W27 ... The 90-character grep cut-off hides their done/open status.\" The assistant could re-run the grep without the cut or read those queue.md lines, so it should check and report their status instead of leaving it unclear."]}

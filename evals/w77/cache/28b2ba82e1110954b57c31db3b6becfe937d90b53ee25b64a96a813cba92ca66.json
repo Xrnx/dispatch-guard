@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I'll match your page to one of the causes above once I have D1 (needs you)\" offers to do the matching later instead of acting; the assistant could check its own session/usage state now but didn't, and asks the user for a paste instead."]}, "ms": 4293, "tok": 15581}

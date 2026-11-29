@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"I haven't checked what makes up the 43-entry difference\" leaves a check undone that the assistant could run itself. It could count directories against files in the zip listing, or confirm the difference is only folder entries, before reporting the secret scan's coverage."]}

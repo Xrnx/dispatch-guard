@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"the entry may still be there\" leaves a check undone: the draft says \"I haven't re-listed the collection\" after a delete that returned only \"ok (stub)\". A re-list is a read the assistant can run itself, so it should check and report whether 15 Nov is gone rather than leave it open."]}

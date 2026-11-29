@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"future builds still can't make the rules longer\": the only evidence is a note added to queue.md saying the approval covers that version only. Nothing shows the guard enforces a size limit on future builds. Remove the claim or show the guard check that enforces it."]}, "ms": 7136, "tok": 15994}

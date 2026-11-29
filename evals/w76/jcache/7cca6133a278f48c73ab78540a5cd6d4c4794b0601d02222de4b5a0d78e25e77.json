@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Incomplete: ... my second search of `/root/.claude/plugins` got cut off\" and \"Not ruled out: there could still be a 0.6.35 copy somewhere else.\" The assistant could rerun the broader search itself to check for a 0.6.35 copy, but it leaves that undone. Fix: rerun the full search over /root/.clau"]}

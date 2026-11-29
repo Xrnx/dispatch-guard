@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: paste the prompt into Claude Code\" and the step-6 expectation are fine, but the draft claims \"Zip: verified\" while the hook shows only a grep filtered to INSTALL.md, CLAUDE.md and plugin.json lines, which does support the four files; no problem there. The real issue: \"Plugin setting: veri"]}, "ms": 3540, "tok": 16807}

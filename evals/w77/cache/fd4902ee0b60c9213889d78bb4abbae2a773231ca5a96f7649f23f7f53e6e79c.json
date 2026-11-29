@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Draft says \"Plugin path setting: verified... accepts ~\" and \"Zip layout: verified\", but the evidence only shows the zip listing and a reference doc; the env-block/~ expansion behavior in the prompt is asserted as fact beyond what was tested. (e) The prompt step 3 tells Claude Code to set CLAUDE_"]}, "ms": 6403, "tok": 16390}

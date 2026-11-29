@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Why: 385 of those files are cached test results\" presents the cause of the size jump as settled, but the evidence gives only the file count (385 of 482), not the bytes those files take up. It never shows the cache accounts for the 466 KB vs 244 KB difference. Fix: list the cache's compressed si"]}, "ms": 7447, "tok": 16607}

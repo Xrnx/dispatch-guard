@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Draft says \"Zip layout: verified\" and \"Plugin path setting: verified\" but the plugin path setting claim rests on a reference doc read, not a test; and the prompt asserts CLAUDE_CODE_PLUGIN_DIRS works as written with no test of it. More concretely, step 2 says INSTALL.md is unread, so the prompt'"]}, "ms": 3361, "tok": 16386}

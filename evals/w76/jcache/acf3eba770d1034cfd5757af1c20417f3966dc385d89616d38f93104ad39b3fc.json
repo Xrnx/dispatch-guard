@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone that the assistant could do itself: \"Open: the Scoreboard row for this miss isn't logged yet.\" and \"Next: ... Scoreboard row (auto, when the check-in runs, ETA 01:30 SGT)\". Log the Scoreboard row in this turn, then read it back, instead of deferring it to a later run."]}

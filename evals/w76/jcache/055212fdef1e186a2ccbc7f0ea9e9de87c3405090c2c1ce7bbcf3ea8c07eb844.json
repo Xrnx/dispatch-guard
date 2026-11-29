@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Expected versions: dispatch-guard 0.6.40, legal-kit 0.3.3\" and \"Plugin path... CLAUDE_CODE_PLUGIN_DIRS\" rely on plugin.json and reference.md reads, but the hook shows INSTALL.md read returned only a stub and the draft states its contents are unverified; the prompt's plugin/CLAUDE.md placement s"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) W26 and W27: \"W26 result not read\" and \"W27 result not read\" leave the check undone. The draft says the Bash search returned only \"Bash ok (stub)\", but it does not retry the read (e.g. sed on the relevant lines, or grepping the logs directly) before reporting them as unknown. Fix: re-run the rea"]}

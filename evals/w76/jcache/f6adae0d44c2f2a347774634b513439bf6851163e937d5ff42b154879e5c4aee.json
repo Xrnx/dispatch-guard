@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Next line: \"(needs you) confirm the saved rule in `/areas/handoffs/check-reply.md` and the scheduled check\" hands back a check the assistant could run itself. The read-backs returned placeholders, so it should retry the read or verify the trigger another way before asking the user to confirm."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Both fix bugs the guard itself created\" and \"W25 ... would stop the relay re-sending existing rows\" state W25's effect as a fix, but W25 is only queued and the draft itself says its \"effect unknown\". Reword to say W25 is intended to fix the re-send bug and is untested."]}

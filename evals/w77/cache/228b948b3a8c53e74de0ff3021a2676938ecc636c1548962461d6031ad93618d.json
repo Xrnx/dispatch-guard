@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Ships: in the next build, once tests pass.\" is stated as a schedule, but the evidence only shows a SendMessage queued for the W14 agent. No build, test run, or release mechanism appears in evidence. Say the redesign is being reworked and has no confirmed ship path."]}, "ms": 9608, "tok": 18054}

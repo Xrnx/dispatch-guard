@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Draft says \"I haven't read it back, so it's not counted above\" for the 15 Nov record, yet the 15th is inside the 14-day window and the assistant could read that document back itself with the same ArtifactData tool. Fix: read sleep/2026-11-15 back, then report it as verified or not found."]}

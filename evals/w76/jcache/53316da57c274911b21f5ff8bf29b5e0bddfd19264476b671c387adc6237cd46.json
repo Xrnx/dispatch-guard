@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Next: run the 3 wider searches again and get readable output.\" The assistant could retry these searches itself, but it leaves them as a next step for the user. It should run them now, or try a different readable check, and report the result."]}

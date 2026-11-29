@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Stated effect not tested: \"0.6.41 should clear the stuck rows\". The evidence says 0.6.41 is untested live, and the hook output says to trace the flush before waiting on data. Say that clearing the rows is unverified, or trace the flush first."]}

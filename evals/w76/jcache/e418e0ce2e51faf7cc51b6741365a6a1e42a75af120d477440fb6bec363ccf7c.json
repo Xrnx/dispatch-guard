@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"**0.6.35 isn't live yet (verified):**\" overstates the evidence. The only check is one synced cache copy that reads 0.6.34. The cache is read-only and may not be the installed plugin, and the all-copies search has not returned. Say the synced copy shows 0.6.34 and that the live version is unconf"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Panel v13 published: check share comes first, then delay added after the first reply, then total wait\" and \"Total-wait label: now reads...\". The evidence shows only a Python string edit and a publish. Nothing reads the panel back as the user sees it. Load the published artifact or the index.htm"]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Ready to upload\" presents the upload as ready/valid without evidence checked; the evidence only covers tests and a confidentiality scan, not upload readiness. Fix: say only that tests and the scan passed, or check the upload target before claiming readiness."]}, "ms": 2525, "tok": 14943}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Correction/Prevention: \"Prevention: none. The fix (a failed check must block the reply, not pass it) is not built. W27's brief doesn't explicitly cover this miss.\" The assistant could build or queue this fix itself in this turn, but leaves it undone and names it as a gap. Build the block-on-fail"]}

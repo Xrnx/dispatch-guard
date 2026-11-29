@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Whether those two are finished is unverified\" (W26, W27): the assistant has read access to queue.md and could check the W26 test result and whether W27 is done, but it leaves the status as unverified instead of looking it up. Read the queue entries and the W26 run output, then report their stat"]}

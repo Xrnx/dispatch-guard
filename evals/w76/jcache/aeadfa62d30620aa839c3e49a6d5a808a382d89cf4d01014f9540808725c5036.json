@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(g) \"Prevention: none this turn. I didn't change the check where it slipped.\" The check flagged the missing Efficiency and Leap lines but still passed the reply, so the same rule missed again. The draft admits the gap and leaves it unfixed. Fix: change the pass logic so a failed check blocks deliver"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"**Next:** The guard should check the final sent text. That needs the guard code path and the Scoreboard path (needs you).\" and \"D1: What are the paths to the guard's code and to the Scoreboard file?\" The fix is described, not done, and the paths are something the assistant could look up itself "]}

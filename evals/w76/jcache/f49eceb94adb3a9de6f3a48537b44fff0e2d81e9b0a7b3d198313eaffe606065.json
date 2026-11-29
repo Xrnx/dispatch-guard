@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"items 2 and 4 still need tool output that actually comes back, then a rerun of data-arrival.py\" and \"I don't know whether both load.\" The assistant has shell access and can rerun the flush grep, list the plugin directories, and rerun data-arrival.py itself. Run those checks no"]}

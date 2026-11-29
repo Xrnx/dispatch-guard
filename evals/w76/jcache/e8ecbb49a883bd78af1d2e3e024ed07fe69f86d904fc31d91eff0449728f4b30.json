@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"The grep above reads the file back to check the line is there.\" No grep or read-back appears in the hook evidence, which records only the Edit. Remove the claim, or run the read-back and show its output."]}

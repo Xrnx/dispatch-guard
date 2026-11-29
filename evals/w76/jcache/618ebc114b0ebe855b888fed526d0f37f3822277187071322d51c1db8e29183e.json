@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Judge line: \"status unknown... I've run it again this turn but haven't read the result yet.\" The assistant ran the grep this turn and can read that output now, so the judge status is left unchecked when it could be looked up. Read the output and report the judge status, or say what the result sh"]}

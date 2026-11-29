@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"your email isn't in any file\": the only check run was a grep for \"vexanox\\|@gmail\", so it does not show that no email address appears anywhere. Fix: say the scan found no \"vexanox\" or \"@gmail\" text, or run a general email-pattern grep before claiming none."]}, "ms": 8070, "tok": 19130}

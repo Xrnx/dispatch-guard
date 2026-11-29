@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"After it, not confirmed yet: your save hasn't synced to this chat's copy. The 08:58 check compares the synced card...\" defers a check that could be run now. The md5sum of SKILL.md ran this turn, but the draft neither reports its result nor compares it with the tested card. Compare the current c"]}, "ms": 6201, "tok": 15688}

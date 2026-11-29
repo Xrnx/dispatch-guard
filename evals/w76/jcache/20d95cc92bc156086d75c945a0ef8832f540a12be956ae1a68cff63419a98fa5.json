@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"0.6.35 hasn't reached this machine yet\" is stated as fact in the headline, but the only version evidence is one grep of the synced directory, filtered to files changed in the last 30 minutes. The full search of other plugin copies hasn't finished. Reword it to say the synced copy shows 0.6.34 a"]}

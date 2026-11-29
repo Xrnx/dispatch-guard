@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"After it, not confirmed yet: your save hasn't synced to this chat's copy\" leaves the check undone. The assistant can compare the synced copy against the tested card now (it already ran md5sum this turn) but defers to a later \"08:58 check\" instead. Run the comparison now and report the result."]}, "ms": 6976, "tok": 15844}

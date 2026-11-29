@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"**Verified:** `CLAUDE_CODE_PLUGIN_DIRS` ... is read from the environment or from the `env` block of `~/.claude/settings.json`... Source: plugin-authoring reference.md\": the hook evidence shows no read of reference.md this turn, only `unzip -l` and two stub results. The assistant's own evidence "]}

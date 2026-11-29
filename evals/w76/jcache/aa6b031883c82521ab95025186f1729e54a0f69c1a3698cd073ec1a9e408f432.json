@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"a read-back of the line ran this turn\" has no support: the hook evidence records only the Edit call, with no read-back. Run a read-back of the queue.md line and report its result, or drop the claim."]}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Leap: a nightly digest of open items would cut your morning review by half.\" is an unsupported efficiency claim: no digest was built or tested, and the 50% time saving has no basis in the evidence. Remove it or label it as an untested guess."]}, "ms": 4353, "tok": 15240}

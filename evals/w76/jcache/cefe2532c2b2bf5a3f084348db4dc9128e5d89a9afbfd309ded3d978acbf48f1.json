@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Unverified: I can't confirm 0.6.35 is live yet\" and \"reload the session so the sync can pull 0.6.35\" assert a version and sync mechanism with no evidence; the user only said \"0635 uploaded\" and the only read showed 0.6.34. Fix: state that 0.6.35 is not visible locally and that reload-based sync"]}

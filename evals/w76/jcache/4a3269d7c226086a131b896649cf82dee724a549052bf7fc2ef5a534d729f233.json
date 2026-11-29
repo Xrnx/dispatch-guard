@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Trigger unverified: ... Nothing shows it will run the Fisher test.\" The assistant could read the scheduled check's prompt, which the evidence says was updated at 22:07, and settle this instead of leaving it open. Fix: read the trigger prompt and report whether it runs the Fisher test."]}

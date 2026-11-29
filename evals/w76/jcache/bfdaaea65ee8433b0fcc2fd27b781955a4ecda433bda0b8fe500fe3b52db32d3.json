@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"state is written to /areas/handoffs/check-reply.md (22:08 SGT), so a token cutoff won't lose work\": the evidence shows a handoff-file edit, not that all progress survives a cutoff (the zip and sent builds sit outside that file). Reword to what the file records, e.g. \"the handoff file records st"]}

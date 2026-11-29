@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) Unsupported plan with a timing claim: \"decide whether to upload 0.6.41 (auto, when both checks return, ETA 19:11)\". Nothing in the evidence gives an ETA or says the upload runs automatically. Remove the ETA and \"auto\", and say the upload needs the user's go-ahead."]}

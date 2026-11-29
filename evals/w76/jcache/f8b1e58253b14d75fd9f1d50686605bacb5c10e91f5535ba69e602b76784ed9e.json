@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"The edit tool reported success, but I haven't read the file back.\" The assistant can read queue.md to confirm the 0.6.38 line now carries the exception, but it leaves that check undone and reports it as unchecked. It should read the file back before replying."]}

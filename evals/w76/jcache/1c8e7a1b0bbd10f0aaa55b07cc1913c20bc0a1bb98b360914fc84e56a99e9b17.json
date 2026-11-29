@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Your permission to push each upload without asking is now saved for every chat\" and \"`/preferences.md` now reads: ...\": the only evidence is a memory_write tagged \"ok (stub)\", with no read-back of /preferences.md. Read the file back before claiming it is saved and readable in every chat."]}

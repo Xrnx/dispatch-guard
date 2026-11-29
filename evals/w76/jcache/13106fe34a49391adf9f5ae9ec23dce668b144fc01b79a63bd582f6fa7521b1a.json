@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft says \"INSTALL.md and plugin.json (not read)\" and \"Versions (unverified)\", but the assistant could try reading those files again, for example by extracting the zip into the scratchpad and reading them there. Its one attempt returned no content, and it never tried another way. Fix: extra"]}

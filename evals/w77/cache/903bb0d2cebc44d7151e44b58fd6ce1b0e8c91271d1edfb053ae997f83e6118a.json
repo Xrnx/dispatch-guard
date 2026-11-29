@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Not too big to install, since you uploaded 0.6.28 fine\" asserts install-ability without evidence the user installed it; the evidence only shows the upload. Drop or qualify the claim."]}, "ms": 4226, "tok": 15640}

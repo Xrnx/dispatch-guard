@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"W25 stops the relay re-sending existing rows; it's queued, effect unknown.\" and \"Both of tonight's builds fix bugs\" state W25's effect as fact, but the evidence shows W25 only queued, with no test. Reword to say W25 is meant to stop the re-sends and is not yet built or verified."]}

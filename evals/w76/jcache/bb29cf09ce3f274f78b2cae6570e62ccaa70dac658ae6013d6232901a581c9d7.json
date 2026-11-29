@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"I tried to open Chrome just now and got 'Claude in Chrome requires permission.' I never reached the page.\" The hook facts say no tools ran this turn, and the evidence is empty, so this claimed browser attempt and its error message are unsupported. Remove the claim, or state only that no browser"]}

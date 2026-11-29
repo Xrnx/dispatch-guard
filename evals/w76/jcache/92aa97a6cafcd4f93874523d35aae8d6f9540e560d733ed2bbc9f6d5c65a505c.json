@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Both of tonight's guard fixes repair bugs that the guard itself created\": W25 is only queued, and the evidence shows no build, test, or read-back of it. Say W25 is a planned fix whose effect is untested, and keep \"repair\" for 0.6.39 only."]}

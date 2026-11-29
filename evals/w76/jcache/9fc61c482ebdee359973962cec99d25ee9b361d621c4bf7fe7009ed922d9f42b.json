@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"It installs the claude-portable bundle and turns on both plugins\": this states the prompt's outcome as fact, but the draft also says INSTALL.md was never read and the plugins were never loaded. Reword it as intent, e.g. \"It is meant to install the bundle and enable both plugins; INSTALL.md is u"]}

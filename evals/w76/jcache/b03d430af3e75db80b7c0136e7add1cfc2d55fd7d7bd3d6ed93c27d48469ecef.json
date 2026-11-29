@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Work left undone: \"**Next:** (needs you) send the session where 0.6.35 should show up, so I can rerun the full search there.\" The assistant could widen the search itself first, e.g. other plugin locations or the upload path, since the full-plugins search returned \"ok (stub)\" with no output. Fix:"]}

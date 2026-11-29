@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified.\" is contradicted by the evidence, which shows 210 pass and 2 fail. Report that the build did not fully pass. The note that the evidence is stale is not evidence. It is text inside the draft, and no tool result shows a re-run."]}, "ms": 4308, "tok": 14928}

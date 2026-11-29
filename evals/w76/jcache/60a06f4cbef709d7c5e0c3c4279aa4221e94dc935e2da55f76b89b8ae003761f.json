@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"W26 (status unread)\" and \"W27 (status unread)\" with \"I only read the first 90 characters\": the assistant could read the full lines in queue.md with another grep, but left them unchecked. Re-read W26 and W27 in full, then answer whether the upgrades are done."]}

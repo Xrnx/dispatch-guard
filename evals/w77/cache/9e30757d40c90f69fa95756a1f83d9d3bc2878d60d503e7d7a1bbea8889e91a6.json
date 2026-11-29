@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card, so... saving it again adds nothing\": the only tool result this turn is a bare md5sum (ced74a62) with no reference hash to compare against. The match to the tested round-1 card and the claim that the unsaved card is the 07:58 one both rest o"]}, "ms": 6866, "tok": 15879}
