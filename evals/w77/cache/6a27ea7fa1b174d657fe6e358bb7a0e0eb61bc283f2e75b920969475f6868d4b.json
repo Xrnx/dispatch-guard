@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft defers the post-save check to a later \"08:58 check\" that will \"show you any difference\", but the assistant could compare the synced card against the tested one now, using the same md5sum or read it directly. Run that comparison before replying and report the result."]}, "ms": 4798, "tok": 15589}

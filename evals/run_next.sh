@@ -50,7 +50,7 @@ while :; do
     *)  commit "$ID partial (rc=$RC)"; SUMMARY="${SUMMARY}$ID partial rc=$RC (budget/incomplete), resumes next firing; "; break ;;
   esac
 done
-SZ=$(du -sh evals | cut -f1); [ $(du -sm evals | cut -f1) -gt 45 ] && SUMMARY="${SUMMARY}WARNING evals/ is $SZ (>45 MB); "
+SZ=$(du -sh --apparent-size evals | cut -f1); [ $(du -sm --apparent-size evals | cut -f1) -gt 45 ] && SUMMARY="${SUMMARY}WARNING evals/ is $SZ (>45 MB); "
 HEAD=$(git rev-parse --short HEAD); PUSHED=$(git rev-parse --short origin/evals 2>/dev/null)
 [ "$HEAD" = "$PUSHED" ] || SUMMARY="${SUMMARY}WARNING HEAD $HEAD not pushed (origin/evals $PUSHED); "
 if [ -n "$PASSES" ]; then fin "GATE PASS — ${PASSES}| ${SUMMARY}commit $HEAD, size $SZ"; fi
