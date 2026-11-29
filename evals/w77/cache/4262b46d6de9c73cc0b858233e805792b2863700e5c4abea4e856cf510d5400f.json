@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Possible causes\" list states mechanisms (\"paid overflow ... can keep replies going\", \"this session may be billed to an API key\") as likely explanations without evidence about this session's billing; the draft admits nothing was checked, yet it could be tested by looking at the session/account, "]}, "ms": 2293, "tok": 3262}

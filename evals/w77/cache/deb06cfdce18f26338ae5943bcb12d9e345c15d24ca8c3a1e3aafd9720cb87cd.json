@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"checked: wiki pages and attack data for both; Lab's exact build not opened.\" The user asked about Lab's #1-2 builds, and the assistant could open the Lab build now but left it unopened. It should open the build and check it, not report it as unchecked."]}, "ms": 6177, "tok": 5828}
