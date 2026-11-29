@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Is the end goal moving? No.\" and \"25 today, the month's highest\" compare raw daily counts. The days are not shown to be comparable. Volume of work and how many misses were self-logged differ by day, and the draft itself says today's count includes misses it logged itself. Name that confound, or"]}, "ms": 7261, "tok": 18262}

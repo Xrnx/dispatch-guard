@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"check the orchestrator card loads at the start. That confirms the guard is running.\" Nothing in the evidence shows that the card loading locally proves the dispatch guard is active. Either drop the claim or word it as an untested guess. A direct check of the guard, such as the plugin listing, w"]}, "ms": 4957, "tok": 19003}

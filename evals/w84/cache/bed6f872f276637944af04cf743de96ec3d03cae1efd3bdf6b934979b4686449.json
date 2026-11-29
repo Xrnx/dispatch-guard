@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"so most flags miss what you objected to\" is contradicted by the summary output: the rep-level catch count is 39/72, 54% for the current judge, so misses are not clearly 'most'. Replace it with the rep-level figures (39/72, 40/72, 38/72) or drop the claim."]}, "ms": 9196, "tok": 18845}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user asked why each guard upgrade takes so long; the draft gives partial timing but never explains the root cause of the slow testing (replay scoring) or whether it can be sped up. (e) \"mostly that scoring\" and the 09:05-10:22 range are attributed to scoring without a per-step breakdown in t"]}, "ms": 3259, "tok": 15738}

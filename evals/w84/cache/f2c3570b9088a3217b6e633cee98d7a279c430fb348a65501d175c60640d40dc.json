@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"the older folders are leftover local copies (inferred)\": the evidence shows only that the three folders share one server_plugin_id. It does not show which folder is older, or which copy is loaded. The guess is stated as fact, and the \"(inferred)\" tag does not cover that. Fix: check each folder'"]}, "ms": 5541, "tok": 15844}

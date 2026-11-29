@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Next: \"the scheduled check looks at W26 and the queue (auto, when the 08:30 check runs, ETA 08:30)\": the evidence shows only that a check is set for 08:30. Nothing shows what that check reads or that it will act on W26. Say only that a check is scheduled for 08:30, or state what it covers only i"]}, "ms": 6651, "tok": 17318}

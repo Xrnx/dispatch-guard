@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"a search of the file finds the added block once\" is contradicted by the hook evidence: the grep for 'Process rules (from queue.md header)' after append_footer.py returned 0. Say the search found no match, then find out why the append didn't land before claiming the rules are in the footer."]}, "ms": 3894, "tok": 15764}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" is a causal explanation the evidence only partly supports: the 0.6.28 window 09:05-10:18 is replay scoring, but the draft does not show the scoring step is the main cause across upgrades, and the evidence does not compare upgrades on "]}, "ms": 3717, "tok": 15676}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"If interrupted, it picks up from `w27/progress.md`\": the resume mechanism is stated, not shown. The only support is the assistant's own queue note saying \"resume from w27/progress.md\". Fix: check that the agent or queue actually reads that file on restart, or drop the claim."]}, "ms": 5203, "tok": 17278}

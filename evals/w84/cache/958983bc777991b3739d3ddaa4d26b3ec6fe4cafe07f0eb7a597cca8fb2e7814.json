@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"No restart needed: type `/reload-plugins` from your phone after updating.\" The `claude plugin update --help` output in the hook evidence says \"restart required to apply\", and nothing shows `/reload-plugins` applying a plugin update. Say that the restart requirement is unverified and that the re"]}, "ms": 4804, "tok": 16457}

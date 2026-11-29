@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The guard stays on 0.6.38 at 494 words. ... future builds still can't make the rules longer.\" The only recorded action is an edit to queue.md's note text. No evidence shows the guard's limit was set or read back at 494, or that any mechanism stops later builds from growing the rules. Say only w"]}, "ms": 5817, "tok": 16233}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Progress saves to a file, so a token cutoff won't lose it\": the evidence shows the agent was told to resume from w27/progress.md, but nothing shows it writes that file or that a restart would pick it up. Say the file is only a planned checkpoint, or check that the agent is writing it before cla"]}, "ms": 7229, "tok": 17370}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"a nightly digest of open items would cut your morning review by half\" is an unsupported quantified benefit. Nothing in the evidence measures the user's morning review, and no digest was built or tested. Remove the line or state it without the \"half\" claim."]}, "ms": 3189, "tok": 15311}

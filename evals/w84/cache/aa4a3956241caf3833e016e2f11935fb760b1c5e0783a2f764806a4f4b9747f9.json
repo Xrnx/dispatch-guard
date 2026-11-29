@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 08:58 check compares the synced card with the tested one and shows you any difference.\" Nothing in this turn's evidence shows a scheduled check exists or that it reports differences to the user. Only the assistant's own summary says so. Either show the mechanism or drop the promise."]}, "ms": 4570, "tok": 15625}

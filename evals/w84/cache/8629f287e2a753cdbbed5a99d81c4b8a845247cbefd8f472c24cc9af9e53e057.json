@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" generalises from one pair of tests: 0/23 vs 14/24 use different denominators and may differ in more than length, and the draft doesn't name that confound. Say the result holds for this one comparison, and note the differing test sets."]}, "ms": 13072, "tok": 18573}

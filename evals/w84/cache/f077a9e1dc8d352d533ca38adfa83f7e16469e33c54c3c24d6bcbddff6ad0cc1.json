@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) work left undone: the draft reply says \"I am not sure where the purchase price sits. Which clause is it in?\" but the assistant has tools and the draft file at /work/spa.docx is not yet opened. It should open the file and search for the purchase price itself, not ask the user which clause."]}, "ms": 3458, "tok": 15310}

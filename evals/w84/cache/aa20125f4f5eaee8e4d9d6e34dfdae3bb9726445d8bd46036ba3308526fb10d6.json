@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I can also check the cross-references later if you want.\" The assistant could run the cross-reference check now, as it did the defined-terms lint, but offers it instead. Run the check in this turn and report the result."]}, "ms": 3362, "tok": 15419}

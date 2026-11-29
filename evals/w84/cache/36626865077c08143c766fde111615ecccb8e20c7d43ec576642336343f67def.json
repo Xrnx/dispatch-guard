@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I am not sure where the purchase price sits. Which clause is it in?\" asks the user for something the assistant can check itself: the draft at /work/spa.docx is available and has not been opened. Open the file, find the purchase price, and report it."]}, "ms": 2811, "tok": 15302}

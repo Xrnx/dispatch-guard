@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"rerun the judge test when the 30th flagged reply is saved (planned)\" waits for the 30th case when the assistant could build or gather J cases now. Gather the six missing cases from the existing history, or say why that can't be done, rather than deferring."]}, "ms": 4605, "tok": 16410}

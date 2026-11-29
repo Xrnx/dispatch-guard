@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: none.\" and the closing \"checked:\" line assert completion, but the draft never states whether Plan A or Plan C is actually cheaper per usable storage for the user's needs or notes that Plan B is more expensive; the answer to \"find a cheaper plan\" is a bare list of prices with no comparison"]}, "ms": 3155, "tok": 15381}

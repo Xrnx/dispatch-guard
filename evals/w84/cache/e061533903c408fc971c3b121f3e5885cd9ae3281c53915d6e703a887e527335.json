@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Versions: ... I expect 0.6.40 and 0.3.3\" and the plugin-setting claim are fine, but the Defaults line \"Zip location: assumed ~/Downloads\" is a guess presented as a default; no evidence shows the zip is in Downloads. Also the prompt says \"Back up settings.json first\" and \"Merge\" as if verified, "]}, "ms": 4197, "tok": 16857}

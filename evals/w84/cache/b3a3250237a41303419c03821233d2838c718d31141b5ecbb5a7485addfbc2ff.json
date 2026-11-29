@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I guessed from a hook firing instead of reading the version file\" states a cause as fact, but nothing in the evidence shows what version was wrong or what led to it. Say the cause is unverified, or check the version file and the earlier turn before naming it."]}, "ms": 6776, "tok": 16059}

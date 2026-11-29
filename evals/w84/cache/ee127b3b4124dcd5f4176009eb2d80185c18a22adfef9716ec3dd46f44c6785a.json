@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the status board now has a goals list with 3 drafts\" rests on a database batch write only; no read-back of the status board as the user sees it is in evidence. Read the board back, or say the goals were written but not yet checked on the page."]}, "ms": 9020, "tok": 20344}

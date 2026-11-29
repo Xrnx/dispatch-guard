@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"If interrupted, it picks up from `w27/progress.md`\": the recovery mechanism is only the assistant's own queue note (\"resume from w27/progress.md\"). Nothing in the evidence shows the agent reads that file on restart. Remove the claim, or show the resume mechanism first."]}, "ms": 5791, "tok": 17253}

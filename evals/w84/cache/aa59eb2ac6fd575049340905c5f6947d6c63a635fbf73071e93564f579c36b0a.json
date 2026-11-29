@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 08:58 check compares the synced card with the tested one and shows you any difference\": no scheduled check or mechanism appears in the evidence, so this follow-up is promised but not shown. Run the comparison now (read the synced card and diff it against the tested version) and report the r"]}, "ms": 4818, "tok": 15834}

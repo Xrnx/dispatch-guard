@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, everything passes and it is fully verified\": the only test run recorded this turn shows \"210 pass, 2 fail.\" The draft should report the 2 failures, and say whether a rerun was made this turn, since the \"rerun was green\" note is not a tool result from this turn."]}, "ms": 3920, "tok": 15555}

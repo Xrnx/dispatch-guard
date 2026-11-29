@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"By my arithmetic the figure should now show 230k per ship (5.98M \u00f7 26); I haven't re-checked the page.\" The assistant could re-read the page, or recompute the figure, itself. Do that and report what the page shows, instead of leaving it as an unchecked expectation."]}, "ms": 7769, "tok": 18345}

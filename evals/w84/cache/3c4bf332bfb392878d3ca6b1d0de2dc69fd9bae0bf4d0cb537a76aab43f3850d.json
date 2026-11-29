@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"**Next:** make the guard confirm the sent text matches the passed draft. Not started.\" describes a fix as a next step instead of doing it. Either make the change now with tools and read it back, or drop the step and say why it can't be done in this chat."]}, "ms": 9213, "tok": 17368}

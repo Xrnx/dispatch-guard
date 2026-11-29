@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"If interrupted, it picks up from `w27/progress.md`.\" is a recovery mechanism stated as fact. The only support is the assistant's own queue note, and no check of how the agent resumes is shown. Remove the claim or say it is the intended design, not verified."]}, "ms": 6105, "tok": 17250}

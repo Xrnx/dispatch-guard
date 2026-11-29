@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Next: (auto, when 50 of your messages are logged, ETA unknown) Fisher test on both measures, then keep or lift the freeze.\" Evidence shows queue.md says to stop after 50 J messages, but nothing shows a scheduled run that counts messages and runs the test. Show the trigger that does this, or dro"]}, "ms": 8028, "tok": 17111}

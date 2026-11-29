@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says the 07:58 card's changes are already in the live card, but the evidence only says the 07:58 card's edits are in the live file and the live md5 matches the tested round-1 card; it does not establish that the live file matches the 07:58 card, and the md5 of the 07:58 card is not sho"]}, "ms": 3658, "tok": 15318}

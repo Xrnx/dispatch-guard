@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"It's only 19:15, so you have almost four hours before your 23:00 lights-out\" contradicts the hook facts, which give the current time as 21:43 local (the send_later record's 13:42Z matches). About 77 minutes remain before the 23:00 bedtime. Fix: state 21:43 and roughly an hour and a quarter unti"]}, "ms": 3799, "tok": 15595}
