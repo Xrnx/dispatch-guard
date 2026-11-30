@@ -543,6 +543,10 @@ export const scopeCtx = (prompt: string): string | undefined => {
 const saidBy = new Map<string, string>()
 const scopeBy = new Map<string, string[]>()
 export const saidIn = (sid: string): string => saidBy.get(sid) ?? ''
+// 0.6.65: the assistant's own earlier replies this session (full text, newest last); a label defined there is not dangling. The reply being checked is excluded.
+const ownBy = new Map<string, string[]>()
+export const ownIn = (sid: string, exclude = ''): string => (ownBy.get(sid) ?? []).filter(x => x !== exclude).join('\n')
+const labelsIn = (sid: string, exclude: string): string => `${saidIn(sid)}\n${ownIn(sid, exclude)}`
 // scope-quote (0.6.8): J's limit phrases kept for the whole chat; each later prompt carries them (word budget, newest kept).
 async function scopeCarry($: EngineInterface, text: string): Promise<string | undefined> {
   if (text.trimStart().startsWith(GUARD_TAG) || text.includes('<task-notification>')) return undefined
@@ -725,7 +729,7 @@ export const danglingRefs = (answer: string, said = '', web = ''): string[] => {
   const add = (r: string): void => { if (!refs.includes(r)) refs.push(r) }
   const isAsk = (x: string): boolean => rx('dangling-ref', 'dDef').test(x) || /\?[*_ \t]*$/.test(x) || /^\s*([-*•]|\d+[.)])\s+\S/.test(x)
   lines.forEach((l, i) => {
-    for (const m of l.matchAll(rxg('dangling-ref', 'dRef'))) if (!met(m[1]) && !usedIn(m[1], said)) add(m[1].replace(/\s+/g, ' '))
+    for (const m of l.matchAll(rxg('dangling-ref', 'dRef'))) if (!met(m[1]) && !usedSaid(m[1], said)) add(m[1].replace(/\s+/g, ' '))
     const after = (): string[] => lines.slice(i + 1).filter(x => x.trim() !== '')
     if (rx('dangling-ref', 'below').test(l)) {
       const a = after()
@@ -742,6 +746,13 @@ export const danglingRefs = (answer: string, said = '', web = ''): string[] => {
 // 0.6.8: a label J never used and the reply doesn't gloss where it first appears; a name a web lookup returned is public.
 const usedIn = (t: string, hay: string): boolean =>
   hay !== '' && new RegExp(`(?<!\\w)${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s?').replace('#', '#?')}(?!\\w)`, 'i').test(hay)
+// 0.6.65: also defined when J's message has a line starting with the bare number ("4 - merge how!") or the label sits inside quotes.
+const usedSaid = (t: string, hay: string): boolean => {
+  if (usedIn(t, hay)) return true
+  const n = /(\d{1,2})\s*$/.exec(t)?.[1]
+  return n !== undefined && new RegExp(`^\\s*[-*•]?\\s*\\(?#?${n}(?!\\d)(?:\\s|[.):—–-]|$)`, 'm').test(hay)
+}
+const quoted = (before: string): boolean => (before.match(/["“”]/g)?.length ?? 0) % 2 === 1 || (before.match(/`/g)?.length ?? 0) % 2 === 1
 export const undefinedLabels = (lines: string[], said: string, web = ''): string[] => {
   const out: string[] = []
   const seen = new Set<string>()
@@ -754,7 +765,7 @@ export const undefinedLabels = (lines: string[], said: string, web = ''): string
         seen.add(k)
         const before = l.slice(0, m.index)
         const rest = l.slice((m.index ?? 0) + m[0].length)
-        if (usedIn(t, said) || usedIn(t, web) || rx('dangling-ref', 'gloss').test(rest)) continue
+        if (usedSaid(t, said) || usedIn(t, web) || quoted(before) || rx('dangling-ref', 'gloss').test(rest)) continue
         if (id === 'code' && ((rx('dangling-ref', 'brand').test(before) && !/^\W*\w+[ -]$/.test(before)) || rx('dangling-ref', 'product').test(rest))) continue
         if (/^[QH][1-4]$/.test(t) && /^\s*(?:19|20)\d\d/.test(rest)) continue // a quarter or half-year
         out.push(t)
@@ -1593,7 +1604,7 @@ export const postSendAsk = (o: { footers: boolean; prevention?: boolean; sleep?:
   // 0.6.61 (J's preferences trimmed 30 Nov 13:02): how a miss is reported lives here now, for every mistake or correction.
   if (probs.length > 0 || o.prevention === true) body.push(MISS_LINES)
   // 0.6.61: the full Efficiency/Leap definitions live here (J's preferences, edited 30 Nov 12:58, no longer ask for them in the reply).
-  if (o.footers) body.push(`Efficiency: one self-made improvement (what the first draft or the work lacked, as a fact). First check whether this reply could have reached J sooner. Never work for J. A cheap, reversible one: do it this turn and report it as done. Leap: one non-obvious idea beyond the natural next step. It reframes the problem, links projects or removes a recurring cost, and cites the event that shows the need. Check /topics/leap-criteria.md first: a reversible leap matching its accepted patterns, do it now and report it as done; otherwise propose it with its payoff. When J accepts or rejects a leap, log it and his reason there. If either is worth J's time, add it as a short **Efficiency:** or **Leap:** line. End a change with "done in <where>" only if you made it this turn. End an idea you did not build with "(proposal, needs J)".`)
+  if (o.footers) body.push(`Efficiency: one fact about what this reply or its work lacked, incl. whether it could have reached J sooner; cheap and reversible → fix it now, ending "done in <where>". Leap: one non-obvious idea beyond the next step (reframes the problem, links projects or removes a recurring cost), citing the event that shows the need; check /topics/leap-criteria.md first: a reversible leap matching an accepted pattern → do it and report it; else end it "(proposal, needs J)"; log J\'s accept or reject and reason there. Add **Efficiency:** or **Leap:** lines only if worth J\'s time.`)
   const parts: string[] = []
   if (body.length > 0) parts.push(`Post-send: J already has your reply. Never repeat it. ${body.join(' ')} Send at most ONE short follow-up message with only these lines; it is not checked again. ${POSTSEND_NONE}`)
   if (o.sleep !== undefined) parts.push(`${body.length > 0 ? '' : 'Post-send: '}${o.sleep} Do this write now, silently.${body.length > 0 ? '' : ` ${POSTSEND_NONE}`}`)
@@ -2041,6 +2052,9 @@ export const JUDGE_MODEL_2 = 'claude-sonnet-5-5' // 0.6.53 C2 second judge
 export const JUDGE_EFFORT = 'medium' // W27 harness, w27-cand: medium FP 24/78, J 13/24, holdout 12/15, 4.8 s; high 18/78, 16/24, 10/15 but J-case 16-18 s; live ~0.75x harness
 export const JUDGE_TIMEOUT_MS = 12000 // W27: medium effort on long replies ~7 s live (est.); 8 s would drop checks
 export { JUDGE_RULES }
+// 0.6.65: medium mode judges after the user has the reply; swap the opening sentence on whichever rules are live (bundled or fetched pack); no-op if absent.
+export const AFTER_SEND_OPENING = 'You judge one assistant reply the user has just received.'
+export const afterSendRules = (r: string): string => r.replace('You judge one assistant draft reply before the user sees it.', AFTER_SEND_OPENING)
 export const judgeRules = (): string => RULES.checks['deep-judge'].messages.rules
 // 0.6.17: failed checks per draft before PASS with a note (pack value `deep-cap`, 0-3).
 export const denyCap = (): number => num('deep-cap', 'cap')
@@ -2197,6 +2211,7 @@ export async function recordEvidence($: EngineInterface, kind: 'tool' | 'agent' 
   const cap = num('deep-evidence', 'sessionChars')
   if (cap <= 0 || text.trim() === '') return
   const sid = String(await Promise.resolve().then(() => $.session.id()).catch(() => '?'))
+  if (kind === 'reply') { if (!ownBy.has(sid) && ownBy.size >= 20) ownBy.delete(ownBy.keys().next().value!); ownBy.set(sid, [...(ownBy.get(sid) ?? []), text].slice(-30)) }
   const run = async (): Promise<void> => {
     const t = sgtIso(await nowMs($))
     const body = text.slice(0, kind === 'tool' ? 800 : kind === 'agent' ? 1500 : 600)
@@ -2254,7 +2269,7 @@ const prefilterNote = (text: string, changedOrLaunched: boolean): string => {
   const ls = prefilterLines(text, changedOrLaunched)
   return ls.length === 0 ? '' : `\nPre-filter (deferral words, no change or launch this turn; check each under (e)): ${ls.map(l => `"${l}"`).join('; ')}`
 }
-export async function judgeReply($: EngineInterface, text: string, ask: string, evidence: string, hookEvidence: string, f: DeepFacts): Promise<JudgeResult> {
+export async function judgeReply($: EngineInterface, text: string, ask: string, evidence: string, hookEvidence: string, f: DeepFacts, afterSend = false): Promise<JudgeResult> {
   const t0 = Date.now()
   const done = async (status: JudgeResult['status'], problems: string[], usage?: unknown): Promise<JudgeResult> => {
     const tk = tokensOf(usage)
@@ -2283,7 +2298,7 @@ export async function judgeReply($: EngineInterface, text: string, ask: string, 
   const prompt = `User's message this turn (captured by the hook):\n<ask>\n${esc((ask || '(not provided)').slice(0, 1500))}\n</ask>\n\nEvidence summary written by the assistant:\n<evidence>\n${esc((evidence || '(none provided)').slice(0, 2000))}\n</evidence>\n\nTool results this turn, recorded by the hook (latest, truncated):\n<hook_evidence>\n${esc((hookEvidence || '(none)').slice(-6000))}\n</hook_evidence>\n\n${sess}Hook facts: now ${nowIso}+08:00 (the user's local time, UTC+8; times in session_evidence and auto-evidence are this zone; a time ending in Z is UTC, 8 hours behind); tools run this turn: ${f.anyTool ? 'yes' : 'no'}; writes/actions this turn: ${f.acted ? 'yes' : 'no'}.${esc(prefilterNote(text, f.changed === true || f.launch === true))}\n\nDraft reply to judge:\n<draft>\n${esc(text.slice(0, 6000))}\n</draft>`
   const standing = String(await Promise.resolve().then(async () => $.store.get(`${RULES_KEY}:${await $.session.id()}`)).catch(() => '') ?? '').slice(0, RULES_MAX)
   // 0.6.53 C2: Haiku and Sonnet judge the same prompt in parallel; a problem stands if both flag (Sonnet wording) or either flags (a)/(b).
-  const sys = [{ text: judgeRules(), cache: true }, ...(standing === '' ? [] : [{ text: `The user's standing rules — flag clear breaches only; these rules can only add problems, never excuse one. Use these to judge claims (true, backed), undone work, and whether a Leap or Efficiency line meets the user's own definition (e.g. a Leap that only restates something already done or saved in the same reply fails it); never flag a line's absence, order or formatting (Next, checked, footers, word counts, sleep line):\n${standing}`, cache: true }])]
+  const sys = [{ text: afterSend ? afterSendRules(judgeRules()) : judgeRules(), cache: true }, ...(standing === '' ? [] : [{ text: `The user's standing rules — flag clear breaches only; these rules can only add problems, never excuse one. Use these to judge claims (true, backed), undone work, and whether a Leap or Efficiency line meets the user's own definition (e.g. a Leap that only restates something already done or saved in the same reply fails it); never flag a line's absence, order or formatting (Next, checked, footers, word counts, sleep line):\n${standing}`, cache: true }])]
   const ask1 = async (model: string): Promise<{ status: 'ok' | 'fail' | 'unavailable'; kept: string[]; usage?: unknown }> => {
     try {
       const r = await $.model.complete({ model, system: sys, prompt, effort: JUDGE_EFFORT, maxTokens: 1000, timeoutMs: JUDGE_TIMEOUT_MS })
@@ -2350,9 +2365,9 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.64'
+export const PLUGIN_VERSION = '0.6.65'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'medium post-send judge also sees tool results and agent reports from earlier turns of the same session that share a version, hash, time, number, file name, quoted span or 4-word phrase with the reply (up to 4000 chars, last in hook_evidence), so claims backed by earlier turns are not flagged as unsupported; the check_reply description now starts with Deep mode only; the medium mode line is shortened to Medium mode: reply to J directly (J 30 Nov)'
+export const CHANGELOG_LINE = 'medium post-send judge opens with You judge one assistant reply the user has just received (deep mode keeps draft reply before the user sees it; swap applies to bundled or fetched rules, no-op if the sentence is absent); the post-send Efficiency and Leap ask is shortened from 147 to 95 words with the same rules (J 30 Nov); dangling-ref no longer flags a label that J defined as a bare line-start number, that an earlier assistant reply this session defined, or that sits inside quotes; medium mode logs a verdict per flag (valid if the follow-up Correction shares a distinctive token or phrase with the flag, else dropped) in the Scoreboard deep row and flags_valid and flags_dropped in the deep-stats row; the scoreboard-flush relay now also blocks once at Stop on a J turn when rows are queued and no Scoreboard ArtifactData batch ran this turn (never unattended, throttled to once per 30 min); the briefs of Agent and SendMessage calls (600 chars) are kept as evidence, so a claim that work was queued is backed'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'hook check'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
@@ -2367,8 +2382,8 @@ export async function queueVersionRow($: EngineInterface): Promise<boolean> {
     return true
   } catch { return false }
 }
-type Stats = { date: string; prompts: number; firstPass: number; rounds: number; unchecked: number; uu: number; att?: string; so?: string; jc: number; jok: number; jun: number; tin: number; tout: number; tcache: number; jcs: number; tins: number; touts: number; tcaches: number; epoch?: string; eRounds: number; eFail: boolean; closed?: string; fc: Record<string, number>; dh: Record<string, number>; ds: Record<string, string[]>; tms: number; tn: number; tmax: number; jms: number; crms: number; fs: number[]; fl: number; frms: number; frn: number; frmax: number; fims: number; cms: number; eT0?: number; eT1?: number; ft?: number[]; ff?: number[]; fck?: number[]; ftr?: string[]; flt?: number; flw?: number; lb?: Record<string, LatB>; pf?: number; sbj?: number; rw?: number; post?: string; pFail?: boolean; pc?: number; pp?: number }
-export type StatsRow = { source: 'deep-stats'; date: string; session: string; plugin_version: string; prompts_judged: number; first_draft_pass: number; unchecked: number; unchecked_unattended: number; attended: string; session_origin: string; rounds_total: number; judge_calls: number; judge_ok: number; judge_unavailable: number; tokens_in: number; tokens_out: number; tokens_cache: number; judge_calls_sonnet: number; tokens_in_sonnet: number; tokens_out_sonnet: number; tokens_cache_sonnet: number; fail_checks: Record<string, number>; dark_hits: Record<string, number>; dark_samples: Record<string, string[]>; turn_ms_total: number; turn_count: number; turn_ms_max: number; judge_ms_total: number; checker_rounds_ms_total: number; final_ms_total: number; final_count: number; final_ms_max: number; first_ms_total: number; check_ms_total: number; post_first_ms_total: number; stopped_by_j: number; reworded_sends: number; post_checked?: number; post_problems?: number; lat_ack: LatB; lat_question: LatB; lat_task1: LatB; lat_taskN: LatB }
+type Stats = { date: string; prompts: number; firstPass: number; rounds: number; unchecked: number; uu: number; att?: string; so?: string; jc: number; jok: number; jun: number; tin: number; tout: number; tcache: number; jcs: number; tins: number; touts: number; tcaches: number; epoch?: string; eRounds: number; eFail: boolean; closed?: string; fc: Record<string, number>; dh: Record<string, number>; ds: Record<string, string[]>; tms: number; tn: number; tmax: number; jms: number; crms: number; fs: number[]; fl: number; frms: number; frn: number; frmax: number; fims: number; cms: number; eT0?: number; eT1?: number; ft?: number[]; ff?: number[]; fck?: number[]; ftr?: string[]; flt?: number; flw?: number; lb?: Record<string, LatB>; pf?: number; sbj?: number; rw?: number; post?: string; pFail?: boolean; pc?: number; pp?: number; fv?: number; fd?: number }
+export type StatsRow = { source: 'deep-stats'; date: string; session: string; plugin_version: string; prompts_judged: number; first_draft_pass: number; unchecked: number; unchecked_unattended: number; attended: string; session_origin: string; rounds_total: number; judge_calls: number; judge_ok: number; judge_unavailable: number; tokens_in: number; tokens_out: number; tokens_cache: number; judge_calls_sonnet: number; tokens_in_sonnet: number; tokens_out_sonnet: number; tokens_cache_sonnet: number; fail_checks: Record<string, number>; dark_hits: Record<string, number>; dark_samples: Record<string, string[]>; turn_ms_total: number; turn_count: number; turn_ms_max: number; judge_ms_total: number; checker_rounds_ms_total: number; final_ms_total: number; final_count: number; final_ms_max: number; first_ms_total: number; check_ms_total: number; post_first_ms_total: number; stopped_by_j: number; reworded_sends: number; post_checked?: number; post_problems?: number; flags_valid?: number; flags_dropped?: number; lat_ack: LatB; lat_question: LatB; lat_task1: LatB; lat_taskN: LatB }
 // 0.6.24 speed meter: wall ms turn.start -> turn.complete of deep J-prompt turns (total, count, max), judge call ms, and checker rounds ms (first to last check_reply round end, per prompt; a one-round prompt adds 0). Counts only.
 // 0.6.44: samples are a whitespace-collapsed snippet (first ~300 chars, stored capped at 160 by readStats/trimSamples) of the reply text a dark check judged, never the check message.
 // 0.6.23: dark-check would-be hits per id (dark_hits) and the last 3 snippets each (dark_samples, whole field <= 3000 chars), so a reviewer can tell real misses from false alarms. Snippets are reply text or the check's own message only.
@@ -2387,7 +2402,7 @@ const readStats = async ($: EngineInterface, sid: string, date: string): Promise
   const v = await Promise.resolve().then(() => $.store.get(`${STATS_KEY}:${sid}`)).catch(() => undefined) as Partial<Stats> | undefined
   const fresh = v?.date === date
   const n = (x: unknown): number => (fresh ? Number(x) || 0 : 0)
-  return { date, prompts: n(v?.prompts), firstPass: n(v?.firstPass), rounds: n(v?.rounds), unchecked: n(v?.unchecked), uu: n(v?.uu), att: typeof v?.att === 'string' ? v.att : undefined, so: typeof v?.so === 'string' ? v.so : undefined, jc: n(v?.jc), jok: n(v?.jok), jun: n(v?.jun), tin: n(v?.tin), tout: n(v?.tout), tcache: n(v?.tcache), jcs: n(v?.jcs), tins: n(v?.tins), touts: n(v?.touts), tcaches: n(v?.tcaches), epoch: v?.epoch, eRounds: Number(v?.eRounds) || 0, eFail: v?.eFail === true, closed: v?.closed, tms: n(v?.tms), tn: n(v?.tn), tmax: n(v?.tmax), jms: n(v?.jms), crms: n(v?.crms), fs: fresh && Array.isArray(v?.fs) ? v.fs.map(Number).filter(Number.isFinite).slice(-200) : [], fl: n(v?.fl), frms: n(v?.frms), frn: n(v?.frn), frmax: n(v?.frmax), fims: n(v?.fims), cms: n(v?.cms), sbj: n(v?.sbj), rw: n(v?.rw), pc: n(v?.pc), pp: n(v?.pp), post: typeof v?.post === 'string' ? v.post : undefined, pFail: v?.pFail === true, ...latRead(v, fresh), eT0: Number(v?.eT0) || undefined, eT1: Number(v?.eT1) || undefined, fc: fresh && v?.fc && typeof v.fc === 'object' ? Object.fromEntries(Object.entries(v.fc).map(([k, c]) => [k, Number(c) || 0]).filter(([, c]) => (c as number) > 0)) : {}, dh: fresh && v?.dh && typeof v.dh === 'object' ? Object.fromEntries(Object.entries(v.dh).map(([k, c]) => [k, Number(c) || 0]).filter(([, c]) => (c as number) > 0)) : {}, ds: fresh && v?.ds && typeof v.ds === 'object' ? Object.fromEntries(Object.entries(v.ds).map(([k, a]) => [k, Array.isArray(a) ? a.map(x => String(x).slice(0, 300)) : []])) : {} }
+  return { date, prompts: n(v?.prompts), firstPass: n(v?.firstPass), rounds: n(v?.rounds), unchecked: n(v?.unchecked), uu: n(v?.uu), att: typeof v?.att === 'string' ? v.att : undefined, so: typeof v?.so === 'string' ? v.so : undefined, jc: n(v?.jc), jok: n(v?.jok), jun: n(v?.jun), tin: n(v?.tin), tout: n(v?.tout), tcache: n(v?.tcache), jcs: n(v?.jcs), tins: n(v?.tins), touts: n(v?.touts), tcaches: n(v?.tcaches), epoch: v?.epoch, eRounds: Number(v?.eRounds) || 0, eFail: v?.eFail === true, closed: v?.closed, tms: n(v?.tms), tn: n(v?.tn), tmax: n(v?.tmax), jms: n(v?.jms), crms: n(v?.crms), fs: fresh && Array.isArray(v?.fs) ? v.fs.map(Number).filter(Number.isFinite).slice(-200) : [], fl: n(v?.fl), frms: n(v?.frms), frn: n(v?.frn), frmax: n(v?.frmax), fims: n(v?.fims), cms: n(v?.cms), sbj: n(v?.sbj), rw: n(v?.rw), pc: n(v?.pc), pp: n(v?.pp), fv: n(v?.fv), fd: n(v?.fd), post: typeof v?.post === 'string' ? v.post : undefined, pFail: v?.pFail === true, ...latRead(v, fresh), eT0: Number(v?.eT0) || undefined, eT1: Number(v?.eT1) || undefined, fc: fresh && v?.fc && typeof v.fc === 'object' ? Object.fromEntries(Object.entries(v.fc).map(([k, c]) => [k, Number(c) || 0]).filter(([, c]) => (c as number) > 0)) : {}, dh: fresh && v?.dh && typeof v.dh === 'object' ? Object.fromEntries(Object.entries(v.dh).map(([k, c]) => [k, Number(c) || 0]).filter(([, c]) => (c as number) > 0)) : {}, ds: fresh && v?.ds && typeof v.ds === 'object' ? Object.fromEntries(Object.entries(v.ds).map(([k, a]) => [k, Array.isArray(a) ? a.map(x => String(x).slice(0, 300)) : []])) : {} }
 }
 // One or more dark would-be hits ({id, snip}); live checks never reach here. Refreshes today's row when it already exists.
 export async function statsDark($: EngineInterface, hits: { id: string; snip?: string }[]): Promise<void> {
@@ -2412,7 +2427,7 @@ async function statsRound($: EngineInterface, epoch: string | number, failed: bo
   await $.store.set(`${STATS_KEY}:${sid}`, { ...st, eT0: same && st.eT0 !== undefined ? st.eT0 : at, eT1: at, rounds: st.rounds + 1, epoch: e, eRounds: (same ? st.eRounds : 0) + 1, eFail: (same && st.eFail) || failed, fc: failed ? ids.reduce((a, id) => ({ ...a, [id]: (a[id] ?? 0) + 1 }), { ...st.fc }) : st.fc })
 }
 export const statsRow = (sid: string, date: string, st: Stats): StatsRow => ({ source: 'deep-stats', date, session: sid, plugin_version: PLUGIN_VERSION, prompts_judged: st.prompts, first_draft_pass: st.firstPass, unchecked: st.unchecked, unchecked_unattended: st.uu ?? 0, attended: st.att ?? '', session_origin: st.so ?? '', rounds_total: st.rounds,
-  judge_calls: st.jc, judge_ok: st.jok, judge_unavailable: st.jun, tokens_in: st.tin, tokens_out: st.tout, tokens_cache: st.tcache, judge_calls_sonnet: st.jcs, tokens_in_sonnet: st.tins, tokens_out_sonnet: st.touts, tokens_cache_sonnet: st.tcaches, fail_checks: { ...st.fc }, dark_hits: { ...st.dh }, dark_samples: trimSamples(st.ds), turn_ms_total: st.tms, turn_count: st.tn, turn_ms_max: st.tmax, judge_ms_total: st.jms, checker_rounds_ms_total: st.crms, ...finalRow(st), stopped_by_j: st.sbj ?? 0, reworded_sends: st.rw ?? 0, ...((st.pc ?? 0) > 0 ? { post_checked: st.pc, post_problems: st.pp ?? 0 } : {}), first_ms_total: st.fims, check_ms_total: st.cms })
+  judge_calls: st.jc, judge_ok: st.jok, judge_unavailable: st.jun, tokens_in: st.tin, tokens_out: st.tout, tokens_cache: st.tcache, judge_calls_sonnet: st.jcs, tokens_in_sonnet: st.tins, tokens_out_sonnet: st.touts, tokens_cache_sonnet: st.tcaches, fail_checks: { ...st.fc }, dark_hits: { ...st.dh }, dark_samples: trimSamples(st.ds), turn_ms_total: st.tms, turn_count: st.tn, turn_ms_max: st.tmax, judge_ms_total: st.jms, checker_rounds_ms_total: st.crms, ...finalRow(st), stopped_by_j: st.sbj ?? 0, reworded_sends: st.rw ?? 0, ...((st.pc ?? 0) > 0 ? { post_checked: st.pc, post_problems: st.pp ?? 0, flags_valid: st.fv ?? 0, flags_dropped: st.fd ?? 0 } : {}), first_ms_total: st.fims, check_ms_total: st.cms })
 // 0.6.33 reply latency. final_* (the main metric): per J message (prompt.submit, or the delivery of a mid-turn one), ms until the LAST J-visible message
 // (SendUserMessage that went out, or final text; a Stop re-check correction included) before the next J prompt or the end of the turn chain. The open group
 // (fs = its message arrival times, fl = its last visible message) is added provisionally by finalOf and committed (frms/frn/frmax) when the next J prompt starts.
@@ -2589,13 +2604,13 @@ export async function mediumCheck($: EngineInterface, o: { text: string; f: Deep
   const all = deepProblems(o.text, o.f)
   const sid = String(await Promise.resolve().then(() => $.session.id()).catch(() => '?'))
   const pre: Problem[] = []
-  const dr = danglingRefs(o.text, saidIn(sid), o.webText)
+  const dr = danglingRefs(o.text, labelsIn(sid, o.text), o.webText)
   if (dr.length > 0) pre.push({ id: 'dangling-ref', text: danglingMsg(dr) })
   const hl = (o.hookLines ?? '').trim() === '' ? '' : `Hook lines shown to the assistant with J's message this turn (written by the hook, trusted): ${o.hookLines!.slice(0, HOOK_LINES_MAX)}\n`
   const ev = `${o.already.length === 0 ? '' : `Already sent to J this turn: ${o.already.join('\n---\n')}\n`}${o.auto.length === 0 ? '' : `Auto-evidence: ${o.auto.join('; ')}`}`.slice(-20_000)
   const eo = await Promise.resolve().then(() => $.store.get(`${EARLIER_KEY}:${sid}`)).catch(() => undefined)
   const eb = Array.isArray(eo) ? earlierBlock(eo as EarlierEntry[], o.text, evTurn) : '' // 0.6.64: matching results from earlier turns of this session
-  const jr = await judgeReply($, o.text, askNote(o.asked, o.already.length > 0), ev, `${o.turnResults}${hl === '' ? '' : `\n${hl}`}${eb === '' ? '' : `\n${eb}`}`, o.f) // 0.6.62: hook lines, 0.6.64: earlier matches, last, so the tail-kept hook_evidence keeps them
+  const jr = await judgeReply($, o.text, askNote(o.asked, o.already.length > 0), ev, `${o.turnResults}${hl === '' ? '' : `\n${hl}`}${eb === '' ? '' : `\n${eb}`}`, o.f, true) // 0.6.62: hook lines, 0.6.64: earlier matches, last, so the tail-kept hook_evidence keeps them
   const answered = jr.status !== 'unavailable'
   const dark = (id: string): boolean => logOnly(id) || (answered && DEEP_DARK.has(id))
   const soft = all.filter(x => dark(x.id))
@@ -2607,6 +2622,32 @@ export async function mediumCheck($: EngineInterface, o: { text: string; f: Deep
 }
 // 0.6.61 medium: one post-send check of the sent text. Counts the prompt as judged (closed at turn end by statsTurnEnd), its problems in fail_checks
 // (as a failed round does; rounds_total unchanged: 0 rounds pre-send), and post_checked / post_problems; problems also go out as one Scoreboard deep row.
+// 0.6.65 per-flag verdicts (medium): the Scoreboard row written for a reply's flags, kept until the follow-up arrives.
+const postRowBy = new Map<string, { id: string; data: DeepRow }>()
+export type FlagVerdict = { id: string; text: string; verdict: 'valid' | 'dropped' }
+const correctionParas = (t: string): string => t.split(/\n\s*\n/).filter(x => /^[\s>*_#-]*(?:\*\*|__)?Correction:/i.test(x)).join('\n')
+// valid: the follow-up has a **Correction:** paragraph sharing a distinctive token, 4-word phrase or quoted span with the problem (0.6.64 matcher); else dropped.
+export const flagVerdicts = (probs: Problem[], followUp: string): FlagVerdict[] => {
+  const c = correctionParas(followUp)
+  const cd = distinct(c), flatC = ` ${c.toLowerCase().replace(/[^a-z0-9'\u2019]+/g, ' ')} `
+  return probs.map(p => {
+    const text = p.text.slice(0, 300), d = distinct(text), flatP = ` ${text.toLowerCase().replace(/[^a-z0-9'\u2019]+/g, ' ')} `
+    const hit = c !== '' && ([...d.tok].some(x => cd.tok.has(x)) || [...d.phr].some(x => cd.phr.has(x)) || d.quo.some(q => flatC.includes(` ${q.replace(/[^a-z0-9'\u2019]+/g, ' ').trim()} `)) || cd.quo.some(q => flatP.includes(` ${q.replace(/[^a-z0-9'\u2019]+/g, ' ').trim()} `)))
+    return { id: p.id, text, verdict: hit ? 'valid' as const : 'dropped' as const }
+  })
+}
+export async function recordFlagVerdicts($: EngineInterface, sid: string, probs: Problem[], followUp: string): Promise<FlagVerdict[]> {
+  const v = flagVerdicts(probs, followUp)
+  try {
+    const nv = v.filter(x => x.verdict === 'valid').length, nd = v.length - nv
+    const row = postRowBy.get(sid); postRowBy.delete(sid)
+    if (row !== undefined) await upsertRows($, [{ id: row.id, data: { ...row.data, flags: v, valid_n: nv, dropped_n: nd, followup: followUp.slice(0, 1500) } }])
+    const date = sgtIso(await nowMs($)).slice(0, 10), st = await readStats($, sid, date)
+    st.fv = (st.fv ?? 0) + nv; st.fd = (st.fd ?? 0) + nd
+    await $.store.set(`${STATS_KEY}:${sid}`, st)
+  } catch { /* logging never affects a turn */ }
+  return v
+}
 export async function statsPost($: EngineInterface, epoch: string | number, probs: Problem[]): Promise<void> {
   try {
     const sid = String(await $.session.id()), now = await nowMs($), date = sgtIso(now).slice(0, 10), st = await readStats($, sid, date), e = String(epoch)
@@ -2614,8 +2655,27 @@ export async function statsPost($: EngineInterface, epoch: string | number, prob
     st.post = e; st.pFail = probs.length > 0; st.pc = (st.pc ?? 0) + 1; st.pp = (st.pp ?? 0) + probs.length
     if (probs.length > 0) for (const id of new Set([...probs.map(x => x.id), ...judgeLetters(probs)])) st.fc[id] = (st.fc[id] ?? 0) + 1
     await $.store.set(`${STATS_KEY}:${sid}`, st)
-    if (probs.length > 0) await upsertRows($, [{ id: `deep-${sid.slice(0, 8)}-${now.toString(36)}-post`, data: deepRow(probs, 'corrected post-send', sid, now) }])
+    if (probs.length > 0) {
+      const row = { id: `deep-${sid.slice(0, 8)}-${now.toString(36)}-post`, data: deepRow(probs, 'corrected post-send', sid, now) }
+      postRowBy.set(sid, row)
+      await upsertRows($, [row])
+    }
   } catch { /* logging never affects a turn */ }
+}
+// 0.6.65 scoreboard-flush at Stop: the relay text when rows are queued (corrRelay throttles to once per RELAY_AGE_MS, so an ignored block retries at a later Stop); never unattended.
+async function stopFlush($: EngineInterface, schedFire: string): Promise<string | undefined> {
+  try {
+    const who = await sessionWho($)
+    return withSchedule(who, schedFire).unattended ? undefined : await corrRelay($)
+  } catch { return undefined }
+}
+export const dispatchBrief = (e: Record<string, unknown>): { label: string; text: string } | undefined => {
+  if (!/^(?:Agent|Task|SendMessage)$/.test(String(e.tool ?? ''))) return undefined
+  const str = (v: unknown): string => typeof v === 'string' ? v : v === undefined || v === null ? '' : JSON.stringify(v)
+  const text = (e.tool === 'SendMessage' ? str(e.message) : str(e.prompt)).replace(/\s+/g, ' ').trim().slice(0, 600)
+  if (text === '') return undefined
+  const what = (e.tool === 'SendMessage' ? str(e.summary) : str(e.description)).replace(/\s+/g, ' ').trim().slice(0, 80)
+  return { label: `dispatched: ${what === '' ? String(e.tool) : what}`, text }
 }
 async function recordOutcome($: EngineInterface, epoch: string | number, probs: Problem[], kind: 'fail' | 'fixed' | 'cap', n: number): Promise<void> {
   await statsRound($, epoch, kind === 'fail' || (kind === 'cap' && probs.length > 0), [...new Set([...probs.map(x => x.id), ...judgeLetters(probs)])]).catch(() => undefined)
@@ -2800,12 +2860,14 @@ export const register: Register = on => {
   let early = '' // 0.6.10: text known before the first work call — the turn's opening text plus SendUserMessage texts sent at work 0
 
   let epoch = '0' // one per J prompt (time + random, survives a reload): the per-draft failure count in the store belongs to one epoch
-  const newEpoch = (): void => { epoch = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; denied = 0; countedUnchecked.clear(); stopBlocked.clear(); stopTexts = []; stopChainDone = false; postAsked = false; postChecked = false }
+  const newEpoch = (): void => { epoch = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; denied = 0; countedUnchecked.clear(); stopBlocked.clear(); stopTexts = []; stopChainDone = false; postAsked = false; postChecked = false; pendingFlags = undefined }
   const countedUnchecked = new Set<string>() // 0.6.28: hashes of unchecked replies already counted this prompt (Stop and turn end see the same text)
   let promptLines = '' // 0.6.62: the context lines this hook added to J's latest message; the post-send judge sees them
   let postAsked = false // 0.6.58: the post-send Stop block (postSendAsk) already went out for this J prompt
   let postChecked = false // 0.6.61 medium: the post-send check ran on this J prompt's sent text (the turn-end carry lines then skip it, as for a passed deep reply)
   let sleepPending: string | undefined // 0.6.58: night-nudge sleep-log write, computed at the J message, sent post-send
+  let flushCalled = false // 0.6.65: an ArtifactData batch to the Scoreboard went out this turn
+  let pendingFlags: Problem[] | undefined // 0.6.65: this prompt's medium flags awaiting the follow-up text
   let stopChainDone = false // 0.6.29: a Stop re-check passed, was footer-only or got its correction sent: no further Stop re-check until J's next prompt
   let stopTexts: string[] = [] // 0.6.49: texts the Stop re-check blocked this prompt (J already saw them): a later send or draft may not repeat them
   const stopBlocked = new Set<string>() // 0.6.28: hashes the Stop re-check already blocked once this prompt (never twice: no loop)
@@ -3008,10 +3070,11 @@ export const register: Register = on => {
     if (last.trim() !== '' && finalPassed.has(replyHash(last))) {
       if (postAsked) return sleepOnly()
       const b = postSendStep((await readMode($, mode)) === 'deep', last)
-      if (b === undefined) return {}
+      if (b === undefined) { const fb = flushCalled ? undefined : await stopFlush($, schedFire); if (fb === undefined) return {}; stopChainDone = true; return { block: fb } } // 0.6.65
       stopChainDone = true // the follow-up (or no text) ends the chain: never re-checked
       return { block: b }
     }
+    if (stopChainDone && pendingFlags !== undefined) { const pf = pendingFlags; pendingFlags = undefined; await recordFlagVerdicts($, String(await Promise.resolve().then(() => $.session.id()).catch(() => '?')), pf, last) } // 0.6.65: the follow-up is never re-checked; its Correction decides each flag
     if (stopChainDone) return sleepOnly() // 0.6.29: the re-check already ran in this chain; a forced closing line is never re-blocked
     // 0.6.61 medium: J already has the reply; the same rule checks and judge run once on what was sent, then one block asks for one short follow-up.
     if (jTurn && !postAsked && (await readMode($, mode)) === 'medium') {
@@ -3028,7 +3091,8 @@ export const register: Register = on => {
       }
       who ??= await sessionWho($)
       const b = mediumAsk(text, probs, !withSchedule(who, schedFire).unattended)
-      if (b === undefined) return next(e)
+      if (b === undefined) { const fb = flushCalled ? undefined : await stopFlush($, schedFire); if (fb === undefined) return next(e); stopChainDone = true; return { block: fb } } // 0.6.65
+      if (probs.length > 0 && !withSchedule(who, schedFire).unattended) pendingFlags = probs
       stopChainDone = true // the follow-up (or no text) ends the chain: never re-checked
       return { block: b }
     }
@@ -3043,6 +3107,7 @@ export const register: Register = on => {
       if (!wh.unattended && !stopBlocked.has(h)) { stopBlocked.add(h); stopTexts = [...stopTexts, last.slice(0, 3000)].slice(-5); return { block: reworded ? STOP_REWORDED : STOP_RECHECK } }
     }
     if (sleepPending !== undefined) return sleepOnly() // 0.6.58: light mode / unchecked short reply: the sleep log still goes out post-send
+    if (jTurn && !flushCalled) { const fb = await stopFlush($, schedFire); if (fb !== undefined) { stopChainDone = true; return { block: fb } } } // 0.6.65
     return next(e)
   })
 
@@ -3052,6 +3117,7 @@ export const register: Register = on => {
       evTurn = String(e.turnId ?? '')
       count = 0
       turnFired = false
+      flushCalled = false
       handoffTurn = pendingHandoff
       pendingHandoff = false
       proof = false
@@ -3179,7 +3245,7 @@ export const register: Register = on => {
       }
       const pre: Problem[] = sg.length > 0 ? [{ id: SOURCE_GATE_ID, text: `cite a source in evidence or label it (inferred / estimate / unverified / requested / planned): ${sg.slice(0, 3).join(' | ')}` }] : []
       // 0.6.25: the dangling-reference check (undefined labels, missing D-items) runs pre-send too, not only after J saw the text.
-      const dr = danglingRefs(text, saidIn(String(await Promise.resolve().then(() => $.session.id()).catch(() => '?'))), webText)
+      const dr = danglingRefs(text, labelsIn(String(await Promise.resolve().then(() => $.session.id()).catch(() => '?')), text), webText)
       if (dr.length > 0) pre.push({ id: 'dangling-ref', text: danglingMsg(dr) })
       // 0.6.25: after a Stop-hook block, the continuation sends only what is new (nothing, if the fix was bookkeeping).
       // 0.6.49: a text the Stop re-check blocked is also J-seen; a draft that differs from it (not a whitespace-only variant) may not repeat its lines.
@@ -3331,7 +3397,7 @@ export const register: Register = on => {
       if (work === 0) early += `\n${said}`
       // 0.6.10: a mid-turn ask counts as held only when it was knowable before the work (knowableAsks); one sent before any work never is.
       if (asksJ(said) && (work === 0 || knowableAsks(said, early).length > 0)) askAt ??= work
-      const dangling = preChecked ? [] : danglingRefs(said, saidIn(await $.session.id()), webText)
+      const dangling = preChecked ? [] : danglingRefs(said, labelsIn(await $.session.id(), said), webText)
       if (dangling.length > 0) notes.push(danglingMsg(dangling))
     }
     const sidT = await Promise.resolve().then(() => $.session.id()).catch(() => '?')
@@ -3401,6 +3467,7 @@ export const register: Register = on => {
     const startedAt = timed ? await nowMs($) : 0
     const ran = await next(e)
     const endedAt = timed ? await nowMs($) : 0
+    if (e.agentId === undefined && ARTIFACT_DATA.test(e.tool) && String((e as Record<string, unknown>).action) === 'batch' && String((e as Record<string, unknown>).url ?? '').includes(SCOREBOARD_URL.split('/').pop()!)) flushCalled = true // 0.6.65
     if (e.agentId === undefined && !READ_ONLY_TOOL.test(e.tool) && e.tool !== CHECK_TOOL && e.tool !== 'SendUserMessage') { // 0.6.22 generic auto-evidence (a denied or errored call counts: a later retry that succeeded is visible)
       const { tool: _t, agentId: _a, tool_use_id: _u, ...inp } = e as Record<string, unknown>
       const rs = String(ran.deny !== undefined ? ran.deny : ran.text ?? (typeof ran.result === 'string' ? ran.result : JSON.stringify(ran.result ?? ''))).replace(/\s+/g, ' ').trim().slice(0, 200)
@@ -3419,6 +3486,8 @@ export const register: Register = on => {
       if (scripts(e.tool)) scripted = true
       if (e.agentId === undefined) {
         const rt = String(ran.text ?? (typeof ran.result === 'string' ? ran.result : JSON.stringify(ran.result ?? '')))
+        const dsp = dispatchBrief(e as unknown as Record<string, unknown>) // 0.6.65: the brief of work J's assistant dispatched is evidence of what was queued
+        if (dsp !== undefined) { await rec($, mode, 'tool', dsp.label, dsp.text).catch(() => undefined); turnResults = `${turnResults} [${dsp.label}] ${dsp.text}`.slice(-6000) }
         await rec($, mode, e.tool === 'SubagentHandback' ? 'agent' : 'tool', e.tool === 'SubagentHandback' ? 'hand-back' : e.tool, e.tool === 'SubagentHandback' ? String((e as Record<string, unknown>).message ?? rt) : rt).catch(() => undefined)
       }
       turnResults = `${turnResults} [${e.tool}${inputDigest(e as unknown as Record<string, unknown>)}] ${String(ran.text ?? (typeof ran.result === 'string' ? ran.result : JSON.stringify(ran.result ?? ''))).slice(0, 1500)}`.slice(-6000)
@@ -3570,7 +3639,7 @@ export const register: Register = on => {
     if (missingChecked(asked, e.answer)) extra.push(msg('checked-line'))
     if (!skipDeep && !anyTool && openQuestions(e.answer, asked).length > 0) extra.push(msg('open-question'))
     if (!skipDeep && !looked && absoluteClaims(e.answer, asked).length > 0) extra.push(msg('unbacked-absolute')) // 0.6.11: no lookup tool this turn
-    const dangling = skipDeep ? [] : danglingRefs(e.answer, saidIn(sid), webText) // 0.6.25: a passed reply had this check pre-send
+    const dangling = skipDeep ? [] : danglingRefs(e.answer, labelsIn(sid, e.answer), webText) // 0.6.25: a passed reply had this check pre-send
     if (dangling.length > 0) extra.push(danglingMsg(dangling))
     if (jTurn && !qeFired && redrafts(asked, e.answer, docEdited)) extra.push(msg('question-edit'))
     if (reasks(asked) && !rx('reask-guard','ok').test(e.answer)) extra.push(msg('reask-guard'))

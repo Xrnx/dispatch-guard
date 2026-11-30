@@ -15,6 +15,8 @@ const rig = (on: any, opts: { decision?: string; reason?: string; down?: string;
   on('store.set', (_$: any, e: any) => { mem[e.key] = e.value; return { value: undefined } })
   on('session.id', () => ({ value: 'session-W1300000' }))
   on('session.messages', () => ({ value: [] }))
+  on('turn.start', (_$: any, e: any) => ({ turnId: e.turnId ?? 't' }))
+  on('classic.Stop', () => ({}))
   on('clock.now', () => ({ value: clock.now }))
   // A query ($.tool.check, no tool_use_id) gets the session's declarative verdict; a real call is allowed, as the classifier or the
   // person allows the main model's own write in production.
@@ -268,4 +270,28 @@ test('0.6.59 a refused one-shot row is still dropped; a refused unwritten row wi
   f.mem.corrLog = [row('hook-W6590002-a', { n: 1 }), row('hook-W6590002-b', { n: 2 })]
   await $.tool.call({ tool: 'ArtifactData', action: 'batch', url: SCOREBOARD_URL, writes: [{ op: 'set', collection: 'corrections', doc_id: 'hook-W6590002-a', data: { n: 1 } }, { op: 'set', collection: 'corrections', doc_id: 'hook-W6590002-b', data: { n: 2 } }] } as any)
   expect((f.mem.corrLog as any[]).map(q => q.id)).toEqual(['hook-W6590002-b'])
+})
+
+// 0.6.65: the relay also fires at Stop on a J turn (the prompt relay only reaches non-J turns).
+const jTurn = async ($: any, id: string, on: any): Promise<void> => { await $.prompt.submit({ text: 'hello' } as any); await $.turn.start({ text: 'hello', turnId: id } as any) }
+const stop = async ($: any): Promise<any> => await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: 'Noted.' })
+test('0.6.65 scoreboard-flush at Stop: queued rows and no Scoreboard batch this turn -> one block with the batch text; throttled after', async ($, on) => {
+  const f = rig(on, { decision: 'ask' })
+  f.mem.corrLog = QUEUE()
+  await flush($)
+  f.clock.now = T0 + RELAY_AGE_MS + MIN
+  await jTurn($, 's1', on)
+  const r = await stop($)
+  expect(String(r?.block ?? '')).toMatch(/scoreboard-flush: 2 Scoreboard row\(s\) queued/)
+  expect(String(r.block)).toContain(SCOREBOARD_URL)
+  expect(String((await stop($))?.block ?? '')).not.toMatch(/scoreboard-flush/) // once per RELAY_AGE_MS; a later Stop retries after that
+})
+test('0.6.65 scoreboard-flush at Stop: a Scoreboard ArtifactData batch this turn -> no block', async ($, on) => {
+  const f = rig(on, { decision: 'ask' })
+  f.mem.corrLog = QUEUE()
+  await flush($)
+  f.clock.now = T0 + RELAY_AGE_MS + MIN
+  await jTurn($, 's2', on)
+  await $.tool.call({ tool: 'ArtifactData', action: 'batch', url: SCOREBOARD_URL, writes: [{ op: 'set', collection: 'corrections', doc_id: 'zz', data: {} }] } as any)
+  expect(String((await stop($))?.block ?? '')).not.toMatch(/scoreboard-flush/)
 })
