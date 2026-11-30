@@ -41,8 +41,8 @@ test('0.6.58 pre-send: a Prevention line without "Why you caught it" is not a pr
   expect(f.result).not.toMatch(/Why you caught it/)
 })
 
-test('0.6.58 check_reply description keeps footers out of the draft and names the post-send ask', () => {
+test('0.6.61 check_reply description: plain wording, no footer sentence', () => {
   expect(CHECK_SPEC.description).not.toMatch(/lines before the first call/)
-  expect(CHECK_SPEC.description).toMatch(/footers out of the draft/)
-  expect(CHECK_SPEC.description).toMatch(/after the reply is sent/)
+  expect(CHECK_SPEC.description).toMatch(/write only that text as your reply/)
+  expect(CHECK_SPEC.description).not.toMatch(/footers out of the draft/)
 })
