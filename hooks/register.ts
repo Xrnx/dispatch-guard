@@ -1585,7 +1585,7 @@ export const STOP_REWORDED = 'Your sent text differs from the passed draft. Run 
 // blocks once with this. Footer questions only for a substantive deep reply; the sleep-log write (night-nudge) rides along whenever one is pending.
 export const POSTSEND_NONE = 'If nothing is worth sending, end the turn with no text, not even "none". If the app then asks for visible output, write one line of 8 words or fewer with no claims, e.g. "Nothing to add."'
 // 0.6.61 medium: `problems` = what the post-send check found on the sent text; each becomes a one-line Correction: after a fresh lookup.
-export const MISS_LINES = 'For each mistake or correction, write: "Correction:" naming the fix only. "Why you caught it:" why J, not Claude, spotted it (or that the guard did), plus the follow-up J would ask (does it cover every case? why was J needed?), ending with whether the chain is closed. "Prevention:" the source change made this turn, or "none — <why>" only when no change or check is possible.'
+export const MISS_LINES = 'For each mistake or correction, write three paragraphs with a blank line between them, each label in bold: "**Correction:**" naming the fix only. "**Why you caught it:**" why J, not Claude, spotted it (or that the guard did), plus the follow-up J would ask (does it cover every case? why was J needed?), ending with whether the chain is closed. "**Prevention:**" the source change made this turn, or "none — <why>" only when no change or check is possible.'
 export const postSendAsk = (o: { footers: boolean; prevention?: boolean; sleep?: string; problems?: string[] }): string | undefined => {
   const probs = o.problems ?? []
   const body: string[] = []
@@ -2301,9 +2301,9 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.62'
+export const PLUGIN_VERSION = '0.6.63'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'post-send judge also sees the context lines the hook added to the message from J (mode line, Session facts, time), capped at 1500 chars and placed last in hook_evidence, so claims those lines back are not flagged as unsupported (J 30 Nov)'
+export const CHANGELOG_LINE = 'the post-send miss lines ask for bold labels (Correction, Why you caught it, Prevention) as three paragraphs with a blank line between them (J 30 Nov)'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'hook check'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
