@@ -1549,21 +1549,25 @@ const NONPREV_KEY = 'nonPrevention'
 
 
 
-// 0.6.15 reply modes. Deep (default): the reply is drafted inside check_reply and written as the final text once it returns PASS (mid-turn messages: SendUserMessage with the passed text). Light: as before.
-export type ReplyMode = 'deep' | 'light'
-export const MODE_KEY = 'replyMode'
+// 0.6.15 reply modes. Deep: the reply is drafted inside check_reply and written as the final text once it returns PASS (mid-turn messages: SendUserMessage with the passed text). Light: as before.
+// 0.6.61 (J 30 Nov 12:49-12:52): medium, the default: no pre-send round trip; after J has the reply, the classic.Stop hook runs the same rule checks and
+// judge once on the sent text and blocks once to ask for one short follow-up (a one-line Correction: per real problem, Efficiency/Leap). Deep and light unchanged.
+export type ReplyMode = 'deep' | 'medium' | 'light'
+export const DEFAULT_MODE: ReplyMode = 'medium'
+// 0.6.61: a new key, so the new default reaches every install once; a choice stored under the old 'replyMode' key is not read.
+export const MODE_KEY = 'replyMode061'
 export const DENY_KEY = 'deepDenials'
-const MODE_CMD = /^\s*[*_`"']*(deep|light)\s+mode[*_`"']*(?:\s+(?:please|now|on))?\s*[.!]?\s*$/i
-// A command only when the whole prompt is "deep mode" / "light mode" (optionally please/now/on, one . or !); anything after it is a sentence, not a command.
+const MODE_CMD = /^\s*[*_`"']*(deep|medium|light)\s+mode[*_`"']*(?:\s+(?:please|now|on))?\s*[.!]?\s*$/i
+// A command only when the whole prompt is "deep mode" / "medium mode" / "light mode" (optionally please/now/on, one . or !); anything after it is a sentence, not a command.
 export const modeCommand = (text: string): ReplyMode | undefined => {
   const m = MODE_CMD.exec(jText(String(text ?? '')))
   return m === null ? undefined : (m[1].toLowerCase() as ReplyMode)
 }
 export async function readMode($: EngineInterface, cached?: ReplyMode): Promise<ReplyMode> {
   const v = await Promise.resolve().then(() => $.store.get(MODE_KEY)).catch(() => undefined)
-  return v === undefined ? (cached ?? 'deep') : modeOf(v)
+  return v === undefined ? (cached ?? DEFAULT_MODE) : modeOf(v)
 }
-export const modeOf = (v: unknown): ReplyMode => (v === 'light' ? 'light' : 'deep')
+export const modeOf = (v: unknown): ReplyMode => (v === 'light' || v === 'deep' || v === 'medium' ? v : DEFAULT_MODE)
 export const CHECK_TOOL = 'mcp__dispatch-guard__check_reply'
 export const SET_RULES_TOOL = 'mcp__dispatch-guard__set_rules'
 export const RULES_KEY = 'standingRules' // `standingRules:<session>` = the user's standing rules text, capped at RULES_MAX chars
@@ -1574,16 +1578,25 @@ export const SEND_JUDGE = true
 export const SEND_ROUTE = false
 export const ROUTE_LINE = `Send every reply to J with SendUserMessage: it runs the same check before J sees it and holds a failing draft (check_reply first is optional and saves a round). After it goes out, end the turn with no text.`
 // 0.6.28: the Stop re-check (once per text): the reply reached J unchecked; check it now and send only a correction.
-export const STOP_RECHECK = `Deep mode: this reply reached J without a check_reply PASS. Call ${CHECK_TOOL} now with this exact reply as text. If it passes, end the turn with no text: J already has it, so never write it again as your final reply or send it with SendUserMessage (if the app then asks for visible output, one line of at most 8 words with no claims, e.g. "Nothing to add."; it is not checked again). If it fails, send J only the correction (what was wrong, the fixed line) with SendUserMessage, then end the turn with no text (no "I sent a correction" wrap-up); never repeat the reply.`
+export const STOP_RECHECK = `Deep mode: this reply reached J without a check_reply PASS. Call ${CHECK_TOOL} now with this exact reply as text. J already has it: never write it or send it again. If it passes, end the turn with no text; if the app then asks for visible output, write one line of 8 words or fewer with no claims, e.g. "Nothing to add." (not checked again). If it fails, send J only the correction (what was wrong, the fixed line) with SendUserMessage, then end the turn with no text and no "I sent a correction" line.`
 // W24 (0.6.39): a final reply that differs (whitespace-normalised) from every text check_reply passed this turn is blocked with this instead.
-export const STOP_REWORDED = 'Sent text differs from the passed draft. Re-run check_reply on the exact text you sent; from now on the final reply must be the passed text verbatim.'
+export const STOP_REWORDED = 'Your sent text differs from the passed draft. Run check_reply again on the exact text you sent. From now on, reply with the passed text, word for word.'
 // 0.6.58 post-send phase (J 29 Nov: "send the main message first (no efficiency or leap)"): once per J prompt, after J has the passed reply, the Stop hook
 // blocks once with this. Footer questions only for a substantive deep reply; the sleep-log write (night-nudge) rides along whenever one is pending.
-export const POSTSEND_NONE = 'If there is nothing worth sending, end the turn with no text (no "none" line; if the app then asks for visible output, one line of at most 8 words with no claims, e.g. "Nothing to add.").'
-export const postSendAsk = (o: { footers: boolean; prevention?: boolean; sleep?: string }): string | undefined => {
+export const POSTSEND_NONE = 'If nothing is worth sending, end the turn with no text, not even "none". If the app then asks for visible output, write one line of 8 words or fewer with no claims, e.g. "Nothing to add."'
+// 0.6.61 medium: `problems` = what the post-send check found on the sent text; each becomes a one-line Correction: after a fresh lookup.
+export const MISS_LINES = 'For each mistake or correction, write: "Correction:" naming the fix only. "Why you caught it:" why J, not Claude, spotted it (or that the guard did), plus the follow-up J would ask (does it cover every case? why was J needed?), ending with whether the chain is closed. "Prevention:" the source change made this turn, or "none — <why>" only when no change or check is possible.'
+export const postSendAsk = (o: { footers: boolean; prevention?: boolean; sleep?: string; problems?: string[] }): string | undefined => {
+  const probs = o.problems ?? []
+  const body: string[] = []
+  if (probs.length > 0) body.push(`The check of your sent reply found: ${probs.map((p, i) => `${i + 1}) ${p}`).join(' ')} Check each one now with a tool. Drop any that the check shows was fine; each real one is a mistake.`)
+  // 0.6.61 (J's preferences trimmed 30 Nov 13:02): how a miss is reported lives here now, for every mistake or correction.
+  if (probs.length > 0 || o.prevention === true) body.push(MISS_LINES)
+  // 0.6.61: the full Efficiency/Leap definitions live here (J's preferences, edited 30 Nov 12:58, no longer ask for them in the reply).
+  if (o.footers) body.push(`Efficiency: one self-made improvement (what the first draft or the work lacked, as a fact). First check whether this reply could have reached J sooner. Never work for J. A cheap, reversible one: do it this turn and report it as done. Leap: one non-obvious idea beyond the natural next step. It reframes the problem, links projects or removes a recurring cost, and cites the event that shows the need. Cheap and reversible: do it now; otherwise propose it with its payoff. If either is worth J's time, add it as a short **Efficiency:** or **Leap:** line. End a change with "done in <where>" only if you made it this turn. End an idea you did not build with "(proposal, needs J)".`)
   const parts: string[] = []
-  if (o.footers) parts.push(`Post-send: J already has your reply; never repeat it. Does it have an efficiency upgrade (what the first draft or the work lacked, as a fact) or a leap (one non-obvious idea beyond the next step, citing the event that shows the need) worth J's time?${o.prevention === true ? ' It has a Correction with no Prevention: send "Prevention:" (the change made, or none + why) and "Why you caught it:".' : ''} If yes, send ONE short follow-up message with only those lines (**Efficiency:** / **Leap:**); a change ends "done in <where>" only if made this turn, an idea not built ends "(proposal, needs J)". ${POSTSEND_NONE}`)
-  if (o.sleep !== undefined) parts.push(`${o.footers ? '' : 'Post-send: '}${o.sleep} Do this write now, silently${o.footers ? '' : `; ${POSTSEND_NONE}`}`)
+  if (body.length > 0) parts.push(`Post-send: J already has your reply. Never repeat it. ${body.join(' ')} Send at most ONE short follow-up message with only these lines; it is not checked again. ${POSTSEND_NONE}`)
+  if (o.sleep !== undefined) parts.push(`${body.length > 0 ? '' : 'Post-send: '}${o.sleep} Do this write now, silently.${body.length > 0 ? '' : ` ${POSTSEND_NONE}`}`)
   return parts.length === 0 ? undefined : parts.join(' ')
 }
 // 0.6.29 (J 12:40, repeat loop): the Stop re-check's own exemptions. A short text (under deep-judge minWords, no claim word, not a yes/no
@@ -1598,11 +1611,15 @@ export const footerOnly = (probs: { id: string; text: string }[]): boolean => pr
   return snips.length > 0 && snips.every(l => /^[\s*_>#-]*(?:efficiency|leap|prevention)\b/i.test(l)) // a Correction line's closure is substantive
 })
 export const NO_OUTPUT_NUDGE = /^\s*\[?\s*Your previous response had no visible output\b/i
-export const DEEP_LINE = `Deep mode: draft the reply, call ${CHECK_TOOL} with {text, ask, evidence} (ask = J's message this turn, verbatim; evidence = one line per claim: <claim> ← <source: tool + time, agent report + time, J's words, or inferred/estimate>) and fix every listed problem until it returns PASS <hash>, then write that exact text as your final reply: nothing before or after it. Write the draft only inside the check_reply call; no visible text before the final reply. A mid-turn message to J goes out with the SendUserMessage tool, only after check_reply passed that exact text. No **Efficiency:**/**Leap:**/Prevention footers in the draft: the guard asks for them after the reply is sent. Rule checks require: every figure and done-claim in evidence or labelled inferred/estimate/requested; no unchecked absolutes, open questions or offers.`
+export const DEEP_LINE = `Deep mode: draft the reply and call ${CHECK_TOOL} with {text, ask, evidence}. ask = J's message this turn, word for word. evidence = one line per claim: <claim> ← <source: tool + time, agent report + time, J's words, or inferred/estimate>. Fix every problem it lists until it returns PASS <hash>, then write only that text as your reply. Write the draft only inside check_reply; show no text before the reply. A mid-turn message to J goes out with SendUserMessage, and only after check_reply passed that exact text. Rule checks require: every figure and done-claim is in evidence or labelled inferred/estimate/requested; no unchecked absolutes, open questions or offers.`
+// 0.6.61 medium: the prompt line (no check_reply round trip; the check runs once after the reply is sent).
+export const MEDIUM_LINE = `Medium mode: write your reply to J directly; no check_reply call is needed. After J has it, the guard checks it once and may ask for a one-line Correction. Every figure and done-claim still needs a source from this turn, or a label: inferred, estimate or requested.`
 export const replyHash = (t: string): string => { const n = String(t ?? '').replace(/\s+/g, ' ').trim(); return `${fnv8(n)}${n.length.toString(36)}` }
 export const modeSwitchLine = (m: ReplyMode): string => m === 'deep'
   ? 'Mode switched to deep: replies are checked before J sees them (a few seconds slower).'
-  : 'Mode switched to light: replies go straight out; the turn-end check may add a Correction: afterwards.'
+  : m === 'medium'
+    ? 'Mode switched to medium: replies go straight to J; the guard checks each one once after it is sent and may add a one-line Correction.'
+    : 'Mode switched to light: replies go straight out; the turn-end check may add a Correction: afterwards.'
 export type DeepFacts = { asked: string; corpus: string; looked: boolean; anyTool: boolean; jTurn: boolean; acted: boolean; landed?: boolean; saved?: boolean; askTool?: boolean; wrote?: boolean; hadLeap?: boolean; hadEff?: boolean; launch?: boolean; changed?: boolean; acts?: Act[]; open?: boolean }
 // Deterministic pre-send checks on one message's text (the same checks the turn-end pass runs); returns the exact problems.
 export type Problem = { id: string; text: string; weak?: boolean }
@@ -2128,9 +2145,9 @@ const evChain = new Map<string, Promise<unknown>>() // serialises read-modify-wr
 export let evTurn = '' // turn id of the running main turn: its tool entries are already in hook_evidence
 export const SESSION_INDEX_KEY = 'sessionIndex'
 export const KEEP_SESSIONS = 20
-// 0.6.18: evidence is kept in deep mode only.
+// 0.6.18: evidence is kept in deep mode only; 0.6.61: also in medium (its post-send judge reads it).
 async function rec($: EngineInterface, mode: ReplyMode | undefined, kind: 'tool' | 'agent' | 'reply', label: string, text: string): Promise<void> {
-  if ((await readMode($, mode)) === 'deep') await recordEvidence($, kind, label, text)
+  if ((await readMode($, mode)) !== 'light') await recordEvidence($, kind, label, text)
 }
 export async function recordEvidence($: EngineInterface, kind: 'tool' | 'agent' | 'reply', label: string, text: string): Promise<void> {
   const cap = num('deep-evidence', 'sessionChars')
@@ -2249,7 +2266,7 @@ export const cleanProblem = (t: string, id = 'judge'): string => {
   if (id !== 'judge') x = x.split(':')[0]
   return x.trim().slice(0, 160)
 }
-export type DeepRow = { source: 'deep'; category: string; category_orig: 'pre-send'; check_ids: string[]; problems: string[]; outcome: 'fixed' | 'sent at cap'; session: string; time: string; date: string; chat: ''; words: ''; wrong: string; covered: false; rule: ''; count: 1; auto: true }
+export type DeepRow = { source: 'deep'; category: string; category_orig: 'pre-send' | 'post-send'; check_ids: string[]; problems: string[]; outcome: 'fixed' | 'sent at cap' | 'corrected post-send'; session: string; time: string; date: string; chat: ''; words: ''; wrong: string; covered: false; rule: ''; count: 1; auto: true }
 // 0.6.17 privacy: Scoreboard rows carry generic labels only, never problem text (it can repeat draft or client words).
 export const PROBLEM_LABELS = ['unsupported claim', 'contradicted claim', 'undone work', 'unanswered question', 'footer/format', 'other'] as const
 export const problemLabel = (p: Problem): string => {
@@ -2267,7 +2284,8 @@ export const deepCategory = (labels: readonly string[]): string =>
 export const deepRow = (probs: Problem[], outcome: DeepRow['outcome'], session: string, now: number): DeepRow => {
   const checks = [...new Set(probs.map(x => x.id))]
   const labels = [...new Set(probs.map(problemLabel))]
-  return { source: 'deep', category: deepCategory(labels), category_orig: 'pre-send', check_ids: checks, problems: labels, outcome, session, time: sgtIso(now).slice(11, 16), date: sgtIso(now).slice(0, 10), chat: '', words: '', wrong: `pre-send: ${checks.join(', ')}`, covered: false, rule: '', count: 1, auto: true }
+  const phase = outcome === 'corrected post-send' ? 'post-send' : 'pre-send' // 0.6.61: a medium-mode row is found after J saw the reply
+  return { source: 'deep', category: deepCategory(labels), category_orig: phase, check_ids: checks, problems: labels, outcome, session, time: sgtIso(now).slice(11, 16), date: sgtIso(now).slice(0, 10), chat: '', words: '', wrong: `${phase}: ${checks.join(', ')}`, covered: false, rule: '', count: 1, auto: true }
 }
 const OPEN_KEY = 'deepOpen' // `deepOpen:<session>` = {epoch, rows:[{id,data}]}: this prompt's failed drafts awaiting an outcome
 async function upsertRows($: EngineInterface, rows: { id: string; data: unknown }[]): Promise<void> {
@@ -2283,9 +2301,9 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.60'
+export const PLUGIN_VERSION = '0.6.61'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'Stop re-check post-send bug fix, no new check and none loosened: when the Stop re-check of a reply J already has passes (also footer-only), the 0.6.58 post-send step runs in that PASS result, once per J prompt with the same conditions (J turn, check tool present, substantive, deep mode), so a substantive reply sent unchecked or at the round cap still gets the Efficiency/Leap (and Prevention) follow-up ask and the pending sleep log; no ask, it says end with no text as before; a failed re-check keeps its correction path.'
+export const CHANGELOG_LINE = 'medium mode, the new default (J 30 Nov): no check_reply round trip before sending; once J has the reply, the Stop hook runs the same rule checks and judge once on the sent text with the auto-collected evidence (source-gate, evidence-first and stop-repeat need a pre-send draft and stay deep-only) and asks once for ONE short follow-up: a one-line Correction per real problem, checked with a tool first, the Why you caught it and Prevention lines, and Efficiency/Leap; the follow-up is never re-checked; each checked reply with problems is a Scoreboard deep row, outcome "corrected post-send"; deep-stats count it with 0 rounds (post_checked, post_problems). Deep and light unchanged; "deep mode", "medium mode" or "light mode" switches; the mode is stored under a new key, so the new default reaches every install. Plain-language pass on DEEP_LINE ("write only that text as your reply"), STOP_RECHECK, STOP_REWORDED and the post-send ask; DEEP_LINE drops its footer sentence; the post-send ask carries the full Efficiency/Leap definitions and the miss lines.'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'hook check'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
@@ -2300,8 +2318,8 @@ export async function queueVersionRow($: EngineInterface): Promise<boolean> {
     return true
   } catch { return false }
 }
-type Stats = { date: string; prompts: number; firstPass: number; rounds: number; unchecked: number; uu: number; att?: string; so?: string; jc: number; jok: number; jun: number; tin: number; tout: number; tcache: number; jcs: number; tins: number; touts: number; tcaches: number; epoch?: string; eRounds: number; eFail: boolean; closed?: string; fc: Record<string, number>; dh: Record<string, number>; ds: Record<string, string[]>; tms: number; tn: number; tmax: number; jms: number; crms: number; fs: number[]; fl: number; frms: number; frn: number; frmax: number; fims: number; cms: number; eT0?: number; eT1?: number; ft?: number[]; ff?: number[]; fck?: number[]; ftr?: string[]; flt?: number; flw?: number; lb?: Record<string, LatB>; pf?: number; sbj?: number; rw?: number }
-export type StatsRow = { source: 'deep-stats'; date: string; session: string; plugin_version: string; prompts_judged: number; first_draft_pass: number; unchecked: number; unchecked_unattended: number; attended: string; session_origin: string; rounds_total: number; judge_calls: number; judge_ok: number; judge_unavailable: number; tokens_in: number; tokens_out: number; tokens_cache: number; judge_calls_sonnet: number; tokens_in_sonnet: number; tokens_out_sonnet: number; tokens_cache_sonnet: number; fail_checks: Record<string, number>; dark_hits: Record<string, number>; dark_samples: Record<string, string[]>; turn_ms_total: number; turn_count: number; turn_ms_max: number; judge_ms_total: number; checker_rounds_ms_total: number; final_ms_total: number; final_count: number; final_ms_max: number; first_ms_total: number; check_ms_total: number; post_first_ms_total: number; stopped_by_j: number; reworded_sends: number; lat_ack: LatB; lat_question: LatB; lat_task1: LatB; lat_taskN: LatB }
+type Stats = { date: string; prompts: number; firstPass: number; rounds: number; unchecked: number; uu: number; att?: string; so?: string; jc: number; jok: number; jun: number; tin: number; tout: number; tcache: number; jcs: number; tins: number; touts: number; tcaches: number; epoch?: string; eRounds: number; eFail: boolean; closed?: string; fc: Record<string, number>; dh: Record<string, number>; ds: Record<string, string[]>; tms: number; tn: number; tmax: number; jms: number; crms: number; fs: number[]; fl: number; frms: number; frn: number; frmax: number; fims: number; cms: number; eT0?: number; eT1?: number; ft?: number[]; ff?: number[]; fck?: number[]; ftr?: string[]; flt?: number; flw?: number; lb?: Record<string, LatB>; pf?: number; sbj?: number; rw?: number; post?: string; pFail?: boolean; pc?: number; pp?: number }
+export type StatsRow = { source: 'deep-stats'; date: string; session: string; plugin_version: string; prompts_judged: number; first_draft_pass: number; unchecked: number; unchecked_unattended: number; attended: string; session_origin: string; rounds_total: number; judge_calls: number; judge_ok: number; judge_unavailable: number; tokens_in: number; tokens_out: number; tokens_cache: number; judge_calls_sonnet: number; tokens_in_sonnet: number; tokens_out_sonnet: number; tokens_cache_sonnet: number; fail_checks: Record<string, number>; dark_hits: Record<string, number>; dark_samples: Record<string, string[]>; turn_ms_total: number; turn_count: number; turn_ms_max: number; judge_ms_total: number; checker_rounds_ms_total: number; final_ms_total: number; final_count: number; final_ms_max: number; first_ms_total: number; check_ms_total: number; post_first_ms_total: number; stopped_by_j: number; reworded_sends: number; post_checked?: number; post_problems?: number; lat_ack: LatB; lat_question: LatB; lat_task1: LatB; lat_taskN: LatB }
 // 0.6.24 speed meter: wall ms turn.start -> turn.complete of deep J-prompt turns (total, count, max), judge call ms, and checker rounds ms (first to last check_reply round end, per prompt; a one-round prompt adds 0). Counts only.
 // 0.6.44: samples are a whitespace-collapsed snippet (first ~300 chars, stored capped at 160 by readStats/trimSamples) of the reply text a dark check judged, never the check message.
 // 0.6.23: dark-check would-be hits per id (dark_hits) and the last 3 snippets each (dark_samples, whole field <= 3000 chars), so a reviewer can tell real misses from false alarms. Snippets are reply text or the check's own message only.
@@ -2320,7 +2338,7 @@ const readStats = async ($: EngineInterface, sid: string, date: string): Promise
   const v = await Promise.resolve().then(() => $.store.get(`${STATS_KEY}:${sid}`)).catch(() => undefined) as Partial<Stats> | undefined
   const fresh = v?.date === date
   const n = (x: unknown): number => (fresh ? Number(x) || 0 : 0)
-  return { date, prompts: n(v?.prompts), firstPass: n(v?.firstPass), rounds: n(v?.rounds), unchecked: n(v?.unchecked), uu: n(v?.uu), att: typeof v?.att === 'string' ? v.att : undefined, so: typeof v?.so === 'string' ? v.so : undefined, jc: n(v?.jc), jok: n(v?.jok), jun: n(v?.jun), tin: n(v?.tin), tout: n(v?.tout), tcache: n(v?.tcache), jcs: n(v?.jcs), tins: n(v?.tins), touts: n(v?.touts), tcaches: n(v?.tcaches), epoch: v?.epoch, eRounds: Number(v?.eRounds) || 0, eFail: v?.eFail === true, closed: v?.closed, tms: n(v?.tms), tn: n(v?.tn), tmax: n(v?.tmax), jms: n(v?.jms), crms: n(v?.crms), fs: fresh && Array.isArray(v?.fs) ? v.fs.map(Number).filter(Number.isFinite).slice(-200) : [], fl: n(v?.fl), frms: n(v?.frms), frn: n(v?.frn), frmax: n(v?.frmax), fims: n(v?.fims), cms: n(v?.cms), sbj: n(v?.sbj), rw: n(v?.rw), ...latRead(v, fresh), eT0: Number(v?.eT0) || undefined, eT1: Number(v?.eT1) || undefined, fc: fresh && v?.fc && typeof v.fc === 'object' ? Object.fromEntries(Object.entries(v.fc).map(([k, c]) => [k, Number(c) || 0]).filter(([, c]) => (c as number) > 0)) : {}, dh: fresh && v?.dh && typeof v.dh === 'object' ? Object.fromEntries(Object.entries(v.dh).map(([k, c]) => [k, Number(c) || 0]).filter(([, c]) => (c as number) > 0)) : {}, ds: fresh && v?.ds && typeof v.ds === 'object' ? Object.fromEntries(Object.entries(v.ds).map(([k, a]) => [k, Array.isArray(a) ? a.map(x => String(x).slice(0, 300)) : []])) : {} }
+  return { date, prompts: n(v?.prompts), firstPass: n(v?.firstPass), rounds: n(v?.rounds), unchecked: n(v?.unchecked), uu: n(v?.uu), att: typeof v?.att === 'string' ? v.att : undefined, so: typeof v?.so === 'string' ? v.so : undefined, jc: n(v?.jc), jok: n(v?.jok), jun: n(v?.jun), tin: n(v?.tin), tout: n(v?.tout), tcache: n(v?.tcache), jcs: n(v?.jcs), tins: n(v?.tins), touts: n(v?.touts), tcaches: n(v?.tcaches), epoch: v?.epoch, eRounds: Number(v?.eRounds) || 0, eFail: v?.eFail === true, closed: v?.closed, tms: n(v?.tms), tn: n(v?.tn), tmax: n(v?.tmax), jms: n(v?.jms), crms: n(v?.crms), fs: fresh && Array.isArray(v?.fs) ? v.fs.map(Number).filter(Number.isFinite).slice(-200) : [], fl: n(v?.fl), frms: n(v?.frms), frn: n(v?.frn), frmax: n(v?.frmax), fims: n(v?.fims), cms: n(v?.cms), sbj: n(v?.sbj), rw: n(v?.rw), pc: n(v?.pc), pp: n(v?.pp), post: typeof v?.post === 'string' ? v.post : undefined, pFail: v?.pFail === true, ...latRead(v, fresh), eT0: Number(v?.eT0) || undefined, eT1: Number(v?.eT1) || undefined, fc: fresh && v?.fc && typeof v.fc === 'object' ? Object.fromEntries(Object.entries(v.fc).map(([k, c]) => [k, Number(c) || 0]).filter(([, c]) => (c as number) > 0)) : {}, dh: fresh && v?.dh && typeof v.dh === 'object' ? Object.fromEntries(Object.entries(v.dh).map(([k, c]) => [k, Number(c) || 0]).filter(([, c]) => (c as number) > 0)) : {}, ds: fresh && v?.ds && typeof v.ds === 'object' ? Object.fromEntries(Object.entries(v.ds).map(([k, a]) => [k, Array.isArray(a) ? a.map(x => String(x).slice(0, 300)) : []])) : {} }
 }
 // One or more dark would-be hits ({id, snip}); live checks never reach here. Refreshes today's row when it already exists.
 export async function statsDark($: EngineInterface, hits: { id: string; snip?: string }[]): Promise<void> {
@@ -2345,7 +2363,7 @@ async function statsRound($: EngineInterface, epoch: string | number, failed: bo
   await $.store.set(`${STATS_KEY}:${sid}`, { ...st, eT0: same && st.eT0 !== undefined ? st.eT0 : at, eT1: at, rounds: st.rounds + 1, epoch: e, eRounds: (same ? st.eRounds : 0) + 1, eFail: (same && st.eFail) || failed, fc: failed ? ids.reduce((a, id) => ({ ...a, [id]: (a[id] ?? 0) + 1 }), { ...st.fc }) : st.fc })
 }
 export const statsRow = (sid: string, date: string, st: Stats): StatsRow => ({ source: 'deep-stats', date, session: sid, plugin_version: PLUGIN_VERSION, prompts_judged: st.prompts, first_draft_pass: st.firstPass, unchecked: st.unchecked, unchecked_unattended: st.uu ?? 0, attended: st.att ?? '', session_origin: st.so ?? '', rounds_total: st.rounds,
-  judge_calls: st.jc, judge_ok: st.jok, judge_unavailable: st.jun, tokens_in: st.tin, tokens_out: st.tout, tokens_cache: st.tcache, judge_calls_sonnet: st.jcs, tokens_in_sonnet: st.tins, tokens_out_sonnet: st.touts, tokens_cache_sonnet: st.tcaches, fail_checks: { ...st.fc }, dark_hits: { ...st.dh }, dark_samples: trimSamples(st.ds), turn_ms_total: st.tms, turn_count: st.tn, turn_ms_max: st.tmax, judge_ms_total: st.jms, checker_rounds_ms_total: st.crms, ...finalRow(st), stopped_by_j: st.sbj ?? 0, reworded_sends: st.rw ?? 0, first_ms_total: st.fims, check_ms_total: st.cms })
+  judge_calls: st.jc, judge_ok: st.jok, judge_unavailable: st.jun, tokens_in: st.tin, tokens_out: st.tout, tokens_cache: st.tcache, judge_calls_sonnet: st.jcs, tokens_in_sonnet: st.tins, tokens_out_sonnet: st.touts, tokens_cache_sonnet: st.tcaches, fail_checks: { ...st.fc }, dark_hits: { ...st.dh }, dark_samples: trimSamples(st.ds), turn_ms_total: st.tms, turn_count: st.tn, turn_ms_max: st.tmax, judge_ms_total: st.jms, checker_rounds_ms_total: st.crms, ...finalRow(st), stopped_by_j: st.sbj ?? 0, reworded_sends: st.rw ?? 0, ...((st.pc ?? 0) > 0 ? { post_checked: st.pc, post_problems: st.pp ?? 0 } : {}), first_ms_total: st.fims, check_ms_total: st.cms })
 // 0.6.33 reply latency. final_* (the main metric): per J message (prompt.submit, or the delivery of a mid-turn one), ms until the LAST J-visible message
 // (SendUserMessage that went out, or final text; a Stop re-check correction included) before the next J prompt or the end of the turn chain. The open group
 // (fs = its message arrival times, fl = its last visible message) is added provisionally by finalOf and committed (frms/frn/frmax) when the next J prompt starts.
@@ -2465,9 +2483,10 @@ export async function statsTurnEnd($: EngineInterface, epoch: string | number, r
     const sid = String(await $.session.id()), date = sgtIso(await nowMs($)).slice(0, 10), st = await readStats($, sid, date), e = String(epoch)
     if (st.closed === e) return // one count per prompt
     const checked = st.epoch === e && st.eRounds > 0
-    if (checked || reply === 'short') {
+    const post = st.post === e // 0.6.61 medium: judged once after J had the reply (0 rounds pre-send); a problem found there is not a first-draft pass
+    if (checked || post || reply === 'short') {
       st.prompts += 1
-      if (!(checked && st.eFail)) st.firstPass += 1
+      if (!(checked && st.eFail) && !(post && st.pFail)) st.firstPass += 1
     }
     if (reply === 'unchecked') { if (who?.unattended === true) st.uu += 1; else st.unchecked += 1 }
     if (who !== undefined) { st.att = who.attended; st.so = who.origin !== '' ? who.origin : (who.scheduled ?? '') }
@@ -2510,6 +2529,39 @@ export async function statsUnchecked($: EngineInterface, who?: SessionWho, rewor
     await $.store.set(`${STATS_KEY}:${sid}`, st)
     await upsertRows($, [{ id: `deepstats-${sid}-${date}`, data: statsRow(sid, date, st) }])
     await corrFlush($).catch(() => 0)
+  } catch { /* logging never affects a turn */ }
+}
+// 0.6.61 medium post-send check of `text` (this prompt's J-facing texts: SendUserMessage texts + the final text). The same checks as a deep check_reply
+// round, minus the ones that need the drafter's evidence field or a pre-send draft (source-gate, evidence-first, stop-repeat): rule checks (logOnly ids
+// logged dark, DEEP_DARK dark once the judge answers, footer ids left to the footer ask), dangling-ref, then the C2 judge with the auto-collected
+// evidence. Weak problems alone never fail (as deepGate). Logs stats and the Scoreboard row; returns the live problems.
+export async function mediumCheck($: EngineInterface, o: { text: string; f: DeepFacts; asked: string; already: string[]; auto: string[]; turnResults: string; webText: string; epoch: string | number }): Promise<Problem[]> {
+  const all = deepProblems(o.text, o.f)
+  const sid = String(await Promise.resolve().then(() => $.session.id()).catch(() => '?'))
+  const pre: Problem[] = []
+  const dr = danglingRefs(o.text, saidIn(sid), o.webText)
+  if (dr.length > 0) pre.push({ id: 'dangling-ref', text: danglingMsg(dr) })
+  const ev = `${o.already.length === 0 ? '' : `Already sent to J this turn: ${o.already.join('\n---\n')}\n`}${o.auto.length === 0 ? '' : `Auto-evidence: ${o.auto.join('; ')}`}`.slice(-20_000)
+  const jr = await judgeReply($, o.text, askNote(o.asked, o.already.length > 0), ev, o.turnResults, o.f)
+  const answered = jr.status !== 'unavailable'
+  const dark = (id: string): boolean => logOnly(id) || (answered && DEEP_DARK.has(id))
+  const soft = all.filter(x => dark(x.id))
+  if (soft.length > 0) await statsDark($, soft.map(x => ({ id: x.id, snip: o.text })))
+  const live = [...all.filter(x => !dark(x.id) && !RECHECK_FOOTER.has(x.id)), ...pre, ...(answered ? jr.problems.map(t => ({ id: 'judge', text: `judge: ${t}` })) : [])]
+  const probs = live.some(x => x.weak !== true) ? live : []
+  await statsPost($, o.epoch, probs)
+  return probs
+}
+// 0.6.61 medium: one post-send check of the sent text. Counts the prompt as judged (closed at turn end by statsTurnEnd), its problems in fail_checks
+// (as a failed round does; rounds_total unchanged: 0 rounds pre-send), and post_checked / post_problems; problems also go out as one Scoreboard deep row.
+export async function statsPost($: EngineInterface, epoch: string | number, probs: Problem[]): Promise<void> {
+  try {
+    const sid = String(await $.session.id()), now = await nowMs($), date = sgtIso(now).slice(0, 10), st = await readStats($, sid, date), e = String(epoch)
+    if (st.post === e) return // once per prompt
+    st.post = e; st.pFail = probs.length > 0; st.pc = (st.pc ?? 0) + 1; st.pp = (st.pp ?? 0) + probs.length
+    if (probs.length > 0) for (const id of new Set([...probs.map(x => x.id), ...judgeLetters(probs)])) st.fc[id] = (st.fc[id] ?? 0) + 1
+    await $.store.set(`${STATS_KEY}:${sid}`, st)
+    if (probs.length > 0) await upsertRows($, [{ id: `deep-${sid.slice(0, 8)}-${now.toString(36)}-post`, data: deepRow(probs, 'corrected post-send', sid, now) }])
   } catch { /* logging never affects a turn */ }
 }
 async function recordOutcome($: EngineInterface, epoch: string | number, probs: Problem[], kind: 'fail' | 'fixed' | 'cap', n: number): Promise<void> {
@@ -2695,9 +2747,10 @@ export const register: Register = on => {
   let early = '' // 0.6.10: text known before the first work call — the turn's opening text plus SendUserMessage texts sent at work 0
 
   let epoch = '0' // one per J prompt (time + random, survives a reload): the per-draft failure count in the store belongs to one epoch
-  const newEpoch = (): void => { epoch = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; denied = 0; countedUnchecked.clear(); stopBlocked.clear(); stopTexts = []; stopChainDone = false; postAsked = false }
+  const newEpoch = (): void => { epoch = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; denied = 0; countedUnchecked.clear(); stopBlocked.clear(); stopTexts = []; stopChainDone = false; postAsked = false; postChecked = false }
   const countedUnchecked = new Set<string>() // 0.6.28: hashes of unchecked replies already counted this prompt (Stop and turn end see the same text)
   let postAsked = false // 0.6.58: the post-send Stop block (postSendAsk) already went out for this J prompt
+  let postChecked = false // 0.6.61 medium: the post-send check ran on this J prompt's sent text (the turn-end carry lines then skip it, as for a passed deep reply)
   let sleepPending: string | undefined // 0.6.58: night-nudge sleep-log write, computed at the J message, sent post-send
   let stopChainDone = false // 0.6.29: a Stop re-check passed, was footer-only or got its correction sent: no further Stop re-check until J's next prompt
   let stopTexts: string[] = [] // 0.6.49: texts the Stop re-check blocked this prompt (J already saw them): a later send or draft may not repeat them
@@ -2768,17 +2821,24 @@ export const register: Register = on => {
         await Promise.resolve().then(() => $.store.set(MODE_KEY, cmd)).catch(() => undefined)
         e = { ...e, context: [...(e.context ?? []), modeSwitchLine(cmd)] }
       }
-      if ((cmd ?? await readMode($, mode)) === 'deep') {
+      const m0 = cmd ?? await readMode($, mode)
+      const withFacts = async (): Promise<void> => { // the Session facts line (deep, and 0.6.61 medium)
+        const fm = num('deep-evidence', 'factsChars')
+        if (fm > 0 && e.agentId === undefined) {
+          const sid = String(await Promise.resolve().then(() => $.session.id()).catch(() => '?'))
+          const fl = factsLine(String(await Promise.resolve().then(() => $.store.get(`${SESSION_EV_KEY}:${sid}`)).catch(() => '') ?? ''), await Promise.resolve().then(() => $.store.get(`${AGENT_REPORTS_KEY}:${sid}`)).catch(() => undefined), await openCount($).catch(() => 0), fm)
+          e = { ...e, context: [...(e.context ?? []), fl] }
+        }
+      }
+      if (m0 === 'deep') {
         sendOk = await hasCheckTool($)
         if (sendOk) {
           e = { ...e, context: [...(e.context ?? []), deepLine()] }
-          const fm = num('deep-evidence', 'factsChars')
-          if (fm > 0 && e.agentId === undefined) {
-            const sid = String(await Promise.resolve().then(() => $.session.id()).catch(() => '?'))
-            const fl = factsLine(String(await Promise.resolve().then(() => $.store.get(`${SESSION_EV_KEY}:${sid}`)).catch(() => '') ?? ''), await Promise.resolve().then(() => $.store.get(`${AGENT_REPORTS_KEY}:${sid}`)).catch(() => undefined), await openCount($).catch(() => 0), fm)
-            e = { ...e, context: [...(e.context ?? []), fl] }
-          }
+          await withFacts()
         }
+      } else if (m0 === 'medium') { // 0.6.61: no check_reply round trip, so no tool-list gate; the check runs post-send at classic.Stop
+        e = { ...e, context: [...(e.context ?? []), MEDIUM_LINE] }
+        await withFacts()
       }
     }
     // 0.6.0 mid-turn: J's own message while a main turn runs (turnId set, or between turn.start and turn.complete).
@@ -2869,7 +2929,15 @@ export const register: Register = on => {
   const postSendStep = (deep: boolean, sent: string): string | undefined => {
     postAsked = true
     const footers = jTurn && sendOk && substantive(sent) && deep
-    const b = postSendAsk({ footers, prevention: footers && (correctionWithoutPrevention(sent, asked) || preventionWithoutWhy(sent, asked)), sleep: sleepPending })
+    const miss = jTurn && sendOk && deep && (correctionWithoutPrevention(sent, asked) || preventionWithoutWhy(sent, asked)) // 0.6.61: any length
+    const b = postSendAsk({ footers, prevention: miss, sleep: sleepPending })
+    sleepPending = undefined
+    return b
+  }
+  // 0.6.61 medium: the follow-up ask from the post-send check's problems (no $ here: closure state only).
+  const mediumAsk = (text: string, probs: Problem[], attended: boolean): string | undefined => {
+    const footers = attended && text !== '' && substantive(text)
+    const b = postSendAsk({ footers, prevention: attended && text !== '' && (correctionWithoutPrevention(text, asked) || preventionWithoutWhy(text, asked)), sleep: sleepPending, problems: attended ? probs.map(x => x.text) : [] })
     sleepPending = undefined
     return b
   }
@@ -2887,6 +2955,25 @@ export const register: Register = on => {
       return { block: b }
     }
     if (stopChainDone) return sleepOnly() // 0.6.29: the re-check already ran in this chain; a forced closing line is never re-blocked
+    // 0.6.61 medium: J already has the reply; the same rule checks and judge run once on what was sent, then one block asks for one short follow-up.
+    if (jTurn && !postAsked && (await readMode($, mode)) === 'medium') {
+      postAsked = true
+      const parts = [...new Set([...sentText, last].map(t => t.trim()).filter(t => t !== ''))]
+      const text = parts.join('\n\n')
+      let probs: Problem[] = []
+      if (text !== '' && !skipJudge(text, asked)) { // a short reply is not checked, as deep lets it skip check_reply
+        postChecked = true
+        openNow = boardLive || (await openCount($).catch(() => 0)) > 0
+        const already = [...new Set([...priorFacing, ...delivered])].filter(t => !parts.includes(t.trim()))
+        const auto = [...agentLaunches.slice(-15).map(a => `launched ${a}`), ...turnSends.slice(-15), ...turnActs.slice(-30)]
+        probs = await mediumCheck($, { text, f: facts(), asked, already, auto, turnResults, webText, epoch })
+      }
+      who ??= await sessionWho($)
+      const b = mediumAsk(text, probs, !withSchedule(who, schedFire).unattended)
+      if (b === undefined) return next(e)
+      stopChainDone = true // the follow-up (or no text) ends the chain: never re-checked
+      return { block: b }
+    }
     if (last.trim() !== '' && jTurn && sendOk && !stopShort(last) && (await readMode($, mode)) === 'deep') {
       const h = replyHash(last)
       who ??= await sessionWho($)
@@ -3354,9 +3441,12 @@ export const register: Register = on => {
     lastFacing = [...priorFacing, ...sentText, String(e.answer ?? '')].filter(t => t.trim() !== '') // 0.6.25: kept across a chain of continuations
     // 0.6.16: deep mode's final reply is the draft check_reply passed; a final text with no matching PASS this turn is logged (never blocked).
     const finalText = String(e.answer ?? '').trim() !== ''
-    const isDeep = jTurn && sendOk && finalText && (await readMode($, mode)) === 'deep'
-    const skipDeep = isDeep && finalPassed.has(replyHash(e.answer)) // already checked pre-send by the same checks: no double count, no carry line
-    if (isDeep) await queueVersionRow($) // 0.6.29: first deep J turn on a new version writes its Scoreboard fixes row
+    const modeNow = await readMode($, mode)
+    const isDeep = jTurn && sendOk && finalText && modeNow === 'deep'
+    const isMedium = jTurn && modeNow === 'medium' // 0.6.61
+    // already checked by the same checks (pre-send in deep; 0.6.61: post-send in medium, the follow-up included): no double count, no carry line
+    const skipDeep = (isDeep && finalPassed.has(replyHash(e.answer))) || (isMedium && postChecked)
+    if (isDeep || (isMedium && finalText)) await queueVersionRow($) // 0.6.29: first deep (0.6.61: or medium) J turn on a new version writes its Scoreboard fixes row
     if (skipDeep) markLines(e.answer)
     // 0.6.54: STOP_RECHECK allows one short no-claim line after a passed re-check ("Nothing to add."; not checked again): never counted unchecked, even when J asked yes/no.
     const recheckFiller = (stopBlocked.size > 0 && finalText && stopShort(String(e.answer ?? ''))) || (postAsked && stopChainDone && !skipDeep) // 0.6.58: the post-send follow-up is never counted unchecked
@@ -3369,9 +3459,9 @@ export const register: Register = on => {
     if (!jTurn && stopBlocked.size > 0 && finalText && sendOk) await statsReply($, [], 0, false, [], { tools: toolN, words: wordCount(e.answer) }) // 0.6.33: the guard-started continuation of a Stop re-check: its final text is the last J-visible message of the prompt
     // W23: a final text outside the deep J-turn path below (an agent/notification turn's text, light mode) also ends the wait, so the next J prompt
     // never books it as stopped_by_j; it is recorded as the reply in deep mode, dropped (as before) otherwise.
-    const deepNow = sendOk && (await readMode($, mode)) === 'deep'
+    const deepNow = (sendOk && modeNow === 'deep') || modeNow === 'medium' // 0.6.61: medium keeps the deep-stats counters
     if (finalText && replyWaits.length > 0 && !(jTurn && deepNow)) { const r = takeReply(); if (deepNow) await statsReply($, r.w, r.c, r.g, r.w, { tools: toolN, at: r.at, tier: r.tr, words: wordCount(e.answer) }) }
-    if (jTurn && sendOk && (await readMode($, mode)) === 'deep') {
+    if (jTurn && deepNow) {
       who ??= await sessionWho($)
       const wh = withSchedule(who, schedFire)
       const seen = countedUnchecked.has(replyHash(String(e.answer ?? ''))) // 0.6.28: already counted at its Stop

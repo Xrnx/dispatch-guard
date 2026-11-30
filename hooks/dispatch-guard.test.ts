@@ -3,7 +3,7 @@ import { CARD } from './orchestrator-card'
 import { askPush, askAnswered, buildAsk, NO_NEW_ASK, EARLIER_ASKS, ASK_DONE_MAX, type AskState } from './register'
 import { validatePack, bundledPackJson, BUNDLED_VERSION, mergePack, bundledRules } from './rulepack'
 import { closureMisses, evidenceFirstHit, evidenceCall, realChange, actsOf, deepCategory, jRow, corrRow, prefilterLines, repeatedLines } from './register'
-import { MISSING_LINE, sessionBlock, SESSION_INDEX_KEY, KEEP_SESSIONS, problemLabel, SET_RULES_TOOL, RULES_KEY, deepLine, setRules, cleanProblem, deepRow, tokensOf, JUDGE_TOKENS_KEY, judgeRules, skipJudge, denyCap, modeCommand, deepProblems, missingEfficiency, deepMissingLeap, replyHash, CHECK_TOOL, MODE_KEY, DENY_LOG_KEY, CAUGHT_KEY, JUDGE_KEY, JUDGE_RULES, parseJudge, DEEP_LINE, DEEP_DARK, CHECK_SPEC, stubOutput, undefinedLabels, questionOnly, redrafts, missingLeap, uncomputed, numbersIn, nonPreventions, startsWork, answersFirst, scopePhrases, asksJ, buriedAsks, promises, parkedFix, foregroundWait, offers, RELAY_AT, longPoints, unverified, unproven, DIR_TOKEN, SKILLS_ROOT, fnv8, scopeCtx, jText, reasks, splitCard, stripFrontmatter, correcting, corrCategory, SCOREBOARD_URL, clockStamp, danglingRefs, isJ, knowableAsks, inputAsk, workMade, draftGap, missUnlanded, fixEvidence, settleRow, absoluteClaims, openQuestions, PLUGIN_VERSION, sourceGate, efficiencyFix, STATS_KEY, statsRow, DARK_SAMPLES_CAP, STOP_RECHECK, STOP_REWORDED, SEND_JUDGE, SEND_ROUTE, ROUTE_LINE, statsJudge, STYLE_PROBLEM, inputDigest, keywordList, stateClaim, stopShort, footerOnly, NO_OUTPUT_NUDGE, versionRow, VERSION_ROW_KEY, CHANGELOG_LINE, classifyTier, askCount, wordCount, judgeLetters, ANSWERED_NOTE, nightLog, nightLine, postSendAsk } from './register'
+import { MISSING_LINE, sessionBlock, SESSION_INDEX_KEY, KEEP_SESSIONS, problemLabel, SET_RULES_TOOL, RULES_KEY, deepLine, setRules, cleanProblem, deepRow, tokensOf, JUDGE_TOKENS_KEY, judgeRules, skipJudge, denyCap, modeCommand, deepProblems, missingEfficiency, deepMissingLeap, replyHash, CHECK_TOOL, MODE_KEY, DENY_LOG_KEY, CAUGHT_KEY, JUDGE_KEY, JUDGE_RULES, parseJudge, DEEP_LINE, DEEP_DARK, CHECK_SPEC, stubOutput, undefinedLabels, questionOnly, redrafts, missingLeap, uncomputed, numbersIn, nonPreventions, startsWork, answersFirst, scopePhrases, asksJ, buriedAsks, promises, parkedFix, foregroundWait, offers, RELAY_AT, longPoints, unverified, unproven, DIR_TOKEN, SKILLS_ROOT, fnv8, scopeCtx, jText, reasks, splitCard, stripFrontmatter, correcting, corrCategory, SCOREBOARD_URL, clockStamp, danglingRefs, isJ, knowableAsks, inputAsk, workMade, draftGap, missUnlanded, fixEvidence, settleRow, absoluteClaims, openQuestions, PLUGIN_VERSION, sourceGate, efficiencyFix, STATS_KEY, statsRow, DARK_SAMPLES_CAP, STOP_RECHECK, STOP_REWORDED, SEND_JUDGE, SEND_ROUTE, ROUTE_LINE, statsJudge, STYLE_PROBLEM, inputDigest, keywordList, stateClaim, stopShort, footerOnly, NO_OUTPUT_NUDGE, versionRow, VERSION_ROW_KEY, CHANGELOG_LINE, classifyTier, askCount, wordCount, judgeLetters, ANSWERED_NOTE, nightLog, nightLine, postSendAsk, modeOf, MEDIUM_LINE, MISS_LINES, DEFAULT_MODE } from './register'
 
 const TURN = /4th tool call this turn/
 const BASH = /Foreground Bash builds\/tests\/installs\/clones\/waits/
@@ -2110,9 +2110,10 @@ const JUDGE_OK = { isAnswered: true, text: '{"ok":true,"problems":[]}', usage: {
 // 0.6.17: bundled defaults are cap 1 and a 60-word judge floor; most deep tests predate that and run under a pack restoring cap 2 / no floor (legacy = true). New-default tests pass false.
 const LEGACY_PACK = JSON.stringify({ version: BUNDLED_VERSION + 1, checks: { 'deep-cap': { numbers: { cap: 2 } }, 'deep-judge': { numbers: { minWords: 0 } }, 'deep-evidence': { numbers: { sourceGate: 0 } } } }) // gate off: older tests predate the source gate
 const dayClock = (on: any): void => { on('clock.now', () => ({ value: Date.parse('2026-11-06T14:00:00+08:00') })) }
-const deepEngine = (on: any, legacy: boolean | object = true) => {
+// 0.6.61: medium is the default; deep tests start in deep mode (stored), medium tests pass null (no stored mode: the default).
+const deepEngine = (on: any, legacy: boolean | object = true, startMode: string | null = 'deep') => {
   const judge: { calls: any[]; reply: any; sonnet?: any[] } = { calls: [], reply: JUDGE_OK, sonnet: [] }
-  const mem: Record<string, unknown> = {}
+  const mem: Record<string, unknown> = startMode === null ? {} : { [MODE_KEY]: startMode }
   const seen: string[] = []
   on('store.get', (_$: any, e: any) => ({ value: mem[e.key] }))
   on('store.set', (_$: any, e: any) => { mem[e.key] = e.value; return { value: undefined } })
@@ -2142,28 +2143,35 @@ const LONG = 'Result: shipped.\n- first point\n- second point\n- third point\n- 
 
 test('modes: only a prompt that is wholly "deep mode" / "light mode" switches; a sentence starting with it does not', () => {
   for (const t of ['deep mode', 'Deep Mode.', 'light mode please', '  LIGHT MODE\n', '**deep mode**', 'Light mode.', 'deep mode now!']) expect([t, modeCommand(t)]).toEqual([t, /deep/i.test(t) ? 'deep' : 'light'])
+  for (const t of ['medium mode', 'Medium Mode.', '**medium mode** please']) expect([t, modeCommand(t)]).toEqual([t, 'medium']) // 0.6.61
+  expect(modeOf(undefined)).toBe('medium'); expect(modeOf('deep')).toBe('deep'); expect(modeOf('light')).toBe('light'); expect(modeOf('x')).toBe('medium')
   for (const t of ['Light mode: chart axis unreadable', 'Light mode, dark mode toggle is broken', 'light mode - the legend is grey', 'Light mode\nscreenshot attached', 'Deep mode \u2014 is it slowing replies?', 'deep mode: check the draft', 'is deep mode slower?', 'I like light mode but not now', 'switch to deep mode', 'the deep mode idea', 'deep modes', '']) expect([t, modeCommand(t)]).toEqual([t, undefined])
 })
 
-test('modes: switch is stored, confirmed in context, persists across turns; default is deep', async ($, on) => {
-  const { mem, seen } = deepEngine(on)
+test('modes: switch is stored, confirmed in context, persists across turns; default is medium (0.6.61)', async ($, on) => {
+  const { mem, seen } = deepEngine(on, true, null)
   await $.prompt.submit({ text: 'hello' } as any)
-  expect(seen[0]).toMatch(/Deep mode: draft the reply, call mcp__dispatch-guard__check_reply/) // 0.6.26: deep line back to 0.6.24 text
+  expect(seen[0]).toMatch(/Medium mode: write your reply to J directly; no check_reply call is needed/)
+  expect(seen[0]).not.toMatch(/Deep mode: draft the reply/)
   await $.prompt.submit({ text: 'light mode' } as any)
   expect(seen[1]).toMatch(/Mode switched to light/)
-  expect(seen[1]).not.toMatch(/SendUserMessage tool/)
+  expect(seen[1]).not.toMatch(/Deep mode|Medium mode/)
   expect(mem[MODE_KEY]).toBe('light')
   await $.prompt.submit({ text: 'what is 2+2' } as any)
-  expect(seen[2]).not.toMatch(/Deep mode|Mode switched/)
+  expect(seen[2]).not.toMatch(/Deep mode|Medium mode|Mode switched/)
   await $.prompt.submit({ text: 'deep mode' } as any)
   expect(seen[3]).toMatch(/Mode switched to deep/)
-  expect(seen[3]).toMatch(/SendUserMessage tool/)
+  expect(seen[3]).toMatch(/Deep mode: draft the reply and call mcp__dispatch-guard__check_reply/)
   expect(mem[MODE_KEY]).toBe('deep')
   await $.prompt.submit({ text: 'and now?' } as any)
-  expect(seen[4]).toMatch(/SendUserMessage tool/)
+  expect(seen[4]).toMatch(/goes out with SendUserMessage, and only after/)
   expect(seen[4]).not.toMatch(/Mode switched/)
   await $.prompt.submit({ text: 'is deep mode slower?' } as any)
   expect(mem[MODE_KEY]).toBe('deep')
+  await $.prompt.submit({ text: 'Medium mode.' } as any)
+  expect(seen[6]).toMatch(/Mode switched to medium/)
+  expect(seen[6]).toMatch(/Medium mode: write your reply/)
+  expect(mem[MODE_KEY]).toBe('medium')
 })
 
 test('modes: a passing mention does not switch a stored mode', async ($, on) => {
@@ -2212,7 +2220,7 @@ test('light: SendUserMessage is never denied or logged, and no mode line is adde
   expect(((await $.tool.call(send(LONG))) as any).deny).toBeUndefined()
   expect(mem[DENY_LOG_KEY]).toBeUndefined()
   expect(mem[CAUGHT_KEY]).toBeUndefined()
-  expect(seen[0]).not.toMatch(/SendUserMessage tool/)
+  expect(seen[0]).not.toMatch(/Deep mode:|Medium mode:/)
 })
 
 test('deep: at most 2 denials per message, then allowed with a note; the next message is checked afresh', async ($, on) => {
@@ -2363,10 +2371,10 @@ test('judge: request carries haiku, cached rules, high effort, 400 tokens, 8s ti
   expect(JUDGE_RULES.split(/\s+/).length).toBeLessThanOrEqual(650) // W27: w27-cand at high effort, holdout J-case 10/15 vs 3/15 (w21-cand), false alarms 18/78 vs 28/78 live
   // 0.6.25: numbered pre-draft checklist (8 lines) + one flow line
   expect(DEEP_LINE).toMatch(/\{text, ask, evidence\}/)
-  expect(DEEP_LINE).toMatch(/write that exact text as your final reply: nothing before or after it/)
+  expect(DEEP_LINE).toMatch(/then write only that text as your reply\./) // 0.6.61: J's wording
   expect(DEEP_LINE).not.toMatch(/blank|one word/)
-  expect(DEEP_LINE).toMatch(/No \*\*Efficiency:\*\*\/\*\*Leap:\*\*\/Prevention footers in the draft: the guard asks for them after the reply is sent\. Rule checks require: every figure/) // 0.6.58
-  expect(DEEP_LINE).toMatch(/Write the draft only inside the check_reply call; no visible text before the final reply/)
+  expect(DEEP_LINE).toMatch(/exact text\. Rule checks require: every figure/); expect(DEEP_LINE).not.toMatch(/Efficiency|Leap|footers/) // 0.6.61: footer sentence dropped (J's prefs no longer ask for footers in the reply)
+  expect(DEEP_LINE).toMatch(/Write the draft only inside check_reply; show no text before the reply\./) // 0.6.61 plain-language pass
   expect(DEEP_LINE.split('Rule checks require:')[1].trim().split(/\s+/).length + 3).toBeLessThanOrEqual(45)
   // 0.6.26: the 0.6.25 8-line checklist was rolled back (harness: 87.5% of replies skipped check_reply)
 })
@@ -3147,7 +3155,7 @@ test('0.6.19 deep-stats: fail -> fail -> pass counts 1 prompt, 0 first-draft pas
   expect(rows[0].id).toBe(`deepstats-session-D-${d.date}`)
   expect(d).toMatchObject({ source: 'deep-stats', session: 'session-D', plugin_version: PLUGIN_VERSION, prompts_judged: 1, first_draft_pass: 0, rounds_total: 3, judge_calls: 1, judge_ok: 1, judge_unavailable: 0, tokens_in: 100, tokens_out: 20, tokens_cache: 50 })
   expect(Object.values(d.fail_checks).reduce((a: number, b: any) => a + b, 0)).toBeGreaterThanOrEqual(2) // 0.6.22: the two failed BADC rounds are counted by check id
-  expect(PLUGIN_VERSION).toBe('0.6.60')
+  expect(PLUGIN_VERSION).toBe('0.6.61')
 })
 test('0.6.19 deep-stats: pass-first counts a first-draft pass; a second prompt upserts the same doc id (one row, set not append)', async ($, on) => {
   const { mem } = deepEngine(on, true)
@@ -4360,7 +4368,7 @@ test('0.6.54 a long wrap-up after the re-check still counts unchecked (J sees it
 })
 test('0.6.54/0.6.58 footer closure wording lives in the post-send ask, not the check_reply description', () => {
   expect(postSendAsk({ footers: true })).toMatch(/proposal, needs J/)
-  expect(postSendAsk({ footers: true })).toMatch(/done in <where>" only if made this turn/)
+  expect(postSendAsk({ footers: true })).toMatch(/done in <where>" only if you made it this turn/)
   expect(CHECK_SPEC.description).not.toMatch(/proposal, needs J/)
 })
 // 0.6.48: a scheduled-task fire (classic.UserPromptSubmit source 'schedule_wakeup') is an unattended run even when the env says attended '' and origin ''.
@@ -4430,7 +4438,7 @@ test('W24 Stop: a final reply that differs from the passed draft is blocked with
   expect(((await $.tool.call(chk(LONGW))) as any).result).toMatch(/^PASS /)
   const r = await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: `${LONGW} reworded` })
   expect(r.block).toBe(STOP_REWORDED)
-  expect(STOP_REWORDED).toBe('Sent text differs from the passed draft. Re-run check_reply on the exact text you sent; from now on the final reply must be the passed text verbatim.')
+  expect(STOP_REWORDED).toBe('Your sent text differs from the passed draft. Run check_reply again on the exact text you sent. From now on, reply with the passed text, word for word.')
   await $.turn.complete(end('w24-diff', `${LONGW} reworded`))
   expect(statRows(mem).at(-1)!.data).toMatchObject({ reworded_sends: 1 })
 })
@@ -4497,7 +4505,7 @@ test('0.6.29 fix b: replay of the observed chain (block, PASS, no text, app nudg
   await $.tool.call({ tool: 'Read', file_path: '/x' } as any)
   expect(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: LONGW })) as any).block).toBe(STOP_RECHECK)
   expect(((await $.tool.call(chk(LONGW))) as any).result).toMatch(/^PASS /)
-  expect(STOP_RECHECK).toMatch(/at most 8 words/)
+  expect(STOP_RECHECK).toMatch(/8 words or fewer/)
   expect(NO_OUTPUT_NUDGE.test(NUDGE)).toBe(true)
   await jTurnStart($, NUDGE, 'b2') // the app's nudge: not J, no new epoch
   for (const filler of ["It passed the check, so there's nothing to add", 'Carrying on in the background.', `${LONGW} filler`]) {
@@ -4554,10 +4562,10 @@ test('0.6.29 fix d: the first deep J turn on a new version queues one Scoreboard
   await $.turn.complete(end('d2', 'Noted.'))
   const rows = ((mem.corrLog as any[]) ?? []).filter(r => r.collection === 'fixes')
   expect(rows.length).toBe(1)
-  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0660', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.60' } })
+  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0661', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.61' } })
   expect(rows[0].data.detail).toContain(CHANGELOG_LINE)
-  expect(mem[VERSION_ROW_KEY]).toBe('0.6.60')
-  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.60 (auto)')
+  expect(mem[VERSION_ROW_KEY]).toBe('0.6.61')
+  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.61 (auto)')
 })
 
 // 0.6.30 cross-turn bleed (live 13 Nov 12:37-12:39 SGT): rule (d) cited "Are you done with all fixes?" (12:35, answered) against later asks.
@@ -5133,10 +5141,10 @@ test('0.6.58 post-send: a passed substantive deep reply gets one Stop block aski
   await $.tool.call({ tool: 'Read', file_path: '/x' } as any)
   expect(((await $.tool.call(chk(SUBST))) as any).result).toMatch(/^PASS /)
   const b = String(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: SUBST })) as any).block ?? '')
-  expect(b).toMatch(/^Post-send: J already has your reply; never repeat it/)
-  expect(b).toMatch(/efficiency upgrade/); expect(b).toMatch(/leap/)
-  expect(b).toMatch(/If yes, send ONE short follow-up message/)
-  expect(b).toMatch(/If there is nothing worth sending, end the turn with no text/)
+  expect(b).toMatch(/^Post-send: J already has your reply\. Never repeat it\./)
+  expect(b).toMatch(/self-made improvement/); expect(b).toMatch(/Leap/)
+  expect(b).toMatch(/Send at most ONE short follow-up message/)
+  expect(b).toMatch(/If nothing is worth sending, end the turn with no text/)
   expect(b).not.toMatch(/collection sleep/) // daytime
   // yes: the follow-up goes out; no further block, not counted unchecked
   const fu = '**Leap:** batch the nightly writes by table, the lock wait shows the need (proposal, needs J)'
@@ -5161,7 +5169,7 @@ test('0.6.58 post-send: a Correction without Prevention asks for the Prevention 
   dayClock(on)
   judge.reply = JUDGE_OK
   envBox(on, { CLAUDE_CODE_SESSION_ATTENDED: '1' })
-  expect(postSendAsk({ footers: true, prevention: true })).toMatch(/send "Prevention:".*"Why you caught it:"/)
+  expect(postSendAsk({ footers: true, prevention: true })).toMatch(/"Why you caught it:" why J, not Claude, spotted it.*"Prevention:" the source change made this turn/)
   expect(postSendAsk({ footers: true, prevention: false })).not.toMatch(/Prevention/)
   await jTurnStart($, 'that date is wrong', 'ps3')
   await $.tool.call({ tool: 'Edit', file_path: '/x' } as any)
@@ -5169,7 +5177,7 @@ test('0.6.58 post-send: a Correction without Prevention asks for the Prevention 
   const r = String(((await $.tool.call(chk(t))) as any).result)
   if (!/^PASS /.test(r)) return // another pre-send check owns this draft; the unit assert below still covers the wording
   const b = String(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: t })) as any).block ?? '')
-  expect(b).toMatch(/send "Prevention:"/)
+  expect(b).toMatch(/"Prevention:" the source change/)
   expect(b).toMatch(/Why you caught it:/)
 })
 test('0.6.58 post-send: at night the Stop block of a passed reply carries the sleep-log write; it is sent once per J prompt', async ($, on) => {
@@ -5181,7 +5189,7 @@ test('0.6.58 post-send: at night the Stop block of a passed reply carries the sl
   await $.tool.call({ tool: 'Read', file_path: '/x' } as any)
   expect(((await $.tool.call(chk(SUBST))) as any).result).toMatch(/^PASS /)
   const b = String(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: SUBST })) as any).block ?? '')
-  expect(b).toMatch(/efficiency upgrade/)
+  expect(b).toMatch(/self-made improvement/)
   expect(b).toContain('collection sleep, doc_id 2026-11-06, field last_evening = 23:40')
   expect(b).toMatch(/Do this write now, silently/)
   expect(((await ($ as any).classic.Stop({ stop_hook_active: true, last_assistant_message: '' })) as any).block).toBeUndefined()
@@ -5191,7 +5199,7 @@ test('0.6.58 post-send: at night the Stop block of a passed reply carries the sl
   expect(((await $.tool.call(chk('Noted.'))) as any).result).toMatch(/^PASS /)
   const s2 = String(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: 'Noted.' })) as any).block ?? '')
   expect(s2).toMatch(/^Post-send: Log this message time/)
-  expect(s2).not.toMatch(/efficiency upgrade/)
+  expect(s2).not.toMatch(/self-made improvement/)
 })
 // 0.6.60 (J 30 Nov: "Where is leap and efficiency?"): a reply sent unchecked or at the round cap got the Stop re-check, whose PASS said
 // "end the turn with no text" and set stopChainDone, so the post-send footer ask never fired. The re-check PASS now carries it, once per prompt.
@@ -5205,8 +5213,8 @@ test('0.6.60 Stop re-check PASS of a substantive deep reply carries the post-sen
   expect(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: SUBST })) as any).block).toBe(STOP_RECHECK)
   const r = String(((await $.tool.call(chk(SUBST))) as any).result)
   expect(r).toMatch(/^PASS \S+ \(Stop re-check passed: J already has this reply/)
-  expect(r).toContain('Post-send: J already has your reply; never repeat it')
-  expect(r).toMatch(/efficiency upgrade/); expect(r).toMatch(/If yes, send ONE short follow-up message/)
+  expect(r).toContain('Post-send: J already has your reply. Never repeat it.')
+  expect(r).toMatch(/self-made improvement/); expect(r).toMatch(/Send at most ONE short follow-up message/)
   expect(r).not.toMatch(/End the turn with no text\./)
   // the follow-up (or the empty end) is never re-blocked and gets no second ask
   const fu = '**Efficiency:** the first draft lacked the lock-wait figure (proposal, needs J)'
@@ -5214,7 +5222,7 @@ test('0.6.60 Stop re-check PASS of a substantive deep reply carries the post-sen
   expect(((await ($ as any).classic.Stop({ stop_hook_active: true, last_assistant_message: '' })) as any).block).toBeUndefined()
   // a second re-check of the same text in this prompt asks nothing again
   const r2 = String(((await $.tool.call(chk(SUBST))) as any).result)
-  expect(r2).not.toMatch(/efficiency upgrade/)
+  expect(r2).not.toMatch(/self-made improvement/)
   await $.turn.complete(end('rp1', fu))
   expect(statRows(mem)[0].data.unchecked).toBe(1) // the original unchecked send only; the follow-up is not counted
 })
@@ -5228,7 +5236,7 @@ test('0.6.60 Stop re-check PASS of a short (non-substantive) reply has no footer
   expect(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: LONGW })) as any).block).toBe(STOP_RECHECK)
   const r = String(((await $.tool.call(chk(LONGW))) as any).result)
   expect(r).toMatch(/^PASS \S+ \(Stop re-check passed: J already has this reply; do not write it again .*End the turn with no text\.\)/)
-  expect(r).not.toMatch(/Post-send|efficiency upgrade/)
+  expect(r).not.toMatch(/Post-send|self-made improvement/)
   expect(((await ($ as any).classic.Stop({ stop_hook_active: true, last_assistant_message: 'Nothing to add.' })) as any).block).toBeUndefined()
 })
 test('0.6.60 normal passed-reply path unchanged: the Stop asks once, a re-check never follows, a later prompt asks again', async ($, on) => {
@@ -5247,10 +5255,110 @@ test('0.6.60 normal passed-reply path unchanged: the Stop asks once, a re-check 
   await jTurnStart($, 'and now?', 'rp4')
   await $.tool.call({ tool: 'Read', file_path: '/x' } as any)
   expect(((await $.tool.call(chk(SUBST))) as any).result).toMatch(/^PASS /)
-  expect(String(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: SUBST })) as any).block ?? '')).toMatch(/efficiency upgrade/)
+  expect(String(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: SUBST })) as any).block ?? '')).toMatch(/self-made improvement/)
 })
 test('0.6.58 deep line and check_reply description stop asking for footers in drafts', () => {
   expect(DEEP_LINE).not.toMatch(/Rule checks require: \*\*Efficiency/)
-  expect(DEEP_LINE).toMatch(/the guard asks for them after the reply is sent/)
+  expect(DEEP_LINE).not.toMatch(/Efficiency|Leap/) // 0.6.61: no footer sentence at all
   expect(CHECK_SPEC.description).not.toMatch(/ends with its \*\*Efficiency:\*\* and \*\*Leap:\*\* lines/)
+})
+
+// 0.6.61 medium mode (J 30 Nov 12:49-12:52): the default. No pre-send round trip; after J has the reply the Stop hook runs the same rule checks and
+// judge once on the sent text and asks for one short follow-up: a one-line Correction per real problem, the miss lines, Efficiency/Leap.
+const AMT_J = { isAnswered: true, text: '{"ok":false,"problems":["(b) \\"the amount is 3\\" is not shown by the evidence; run the check or drop the claim"]}', usage: {} }
+const medium = (on: any) => { const r = deepEngine(on, false, null); dayClock(on); envBox(on, { CLAUDE_CODE_SESSION_ATTENDED: '1' }); return r }
+test('0.6.61 medium is the default: no block before sending (an unchecked send and the final text go out; check_reply is optional and just passes)', async ($, on) => {
+  const { mem, judge } = medium(on)
+  judge.reply = AMT_J
+  expect(DEFAULT_MODE).toBe('medium')
+  await jTurnStart($, 'what is the amount?', 'm1')
+  expect(((await $.tool.call(send(BAD))) as any).deny).toBeUndefined()
+  expect(((await $.tool.call(send(SUBST))) as any).deny).toBeUndefined()
+  expect(String(((await $.tool.call(chk(SUBST))) as any).result)).toMatch(/^PASS \S+$/)
+  expect(judge.calls.length).toBe(0) // nothing judged before J has the text
+  expect(mem[DENY_LOG_KEY]).toBeUndefined()
+})
+test('0.6.61 medium post-send: a judge problem asks for a one-line Correction (with the miss lines and footers) in ONE follow-up; logged as a deep row; never re-checked', async ($, on) => {
+  const { mem, judge } = medium(on)
+  judge.reply = AMT_J
+  await jTurnStart($, 'what is the amount?', 'm2')
+  await $.tool.call({ tool: 'Read', file_path: '/x' } as any)
+  const b = String(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: SUBST })) as any).block ?? '')
+  expect(judge.calls.length).toBe(1)
+  expect(b).toMatch(/^Post-send: J already has your reply\. Never repeat it\. The check of your sent reply found: 1\) judge: \(b\) "the amount is 3" is not shown/)
+  expect(b).toContain('Check each one now with a tool.')
+  expect(b).toContain(MISS_LINES)
+  expect(b).toMatch(/"Correction:" naming the fix only/)
+  expect(b).toMatch(/self-made improvement/) // substantive: footers ride the same follow-up
+  expect(b).toMatch(/Send at most ONE short follow-up message with only these lines; it is not checked again/)
+  expect(((await ($ as any).classic.Stop({ stop_hook_active: true, last_assistant_message: 'Correction: the amount is 2.' })) as any).block).toBeUndefined()
+  expect(judge.calls.length).toBe(1) // the follow-up is never judged
+  await $.turn.complete(end('m2', 'Correction: the amount is 2.'))
+  const rows = ((mem.corrLog as any[]) ?? []).filter(r => r.data.source === 'deep')
+  expect(rows.length).toBe(1)
+  expect(rows[0].data).toMatchObject({ outcome: 'corrected post-send', category_orig: 'post-send', check_ids: ['judge'], problems: ['unsupported claim'] })
+  expect(rows[0].data.wrong).toBe('post-send: judge')
+  const st = statRows(mem)[0].data
+  expect(st).toMatchObject({ prompts_judged: 1, first_draft_pass: 0, rounds_total: 0, unchecked: 0, post_checked: 1, post_problems: 1 })
+  expect(st.fail_checks).toMatchObject({ judge: 1, 'judge:b': 1 })
+})
+test('0.6.61 medium post-send: a clean substantive reply gets only the footer ask; a clean short reply gets nothing', async ($, on) => {
+  const { mem, judge } = medium(on)
+  judge.reply = JUDGE_OK
+  await jTurnStart($, 'why is it slow?', 'm3')
+  await $.tool.call({ tool: 'Read', file_path: '/x' } as any)
+  const b = String(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: SUBST })) as any).block ?? '')
+  expect(b).toBe(postSendAsk({ footers: true, prevention: false }))
+  expect(b).not.toMatch(/found:|"Correction:"/)
+  await $.turn.complete(end('m3', SUBST))
+  expect(statRows(mem)[0].data).toMatchObject({ prompts_judged: 1, first_draft_pass: 1, post_checked: 1, post_problems: 0 })
+  expect(((mem.corrLog as any[]) ?? []).filter(r => r.data.source === 'deep')).toEqual([])
+  await jTurnStart($, 'thanks', 'm4')
+  const r = await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: 'Noted.' }) as any
+  expect(r.block).toBeUndefined()
+  expect(judge.calls.length).toBe(1) // short replies skip the judge, as in deep
+})
+test('0.6.61 medium post-send: an unattended run logs the problem (deep row) but gets no correction ask', async ($, on) => {
+  const { mem, judge } = deepEngine(on, false, null)
+  dayClock(on)
+  envBox(on, { CLAUDE_CODE_SESSION_ATTENDED: '0' })
+  judge.reply = AMT_J
+  await jTurnStart($, 'what is the amount?', 'm5')
+  await $.tool.call({ tool: 'Read', file_path: '/x' } as any)
+  const r = await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: SUBST }) as any
+  expect(r.block).toBeUndefined()
+  expect(((mem.corrLog as any[]) ?? []).filter(x => x.data.source === 'deep').length).toBe(1)
+})
+test('0.6.61 "deep mode" restores the pre-send behaviour exactly; "light mode" the old light; "medium mode" switches back', async ($, on) => {
+  const { judge } = medium(on)
+  judge.reply = AMT_J
+  const done = async (id: string) => { await $.turn.complete(end(id, '')) }
+  await jTurnStart($, 'deep mode', 'd0'); await done('d0')
+  await jTurnStart($, 'what is the amount?', 'd1')
+  const d = await $.tool.call(send(SUBST)) as any
+  expect(d.deny).toMatch(/call check_reply first/) // pre-send block is back
+  expect(String(((await $.tool.call(chk(SUBST))) as any).result)).toMatch(/^Deep mode: fix these/)
+  await done('d1')
+  await jTurnStart($, 'light mode', 'l0'); await done('l0')
+  await jTurnStart($, 'what is the amount?', 'l1')
+  const n = judge.calls.length
+  expect(((await $.tool.call(send(SUBST))) as any).deny).toBeUndefined()
+  expect(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: SUBST })) as any).block).toBeUndefined()
+  expect(judge.calls.length).toBe(n) // light: no judge, before or after
+  await done('l1')
+  await jTurnStart($, 'medium mode', 'x0'); await done('x0')
+  await jTurnStart($, 'what is the amount?', 'x1')
+  expect(((await $.tool.call(send(SUBST))) as any).deny).toBeUndefined()
+  expect(String(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: '' })) as any).block ?? '')).toMatch(/The check of your sent reply found: 1\) judge/)
+})
+test('0.6.61 post-send ask texts: MISS_LINES on any Correction without Prevention (short replies too); full Efficiency/Leap definitions', () => {
+  const a = postSendAsk({ footers: false, prevention: true })!
+  expect(a).toContain(MISS_LINES)
+  expect(a).not.toMatch(/self-made improvement/)
+  const f = postSendAsk({ footers: true })!
+  expect(f).toMatch(/First check whether this reply could have reached J sooner\. Never work for J\. A cheap, reversible one: do it this turn and report it as done\./)
+  expect(f).toMatch(/It reframes the problem, links projects or removes a recurring cost, and cites the event that shows the need\. Cheap and reversible: do it now; otherwise propose it with its payoff\./)
+  expect(f).not.toContain(MISS_LINES)
+  expect(postSendAsk({ footers: false })).toBeUndefined()
+  expect(MEDIUM_LINE).not.toMatch(/check_reply with/)
 })
