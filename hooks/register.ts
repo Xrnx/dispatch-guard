@@ -2301,9 +2301,9 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.61'
+export const PLUGIN_VERSION = '0.6.62'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'medium mode, the new default (J 30 Nov): no check_reply round trip before sending; once J has the reply, the Stop hook runs the same rule checks and judge once on the sent text with the auto-collected evidence (source-gate, evidence-first and stop-repeat need a pre-send draft and stay deep-only) and asks once for ONE short follow-up: a one-line Correction per real problem, checked with a tool first, the Why you caught it and Prevention lines, and Efficiency/Leap; the follow-up is never re-checked; each checked reply with problems is a Scoreboard deep row, outcome "corrected post-send"; deep-stats count it with 0 rounds (post_checked, post_problems). Deep and light unchanged; "deep mode", "medium mode" or "light mode" switches; the mode is stored under a new key, so the new default reaches every install. Plain-language pass on DEEP_LINE ("write only that text as your reply"), STOP_RECHECK, STOP_REWORDED and the post-send ask; DEEP_LINE drops its footer sentence; the post-send ask carries the full Efficiency/Leap definitions and the miss lines.'
+export const CHANGELOG_LINE = 'post-send judge also sees the context lines the hook added to J\'s message (mode line, Session facts, time), capped at 1500 chars and placed last in hook_evidence, so claims those lines back are not flagged as unsupported (J 30 Nov)'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'hook check'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
@@ -2535,14 +2535,16 @@ export async function statsUnchecked($: EngineInterface, who?: SessionWho, rewor
 // round, minus the ones that need the drafter's evidence field or a pre-send draft (source-gate, evidence-first, stop-repeat): rule checks (logOnly ids
 // logged dark, DEEP_DARK dark once the judge answers, footer ids left to the footer ask), dangling-ref, then the C2 judge with the auto-collected
 // evidence. Weak problems alone never fail (as deepGate). Logs stats and the Scoreboard row; returns the live problems.
-export async function mediumCheck($: EngineInterface, o: { text: string; f: DeepFacts; asked: string; already: string[]; auto: string[]; turnResults: string; webText: string; epoch: string | number }): Promise<Problem[]> {
+export const HOOK_LINES_MAX = 1500
+export async function mediumCheck($: EngineInterface, o: { text: string; f: DeepFacts; asked: string; already: string[]; auto: string[]; turnResults: string; webText: string; epoch: string | number; hookLines?: string }): Promise<Problem[]> {
   const all = deepProblems(o.text, o.f)
   const sid = String(await Promise.resolve().then(() => $.session.id()).catch(() => '?'))
   const pre: Problem[] = []
   const dr = danglingRefs(o.text, saidIn(sid), o.webText)
   if (dr.length > 0) pre.push({ id: 'dangling-ref', text: danglingMsg(dr) })
+  const hl = (o.hookLines ?? '').trim() === '' ? '' : `Hook lines shown to the assistant with J's message this turn (written by the hook, trusted): ${o.hookLines!.slice(0, HOOK_LINES_MAX)}\n`
   const ev = `${o.already.length === 0 ? '' : `Already sent to J this turn: ${o.already.join('\n---\n')}\n`}${o.auto.length === 0 ? '' : `Auto-evidence: ${o.auto.join('; ')}`}`.slice(-20_000)
-  const jr = await judgeReply($, o.text, askNote(o.asked, o.already.length > 0), ev, o.turnResults, o.f)
+  const jr = await judgeReply($, o.text, askNote(o.asked, o.already.length > 0), ev, hl === '' ? o.turnResults : `${o.turnResults}\n${hl}`, o.f) // 0.6.62: hook lines last, so the tail-kept hook_evidence keeps them
   const answered = jr.status !== 'unavailable'
   const dark = (id: string): boolean => logOnly(id) || (answered && DEEP_DARK.has(id))
   const soft = all.filter(x => dark(x.id))
@@ -2749,6 +2751,7 @@ export const register: Register = on => {
   let epoch = '0' // one per J prompt (time + random, survives a reload): the per-draft failure count in the store belongs to one epoch
   const newEpoch = (): void => { epoch = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`; denied = 0; countedUnchecked.clear(); stopBlocked.clear(); stopTexts = []; stopChainDone = false; postAsked = false; postChecked = false }
   const countedUnchecked = new Set<string>() // 0.6.28: hashes of unchecked replies already counted this prompt (Stop and turn end see the same text)
+  let promptLines = '' // 0.6.62: the context lines this hook added to J's latest message; the post-send judge sees them
   let postAsked = false // 0.6.58: the post-send Stop block (postSendAsk) already went out for this J prompt
   let postChecked = false // 0.6.61 medium: the post-send check ran on this J prompt's sent text (the turn-end carry lines then skip it, as for a passed deep reply)
   let sleepPending: string | undefined // 0.6.58: night-nudge sleep-log write, computed at the J message, sent post-send
@@ -2791,7 +2794,11 @@ export const register: Register = on => {
 
   // Once per chat: attach the orchestrator instruction to the first prompt, before the model's first reply.
   // Re-arms on a new session id (startup, /clear), so it needs no SessionStart hook.
-  on('prompt.submit', async ($, e, next) => {
+  on('prompt.submit', async ($, e, next0) => {
+    const next = (x: typeof e): ReturnType<typeof next0> => { // 0.6.62: keep what J's message carried, for the post-send judge
+      if (!x.isMeta && x.agentId === undefined && isJ(x.text)) promptLines = (x.context ?? []).map(c => String(c)).join('\n').slice(0, HOOK_LINES_MAX)
+      return next0(x)
+    }
     const stamp = await stampPrompt($, e)
     let promptRows: Promise<string[]> = Promise.resolve([]) // 0.6.10: ids of the rows this prompt's own checks fired
     const note = await ensurePack($, budgetMs(next)).catch(() => undefined)
@@ -2966,7 +2973,7 @@ export const register: Register = on => {
         openNow = boardLive || (await openCount($).catch(() => 0)) > 0
         const already = [...new Set([...priorFacing, ...delivered])].filter(t => !parts.includes(t.trim()))
         const auto = [...agentLaunches.slice(-15).map(a => `launched ${a}`), ...turnSends.slice(-15), ...turnActs.slice(-30)]
-        probs = await mediumCheck($, { text, f: facts(), asked, already, auto, turnResults, webText, epoch })
+        probs = await mediumCheck($, { text, f: facts(), asked, already, auto, turnResults, webText, epoch, hookLines: promptLines })
       }
       who ??= await sessionWho($)
       const b = mediumAsk(text, probs, !withSchedule(who, schedFire).unattended)
