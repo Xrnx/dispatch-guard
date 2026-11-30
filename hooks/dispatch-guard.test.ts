@@ -5169,7 +5169,7 @@ test('0.6.58 post-send: a Correction without Prevention asks for the Prevention 
   dayClock(on)
   judge.reply = JUDGE_OK
   envBox(on, { CLAUDE_CODE_SESSION_ATTENDED: '1' })
-  expect(postSendAsk({ footers: true, prevention: true })).toMatch(/"Why you caught it:" why J, not Claude, spotted it.*"Prevention:" the source change made this turn/)
+  expect(postSendAsk({ footers: true, prevention: true })).toMatch(/"\*\*Why you caught it:\*\*" why J, not Claude, spotted it.*"\*\*Prevention:\*\*" the source change made this turn/)
   expect(postSendAsk({ footers: true, prevention: false })).not.toMatch(/Prevention/)
   await jTurnStart($, 'that date is wrong', 'ps3')
   await $.tool.call({ tool: 'Edit', file_path: '/x' } as any)
