@@ -3,7 +3,7 @@ import { CARD } from './orchestrator-card'
 import { askPush, askAnswered, buildAsk, NO_NEW_ASK, EARLIER_ASKS, ASK_DONE_MAX, type AskState } from './register'
 import { validatePack, bundledPackJson, BUNDLED_VERSION, mergePack, bundledRules } from './rulepack'
 import { closureMisses, evidenceFirstHit, evidenceCall, realChange, actsOf, deepCategory, jRow, corrRow, prefilterLines, repeatedLines } from './register'
-import { MISSING_LINE, sessionBlock, SESSION_INDEX_KEY, KEEP_SESSIONS, problemLabel, SET_RULES_TOOL, RULES_KEY, deepLine, setRules, cleanProblem, deepRow, tokensOf, JUDGE_TOKENS_KEY, judgeRules, skipJudge, denyCap, modeCommand, deepProblems, missingEfficiency, deepMissingLeap, replyHash, CHECK_TOOL, MODE_KEY, DENY_LOG_KEY, CAUGHT_KEY, JUDGE_KEY, JUDGE_RULES, parseJudge, DEEP_LINE, DEEP_DARK, CHECK_SPEC, stubOutput, undefinedLabels, questionOnly, redrafts, missingLeap, uncomputed, numbersIn, nonPreventions, startsWork, answersFirst, scopePhrases, asksJ, buriedAsks, promises, parkedFix, foregroundWait, offers, RELAY_AT, longPoints, unverified, unproven, DIR_TOKEN, SKILLS_ROOT, fnv8, scopeCtx, jText, reasks, splitCard, stripFrontmatter, correcting, corrCategory, SCOREBOARD_URL, clockStamp, danglingRefs, isJ, knowableAsks, inputAsk, workMade, draftGap, missUnlanded, fixEvidence, settleRow, absoluteClaims, openQuestions, PLUGIN_VERSION, sourceGate, efficiencyFix, STATS_KEY, statsRow, DARK_SAMPLES_CAP, STOP_RECHECK, STOP_REWORDED, SEND_JUDGE, SEND_ROUTE, ROUTE_LINE, statsJudge, STYLE_PROBLEM, inputDigest, keywordList, stateClaim, stopShort, footerOnly, NO_OUTPUT_NUDGE, versionRow, VERSION_ROW_KEY, CHANGELOG_LINE, classifyTier, askCount, wordCount, judgeLetters, ANSWERED_NOTE, nightLog, nightLine, postSendAsk, modeOf, MEDIUM_LINE, MISS_LINES, DEFAULT_MODE, HOOK_LINES_MAX } from './register'
+import { MISSING_LINE, sessionBlock, SESSION_INDEX_KEY, KEEP_SESSIONS, problemLabel, SET_RULES_TOOL, RULES_KEY, deepLine, setRules, cleanProblem, deepRow, tokensOf, JUDGE_TOKENS_KEY, judgeRules, skipJudge, denyCap, modeCommand, deepProblems, missingEfficiency, deepMissingLeap, replyHash, CHECK_TOOL, MODE_KEY, DENY_LOG_KEY, CAUGHT_KEY, JUDGE_KEY, JUDGE_RULES, parseJudge, DEEP_LINE, DEEP_DARK, CHECK_SPEC, stubOutput, undefinedLabels, questionOnly, redrafts, missingLeap, uncomputed, numbersIn, nonPreventions, startsWork, answersFirst, scopePhrases, asksJ, buriedAsks, promises, parkedFix, foregroundWait, offers, RELAY_AT, longPoints, unverified, unproven, DIR_TOKEN, SKILLS_ROOT, fnv8, scopeCtx, jText, reasks, splitCard, stripFrontmatter, correcting, corrCategory, SCOREBOARD_URL, clockStamp, danglingRefs, isJ, knowableAsks, inputAsk, workMade, draftGap, missUnlanded, fixEvidence, settleRow, absoluteClaims, openQuestions, PLUGIN_VERSION, sourceGate, efficiencyFix, STATS_KEY, statsRow, DARK_SAMPLES_CAP, STOP_RECHECK, STOP_REWORDED, SEND_JUDGE, SEND_ROUTE, ROUTE_LINE, statsJudge, STYLE_PROBLEM, inputDigest, keywordList, stateClaim, stopShort, footerOnly, NO_OUTPUT_NUDGE, versionRow, VERSION_ROW_KEY, CHANGELOG_LINE, classifyTier, askCount, wordCount, judgeLetters, ANSWERED_NOTE, nightLog, nightLine, postSendAsk, modeOf, MEDIUM_LINE, MISS_LINES, DEFAULT_MODE, HOOK_LINES_MAX, earlierBlock, HOOK_EARLIER_MAX } from './register'
 
 const TURN = /4th tool call this turn/
 const BASH = /Foreground Bash builds\/tests\/installs\/clones\/waits/
@@ -2151,7 +2151,7 @@ test('modes: only a prompt that is wholly "deep mode" / "light mode" switches; a
 test('modes: switch is stored, confirmed in context, persists across turns; default is medium (0.6.61)', async ($, on) => {
   const { mem, seen } = deepEngine(on, true, null)
   await $.prompt.submit({ text: 'hello' } as any)
-  expect(seen[0]).toMatch(/Medium mode: write your reply to J directly; no check_reply call is needed/)
+  expect(seen[0]).toMatch(/Medium mode: reply to J directly\. After J has it/)
   expect(seen[0]).not.toMatch(/Deep mode: draft the reply/)
   await $.prompt.submit({ text: 'light mode' } as any)
   expect(seen[1]).toMatch(/Mode switched to light/)
@@ -2170,7 +2170,7 @@ test('modes: switch is stored, confirmed in context, persists across turns; defa
   expect(mem[MODE_KEY]).toBe('deep')
   await $.prompt.submit({ text: 'Medium mode.' } as any)
   expect(seen[6]).toMatch(/Mode switched to medium/)
-  expect(seen[6]).toMatch(/Medium mode: write your reply/)
+  expect(seen[6]).toMatch(/Medium mode: reply to J directly/)
   expect(mem[MODE_KEY]).toBe('medium')
 })
 
@@ -3155,7 +3155,7 @@ test('0.6.19 deep-stats: fail -> fail -> pass counts 1 prompt, 0 first-draft pas
   expect(rows[0].id).toBe(`deepstats-session-D-${d.date}`)
   expect(d).toMatchObject({ source: 'deep-stats', session: 'session-D', plugin_version: PLUGIN_VERSION, prompts_judged: 1, first_draft_pass: 0, rounds_total: 3, judge_calls: 1, judge_ok: 1, judge_unavailable: 0, tokens_in: 100, tokens_out: 20, tokens_cache: 50 })
   expect(Object.values(d.fail_checks).reduce((a: number, b: any) => a + b, 0)).toBeGreaterThanOrEqual(2) // 0.6.22: the two failed BADC rounds are counted by check id
-  expect(PLUGIN_VERSION).toBe('0.6.63')
+  expect(PLUGIN_VERSION).toBe('0.6.64')
 })
 test('0.6.19 deep-stats: pass-first counts a first-draft pass; a second prompt upserts the same doc id (one row, set not append)', async ($, on) => {
   const { mem } = deepEngine(on, true)
@@ -4562,10 +4562,10 @@ test('0.6.29 fix d: the first deep J turn on a new version queues one Scoreboard
   await $.turn.complete(end('d2', 'Noted.'))
   const rows = ((mem.corrLog as any[]) ?? []).filter(r => r.collection === 'fixes')
   expect(rows.length).toBe(1)
-  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0663', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.63' } })
+  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0664', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.64' } })
   expect(rows[0].data.detail).toContain(CHANGELOG_LINE)
-  expect(mem[VERSION_ROW_KEY]).toBe('0.6.63')
-  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.63 (auto)')
+  expect(mem[VERSION_ROW_KEY]).toBe('0.6.64')
+  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.64 (auto)')
 })
 
 // 0.6.30 cross-turn bleed (live 13 Nov 12:37-12:39 SGT): rule (d) cited "Are you done with all fixes?" (12:35, answered) against later asks.
@@ -5312,8 +5312,31 @@ test('0.6.62 medium post-send: the judge sees the hook lines J\'s message carrie
   expect(judge.calls.length).toBe(1)
   const p = JSON.stringify(judge.calls[0])
   expect(p).toContain('Hook lines shown to the assistant with J')
-  expect(p).toContain('Medium mode: write your reply to J directly')
+  expect(p).toContain('Medium mode: reply to J directly')
   expect(HOOK_LINES_MAX).toBe(1500)
+})
+test('0.6.64 medium post-send: the judge sees earlier-turn results matching what the reply cites; not unrelated ones; capped', async ($, on) => {
+  const { judge } = medium(on)
+  judge.reply = '{"ok":true,"problems":[]}'
+  await jTurnStart($, 'earlier turn', 'e1');
+  (judge as any).toolText = 'builder report 0.6.61 builder: a stray check_reply call just returns PASS'
+  await $.tool.call({ tool: 'Read', file_path: '/a' } as any);
+  (judge as any).toolText = 'zebra quartz mango unrelated output 9x'
+  await $.tool.call({ tool: 'Read', file_path: '/b' } as any)
+  ;(judge as any).toolText = undefined
+  await jTurnStart($, 'what is the amount?', 'e2')
+  await $.tool.call({ tool: 'Read', file_path: '/x' } as any)
+  const reply = SUBST + ' The stray check_reply call just returns PASS (0.6.61 builder report).'
+  await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: reply })
+  expect(judge.calls.length).toBe(1)
+  const p = JSON.stringify(judge.calls[0])
+  expect(p).toContain('Earlier tool results this session that match the reply (trusted, from tools, not the assistant):')
+  expect(p).toContain('0.6.61 builder')
+  expect(p.split('<hook_evidence>')[1].split('</hook_evidence>')[0]).not.toContain('zebra quartz') // unrelated results may sit in session_evidence, never in the matched block
+  const blk = earlierBlock([{ turn: 'a', t: '11-30 13:11', label: 'agent hand-back', text: 'x'.repeat(600) }, ...Array.from({ length: 20 }, (_, i) => ({ turn: 'a', t: '11-30 13:11', label: 'tool', text: `0.6.61 ${i} ` + 'y'.repeat(590) }))], 'see 0.6.61 at 13:11', 'b')
+  expect(blk.length).toBeLessThanOrEqual(HOOK_EARLIER_MAX)
+  expect(HOOK_EARLIER_MAX).toBe(4000)
+  expect(earlierBlock([{ turn: 'b', t: '11-30 13:11', label: 'tool', text: '0.6.61' }], '0.6.61', 'b')).toBe('')
 })
 test('0.6.61 medium post-send: a clean substantive reply gets only the footer ask; a clean short reply gets nothing', async ($, on) => {
   const { mem, judge } = medium(on)

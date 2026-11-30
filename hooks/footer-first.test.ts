@@ -43,6 +43,8 @@ test('0.6.58 pre-send: a Prevention line without "Why you caught it" is not a pr
 
 test('0.6.61 check_reply description: plain wording, no footer sentence', () => {
   expect(CHECK_SPEC.description).not.toMatch(/lines before the first call/)
+  expect(CHECK_SPEC.description.startsWith('Deep mode only: ')).toBe(true)
+  expect(CHECK_SPEC.description).toMatch(/Fix and recheck until PASS/)
   expect(CHECK_SPEC.description).toMatch(/write only that text as your reply/)
   expect(CHECK_SPEC.description).not.toMatch(/footers out of the draft/)
 })

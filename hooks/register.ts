@@ -1613,7 +1613,7 @@ export const footerOnly = (probs: { id: string; text: string }[]): boolean => pr
 export const NO_OUTPUT_NUDGE = /^\s*\[?\s*Your previous response had no visible output\b/i
 export const DEEP_LINE = `Deep mode: draft the reply and call ${CHECK_TOOL} with {text, ask, evidence}. ask = J's message this turn, word for word. evidence = one line per claim: <claim> ← <source: tool + time, agent report + time, J's words, or inferred/estimate>. Fix every problem it lists until it returns PASS <hash>, then write only that text as your reply. Write the draft only inside check_reply; show no text before the reply. A mid-turn message to J goes out with SendUserMessage, and only after check_reply passed that exact text. Rule checks require: every figure and done-claim is in evidence or labelled inferred/estimate/requested; no unchecked absolutes, open questions or offers.`
 // 0.6.61 medium: the prompt line (no check_reply round trip; the check runs once after the reply is sent).
-export const MEDIUM_LINE = `Medium mode: write your reply to J directly; no check_reply call is needed. After J has it, the guard checks it once and may ask for a one-line Correction. Every figure and done-claim still needs a source from this turn, or a label: inferred, estimate or requested.`
+export const MEDIUM_LINE = `Medium mode: reply to J directly. After J has it, the guard checks it once and may ask for a Correction. Every figure and done-claim still needs a source from this turn, or a label: inferred, estimate or requested.`
 export const replyHash = (t: string): string => { const n = String(t ?? '').replace(/\s+/g, ' ').trim(); return `${fnv8(n)}${n.length.toString(36)}` }
 export const modeSwitchLine = (m: ReplyMode): string => m === 'deep'
   ? 'Mode switched to deep: replies are checked before J sees them (a few seconds slower).'
@@ -2004,7 +2004,7 @@ export const CAUGHT_KEY = 'deepCaught' // running count of messages denied befor
 // 0.6.16: deep mode needs check_reply in the session's tool list; where the list is unreadable it is assumed present.
 export const CHECK_SPEC = {
   name: 'check_reply',
-  description: 'Deep mode pre-send check. Pass the full draft reply as text, plus ask (the user message, verbatim) and evidence (short summary of tool results backing its claims); returns "PASS <hash>" or a numbered problem list to fix. Fix and recheck until PASS, then write only that text as your reply (mid-turn messages: SendUserMessage with the passed text).',
+  description: 'Deep mode only: pre-send check. Pass the full draft reply as text, plus ask (the user message, verbatim) and evidence (short summary of tool results backing its claims); returns "PASS <hash>" or a numbered problem list to fix. Fix and recheck until PASS, then write only that text as your reply (mid-turn messages: SendUserMessage with the passed text).',
   inputSchema: { type: 'object', properties: {
     text: { type: 'string', description: 'The full draft reply, exactly as it will be sent.' },
     ask: { type: 'string', description: "The user's message this turn, verbatim." },
@@ -2145,6 +2145,50 @@ const evChain = new Map<string, Promise<unknown>>() // serialises read-modify-wr
 export let evTurn = '' // turn id of the running main turn: its tool entries are already in hook_evidence
 export const SESSION_INDEX_KEY = 'sessionIndex'
 export const KEEP_SESSIONS = 20
+// 0.6.64: a bounded per-session log of tool results and agent reports (last EARLIER_N, each cut to EARLIER_CHARS, with turn id and time) that the medium post-send judge
+// searches for what the reply quotes, because the rolling session store above (24k chars) drops older turns.
+export const EARLIER_KEY = 'earlierResults'
+export const EARLIER_N = 200
+export const EARLIER_CHARS = 600
+export const HOOK_EARLIER_MAX = 4000
+export type EarlierEntry = { turn: string; t: string; label: string; text: string }
+const EARLIER_HEAD = 'Earlier tool results this session that match the reply (trusted, from tools, not the assistant):'
+// Distinctive tokens: versions, hex hashes, times, numbers of 3+ digits (not a year), file names; quoted spans; 4-word phrases (with a word of 5+ letters).
+const distinct = (s: string): { tok: Set<string>; phr: Set<string>; quo: string[] } => {
+  const low = s.toLowerCase()
+  const tok = new Set<string>()
+  for (const m of low.matchAll(/\b\d+(?:\.\d+){1,3}\b|\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b|\b\d{1,2}:\d{2}\b|\b\d{3,}\b|[\w./-]+\.(?:ts|js|json|md|py|sh|docx|xlsx|pdf|txt|html)\b/g)) if (!/^20[2-3]\d$/.test(m[0])) tok.add(m[0])
+  const words = low.replace(/[^a-z0-9'\u2019]+/g, ' ').trim().split(' ').filter(w => w !== '')
+  const phr = new Set<string>()
+  for (let i = 0; i + 4 <= words.length && phr.size < 400; i++) { const g = words.slice(i, i + 4); if (g.some(w => w.length >= 5)) phr.add(g.join(' ')) }
+  const quo = [...low.matchAll(/["\u201C]([^"\u201D\n]{6,80})["\u201D]/g)].map(m => m[1].trim())
+  return { tok, phr, quo }
+}
+// The earlier entries (not this turn's) that share distinctive tokens with `reply`, best first, whole entries, the block capped at `max` chars. '' when none match.
+export const earlierBlock = (entries: EarlierEntry[], reply: string, turn: string, max = HOOK_EARLIER_MAX): string => {
+  const cur = turn.replace(/[^\w-]/g, '')
+  const r = distinct(reply)
+  const scored: { e: EarlierEntry; score: number; i: number }[] = []
+  entries.forEach((e, i) => {
+    if (e.turn === cur) return
+    const hay = `${e.t} ${e.label} ${e.text}`
+    const h = distinct(hay)
+    const flat = ` ${hay.toLowerCase().replace(/[^a-z0-9'\u2019]+/g, ' ')} `
+    let score = 0
+    for (const x of r.tok) if (h.tok.has(x)) score++
+    for (const x of r.phr) if (h.phr.has(x)) score++
+    for (const q of r.quo) if (flat.includes(` ${q.replace(/[^a-z0-9'\u2019]+/g, ' ').trim()} `)) score++
+    if (score > 0) scored.push({ e, score, i })
+  })
+  scored.sort((a, b) => b.score - a.score || b.i - a.i)
+  let out = EARLIER_HEAD
+  for (const { e } of scored) {
+    const line = `\n[#${e.turn} ${e.t} ${e.label}] ${e.text.replace(/\s+/g, ' ')}`
+    if (out.length + line.length > max) { if (out.length === EARLIER_HEAD.length && max - out.length > 80) out += line.slice(0, max - out.length); break }
+    out += line
+  }
+  return out === EARLIER_HEAD ? '' : out
+}
 // 0.6.18: evidence is kept in deep mode only; 0.6.61: also in medium (its post-send judge reads it).
 async function rec($: EngineInterface, mode: ReplyMode | undefined, kind: 'tool' | 'agent' | 'reply', label: string, text: string): Promise<void> {
   if ((await readMode($, mode)) !== 'light') await recordEvidence($, kind, label, text)
@@ -2161,10 +2205,15 @@ export async function recordEvidence($: EngineInterface, kind: 'tool' | 'agent' 
     if (old === '') { // first entry of this session: index it, clear the evidence of all but the last KEEP_SESSIONS sessions
       const ix = await $.store.get(SESSION_INDEX_KEY)
       const all = [...(Array.isArray(ix) ? (ix as unknown[]).map(String) : []).filter(x => x !== sid), sid]
-      for (const gone of all.slice(0, -KEEP_SESSIONS)) { await $.store.set(`${SESSION_EV_KEY}:${gone}`, ''); await $.store.set(`${AGENT_REPORTS_KEY}:${gone}`, []) }
+      for (const gone of all.slice(0, -KEEP_SESSIONS)) { await $.store.set(`${SESSION_EV_KEY}:${gone}`, ''); await $.store.set(`${AGENT_REPORTS_KEY}:${gone}`, []); await $.store.set(`${EARLIER_KEY}:${gone}`, []) }
       await $.store.set(SESSION_INDEX_KEY, all.slice(-KEEP_SESSIONS))
     }
     await $.store.set(key, `${old}${RS}[#${evTurn.replace(/[^\w-]/g, '')} ${t.slice(5, 16)} ${kind}${label === '' ? '' : ' ' + label}] ${body}\n`.slice(-cap))
+    if (kind !== 'reply') { // 0.6.64
+      const ek = `${EARLIER_KEY}:${sid}`
+      const eo = await $.store.get(ek)
+      await $.store.set(ek, [...(Array.isArray(eo) ? eo : []), { turn: evTurn.replace(/[^\w-]/g, ''), t: t.slice(5, 16), label: `${kind}${label === '' ? '' : ' ' + label}`, text: text.slice(0, EARLIER_CHARS) }].slice(-EARLIER_N))
+    }
     if (kind === 'agent') {
       const ik = `${AGENT_REPORTS_KEY}:${sid}`
       const idx = await $.store.get(ik)
@@ -2301,9 +2350,9 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.63'
+export const PLUGIN_VERSION = '0.6.64'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'the post-send miss lines ask for bold labels (Correction, Why you caught it, Prevention) as three paragraphs with a blank line between them (J 30 Nov)'
+export const CHANGELOG_LINE = 'medium post-send judge also sees tool results and agent reports from earlier turns of the same session that share a version, hash, time, number, file name, quoted span or 4-word phrase with the reply (up to 4000 chars, last in hook_evidence), so claims backed by earlier turns are not flagged as unsupported; the check_reply description now starts with Deep mode only; the medium mode line is shortened to Medium mode: reply to J directly (J 30 Nov)'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'hook check'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
@@ -2544,7 +2593,9 @@ export async function mediumCheck($: EngineInterface, o: { text: string; f: Deep
   if (dr.length > 0) pre.push({ id: 'dangling-ref', text: danglingMsg(dr) })
   const hl = (o.hookLines ?? '').trim() === '' ? '' : `Hook lines shown to the assistant with J's message this turn (written by the hook, trusted): ${o.hookLines!.slice(0, HOOK_LINES_MAX)}\n`
   const ev = `${o.already.length === 0 ? '' : `Already sent to J this turn: ${o.already.join('\n---\n')}\n`}${o.auto.length === 0 ? '' : `Auto-evidence: ${o.auto.join('; ')}`}`.slice(-20_000)
-  const jr = await judgeReply($, o.text, askNote(o.asked, o.already.length > 0), ev, hl === '' ? o.turnResults : `${o.turnResults}\n${hl}`, o.f) // 0.6.62: hook lines last, so the tail-kept hook_evidence keeps them
+  const eo = await Promise.resolve().then(() => $.store.get(`${EARLIER_KEY}:${sid}`)).catch(() => undefined)
+  const eb = Array.isArray(eo) ? earlierBlock(eo as EarlierEntry[], o.text, evTurn) : '' // 0.6.64: matching results from earlier turns of this session
+  const jr = await judgeReply($, o.text, askNote(o.asked, o.already.length > 0), ev, `${o.turnResults}${hl === '' ? '' : `\n${hl}`}${eb === '' ? '' : `\n${eb}`}`, o.f) // 0.6.62: hook lines, 0.6.64: earlier matches, last, so the tail-kept hook_evidence keeps them
   const answered = jr.status !== 'unavailable'
   const dark = (id: string): boolean => logOnly(id) || (answered && DEEP_DARK.has(id))
   const soft = all.filter(x => dark(x.id))
