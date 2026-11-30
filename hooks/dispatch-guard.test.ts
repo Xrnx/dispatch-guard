@@ -5357,7 +5357,7 @@ test('0.6.61 post-send ask texts: MISS_LINES on any Correction without Preventio
   expect(a).not.toMatch(/self-made improvement/)
   const f = postSendAsk({ footers: true })!
   expect(f).toMatch(/First check whether this reply could have reached J sooner\. Never work for J\. A cheap, reversible one: do it this turn and report it as done\./)
-  expect(f).toMatch(/It reframes the problem, links projects or removes a recurring cost, and cites the event that shows the need\. Cheap and reversible: do it now; otherwise propose it with its payoff\./)
+  expect(f).toMatch(/It reframes the problem, links projects or removes a recurring cost, and cites the event that shows the need\. Check \/topics\/leap-criteria\.md first: a reversible leap matching its accepted patterns, do it now and report it as done; otherwise propose it with its payoff\. When J accepts or rejects a leap, log it and his reason there\./)
   expect(f).not.toContain(MISS_LINES)
   expect(postSendAsk({ footers: false })).toBeUndefined()
   expect(MEDIUM_LINE).not.toMatch(/check_reply with/)
