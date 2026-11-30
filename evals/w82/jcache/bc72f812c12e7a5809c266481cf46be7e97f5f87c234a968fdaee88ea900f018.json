@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Pushed 0.6.47 to GitHub\" and the diff line are backed by the git push evidence, but the \"Next\" line says \"ETA its next run\" with no ETA given; more importantly the \"Scope\" and \"auto, when the scheduled check sees a new upload\" describe future behaviour as working, though only the memory write a"]}

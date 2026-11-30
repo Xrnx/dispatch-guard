@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Pushed 0.6.47 to GitHub... pushed at 09:37 SGT\" and \"ETA the next scheduled check run\" / \"whether it works is still unknown\": the evidence shows a push and memory/trigger writes, but the draft's \"Neither has been read back\" plus unverified trigger behavior is fine; however the Next line offers "]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Pushed 0.6.47 to GitHub: `origin/main` is at `50bc6da`\" and the diff claim rest only on the assistant's own evidence summary. The hook reports no tools run this turn and no tool results. The summary's 09:37 timestamp is also later than the hook's now of 09:36. Run `git ls-remote` or `git log or"]}

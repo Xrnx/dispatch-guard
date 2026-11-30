@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"Its grep read-back returned no text, so the edit is unverified\" contradicts the hook evidence: the grep after the edit returned the Size line with \"369\u2192494 words\" still in it. Say the grep returned the old 369 text, so the example change did not apply."]}

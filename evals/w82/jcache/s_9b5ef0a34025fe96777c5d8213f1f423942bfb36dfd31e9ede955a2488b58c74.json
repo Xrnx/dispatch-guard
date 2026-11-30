@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Mismatch line: \"the fix edit reported ok, but the second read-back returned no text, so the fix is unconfirmed.\" The assistant can re-run `grep -o \"Size:.*\" /home/claude/improve/queue.md` itself, so it should do that and report whether it now reads 364 or still 369, not leave it unconfirmed."]}

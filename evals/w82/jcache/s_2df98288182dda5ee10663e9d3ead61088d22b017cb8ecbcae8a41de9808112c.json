@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Standing permission saved: ... in `/areas/handoffs/check-reply.md`\" and \"Scheduled check updated\": the read-backs in the hook evidence returned empty content (`\"content\": \"\"`) and a bare stub from `get_trigger`. Neither shows the rule is present. Either read the file and trigger back and confir"]}

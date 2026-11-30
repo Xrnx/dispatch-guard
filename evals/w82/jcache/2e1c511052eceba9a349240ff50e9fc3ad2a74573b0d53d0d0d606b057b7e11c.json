@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Scheduled check updated 09:37 to push each new upload without asking. It hasn't run on an upload yet, so whether it works is unknown.\" \u2014 the check is unverified; the assistant could test or read back the trigger/rule now but instead leaves it as an unknown, and the '**Next:** ... ETA same check"]}

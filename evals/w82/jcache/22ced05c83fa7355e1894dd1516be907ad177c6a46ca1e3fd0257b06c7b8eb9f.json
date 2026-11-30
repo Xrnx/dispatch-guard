@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) Gap line: \"the results read this turn have no false-positive count for 494 words, so the cost side can't be compared yet\" leaves the cost side unchecked. The 494-word result came from haiku-w21-cand.txt, which is one read away and may hold the FP count. Read that file, then answer \"bigger is bet"]}

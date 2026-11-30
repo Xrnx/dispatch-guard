@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Done in /home/claude/improve/queue.md, read back 21:55\": the hook says writes/actions this turn: no, so the edit was not made this turn. The grep read-back supports that the text is there, but the \"done\" wording needs either a write this turn or the wording changed to a read-back of an earlier "]}

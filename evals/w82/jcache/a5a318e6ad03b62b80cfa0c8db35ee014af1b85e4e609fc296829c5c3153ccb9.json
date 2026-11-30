@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Next: the next upload gets pushed to GitHub without asking you (auto, when you upload, ETA set by your next upload)\" is a promise of future behavior; the scheduled check is said to be queued but never shown to run or verified to fire on upload, so the auto-push outcome is unverified. Remove the"]}

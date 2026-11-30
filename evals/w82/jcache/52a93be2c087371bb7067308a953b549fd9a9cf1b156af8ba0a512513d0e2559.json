@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft says the push, diff, saved permission and trigger are \"unconfirmed\" and \"unknown\", but the assistant could re-run those reads itself (git ls-remote, memory_read, list_triggers) and doesn't. Re-run them and report the results instead of leaving them unverified."]}

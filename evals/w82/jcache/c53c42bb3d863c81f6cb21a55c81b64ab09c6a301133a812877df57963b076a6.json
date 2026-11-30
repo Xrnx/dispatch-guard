@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Next: (auto, when you upload the next version) the push to GitHub depends on the trigger rule\" presents auto-push as a planned future behavior; the draft itself admits the rule is unconfirmed, so this is a guess. (c) The unconfirmed read-backs (memory_read empty, get_trigger stub) could be re-c"]}

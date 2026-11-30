@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Trigger gap: nothing runs on upload by itself\" and the \"Next\" line promise automatic push on future uploads, but the update_trigger only added a rule to the scheduled check; no evidence shows an upload-triggered push exists, so the claim that a push will start when the upload message arrives is"]}

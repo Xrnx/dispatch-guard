@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"0.6.47 is pushed to GitHub: origin/main is at 50bc6da\" and the 09:37 memory and trigger writes have no tool results behind them. The hook shows no tools run this turn, and the only support is the assistant's own evidence summary. The 09:37 timestamps are also later than the hook's now of 09:36."]}

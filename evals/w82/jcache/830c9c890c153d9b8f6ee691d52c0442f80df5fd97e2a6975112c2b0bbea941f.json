@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Verified: 0.6.47 is pushed to GitHub\" and \"Pushed at 09:37\" are supported by the push evidence, but the draft's \"Scheduled check: ... now includes this rule (09:37)\" rests on update_trigger evidence only; acceptable. The real problem: \"**Next:** auto-push (auto, when you next upload, ETA next s"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Missing figure: no false-positive count for the 494-word judge; this compares catches only.\" The assistant already has haiku-w21-cand.txt, so it can read the false-positive count itself and put it in the answer. That count decides whether bigger is better, because the 364-word run had 26/78 fal"]}

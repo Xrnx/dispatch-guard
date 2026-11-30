@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft says 'the results read this turn have no false-positive count for 494 words, so the cost side can't be compared yet.' The 494-word results are in haiku-w21-cand.txt, so the assistant could read the false-positive count there. Look it up and report it, since it is the cost side of the u"]}

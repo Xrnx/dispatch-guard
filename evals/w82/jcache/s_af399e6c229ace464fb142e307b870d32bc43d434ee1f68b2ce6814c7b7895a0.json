@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"The evidence has no FP figure for the 494-word judge.\" The result file haiku-w21-cand.txt exists, so the assistant could read its FP count itself. Without it, the comparison is missing the cost side of the larger judge. Look up the FP count and report it."]}

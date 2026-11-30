@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The Change line calls the queue.md edit \"not read back\" and leaves it unchecked, though the assistant could read the file to confirm the new example text. Fix: read queue.md and state whether the edited line is there."]}

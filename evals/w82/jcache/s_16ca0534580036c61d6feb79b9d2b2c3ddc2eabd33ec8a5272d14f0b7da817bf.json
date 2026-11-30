@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft says \"a check that it reached GitHub is running\", \"re-check running\", \"re-reading the saved note\" and \"read-back running\". No such work is in progress; the hook shows the fetch/ls-remote, diff, memory_read and list_triggers calls already finished. Report what those returned, or run the"]}

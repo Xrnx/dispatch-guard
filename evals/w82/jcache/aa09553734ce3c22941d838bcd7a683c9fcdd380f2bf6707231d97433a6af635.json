@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"pushed 0.6.47 to GitHub main as `50bc6da`\" is stated as done, but the git push evidence (09:37) backs it; still, the draft labels it unverified while asserting it happened, and \"Diff: main differs from branch v0.6.47 in 1 file\" is presented as a finding although the only Bash/git tool results a"]}

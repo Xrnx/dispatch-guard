@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Changed: ... Done in /home/claude/improve/queue.md\" claims the Size clause change is done, but the draft's own Mismatch line says the fix is unconfirmed because the second read-back returned no text. Fix: drop \"Done in\" for the unverified edit, or run a grep that shows the 364 line before claim"]}

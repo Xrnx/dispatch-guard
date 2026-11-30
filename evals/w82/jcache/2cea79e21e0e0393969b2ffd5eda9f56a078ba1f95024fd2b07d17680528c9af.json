@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"auto-push on upload is added to the scheduled check, not yet tested\" and \"Next: auto-push of your next upload (auto, when you upload, ETA unknown)\": the scheduled-check rule is only shown as written via update_trigger; the claim it will auto-push on upload is not tested, but the draft leaves th"]}

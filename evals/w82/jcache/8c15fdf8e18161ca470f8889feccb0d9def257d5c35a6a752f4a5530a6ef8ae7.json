@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"a 364-word rewrite of the 494-word judge is running on Haiku\" presents a running test with no launched job in the hook evidence. The only agent launched this turn reads the 494-word file's false-alarm count. Remove the claim, or launch the rewrite test and cite it."]}

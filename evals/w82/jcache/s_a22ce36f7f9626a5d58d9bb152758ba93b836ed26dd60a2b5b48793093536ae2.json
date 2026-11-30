@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"0.6.47 is on GitHub (verified)\": the hook shows no tools run this turn and no tool results. The push, the diff stat and the memory write come only from the assistant's own evidence summary, which does not back a done claim. The summary's 09:37 timestamps are also later than the hook's now of 09"]}

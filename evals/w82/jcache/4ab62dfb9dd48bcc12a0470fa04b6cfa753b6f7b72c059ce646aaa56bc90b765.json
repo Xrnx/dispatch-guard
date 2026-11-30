@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Recorded: Edit ... reported success\" is a write-only claim; the hook shows the edit succeeded, which supports it, but the note's scope claim \"The size rule applies to other versions as before\" is asserted without any evidence of how the rule is stored or applied; it is a promise-like statement "]}

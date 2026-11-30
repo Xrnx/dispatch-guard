@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Next: (auto, when the scheduled check finds your next upload, ETA its next run) push to GitHub without asking.\" claims future auto-push behavior with an ETA that no evidence shows; the trigger listing only shows the rule entry was added, not that it fires or when it runs. Remove the ETA or stat"]}

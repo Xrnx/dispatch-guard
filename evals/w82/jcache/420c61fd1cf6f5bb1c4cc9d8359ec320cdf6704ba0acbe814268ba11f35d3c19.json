@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"The scheduled check has the rule but hasn't run on an upload yet, so the effect is unknown\" is accurate, but \"I'll push your next upload without asking\" is a promise of future behavior with only a memory note and trigger edit as the change; the trailing \"(auto, when you upload the next version)"]}

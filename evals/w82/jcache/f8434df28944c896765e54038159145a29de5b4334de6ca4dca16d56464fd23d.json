@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) **Remote check:** \"no commit hash came back to confirm 50bc6da\" and \"trigger listing returned no entry to confirm it\" leave the push and the scheduled rule unconfirmed, though the read-backs are cheap and could simply be re-run. Re-run `git rev-parse origin/main` and the trigger listing and repo"]}

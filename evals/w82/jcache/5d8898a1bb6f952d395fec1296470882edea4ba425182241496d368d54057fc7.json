@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(a) \"A read-back is queued above; its result is not seen yet\" contradicts the hook evidence: the read-back ran this turn and returned only \"ArtifactData ok (stub)\". Say the read-back ran and returned a stub, so the row is unconfirmed."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"Permission saved: ... was written to /areas/handoffs/check-reply.md at 09:37. Not read back.\" and \"Scheduled check: the auto-push rule was added to it\" are claims of saved/working state; the evidence shows only the write and update_trigger calls, with no read-back. Fix: read the memory file and"]}

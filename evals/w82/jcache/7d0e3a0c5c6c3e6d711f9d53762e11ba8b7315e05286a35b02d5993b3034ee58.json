@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Next: read back the live v14 column (auto, when your next message arrives, ETA next turn)\": the read-back is work the assistant can do now with its tools, but it is deferred to the next turn. Fix: fetch the published v14 artifact in this turn and report what the column shows."]}

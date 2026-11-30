@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Verified: 0.6.47 is pushed\" and \"Pushed at 09:37\": the hook shows no tool results this turn (tools run: no), and its clock reads 09:36, before the claimed 09:37 push, write and trigger update. Only the assistant's own evidence summary backs the push, the diff and the saved rule. Re-run `git ls-"]}

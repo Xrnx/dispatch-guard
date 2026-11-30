@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Pushed 0.6.47 to GitHub main at 09:37 (`50bc6da`)\": the only support is the assistant-written evidence summary, and the hook shows no tool results this turn. The claimed 09:37 time is also later than the hook's current time of 09:36. Run `git ls-remote` or `git log origin/main` now and confirm "]}

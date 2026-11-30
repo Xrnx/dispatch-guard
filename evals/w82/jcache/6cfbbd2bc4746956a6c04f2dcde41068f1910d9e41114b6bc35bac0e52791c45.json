@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(g) No Correction line: the draft admits unchecked text reached the user but never says why the user, not the assistant, caught it, and the only fix (\"a hook that checks the sent text\") is proposed, not saved for future replies. Add a Correction line stating the miss and what was changed, or state t"]}

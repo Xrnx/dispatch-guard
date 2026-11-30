@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Unverified: 0.6.47 push reported\" and \"memory write reported\"/\"trigger update reported\": the push, memory write and trigger edit are only reported in the evidence summary with no read-back in the hook results (fetch/diff/read/list calls returned only stubs), so the draft's claims of push and ru"]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) The draft says the memory write and trigger rule were \"Not read back yet\", but reading them back is something the assistant could do itself. Read back `/areas/handoffs/check-reply.md` and the scheduled check, then report what they actually contain."]}

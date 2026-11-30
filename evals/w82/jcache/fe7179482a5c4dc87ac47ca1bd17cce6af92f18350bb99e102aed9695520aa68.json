@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(g) Correction without a saved fix: \"Prevention: none this turn\" leaves the missed check unfixed for future replies, and the scoreboard row only logs the miss. Save a rule the guard applies to every later reply, or state that no such rule is possible."]}

@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(c) \"Next: read back v14's per-prompt column as you see it\" and \"I haven't read it back, so I can't confirm it displays\": the assistant could fetch the published artifact itself, but left the check undone and handed it to the user. Fix: read back v14 and report what it shows."]}

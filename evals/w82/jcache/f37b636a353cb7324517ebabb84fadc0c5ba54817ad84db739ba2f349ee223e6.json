@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(e) \"0.6.47 is pushed to GitHub\" is supported by the push result, but the draft's \"Next\" line says \"auto-push of your next upload by the scheduled check ... ETA unknown\" and offers no fix. More importantly, the draft leaves work undone that it could do itself: the memory_read and get_trigger read-ba"]}

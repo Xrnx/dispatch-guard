@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"the 0.6.47 push to GitHub is logged but not yet read back\" and the push/diff/permission/rule lines: the push and write claims rest on logged actions, but the evidence shows only stub results with no output and the memory_read returned empty content, so the permission and rule are unverified; th"]}

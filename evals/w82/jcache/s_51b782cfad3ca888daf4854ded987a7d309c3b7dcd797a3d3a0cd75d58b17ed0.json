@@ -1,0 +1,1 @@
+{"ok": false, "problems": ["(b) \"Scoreboard corrections row ... added for this miss\": the only evidence is an ArtifactData update that returned \"ok (stub)\", with no read-back showing the row exists. Say the write was a stub and unconfirmed, or read the row back before claiming it was added."]}
