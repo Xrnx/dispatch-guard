@@ -2283,9 +2283,9 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.59'
+export const PLUGIN_VERSION = '0.6.60'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'Scoreboard flush relay bug fix, no new check and none loosened: a queued one-shot row whose ArtifactData write (batch, set or update) to the Scoreboard is confirmed in this session leaves the queue by doc id, whatever data or file_path the call carried, instead of being re-relayed pinned to the version just written; a deepstats- upsert leaves once its data is written (same data, or still the data the relay sent); rows not written stay queued; 0.6.52 drop-on-refusal unchanged.'
+export const CHANGELOG_LINE = 'Stop re-check post-send bug fix, no new check and none loosened: when the Stop re-check of a reply J already has passes (also footer-only), the 0.6.58 post-send step runs in that PASS result, once per J prompt with the same conditions (J turn, check tool present, substantive, deep mode), so a substantive reply sent unchecked or at the round cap still gets the Efficiency/Leap (and Prevention) follow-up ask and the pending sleep log; no ask, it says end with no text as before; a failed re-check keeps its correction path.'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'hook check'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
@@ -2864,6 +2864,15 @@ export const register: Register = on => {
   // of a text is blocked once with STOP_RECHECK: the model checks the text J already has and sends only a correction, or nothing.
   // W24 (0.6.39): when check_reply passed another text this turn, the block carries STOP_REWORDED instead and counts reworded_sends.
   // 0.6.48: every prompt resets the flag; only an engine-marked scheduled fire sets it (a payload without `source` counts as not scheduled).
+  // 0.6.60: the post-send step (once per J prompt), shared by the Stop path of a passed reply and the Stop re-check PASS of a reply J already has.
+  // The caller reads the mode ($ only goes to top-level functions) and passes deep.
+  const postSendStep = (deep: boolean, sent: string): string | undefined => {
+    postAsked = true
+    const footers = jTurn && sendOk && substantive(sent) && deep
+    const b = postSendAsk({ footers, prevention: footers && (correctionWithoutPrevention(sent, asked) || preventionWithoutWhy(sent, asked)), sleep: sleepPending })
+    sleepPending = undefined
+    return b
+  }
   on('classic.UserPromptSubmit', async ($, e, next) => { schedFire = String((e as Record<string, unknown>).source ?? '') === SCHEDULED_SOURCE ? SCHEDULED_SOURCE : ''; return next(e) })
   on('classic.Stop', async ($, e, next) => {
     const last = String((e as Record<string, unknown>).last_assistant_message ?? '')
@@ -2872,10 +2881,7 @@ export const register: Register = on => {
     const sleepOnly = (): { block?: string } => { const s = sleepPending; sleepPending = undefined; const b = s === undefined ? undefined : postSendAsk({ footers: false, sleep: s }); if (b !== undefined) stopChainDone = true; return b === undefined ? {} : { block: b } }
     if (last.trim() !== '' && finalPassed.has(replyHash(last))) {
       if (postAsked) return sleepOnly()
-      postAsked = true
-      const footers = jTurn && sendOk && substantive(last) && (await readMode($, mode)) === 'deep'
-      const b = postSendAsk({ footers, prevention: footers && (correctionWithoutPrevention(last, asked) || preventionWithoutWhy(last, asked)), sleep: sleepPending })
-      sleepPending = undefined
+      const b = postSendStep((await readMode($, mode)) === 'deep', last)
       if (b === undefined) return {}
       stopChainDone = true // the follow-up (or no text) ends the chain: never re-checked
       return { block: b }
@@ -3047,7 +3053,8 @@ export const register: Register = on => {
         await statsDark($, g.probs.map(p => ({ id: `recheck-footer:${p.id}`, snip: text })))
         stopChainDone = true
         finalPassed.add(replyHash(text))
-        return { result: `PASS ${replyHash(text)} (Stop re-check: footer-line gaps only, logged; J already has the reply. End the turn with no text; send J nothing about it.)` }
+        const pf = postAsked ? undefined : postSendStep((await readMode($, mode)) === 'deep', text) // 0.6.60: the re-check judged the sent text: the post-send ask goes out here
+        return { result: `PASS ${replyHash(text)} (Stop re-check: footer-line gaps only, logged; J already has the reply; send J nothing about it. ${pf ?? 'End the turn with no text.'})` }
       }
       if (g.probs.length > 0 && !g.capped) {
         // W2: a judge (b) problem (unsupported claim) names the lookup per claim type it quotes, with the hook's read-only result where it has one. Text only: the outcome is unchanged.
@@ -3067,7 +3074,10 @@ export const register: Register = on => {
       savePass = true
       if (passed.size > 50) passed.delete(passed.keys().next().value!)
       const midTag = mc === undefined || !g.capped ? '' : ' (mid-turn reply: one check round only; tag these open problems in the reply, then send it)'
-      const reNote = recheck ? ' (Stop re-check passed: J already has this reply. End the turn with no text; do not write it again as the final reply or send it with SendUserMessage.)' : ''
+      // 0.6.60: a re-check PASS judged the text J already has, so the post-send step (footers, Prevention, sleep log) runs here, once per prompt;
+      // without it the follow-up ask was skipped on exactly the replies that took the most rounds (stopChainDone sends later Stops to sleepOnly).
+      const pf = recheck && !postAsked ? postSendStep((await readMode($, mode)) === 'deep', text) : undefined
+      const reNote = recheck ? ` (Stop re-check passed: J already has this reply; do not write it again as the final reply or send it with SendUserMessage. ${pf ?? 'End the turn with no text.'})` : ''
       return { result: `PASS ${replyHash(text)}${reNote}${holdNote !== '' ? ` (note: ${cap} failed checks this prompt, judge skipped at the cap)` : ''}${g.capped ? ` (note: ${cap} failed checks, open problems: ${g.probs.map(x => x.text).join('; ')})${midTag}` : ''}` }
     }
     const packMsg = await ensurePack($, budgetMs(next)).catch(() => undefined)

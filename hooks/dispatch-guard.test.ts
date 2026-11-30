@@ -3147,7 +3147,7 @@ test('0.6.19 deep-stats: fail -> fail -> pass counts 1 prompt, 0 first-draft pas
   expect(rows[0].id).toBe(`deepstats-session-D-${d.date}`)
   expect(d).toMatchObject({ source: 'deep-stats', session: 'session-D', plugin_version: PLUGIN_VERSION, prompts_judged: 1, first_draft_pass: 0, rounds_total: 3, judge_calls: 1, judge_ok: 1, judge_unavailable: 0, tokens_in: 100, tokens_out: 20, tokens_cache: 50 })
   expect(Object.values(d.fail_checks).reduce((a: number, b: any) => a + b, 0)).toBeGreaterThanOrEqual(2) // 0.6.22: the two failed BADC rounds are counted by check id
-  expect(PLUGIN_VERSION).toBe('0.6.59')
+  expect(PLUGIN_VERSION).toBe('0.6.60')
 })
 test('0.6.19 deep-stats: pass-first counts a first-draft pass; a second prompt upserts the same doc id (one row, set not append)', async ($, on) => {
   const { mem } = deepEngine(on, true)
@@ -4554,10 +4554,10 @@ test('0.6.29 fix d: the first deep J turn on a new version queues one Scoreboard
   await $.turn.complete(end('d2', 'Noted.'))
   const rows = ((mem.corrLog as any[]) ?? []).filter(r => r.collection === 'fixes')
   expect(rows.length).toBe(1)
-  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0659', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.59' } })
+  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0660', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.60' } })
   expect(rows[0].data.detail).toContain(CHANGELOG_LINE)
-  expect(mem[VERSION_ROW_KEY]).toBe('0.6.59')
-  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.59 (auto)')
+  expect(mem[VERSION_ROW_KEY]).toBe('0.6.60')
+  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.60 (auto)')
 })
 
 // 0.6.30 cross-turn bleed (live 13 Nov 12:37-12:39 SGT): rule (d) cited "Are you done with all fixes?" (12:35, answered) against later asks.
@@ -5192,6 +5192,62 @@ test('0.6.58 post-send: at night the Stop block of a passed reply carries the sl
   const s2 = String(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: 'Noted.' })) as any).block ?? '')
   expect(s2).toMatch(/^Post-send: Log this message time/)
   expect(s2).not.toMatch(/efficiency upgrade/)
+})
+// 0.6.60 (J 30 Nov: "Where is leap and efficiency?"): a reply sent unchecked or at the round cap got the Stop re-check, whose PASS said
+// "end the turn with no text" and set stopChainDone, so the post-send footer ask never fired. The re-check PASS now carries it, once per prompt.
+test('0.6.60 Stop re-check PASS of a substantive deep reply carries the post-send footer ask once; later Stops ask nothing more', async ($, on) => {
+  const { mem, judge } = deepEngine(on, false)
+  dayClock(on)
+  judge.reply = JUDGE_OK
+  envBox(on, { CLAUDE_CODE_SESSION_ATTENDED: '1' })
+  await jTurnStart($, 'why is it slow?', 'rp1')
+  await $.tool.call({ tool: 'Read', file_path: '/x' } as any)
+  expect(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: SUBST })) as any).block).toBe(STOP_RECHECK)
+  const r = String(((await $.tool.call(chk(SUBST))) as any).result)
+  expect(r).toMatch(/^PASS \S+ \(Stop re-check passed: J already has this reply/)
+  expect(r).toContain('Post-send: J already has your reply; never repeat it')
+  expect(r).toMatch(/efficiency upgrade/); expect(r).toMatch(/If yes, send ONE short follow-up message/)
+  expect(r).not.toMatch(/End the turn with no text\./)
+  // the follow-up (or the empty end) is never re-blocked and gets no second ask
+  const fu = '**Efficiency:** the first draft lacked the lock-wait figure (proposal, needs J)'
+  expect(((await ($ as any).classic.Stop({ stop_hook_active: true, last_assistant_message: fu })) as any).block).toBeUndefined()
+  expect(((await ($ as any).classic.Stop({ stop_hook_active: true, last_assistant_message: '' })) as any).block).toBeUndefined()
+  // a second re-check of the same text in this prompt asks nothing again
+  const r2 = String(((await $.tool.call(chk(SUBST))) as any).result)
+  expect(r2).not.toMatch(/efficiency upgrade/)
+  await $.turn.complete(end('rp1', fu))
+  expect(statRows(mem)[0].data.unchecked).toBe(1) // the original unchecked send only; the follow-up is not counted
+})
+test('0.6.60 Stop re-check PASS of a short (non-substantive) reply has no footer ask and still says end with no text', async ($, on) => {
+  const { judge } = deepEngine(on, false)
+  dayClock(on)
+  judge.reply = JUDGE_OK
+  envBox(on, { CLAUDE_CODE_SESSION_ATTENDED: '1' })
+  await jTurnStart($, 'why?', 'rp2')
+  await $.tool.call({ tool: 'Read', file_path: '/x' } as any)
+  expect(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: LONGW })) as any).block).toBe(STOP_RECHECK)
+  const r = String(((await $.tool.call(chk(LONGW))) as any).result)
+  expect(r).toMatch(/^PASS \S+ \(Stop re-check passed: J already has this reply; do not write it again .*End the turn with no text\.\)/)
+  expect(r).not.toMatch(/Post-send|efficiency upgrade/)
+  expect(((await ($ as any).classic.Stop({ stop_hook_active: true, last_assistant_message: 'Nothing to add.' })) as any).block).toBeUndefined()
+})
+test('0.6.60 normal passed-reply path unchanged: the Stop asks once, a re-check never follows, a later prompt asks again', async ($, on) => {
+  const { judge } = deepEngine(on, false)
+  dayClock(on)
+  judge.reply = JUDGE_OK
+  envBox(on, { CLAUDE_CODE_SESSION_ATTENDED: '1' })
+  await jTurnStart($, 'why is it slow?', 'rp3')
+  await $.tool.call({ tool: 'Read', file_path: '/x' } as any)
+  const p = String(((await $.tool.call(chk(SUBST))) as any).result)
+  expect(p).toMatch(/^PASS /); expect(p).not.toMatch(/Post-send|Stop re-check/)
+  const b = String(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: SUBST })) as any).block ?? '')
+  expect(b).toBe(postSendAsk({ footers: true, prevention: false }))
+  expect(((await ($ as any).classic.Stop({ stop_hook_active: true, last_assistant_message: SUBST })) as any).block).toBeUndefined()
+  await $.turn.complete(end('rp3', SUBST))
+  await jTurnStart($, 'and now?', 'rp4')
+  await $.tool.call({ tool: 'Read', file_path: '/x' } as any)
+  expect(((await $.tool.call(chk(SUBST))) as any).result).toMatch(/^PASS /)
+  expect(String(((await ($ as any).classic.Stop({ stop_hook_active: false, last_assistant_message: SUBST })) as any).block ?? '')).toMatch(/efficiency upgrade/)
 })
 test('0.6.58 deep line and check_reply description stop asking for footers in drafts', () => {
   expect(DEEP_LINE).not.toMatch(/Rule checks require: \*\*Efficiency/)
