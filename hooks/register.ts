@@ -2303,7 +2303,7 @@ export const STATS_KEY = 'deepStats'
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
 export const PLUGIN_VERSION = '0.6.62'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'post-send judge also sees the context lines the hook added to J\'s message (mode line, Session facts, time), capped at 1500 chars and placed last in hook_evidence, so claims those lines back are not flagged as unsupported (J 30 Nov)'
+export const CHANGELOG_LINE = 'post-send judge also sees the context lines the hook added to the message from J (mode line, Session facts, time), capped at 1500 chars and placed last in hook_evidence, so claims those lines back are not flagged as unsupported (J 30 Nov)'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'hook check'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
