@@ -9,6 +9,8 @@ out="$(realpath -m "${1:?usage: build-zip.sh out.zip}")"
 "$here/tools/confidentiality-scan.sh" "$here"
 # 0.6.19: the version the hook writes into deep-stats rows must equal plugin.json's
 pj="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["version"])' "$here/.claude-plugin/plugin.json")"
+# The claude.ai upload form rejects a plugin description over 500 characters.
+python3 -c 'import json,sys;n=len(json.load(open(sys.argv[1]))["description"]);sys.exit(0 if n<=500 else "description is "+str(n)+" chars; the upload limit is 500")' "$here/.claude-plugin/plugin.json"
 rv="$(sed -n "s/^export const PLUGIN_VERSION = '\(.*\)'.*/\1/p" "$here/hooks/register.ts")"
 [ "$pj" = "$rv" ] || { echo "version mismatch: plugin.json $pj vs PLUGIN_VERSION $rv" >&2; exit 1; }
 # 0.6.29: the fixes row the hook writes carries CHANGELOG_LINE; it must be this version's CHANGELOG.md line
