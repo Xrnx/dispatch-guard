@@ -18,7 +18,7 @@ const sandbox = (over = {}) => {
   const root = mkdtempSync(join(tmpdir(), 'dgsh-'))
   const dirs = { mod: join(root, 'store'), skills: join(root, 'skills'), state: join(root, 'state') }
   mkdirSync(dirs.mod); mkdirSync(dirs.skills)
-  const env = { ...process.env, DG_SH_MOD_DIR: dirs.mod, DG_SH_SKILLS_DIR: dirs.skills, DG_SH_STATE_DIR: dirs.state, ...over }
+  const env = { ...process.env, DG_SH_MOD_DIR: dirs.mod, DG_SH_SKILLS_DIR: dirs.skills, DG_SH_STATE_DIR: dirs.state, DG_SH_DIGEST_DIR: dirs.state + '-digest', ...over }
   delete env.CLAUDE_PLUGIN_DATA
   let sid = 's1'
   const run = (event, input, raw) => {
