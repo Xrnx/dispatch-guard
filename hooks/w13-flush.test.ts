@@ -1,5 +1,5 @@
 import { expect, test } from 'claude-code/testing'
-import { SCOREBOARD_URL, RELAY_AGE_MS } from './register'
+import { SCOREBOARD_URL, RELAY_AGE_MS, RELAY_DROP_AFTER } from './register'
 
 // W13: every flush outcome lands in corrLastFlush; a permission `ask` is never sent from the hook but relayed to the main model
 // (prompt context) once a row has waited RELAY_AGE_MS; the main model's batch is absorbed (rows dequeued, versions kept).
@@ -294,4 +294,57 @@ test('0.6.65 scoreboard-flush at Stop: a Scoreboard ArtifactData batch this turn
   await jTurn($, 's2', on)
   await $.tool.call({ tool: 'ArtifactData', action: 'batch', url: SCOREBOARD_URL, writes: [{ op: 'set', collection: 'corrections', doc_id: 'zz', data: {} }] } as any)
   expect(String((await stop($))?.block ?? '')).not.toMatch(/scoreboard-flush/)
+})
+
+// 0.6.66: the relay writes each call to <plugin root>/cards/sb-relay-N.json and lists the files (short line); a failing write keeps the inline relay.
+const diskFs = (on: any, failWrite = false) => {
+  const disk: Record<string, string> = {}
+  on('fs.write', (_$: any, e: any) => { if (failWrite) throw new Error('read-only'); disk[e.path] = String(e.content ?? e.text ?? e.data ?? e.value); return { value: undefined } })
+  on('fs.read', (_$: any, e: any) => { if (!(e.path in disk)) throw new Error('ENOENT'); return { value: disk[e.path] } })
+  return disk
+}
+test('0.6.66 relay to files: line lists the files, each holds one call; the calls land as before', async ($, on) => {
+  const f = rig(on, { decision: 'ask' })
+  const disk = diskFs(on)
+  f.mem.corrLog = QUEUE()
+  await flush($)
+  f.clock.now = T0 + RELAY_AGE_MS + MIN
+  await prompt($)
+  const line = f.relays()[0] as string
+  expect(line).not.toContain('{"action"')
+  const paths = Object.keys(disk).filter(k => /\/cards\/sb-relay-\d+\.json$/.test(k)).sort()
+  expect(paths.length).toBe(2)
+  for (const p of paths) expect(line).toContain(p)
+  expect(line.length).toBeLessThan(700)
+  for (const p of paths) await $.tool.call({ tool: 'ArtifactData', ...JSON.parse(disk[p] as string) } as any)
+  expect(f.mem.corrLog).toEqual([])
+  expect(f.mem.corrRelayN).toEqual({})
+})
+test('0.6.66 relay to files: a failing write falls back to the inline relay', async ($, on) => {
+  const f = rig(on, { decision: 'ask' })
+  diskFs(on, true)
+  f.mem.corrLog = QUEUE()
+  await flush($)
+  f.clock.now = T0 + RELAY_AGE_MS + MIN
+  await prompt($)
+  expect(f.relays()[0]).toContain('{"action"')
+})
+test('0.6.66 a row relayed 3 times that never lands is dropped and counted; others stay', async ($, on) => {
+  const f = rig(on, { decision: 'ask' })
+  f.mem.corrLog = [row('hook-W1300000-a', { n: 1 })]
+  await flush($)
+  for (let i = 1; i <= RELAY_DROP_AFTER; i++) {
+    f.clock.now = T0 + i * (RELAY_AGE_MS + MIN)
+    await prompt($)
+  }
+  expect(f.relays().length).toBe(RELAY_DROP_AFTER)
+  expect((f.mem.corrRelayN as any)['hook-W1300000-a']).toBe(RELAY_DROP_AFTER)
+  f.mem.corrLog = [...(f.mem.corrLog as any[]), row('hook-W1300000-b', { n: 2 })]
+  f.mem.corrQueuedAt = { ...(f.mem.corrQueuedAt as any), 'hook-W1300000-b': T0 }
+  f.clock.now = T0 + (RELAY_DROP_AFTER + 1) * (RELAY_AGE_MS + MIN)
+  await prompt($)
+  expect((f.mem.corrLog as any[]).map(q => q.id)).toEqual(['hook-W1300000-b'])
+  expect(f.mem.corrDropped).toBe(1)
+  expect(f.relays().length).toBe(RELAY_DROP_AFTER + 1)
+  expect(f.relays().at(-1)).toContain('1 Scoreboard row(s) queued')
 })
