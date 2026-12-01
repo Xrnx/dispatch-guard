@@ -29,7 +29,9 @@ export const DEEP_DARK = new Set(['open-question', 'unbacked-absolute', 'stop-da
 export const RECHECK_FOOTER = new Set(['efficiency-line', 'leap-line', 'efficiency-none', 'efficiency-none-early', 'prevention-line', 'efficiency-fix', 'closure-line'])
 // claim-ahead and closure-line: pack enforce (bundled 2 = live).
 export const logOnly = (id) => DARK.has(id) || (id === 'claim-ahead' && num('claim-ahead', 'enforce') < 2)
-export const classify = (id) => (OFF.has(id) ? 'off' : DARK.has(id) || DEEP_DARK.has(id) || RECHECK_FOOTER.has(id) || logOnly(id) ? 'dark' : 'live')
+// CARRY: the mod's turn-end "carry lines": never block; delivered with the next prompt.
+export const CARRY = new Set(['running-proof', 'idle-guard', 'eta-proof'])
+export const classify = (id) => (OFF.has(id) ? 'off' : CARRY.has(id) ? 'carry' : DARK.has(id) || DEEP_DARK.has(id) || RECHECK_FOOTER.has(id) || logOnly(id) ? 'dark' : 'live')
 
 // ---- text helpers -------------------------------------------------------------------------------------------------------
 const NEEDS_J = /\(needs you\)/i
@@ -308,7 +310,7 @@ const ACT_TAGS = [
 ]
 export const actsOf = (e, result = '') => {
   const full = String(e.tool ?? ''), tool = full.replace(/^mcp__.*__/, ''), act = String(e.action ?? '')
-  const cut = (v) => (typeof v === 'string' ? v : v === undefined || v === null ? '' : JSON.stringify(v)).slice(0, 3000)
+  const cut = (v) => (typeof v === 'string' ? v : v === undefined || v === null ? '' : JSON.stringify(v))
   const cmd = tool === 'Bash' ? String(e.command ?? '') : ''
   const tgt = (cmd !== '' ? cmd : [e.file_path, e.notebook_path, e.path, e.url, e.collection, e.doc_id, e.trigger_id, e.to, e.name, e.subagent_type].filter(x => typeof x === 'string').join(' ')).toLowerCase()
   const hay = `${tgt} ${[e.new_string, e.content, e.new_str, e.text, e.data, e.writes, e.edits, e.prompt, e.message, e.description, e.payload, e.batch, e.files].map(cut).join(' ')}`.toLowerCase()
@@ -511,30 +513,25 @@ export const deepProblems = (text, f) => {
 }
 
 // Full post-send run on a final reply. ctx = { facts, said (J's words this chat), own (earlier assistant replies), web, openLaunch (a job from an earlier turn is still open) }.
-// Returns { live: [{id, line}], dark: [{id, line}] } with one-line texts.
+// Returns { live: [{id, line}], dark: [{id, line}], carry: [{id, line}] }. live/dark lines are one-line texts; carry lines (running-proof, idle-guard, eta-proof) keep the mod's wording and never block.
 const oneLine = (t, n = 200) => { const s = String(t).replace(/\s+/g, ' ').trim(); return s.length > n ? `${s.slice(0, n - 1)}…` : s }
 export const runStopChecks = (text, ctx) => {
   const f = ctx.facts
   const live = []
   const dark = []
+  const carry = []
   const put = (p) => { (classify(p.id) === 'live' ? live : dark).push({ id: p.id, line: oneLine(p.text) }) }
   if (!skipJudge(text, f.asked)) {
     for (const p of deepProblems(text, f)) put(p)
     const dr = danglingRefs(text, `${ctx.said ?? ''}\n${ctx.own ?? ''}`, ctx.web ?? '')
     if (dr.length > 0) put({ id: 'dangling-ref', text: danglingMsg(dr) })
   }
-  // turn-end checks (the mod runs these on every final reply, with or without the post-send check)
-  if (rx('running-proof', 'claim').test(text) && unproven(text, f.launch === true || ctx.openLaunch === true)) put({ id: 'running-proof', text: msg('running-proof') })
-  else if (idleClaim(text)) put({ id: 'idle-guard', text: msg('idle-guard') })
-  if (rawEta(text)) put({ id: 'eta-proof', text: msg('eta-proof') })
-  return { live, dark }
+  // turn-end checks (the mod runs these on every final reply, with or without the post-send check); the mod only carries them to the next prompt
+  if (rx('running-proof', 'claim').test(text) && unproven(text, f.launch === true || ctx.openLaunch === true)) carry.push({ id: 'running-proof', line: msg('running-proof') })
+  else if (idleClaim(text)) carry.push({ id: 'idle-guard', line: msg('idle-guard') })
+  if (rawEta(text)) carry.push({ id: 'eta-proof', line: msg('eta-proof') })
+  return { live, dark, carry }
 }
-
-// ---- save gate (register.ts PreToolUse; the mod runs it only in deep mode, dark unless save-gate.enforce is 2) --------------
-const SAVE_TOOL = /(^|__)memory_(write|str_replace|append)$|(^|__)propose_skills$/
-const ruleHome = (tool, p) => /(?:^|__)propose_skills$/.test(tool) || /(?:^|\/)preferences\.md$|\/skills?\/|\bcards?\b|rules?\b[^/]*$/i.test(String(p ?? ''))
-export const saveGateHit = (tool, input) => SAVE_TOOL.test(tool) && !handoffPath(input?.path) && ruleHome(tool, input?.path)
-export const SAVE_GATE_MATCHER = 'memory_write|memory_str_replace|memory_append|propose_skills'
 
 // ---- the orchestrator-card fallback text (copied from hooks/orchestrator-card.ts CARD at build time) ---------------------------
 export const cardFallbackPath = join(HERE, 'card-fallback.txt')

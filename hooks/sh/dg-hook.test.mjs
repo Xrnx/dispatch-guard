@@ -1,15 +1,17 @@
 // Plain node tests for the settings-hook port: `node --test hooks/sh/`. Not part of the plugin harness (which uses hooks/*.test.ts).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { spawnSync } from 'node:child_process'
-import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, utimesSync, readdirSync } from 'node:fs'
+import { spawnSync, spawn } from 'node:child_process'
+import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, existsSync, utimesSync, readdirSync, statSync, appendFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
 import * as C from './checks.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const SCRIPT = join(HERE, 'dg-hook.mjs')
+const SCRIPT_URL = `file://${SCRIPT}`
 
 // A sandbox: no mod store, no skills, own state dir.
 const sandbox = (over = {}) => {
@@ -23,8 +25,17 @@ const sandbox = (over = {}) => {
     const r = spawnSync('node', [SCRIPT, event], { input: raw ?? JSON.stringify({ session_id: sid, ...input }), env, encoding: 'utf8' })
     return { out: r.stdout, err: r.stderr, code: r.status }
   }
-  const state = () => JSON.parse(readFileSync(join(dirs.state, `${sid}.json`), 'utf8'))
-  return { root, dirs, env, run, state, setSid: (s) => { sid = s } }
+  // the folded state, read the way the hook reads it
+  const state = (id = sid) => JSON.parse(spawnSync('node', ['--input-type=module', '-e', `import { loadState } from ${JSON.stringify(SCRIPT_URL)}; process.stdout.write(JSON.stringify(loadState(${JSON.stringify(id)})))`], { env, encoding: 'utf8' }).stdout)
+  const runAsync = (event, input) => new Promise((res) => {
+    const p = spawn('node', [SCRIPT, event], { env, stdio: ['pipe', 'pipe', 'ignore'] })
+    let o = ''
+    p.stdout.on('data', d => { o += d })
+    p.on('close', code => res({ out: o, code }))
+    p.stdin.end(JSON.stringify({ session_id: sid, ...input }))
+  })
+  const files = () => (existsSync(dirs.state) ? readdirSync(dirs.state).sort() : [])
+  return { root, dirs, env, run, runAsync, state, files, sid: () => sid, setSid: (s) => { sid = s } }
 }
 const prompt = (sb, text, pid) => sb.run('UserPromptSubmit', { prompt: text, prompt_id: pid, transcript_path: '' })
 const tool = (sb, name, input, resp = { ok: true }) => sb.run('PostToolUse', { tool_name: name, tool_input: input, tool_response: resp, tool_use_id: 't', duration_ms: 5 })
@@ -36,7 +47,7 @@ const PAD = ' Done and checked as asked.' // "done" is a claim word, so the shor
 test('mod detection: a fresh dispatch-guard*.json in the store -> exit 0, no output, no state, for every event', () => {
   const sb = sandbox()
   writeFileSync(join(sb.dirs.mod, 'dispatch-guard-state.json'), '{}')
-  for (const ev of ['UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'Stop']) {
+  for (const ev of ['UserPromptSubmit', 'PostToolUse', 'Stop']) {
     const r = sb.run(ev, { prompt: 'hi', prompt_id: 'p1', tool_name: 'memory_write', tool_input: { path: '/preferences.md' }, last_assistant_message: `Want me to push it if you like?${PAD}` })
     assert.equal(r.code, 0); assert.equal(r.out, '')
   }
@@ -68,7 +79,7 @@ test('card: injected once per session (newest SKILL.md, frontmatter stripped, on
   assert.match(r1.out, /NEW CARD BODY/); assert.doesNotMatch(r1.out, /OLD CARD|description:/)
   assert.equal(prompt(sb, 'second', 'p2').out, '')
   assert.equal(prompt(sb, 'third', 'p3').out, '')
-  assert.equal(sb.state().cardSpent, true)
+  assert.equal(existsSync(join(sb.dirs.state, 's1.card')), true)
 })
 test('card: no skill found -> the embedded fallback text', () => {
   const sb = sandbox()
@@ -160,16 +171,6 @@ test('running-proof / idle-guard / eta-proof (live): fire and stay silent', () =
   assert.equal(C.rawEta('ETA 20 min (4 × 5)'), false)
   assert.equal(C.rawEta('No timing here.'), false)
 })
-test('e2e stop: running-proof, idle-guard, eta-proof each block; launch evidence silences running-proof', () => {
-  let sb = sandbox(); prompt(sb, 'go', 'p1')
-  assert.match(blocked(stop(sb, `Merged. Next: build (running, ETA 10:30).${PAD}`)).reason, /running\) claimed but nothing launched/)
-  sb = sandbox(); prompt(sb, 'go', 'p1'); tool(sb, 'Agent', { subagent_type: 'general', description: 'build', prompt: 'build' }, { agentId: 'agent-abc123', status: 'async_launched' })
-  assert.equal(stop(sb, `Merged. Next: build (running, ETA 10:30).${PAD}`).out, '')
-  sb = sandbox(); prompt(sb, 'go', 'p1')
-  assert.match(blocked(stop(sb, `Merged; queue empty and nothing running.${PAD}`)).reason, /Idle guard/)
-  sb = sandbox(); prompt(sb, 'go', 'p1')
-  assert.match(blocked(stop(sb, `Merged. The agent needs ETA 20 min.${PAD}`)).reason, /eta-proof/)
-})
 test('e2e stop: claim-ahead backed by this turn\'s Edit passes, unbacked blocks', () => {
   const line = `- **Prevention:** done in queue.md: every reported number says what it counts.${PAD}`
   let sb = sandbox(); prompt(sb, 'go', 'p1')
@@ -182,7 +183,8 @@ test('e2e stop: claim-ahead backed by this turn\'s Edit passes, unbacked blocks'
 test('status table: dark ids are dark, off ids are off, live ids are live', () => {
   for (const id of ['stop-figures', 'stop-sources', 'stop-writes', 'promise-proof', 'open-question', 'unbacked-absolute', 'stop-dates', 'closure-line', 'efficiency-fix']) assert.equal(status(id), 'dark', id)
   for (const id of ['style', 'verify-proof', 'leap-line', 'arith-proof', 'lookup-first', 'board-dispatch', 'done-claim', 'source-addendum']) assert.equal(status(id), 'off', id)
-  for (const id of ['offer-guard', 'parked-fix', 'miss-landing', 'unsaved-promise', 'claim-ahead', 'dangling-ref', 'running-proof', 'idle-guard', 'eta-proof']) assert.equal(status(id), 'live', id)
+  for (const id of ['offer-guard', 'parked-fix', 'miss-landing', 'unsaved-promise', 'claim-ahead', 'dangling-ref']) assert.equal(status(id), 'live', id)
+  for (const id of ['running-proof', 'idle-guard', 'eta-proof']) assert.equal(status(id), 'carry', id)
 })
 test('dark check fires on its fixture (unit) and logs without blocking (e2e)', () => {
   assert.ok(ids('I saved the rule file.', { acted: false }).includes('stop-writes'))
@@ -236,23 +238,10 @@ test('PostToolUse records tool, short input (<=300), ok/error, time; bounded to 
   for (let i = 0; i < 205; i++) tool(sb, 'Grep', { pattern: String(i) })
   assert.equal(sb.state().calls.length, 200)
 })
-test('PreToolUse save gate is dark: rule-home save logs, never denies; handoff path and other paths ignored', () => {
-  const sb = sandbox(); prompt(sb, 'go', 'p1')
-  for (const [name, input] of [['mcp__memory__memory_write', { path: '/preferences.md', content: 'x' }], ['mcp__memory__memory_str_replace', { path: '/skills/x/SKILL.md' }], ['propose_skills', { skills: [] }]]) {
-    const r = sb.run('PreToolUse', { tool_name: name, tool_input: input, tool_use_id: 't' })
-    assert.equal(r.out, ''); assert.equal(r.code, 0)
-  }
-  assert.equal(sb.state().dark.filter(x => x.id === 'save-gate').length, 3)
-  for (const [name, input] of [['mcp__memory__memory_write', { path: '/areas/handoffs/x.md' }], ['mcp__memory__memory_write', { path: '/topics/gear.md' }], ['mcp__memory__memory_read', { path: '/preferences.md' }]])
-    assert.equal(sb.run('PreToolUse', { tool_name: name, tool_input: input }).out, '')
-  assert.equal(sb.state().dark.filter(x => x.id === 'save-gate').length, 3)
-  assert.equal(C.SAVE_GATE_MATCHER, 'memory_write|memory_str_replace|memory_append|propose_skills')
-})
-
 // ---- fail-open --------------------------------------------------------------------------------------------------------------
 test('fail-open: malformed stdin, empty stdin, JSON null, unknown event -> exit 0, silent; error logged', () => {
   const sb = sandbox()
-  for (const ev of ['UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'Stop']) {
+  for (const ev of ['UserPromptSubmit', 'PostToolUse', 'Stop']) {
     const r = sb.run(ev, null, '{not json'); assert.equal(r.code, 0); assert.equal(r.out, '')
   }
   assert.equal(sb.run('Stop', null, '').out, '')
@@ -263,22 +252,210 @@ test('fail-open: malformed stdin, empty stdin, JSON null, unknown event -> exit 
 test('fail-open: an unwritable state dir does not surface an error', () => {
   const sb = sandbox(); const bad = join(sb.root, 'afile'); writeFileSync(bad, 'x')
   const r = spawnSync('node', [SCRIPT, 'UserPromptSubmit'], { input: JSON.stringify({ session_id: 's', prompt: 'x' }), env: { ...sb.env, DG_SH_STATE_DIR: join(bad, 'sub') }, encoding: 'utf8' })
-  assert.equal(r.status, 0); assert.equal(r.stderr, '')
+  assert.equal(r.status, 0); assert.equal(r.stderr, ''); assert.equal(r.stdout, '') // the card is not printed when its slot cannot be claimed
 })
 test('state dir: CLAUDE_PLUGIN_DATA is used when set', () => {
   const sb = sandbox(); const data = join(sb.root, 'plugdata')
   const env = { ...sb.env, CLAUDE_PLUGIN_DATA: data }; delete env.DG_SH_STATE_DIR
   spawnSync('node', [SCRIPT, 'UserPromptSubmit'], { input: JSON.stringify({ session_id: 'abc', prompt: 'x', prompt_id: 'p' }), env })
-  assert.ok(existsSync(join(data, 'abc.json')))
+  assert.ok(existsSync(join(data, 'abc.log')) && existsSync(join(data, 'abc.card')))
 })
 
 // ---- end-to-end: one session through every event --------------------------------------------------------------------------------
-test('e2e: UserPromptSubmit -> PreToolUse -> PostToolUse -> Stop', () => {
+test('e2e: UserPromptSubmit -> PostToolUse -> Stop', () => {
   const sb = sandbox()
   assert.match(prompt(sb, 'please fix the loader', 'p1').out, /orchestrator card/)
-  assert.equal(sb.run('PreToolUse', { tool_name: 'Edit', tool_input: { file_path: '/a.ts' } }).out, '')
   assert.equal(tool(sb, 'Edit', { file_path: '/a.ts', old_string: 'a', new_string: 'b' }).out, '')
   assert.equal(stop(sb, `Fixed the loader in /a.ts; tests pass.${PAD}`).out, '')
   assert.match(blocked(stop(sb, `Want me to also push it if you like?${PAD}`)).reason, /offer-guard/)
-  assert.deepEqual(readdirSync(sb.dirs.state).sort(), ['s1.json'])
+  assert.deepEqual(sb.files().map(f => f.replace(/blk-\w+/, 'blk')), ['s1.blk', 's1.card', 's1.log'])
+})
+
+// ======================================================================================================================
+// Hardening tests (items 1-8 of the settings-hook review)
+// ======================================================================================================================
+const postIn = (name, input, extra = {}) => ({ tool_name: name, tool_input: input, tool_response: { ok: true }, tool_use_id: 't', ...extra })
+const CARD_RE = /orchestrator card \(live\)/
+
+// ---- 1. concurrency-safe state ----------------------------------------------------------------------------------------
+test('item 1: 60 parallel PostToolUse runs on one session are all recorded', async () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  const rs = await Promise.all(Array.from({ length: 60 }, (_, i) => sb.runAsync('PostToolUse', postIn('Grep', { pattern: `n${i}` }, { prompt_id: 'p1' }))))
+  assert.ok(rs.every(r => r.code === 0 && r.out === ''))
+  const calls = sb.state().calls
+  assert.equal(calls.length, 60)
+  assert.equal(new Set(calls.map(c => c.input)).size, 60)
+})
+test('item 1: PostToolUse racing the first UserPromptSubmit -> the card is injected exactly once, nothing lost', async () => {
+  const sb = sandbox()
+  const jobs = []
+  for (let i = 0; i < 12; i++) jobs.push(sb.runAsync('PostToolUse', postIn('Read', { file_path: `/f${i}` }, { prompt_id: 'p1' })))
+  jobs.push(sb.runAsync('UserPromptSubmit', { prompt: 'first', prompt_id: 'p1' }))
+  jobs.push(sb.runAsync('UserPromptSubmit', { prompt: 'first again', prompt_id: 'p1' }))
+  for (let i = 12; i < 24; i++) jobs.push(sb.runAsync('PostToolUse', postIn('Read', { file_path: `/f${i}` }, { prompt_id: 'p1' })))
+  const rs = await Promise.all(jobs)
+  assert.equal(rs.filter(r => CARD_RE.test(r.out)).length, 1)
+  assert.equal(sb.state().calls.length, 24)
+  assert.equal(prompt(sb, 'later', 'p2').out, '')
+})
+test('item 1: corrupt state (snapshot and log lines) never re-injects the card or throws', () => {
+  const sb = sandbox()
+  assert.match(prompt(sb, 'a', 'p1').out, CARD_RE)
+  writeFileSync(join(sb.dirs.state, 's1.json'), '{not json'); appendFileSync(join(sb.dirs.state, 's1.log'), '\n{"k":"prompt","pi\n\u0000\u0000garbage\n')
+  const r = prompt(sb, 'b', 'p2')
+  assert.equal(r.code, 0); assert.equal(r.out, '')
+  tool(sb, 'Grep', { pattern: 'x' })
+  assert.equal(sb.state().calls.length, 1) // the log carries on past the bad lines
+  writeFileSync(join(sb.dirs.state, 's1.log'), '')
+  assert.equal(prompt(sb, 'c', 'p3').out, '')
+})
+test('item 1: log over its cap is compacted into a snapshot; nothing recorded is lost; storage stays bounded', async () => {
+  const sb = sandbox({ DG_SH_LOG_CAP: '30000' }); prompt(sb, 'go', 'p1')
+  for (let i = 0; i < 20; i++) tool(sb, 'Grep', { pattern: `s${i}` }, { ok: true, text: 'y'.repeat(4000) })
+  await Promise.all(Array.from({ length: 30 }, (_, i) => sb.runAsync('PostToolUse', postIn('Grep', { pattern: `p${i}` }, { prompt_id: 'p1' }))))
+  const calls = sb.state().calls
+  assert.equal(calls.length, 50)
+  assert.equal(new Set(calls.map(c => c.input)).size, 50)
+  const f = sb.files()
+  assert.ok(f.includes('s1.json'), f.join())
+  assert.equal(f.filter(x => x.includes('.cmp-') || x.endsWith('.lock')).length, 0)
+  assert.ok(statSync(join(sb.dirs.state, 's1.log')).size < 60000)
+})
+
+// ---- 2. unwritable state dir ------------------------------------------------------------------------------------------
+test('item 2: unwritable state dir -> the card is never printed, on any prompt', () => {
+  const sb = sandbox(); const bad = join(sb.root, 'afile'); writeFileSync(bad, 'x')
+  const env = { ...sb.env, DG_SH_STATE_DIR: join(bad, 'sub') }
+  for (const pid of ['p1', 'p2', 'p3']) {
+    const r = spawnSync('node', [SCRIPT, 'UserPromptSubmit'], { input: JSON.stringify({ session_id: 's', prompt: 'x', prompt_id: pid }), env, encoding: 'utf8' })
+    assert.equal(r.status, 0); assert.equal(r.stdout, ''); assert.equal(r.stderr, '')
+  }
+})
+
+// ---- 3. evidence is not truncated -------------------------------------------------------------------------------------
+test('item 3: Edit with the matching text past 3,000 chars of new_string -> the claim is backed, no block', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  tool(sb, 'Edit', { file_path: '/home/claude/notes.md', old_string: 'a', new_string: `${'filler'.repeat(700)} pricing rule added` })
+  assert.equal(stop(sb, `Prevention: saved in the pricing rule section.${PAD}`).out, '')
+  // control: with no Edit the same reply blocks
+  const sb2 = sandbox(); prompt(sb2, 'go', 'p1')
+  assert.match(blocked(stop(sb2, `Prevention: saved in the pricing rule section.${PAD}`)).reason, /Claim ahead of work/)
+})
+test('item 3: evidence past the verbatim cap (60,000 chars) still matches by word', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  tool(sb, 'Write', { file_path: '/home/claude/big.md', content: `${'filler '.repeat(20_000)} pricing rule added` })
+  assert.ok(sb.state().turn.acts[0].hay.length < 100_000)
+  assert.equal(stop(sb, `Prevention: saved in the pricing rule section.${PAD}`).out, '')
+})
+
+// ---- 4. long replies: clip and time guard -----------------------------------------------------------------------------
+test('item 4: a 100,000-word reply returns in under 5 s with exit 0', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  const text = `${Array.from({ length: 7000 }, (_, i) => `Line ${i} see D${i} and the clause 4(c) of word${i} stands in place here today ok.`).join('\n')}\n${PAD}`
+  assert.ok(text.split(/\s+/).length >= 100_000)
+  const t0 = Date.now()
+  const r = stop(sb, text)
+  assert.ok(Date.now() - t0 < 5000, `took ${Date.now() - t0} ms`)
+  assert.equal(r.code, 0)
+})
+test('item 4: only the last 20,000 chars (from a line start) are checked', () => {
+  const bad = 'Want me to push it if you like?'
+  const filler = Array.from({ length: 3000 }, (_, i) => `Merged item ${i} and ran its tests fine.`).join('\n')
+  let sb = sandbox(); prompt(sb, 'go', 'p1')
+  assert.equal(stop(sb, `${bad}\n${filler}\n${PAD}`).out, '') // the miss is before the last 20,000 chars
+  sb = sandbox(); prompt(sb, 'go', 'p1')
+  assert.match(blocked(stop(sb, `${filler}\n${bad}\n${PAD}`)).reason, /offer-guard/)
+  assert.ok(sb.state().own.every(o => o.length <= 20_000))
+})
+test('item 4: time guard -> checks over budget exit 0 silently', () => {
+  const sb = sandbox({ DG_SH_CHECK_BUDGET_MS: '1' }); prompt(sb, 'go', 'p1')
+  const r = stop(sb, `Want me to push it if you like?${PAD}`)
+  assert.equal(r.code, 0); assert.equal(r.out, '')
+  assert.match(readFileSync(join(sb.dirs.state, 'errors.log'), 'utf8'), /budget/)
+  assert.equal(existsSync(join(sb.dirs.state, 's1.log')) && sb.state().own.length, 0) // nothing recorded for the skipped run
+})
+
+// ---- 5. no save gate / no PreToolUse ----------------------------------------------------------------------------------
+test('item 5: hooks.json has command hooks for UserPromptSubmit, PostToolUse, Stop only; modules and prompt Stop hook kept', () => {
+  const h = JSON.parse(readFileSync(join(HERE, '..', 'hooks.json'), 'utf8'))
+  assert.deepEqual(Object.keys(h.hooks).sort(), ['PostToolUse', 'Stop', 'UserPromptSubmit'])
+  assert.deepEqual(h.modules, ['./register.ts'])
+  assert.deepEqual(h.hooks.Stop.map(x => x.hooks[0].type), ['prompt', 'command'])
+  for (const ev of ['UserPromptSubmit', 'PostToolUse']) assert.match(h.hooks[ev][0].hooks[0].command, new RegExp(`dg-hook\\.mjs" ${ev}$`))
+})
+test('item 5: PreToolUse is ignored by the script (silent, no state) and the save-gate code is gone', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  const before = sb.files().map(f => statSync(join(sb.dirs.state, f)).size)
+  const r = sb.run('PreToolUse', { tool_name: 'mcp__memory__memory_write', tool_input: { path: '/preferences.md', content: 'x' } })
+  assert.equal(r.out, ''); assert.equal(r.code, 0)
+  assert.deepEqual(sb.files().map(f => statSync(join(sb.dirs.state, f)).size), before)
+  assert.equal(C.saveGateHit, undefined); assert.equal(C.SAVE_GATE_MATCHER, undefined)
+  assert.equal(readFileSync(join(HERE, 'dg-hook.mjs'), 'utf8').includes('save-gate'), false)
+})
+
+// ---- 6. carry lines -----------------------------------------------------------------------------------------------------
+test('item 6: running-proof / idle-guard / eta-proof never block; carried once to the next prompt', () => {
+  const cases = [
+    [`Merged. Next: build (running, ETA 10:30).${PAD}`, /\(running\) claimed but nothing launched/],
+    [`Merged; queue empty and nothing running.${PAD}`, /Idle guard/],
+    [`Merged. The agent needs ETA 20 min.${PAD}`, /eta-proof/],
+  ]
+  for (const [text, re] of cases) {
+    const sb = sandbox(); prompt(sb, 'go', 'p1')
+    assert.equal(stop(sb, text, { prompt_id: 'p1' }).out, '') // no Stop output
+    const r = prompt(sb, 'next', 'p2')
+    assert.match(r.out, /^\[dispatch-guard\] carried from last reply: /); assert.match(r.out, re)
+    assert.equal(prompt(sb, 'again', 'p3').out, '') // once only
+  }
+})
+test('item 6: blocking and carry misses together -> block for the blocking ones, carry the rest', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  const b = blocked(stop(sb, `Want me to push it if you like?\nThe agent needs ETA 20 min.${PAD}`))
+  assert.match(b.reason, /offer-guard/); assert.doesNotMatch(b.reason, /eta-proof/)
+  assert.match(prompt(sb, 'next', 'p2').out, /carried from last reply: eta-proof/)
+})
+test('item 6: carry wording is the mod\'s message text', () => {
+  const P = JSON.parse(readFileSync(join(HERE, 'patterns.json'), 'utf8'))
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  stop(sb, `Merged; queue empty and nothing running.${PAD}`)
+  assert.equal(prompt(sb, 'next', 'p2').out, `[dispatch-guard] carried from last reply: ${P['idle-guard'].messages.line}\n`)
+})
+
+// ---- 7. Stop without prompt_id --------------------------------------------------------------------------------------------
+test('item 7: Stop with no prompt_id blocks once per prompt count; a second Stop before the next prompt is silent', () => {
+  const sb = sandbox()
+  const bad = `Want me to push it if you like?${PAD}`
+  assert.equal(blocked(stop(sb, bad)).decision, 'block') // no prompt seen yet
+  assert.equal(stop(sb, bad).out, '')
+  prompt(sb, 'go', 'p1')
+  assert.equal(blocked(stop(sb, bad)).decision, 'block')
+  assert.equal(stop(sb, bad).out, '')
+  assert.equal(stop(sb, `Another: want me to push it?${PAD}`).out, '')
+  prompt(sb, 'next', 'p2')
+  assert.equal(blocked(stop(sb, bad)).decision, 'block')
+})
+test('item 7: parallel Stops of one turn -> one block', async () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  const rs = await Promise.all(Array.from({ length: 6 }, () => sb.runAsync('Stop', { stop_hook_active: false, last_assistant_message: `Want me to push it if you like?${PAD}`, background_tasks: [] })))
+  assert.equal(rs.filter(r => r.out !== '').length, 1)
+})
+
+// ---- 8. prune -----------------------------------------------------------------------------------------------------------------
+test('item 8: files older than 14 days are pruned on UserPromptSubmit; fresh ones stay', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  const old = new Date(Date.now() - 15 * 86400_000); const young = new Date(Date.now() - 13 * 86400_000)
+  for (const f of ['x.log', 'x.json', 'x.card', 'x.blk-abc']) { writeFileSync(join(sb.dirs.state, f), '{}'); utimesSync(join(sb.dirs.state, f), old, old) }
+  writeFileSync(join(sb.dirs.state, 'y.log'), '{}'); utimesSync(join(sb.dirs.state, 'y.log'), young, young)
+  prompt(sb, 'again', 'p2')
+  assert.deepEqual(sb.files().filter(f => f.startsWith('x.')), [])
+  assert.ok(sb.files().includes('y.log') && sb.files().includes('s1.log') && sb.files().includes('s1.card'))
+})
+test('item 8: errors.log over 200 KB is cut to its last 100 KB', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  const p = join(sb.dirs.state, 'errors.log')
+  writeFileSync(p, `${'a'.repeat(250 * 1024)}END`)
+  prompt(sb, 'again', 'p2')
+  const t = readFileSync(p, 'utf8')
+  assert.equal(t.length, 100 * 1024); assert.ok(t.endsWith('END'))
+  writeFileSync(p, 'small'); prompt(sb, 'again', 'p3'); assert.equal(readFileSync(p, 'utf8'), 'small')
 })

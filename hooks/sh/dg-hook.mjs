@@ -1,10 +1,19 @@
 #!/usr/bin/env node
 // dispatch-guard settings-hook: runs the core checks as plain command hooks in chats where the plugin's hooks module (hooks/register.ts) does not load.
-// Usage: node "${CLAUDE_PLUGIN_ROOT}/hooks/sh/dg-hook.mjs" <UserPromptSubmit|PreToolUse|PostToolUse|Stop>   (hook JSON on stdin)
+// Medium mode only (no save gate: that is deep-mode only).
+// Usage: node "${CLAUDE_PLUGIN_ROOT}/hooks/sh/dg-hook.mjs" <UserPromptSubmit|PostToolUse|Stop>   (hook JSON on stdin)
 // Never throws to the user: any error -> exit 0, silent, error appended to <state dir>/errors.log.
-import { readFileSync, writeFileSync, appendFileSync, mkdirSync, readdirSync, statSync, writeSync } from 'node:fs'
+//
+// State is safe under concurrent hook processes with no locking on the hot path:
+//   <sid>.log   append-only event log, one JSON line per event (fs.appendFileSync = one O_APPEND write); every run folds it into state on read.
+//   <sid>.card  marker created with the exclusive flag ('wx'): whoever creates it owns the once-per-session card; claimed BEFORE printing.
+//   <sid>.blk-<h>  same, per turn: the one Stop interruption of that turn.
+//   <sid>.json  snapshot written only by compaction (log over LOG_CAP): the log is renamed to <sid>.log.cmp-*, folded into the snapshot (temp + rename), then deleted.
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync, readdirSync, statSync, writeSync, renameSync, unlinkSync, rmSync, existsSync, openSync, closeSync, readSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createHash, randomBytes } from 'node:crypto'
+import { Worker } from 'node:worker_threads'
 import * as C from './checks.mjs'
 
 const env = process.env
@@ -14,10 +23,20 @@ export const MOD_RE = /^dispatch-guard.*\.json$/
 export const MOD_WINDOW_HOURS = Number(env.DG_SH_MOD_WINDOW_HOURS ?? 12)
 export const SKILLS_DIR = env.DG_SH_SKILLS_DIR ?? '/root/.claude/skills/synced'
 const STATE_BASE = env.DG_SH_STATE_DIR ?? (env.CLAUDE_PLUGIN_DATA && env.CLAUDE_PLUGIN_DATA !== '' ? env.CLAUDE_PLUGIN_DATA : '/tmp/dispatch-guard-sh')
+const LOG_CAP = Number(env.DG_SH_LOG_CAP ?? 2_000_000) // bytes; over it the log is compacted into the snapshot
+const CHECK_BUDGET_MS = Number(env.DG_SH_CHECK_BUDGET_MS ?? 5000)
 const MAX_CALLS = 200
 const MAX_ACTS = 60
 const CORPUS_CAP = 200_000
+const STOP_TEXT_CAP = 20_000 // chars of the reply the checks see (the end of it)
+const HAY_CAP = 60_000 // chars of one act's evidence kept verbatim
+const HAY_TURN_CAP = 600_000 // chars of act evidence kept verbatim per turn
+const TOKEN_CAP = 20_000 // chars of distinct words kept for evidence past the verbatim cap
+const PRUNE_MS = 14 * 24 * 3600_000
+const ERR_CAP = 200 * 1024
+const ERR_KEEP = 100 * 1024
 const HEADER = '[dispatch-guard settings-hook] orchestrator card (live)'
+const CARRY_PREFIX = '[dispatch-guard] carried from last reply: '
 
 const out = (s) => { try { writeSync(1, s) } catch { /* ignore */ } }
 const logError = (e) => {
@@ -39,20 +58,169 @@ export const modActive = () => {
   return false
 }
 
+// ---- state: append-only event log folded on read ----------------------------------------------------------------------
 const safeId = (s) => String(s ?? 'nosession').replace(/[^\w.-]/g, '_').slice(0, 80) || 'nosession'
-const statePath = (sid) => join(STATE_BASE, `${safeId(sid)}.json`)
-const freshState = () => ({ v: 1, cardSpent: false, prompts: [], calls: [], said: '', own: [], web: '', corpusPrev: '', openLaunches: [], dark: [], turn: null, blockedPid: '' })
-const loadState = (sid) => {
-  try { return { ...freshState(), ...JSON.parse(readFileSync(statePath(sid), 'utf8')) } } catch { return freshState() }
+const base = (sid) => join(STATE_BASE, safeId(sid))
+const logPath = (sid) => `${base(sid)}.log`
+const snapPath = (sid) => `${base(sid)}.json`
+const freshState = () => ({ v: 2, prompts: [], nPrompts: 0, calls: [], said: '', own: [], web: '', corpusPrev: '', openLaunches: [], dark: [], turn: null, carry: [], carryKey: '', folded: [] })
+const newTurn = (pid, asked) => ({ pid, asked, corpus: '', hayLen: 0, anyTool: false, looked: false, wrote: false, acted: false, landed: false, saved: false, askTool: false, changed: false, launch: false, acts: [] })
+
+// Evidence kept for claim-ahead matching: the first `room` chars verbatim, and for the rest the distinct whitespace-delimited words
+// (each <= 200 chars, <= TOKEN_CAP chars in all). A key matches a word iff it matches inside the text, so word-level matching survives the cap.
+const squeeze = (hay, room = HAY_CAP) => {
+  const lim = Math.max(0, Math.min(HAY_CAP, room))
+  if (hay.length <= lim) return hay
+  const seen = new Set()
+  let size = 0
+  const words = []
+  for (const w of hay.slice(Math.max(0, lim - 200)).split(/\s+/)) {
+    const k = w.slice(0, 200)
+    if (k === '' || seen.has(k)) continue
+    if (size + k.length + 1 > TOKEN_CAP) break
+    seen.add(k); size += k.length + 1; words.push(k)
+  }
+  return `${hay.slice(0, lim)} ${words.join(' ')}`
 }
-const saveState = (sid, st) => {
-  mkdirSync(STATE_BASE, { recursive: true })
-  writeFileSync(statePath(sid), JSON.stringify(st))
+
+// The reducer: one event -> state. Pure on (state, event), so any interleaving of appends folds to the same kind of state.
+function apply(st, ev) {
+  switch (ev.k) {
+    case 'prompt': {
+      const prev = st.turn
+      st.nPrompts += 1
+      if (prev?.early === true && (prev.pid === ev.pid || prev.pid === 'unknown')) { // a PostToolUse raced ahead of this prompt: keep what it recorded
+        prev.pid = ev.pid; prev.asked = ev.j; prev.corpus = `${ev.corpus} ${prev.corpus}`.slice(0, CORPUS_CAP + 50_000); delete prev.early
+      } else {
+        if (prev) st.corpusPrev = `${st.corpusPrev} ${prev.corpus}`.slice(-100_000)
+        st.turn = newTurn(ev.pid, ev.j)
+        st.turn.corpus = ev.corpus
+      }
+      if (ev.j !== '') st.said = `${st.said}\n${ev.j}`.slice(-50_000)
+      st.prompts.push({ id: ev.pid, t: ev.t, text: ev.text })
+      if (st.prompts.length > 50) st.prompts.splice(0, st.prompts.length - 50)
+      if (ev.fin.length > 0) st.openLaunches = st.openLaunches.filter(x => !ev.fin.includes(x))
+      if (ev.carryTaken > 0) st.carry = st.carry.slice(ev.carryTaken)
+      return
+    }
+    case 'post': {
+      if (!st.turn) { st.turn = newTurn(ev.pid ?? 'unknown', ''); st.turn.early = true }
+      const t = st.turn
+      st.calls.push({ ...ev.call, t: ev.t, pid: t.pid })
+      if (st.calls.length > MAX_CALLS) st.calls.splice(0, st.calls.length - MAX_CALLS)
+      if (ev.err) return
+      t.anyTool = true
+      for (const k of ['looked', 'wrote', 'changed', 'acted', 'landed', 'saved', 'askTool']) if (ev.f[k]) t[k] = true
+      if (t.acts.length < MAX_ACTS) {
+        for (const a of ev.acts) {
+          const hay = squeeze(a.hay, HAY_TURN_CAP - t.hayLen)
+          t.hayLen += hay.length
+          t.acts.push({ ...a, hay })
+        }
+      }
+      if (ev.web !== undefined && st.web.length < 100_000) st.web += ` ${ev.web}`
+      if (ev.launchId !== undefined) { t.launch = true; if (!st.openLaunches.includes(ev.launchId)) st.openLaunches.push(ev.launchId); st.openLaunches = st.openLaunches.slice(-50) }
+      if (t.corpus.length < CORPUS_CAP) t.corpus += ev.corpus
+      return
+    }
+    case 'stop': {
+      for (const d of ev.dark) st.dark.push({ t: ev.t, pid: ev.pid, id: d.id, line: d.line, dark: true })
+      if (st.dark.length > 200) st.dark.splice(0, st.dark.length - 200)
+      st.own.push(ev.own); if (st.own.length > 10) st.own.shift()
+      if (ev.carry.length > 0 && st.carryKey !== ev.key) { st.carryKey = ev.key; for (const l of ev.carry) if (!st.carry.includes(l)) st.carry.push(l) }
+      return
+    }
+    default:
+  }
 }
-const newTurn = (pid, asked) => ({ pid, asked, corpus: '', anyTool: false, looked: false, wrote: false, acted: false, landed: false, saved: false, askTool: false, changed: false, launch: false, acts: [] })
+
+const readLines = (path, st) => {
+  for (const line of readFileSync(path, 'utf8').split('\n')) {
+    if (line === '') continue
+    let ev
+    try { ev = JSON.parse(line) } catch { continue } // a torn or corrupt line costs only itself
+    try { apply(st, ev) } catch { /* skip an event that does not fit */ }
+  }
+}
+// snapshot, then un-folded compaction files, then the live log. Retries if a compaction removes a file mid-read.
+function fold(sid, withLog = true) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const prefix = `${safeId(sid)}.log.cmp-`
+      const cmps = readdirSync(STATE_BASE).filter(f => f.startsWith(prefix)).sort()
+      let st = freshState()
+      try { st = { ...freshState(), ...JSON.parse(readFileSync(snapPath(sid), 'utf8')) } } catch { /* absent or corrupt snapshot: start empty; the card marker, not state, decides the card */ }
+      if (!Array.isArray(st.folded)) st.folded = []
+      for (const f of cmps) if (!st.folded.includes(f)) readLines(join(STATE_BASE, f), st)
+      if (withLog) { try { readLines(logPath(sid), st) } catch (e) { if (e?.code !== 'ENOENT') throw e } }
+      st.cmps = cmps
+      return st
+    } catch (e) { if (e?.code === 'ENOENT' && attempt < 3) continue; throw e }
+  }
+}
+export const loadState = (sid) => { try { const st = fold(sid); delete st.cmps; return st } catch { return freshState() } }
+
+const appendEvent = (sid, ev) => {
+  try {
+    mkdirSync(STATE_BASE, { recursive: true })
+    appendFileSync(logPath(sid), `\n${JSON.stringify(ev)}\n`)
+  } catch (e) { logError(e); return false }
+  try { if (statSync(logPath(sid)).size > LOG_CAP) compact(sid) } catch (e) { logError(e) }
+  return true
+}
+
+// Compaction: best effort, one compactor at a time (mkdir lock). The log is renamed (atomic) so concurrent appends start a new log.
+function compact(sid) {
+  const lock = `${base(sid)}.lock`
+  try { mkdirSync(lock) } catch {
+    try { if (Date.now() - statSync(lock).mtimeMs > 30_000) rmSync(lock, { recursive: true, force: true }) } catch { /* ignore */ }
+    return
+  }
+  try {
+    const cmp = `${safeId(sid)}.log.cmp-${String(Date.now()).padStart(15, '0')}-${randomBytes(3).toString('hex')}`
+    renameSync(logPath(sid), join(STATE_BASE, cmp))
+    const st = fold(sid, false)
+    const cmps = st.cmps
+    delete st.cmps
+    st.folded = [...st.folded.filter(f => cmps.includes(f)), ...cmps.filter(f => !st.folded.includes(f))]
+    const tmp = `${snapPath(sid)}.tmp-${randomBytes(3).toString('hex')}`
+    writeFileSync(tmp, JSON.stringify(st))
+    renameSync(tmp, snapPath(sid))
+    for (const f of cmps) { try { unlinkSync(join(STATE_BASE, f)) } catch { /* ignore */ } }
+  } finally { try { rmSync(lock, { recursive: true, force: true }) } catch { /* ignore */ } }
+}
+
+// A marker: true only for the one process that creates it. Any failure (including an unwritable dir) -> false.
+const claim = (name) => {
+  try { mkdirSync(STATE_BASE, { recursive: true }); writeFileSync(join(STATE_BASE, name), new Date().toISOString(), { flag: 'wx' }); return true } catch { return false }
+}
+const blkName = (sid, key) => `${safeId(sid)}.blk-${createHash('sha1').update(key).digest('hex').slice(0, 16)}`
+// "Once per turn": the prompt id when the event has one, else the number of prompts seen in the session.
+const turnKey = (inp, st) => (inp.prompt_id !== undefined && inp.prompt_id !== null && String(inp.prompt_id) !== '' ? `p:${inp.prompt_id}` : `n:${st.nPrompts}`)
 
 const short = (v, n = 300) => { let s; try { s = typeof v === 'string' ? v : JSON.stringify(v ?? '') } catch { s = String(v) } return s.length > n ? s.slice(0, n) : s }
 const respText = (r) => typeof r === 'string' ? r : short(r, 400_000)
+
+// ---- housekeeping ------------------------------------------------------------------------------------------------------
+function prune() {
+  try {
+    const now = Date.now()
+    for (const f of readdirSync(STATE_BASE)) {
+      if (f === 'errors.log') continue
+      try { if (now - statSync(join(STATE_BASE, f)).mtimeMs > PRUNE_MS) rmSync(join(STATE_BASE, f), { recursive: true, force: true }) } catch { /* ignore */ }
+    }
+  } catch { /* ignore */ }
+  try {
+    const p = join(STATE_BASE, 'errors.log')
+    const size = statSync(p).size
+    if (size > ERR_CAP) {
+      const buf = Buffer.alloc(ERR_KEEP)
+      const fd = openSync(p, 'r')
+      try { readSync(fd, buf, 0, ERR_KEEP, size - ERR_KEEP) } finally { closeSync(fd) }
+      writeFileSync(p, buf)
+    }
+  } catch { /* ignore */ }
+}
 
 // ---- card ------------------------------------------------------------------------------------------------------------
 const stripFrontmatter = (t) => t.replace(/^﻿?---\r?\n[\s\S]*?\r?\n---\r?\n?/, '')
@@ -72,112 +240,105 @@ export const cardText = () => {
 }
 
 // ---- events ------------------------------------------------------------------------------------------------------------
-function onPrompt(inp, st, sid) {
+function onPrompt(inp, sid) {
+  const st = loadState(sid)
   const prompt = String(inp.prompt ?? '')
-  const pid = String(inp.prompt_id ?? `p${Date.now()}`)
-  const prev = st.turn
-  if (prev) st.corpusPrev = `${st.corpusPrev} ${prev.corpus}`.slice(-100_000)
   const j = C.jText(prompt)
-  if (j !== '') st.said = `${st.said}\n${j}`.slice(-50_000)
-  st.prompts.push({ id: pid, t: new Date().toISOString(), text: prompt.slice(0, 500) })
-  if (st.prompts.length > 50) st.prompts.splice(0, st.prompts.length - 50)
-  const fin = C.finished(prompt)
-  if (fin.length > 0) st.openLaunches = st.openLaunches.filter(x => !fin.includes(x))
-  st.turn = newTurn(pid, j)
-  st.turn.corpus = prompt.slice(0, 50_000)
-  let printed = false
-  if (!st.cardSpent) {
-    out(cardText())
-    printed = true
+  const ev = {
+    k: 'prompt', t: new Date().toISOString(), pid: String(inp.prompt_id ?? `p${Date.now()}`), j, text: prompt.slice(0, 500),
+    corpus: prompt.slice(0, 50_000), fin: C.finished(prompt), carryTaken: st.carry.length,
   }
-  if (printed) st.cardSpent = true // spent only after printing
-  saveState(sid, st)
+  let card
+  try { card = cardText() } catch (e) { logError(e) }
+  // the card slot is claimed before anything is printed; if it cannot be claimed or written, nothing is printed
+  if (card !== undefined && claim(`${safeId(sid)}.card`)) out(card)
+  const saved = appendEvent(sid, ev)
+  if (saved && st.carry.length > 0) out(`${CARRY_PREFIX}${st.carry.join(' ')}\n`)
+  prune()
 }
 
-function ensureTurn(st, inp) {
-  if (!st.turn) st.turn = newTurn(String(inp.prompt_id ?? 'unknown'), '')
-  return st.turn
-}
-
-function onPost(inp, st, sid) {
-  const t = ensureTurn(st, inp)
+function onPost(inp, sid) {
   const tool = String(inp.tool_name ?? '')
   const input = inp.tool_input && typeof inp.tool_input === 'object' ? inp.tool_input : {}
   const resp = inp.tool_response
   const isError = !!(resp && typeof resp === 'object' && (resp.is_error === true || resp.isError === true || (resp.error !== undefined && resp.error !== null && resp.error !== '')))
   const rtext = respText(resp)
-  st.calls.push({ tool, input: short(input, 300), ok: isError ? 'error' : 'ok', t: new Date().toISOString(), pid: t.pid })
-  if (st.calls.length > MAX_CALLS) st.calls.splice(0, st.calls.length - MAX_CALLS)
+  const ev = { k: 'post', t: new Date().toISOString(), pid: inp.prompt_id === undefined || inp.prompt_id === null ? undefined : String(inp.prompt_id), err: isError, call: { tool, input: short(input, 300), ok: isError ? 'error' : 'ok' } }
   if (!isError) {
     const e = { tool, ...input }
-    t.anyTool = true
-    if (C.looksUp(tool)) t.looked = true
-    if (C.writes(tool)) t.wrote = true
-    if (C.realChange(e)) t.changed = true
-    if (WRITE_ACTED.has(tool)) t.acted = true
-    if (WRITE_ACTED.has(tool) || LANDING.test(tool)) t.landed = true
-    if (C.savesClaudeWide(e)) t.saved = true
-    if (tool === 'AskUserQuestion') t.askTool = true
-    if (t.acts.length < MAX_ACTS) t.acts.push(...C.actsOf(e, rtext).slice(0, 3).map(a => ({ ...a, hay: a.hay.slice(0, 3000) })))
-    if (/^(WebSearch|WebFetch)$|__(get_page_text|read_page)$/.test(tool) && st.web.length < 100_000) st.web += ` ${rtext.slice(0, 20_000)}`
-    const id = C.launched(tool, { result: resp, text: rtext, isError })
-    if (id !== undefined) { t.launch = true; if (!st.openLaunches.includes(id)) st.openLaunches.push(id); st.openLaunches = st.openLaunches.slice(-50) }
-    if (t.corpus.length < CORPUS_CAP) t.corpus += ` ${short(input, 20_000)} ${rtext.slice(0, 40_000)}`
+    ev.f = {
+      looked: C.looksUp(tool), wrote: C.writes(tool), changed: C.realChange(e), acted: WRITE_ACTED.has(tool),
+      landed: WRITE_ACTED.has(tool) || LANDING.test(tool), saved: C.savesClaudeWide(e), askTool: tool === 'AskUserQuestion',
+    }
+    ev.acts = C.actsOf(e, rtext).slice(0, 3).map(a => ({ ...a, hay: squeeze(a.hay) }))
+    if (/^(WebSearch|WebFetch)$|__(get_page_text|read_page)$/.test(tool)) ev.web = rtext.slice(0, 20_000)
+    ev.launchId = C.launched(tool, { result: resp, text: rtext, isError })
+    ev.corpus = ` ${short(input, 20_000)} ${rtext.slice(0, 40_000)}`
   }
-  saveState(sid, st)
+  appendEvent(sid, ev)
 }
 const WRITE_ACTED = new Set(['Edit', 'Write', 'NotebookEdit', 'Artifact'])
 const LANDING = /(^|__)propose_skills$|memory_(write|append|str_replace)$/
 
-function onPre(inp, st, sid) {
-  const tool = String(inp.tool_name ?? '')
-  const input = inp.tool_input && typeof inp.tool_input === 'object' ? inp.tool_input : {}
-  if (!C.saveGateHit(tool, input)) return
-  // dark: log only, never deny
-  st.dark.push({ t: new Date().toISOString(), pid: st.turn?.pid ?? '', id: 'save-gate', line: `${tool} ${short(input.path ?? '', 120)}`, dark: true })
-  if (st.dark.length > 200) st.dark.splice(0, st.dark.length - 200)
-  saveState(sid, st)
+// The end of the reply, from a line start where one is in range.
+const clip = (text) => {
+  if (text.length <= STOP_TEXT_CAP) return text
+  const tail = text.slice(-STOP_TEXT_CAP)
+  if (text[text.length - STOP_TEXT_CAP - 1] === '\n') return tail
+  const nl = tail.indexOf('\n')
+  return nl === -1 ? tail : tail.slice(nl + 1)
 }
 
-function onStop(inp, st, sid) {
+// Runs the checks in a worker; null when they exceed the budget or fail.
+const runChecks = (text, ctx) => new Promise((resolveP) => {
+  let done = false
+  let w
+  let timer
+  const fin = (v) => { if (done) return; done = true; clearTimeout(timer); try { w?.terminate().catch(() => {}) } catch { /* ignore */ } resolveP(v) }
+  try {
+    w = new Worker(new URL('./checks-worker.mjs', import.meta.url), { workerData: { text, ctx } })
+    timer = setTimeout(() => { logError(new Error(`stop checks over ${CHECK_BUDGET_MS} ms budget: skipped`)); fin(null) }, CHECK_BUDGET_MS)
+    w.once('message', fin)
+    w.once('error', (e) => { logError(e); fin(null) })
+    w.once('exit', () => fin(null))
+  } catch (e) { logError(e); fin(null) }
+})
+
+async function onStop(inp, sid) {
   if (inp.stop_hook_active === true) return
-  const text = String(inp.last_assistant_message ?? '')
-  if (text.trim() === '') return
-  const t = ensureTurn(st, inp)
-  if (st.blockedPid === t.pid && t.pid !== 'unknown') return // at most one interruption per turn
+  const raw = String(inp.last_assistant_message ?? '')
+  if (raw.trim() === '') return
+  const text = clip(raw)
+  const st = loadState(sid)
+  const t = st.turn ?? newTurn(String(inp.prompt_id ?? 'unknown'), '')
+  const key = turnKey(inp, st)
+  if (existsSync(join(STATE_BASE, blkName(sid, key)))) return // at most one interruption per turn
   const bg = Array.isArray(inp.background_tasks) ? inp.background_tasks.length : 0
   const facts = {
     asked: t.asked, corpus: `${st.corpusPrev} ${t.corpus}`, looked: t.looked, anyTool: t.anyTool, jTurn: true,
     acted: t.acted || t.landed || t.wrote, landed: t.landed, saved: t.saved, askTool: t.askTool, wrote: t.wrote,
     launch: t.launch, changed: t.changed, acts: t.acts, open: bg > 0 || st.openLaunches.length > 0,
   }
-  const r = C.runStopChecks(text, { facts, said: st.said, own: st.own.join('\n'), web: st.web, openLaunch: bg > 0 || st.openLaunches.length > 0 })
-  for (const d of r.dark) st.dark.push({ t: new Date().toISOString(), pid: t.pid, id: d.id, line: d.line, dark: true })
-  if (st.dark.length > 200) st.dark.splice(0, st.dark.length - 200)
-  st.own.push(text.slice(0, 20_000)); if (st.own.length > 10) st.own.shift()
-  if (r.live.length > 0) {
-    const lines = r.live.slice(0, 3).map(x => x.line)
-    if (r.live.length > 3) lines.push(`+${r.live.length - 3} more`)
-    st.blockedPid = t.pid
-    saveState(sid, st)
-    out(JSON.stringify({ decision: 'block', reason: `[dispatch-guard] ${lines.join(' | ')}` }))
-    return
-  }
-  saveState(sid, st)
+  const r = await runChecks(text, { facts, said: st.said, own: st.own.join('\n'), web: st.web, openLaunch: bg > 0 || st.openLaunches.length > 0 })
+  if (r === null) return
+  appendEvent(sid, { k: 'stop', t: new Date().toISOString(), pid: t.pid, key, dark: r.dark, own: text.slice(0, 20_000), carry: r.carry.map(x => x.line) })
+  if (r.live.length === 0) return
+  const lines = r.live.slice(0, 3).map(x => x.line)
+  if (r.live.length > 3) lines.push(`+${r.live.length - 3} more`)
+  if (!claim(blkName(sid, key))) return // already interrupted this turn (or the marker cannot be written): stay silent
+  out(JSON.stringify({ decision: 'block', reason: `[dispatch-guard] ${lines.join(' | ')}` }))
 }
 
-export function main(event, raw) {
+export async function main(event, raw) {
   if (modActive()) return
   let inp
   try { inp = JSON.parse(raw) } catch (e) { logError(e); return }
   if (inp === null || typeof inp !== 'object') return
   const sid = String(inp.session_id ?? 'nosession')
-  const st = loadState(sid)
   switch (event) {
-    case 'UserPromptSubmit': return onPrompt(inp, st, sid)
-    case 'PostToolUse': return onPost(inp, st, sid)
-    case 'PreToolUse': return onPre(inp, st, sid)
-    case 'Stop': return onStop(inp, st, sid)
+    case 'UserPromptSubmit': return onPrompt(inp, sid)
+    case 'PostToolUse': return onPost(inp, sid)
+    case 'Stop': return onStop(inp, sid)
     default: return
   }
 }
@@ -188,7 +349,7 @@ if (isMain) {
   try {
     let raw = ''
     try { raw = readFileSync(0, 'utf8') } catch { /* no stdin */ }
-    main(process.argv[2] ?? '', raw)
+    await main(process.argv[2] ?? '', raw)
   } catch (e) { logError(e) }
-  process.exitCode = 0
+  process.exit(0)
 }

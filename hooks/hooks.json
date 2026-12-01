@@ -34,18 +34,6 @@
     ]
    }
   ],
-  "PreToolUse": [
-   {
-    "matcher": "memory_write|memory_str_replace|memory_append|propose_skills",
-    "hooks": [
-     {
-      "type": "command",
-      "timeout": 10,
-      "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/sh/dg-hook.mjs\" PreToolUse"
-     }
-    ]
-   }
-  ],
   "PostToolUse": [
    {
     "hooks": [
