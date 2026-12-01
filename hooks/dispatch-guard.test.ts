@@ -4562,10 +4562,10 @@ test('0.6.29 fix d: the first deep J turn on a new version queues one Scoreboard
   await $.turn.complete(end('d2', 'Noted.'))
   const rows = ((mem.corrLog as any[]) ?? []).filter(r => r.collection === 'fixes')
   expect(rows.length).toBe(1)
-  expect(rows[0]).toMatchObject({ id: 'f-auto-dg0668', collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: '0.6.68' } })
+  expect(rows[0]).toMatchObject({ id: `f-auto-dg${PLUGIN_VERSION.replace(/\./g, '')}`, collection: 'fixes', data: { status: 'landed', kind: 'hook', plugin_version: PLUGIN_VERSION } })
   expect(rows[0].data.detail).toContain(CHANGELOG_LINE)
-  expect(mem[VERSION_ROW_KEY]).toBe('0.6.68')
-  expect(versionRow('2026-11-13', '12:50').data.title).toBe('dispatch-guard 0.6.65 (auto)')
+  expect(mem[VERSION_ROW_KEY]).toBe(PLUGIN_VERSION)
+  expect(versionRow('2026-11-13', '12:50').data.title).toBe(`dispatch-guard ${PLUGIN_VERSION} (auto)`)
 })
 
 // 0.6.30 cross-turn bleed (live 13 Nov 12:37-12:39 SGT): rule (d) cited "Are you done with all fixes?" (12:35, answered) against later asks.
