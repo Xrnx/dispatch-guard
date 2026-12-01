@@ -16,7 +16,7 @@ sp=importlib.util.spec_from_file_location('jr',EV+'/lib/judge_run.py'); jr=impor
 jr.HERE=H
 SMOKE=os.environ.get('W85_SMOKE')=='1'
 MAXC=int(os.environ.get('W85_MAXCALLS','0') or 0); NC=[0]; CL=threading.Lock()
-reps=1 if SMOKE else 20; PAR=min(4,int(os.environ.get('PAR','4'))); DEADLINE=float(os.environ.get('DEADLINE','0') or 0)
+reps=1 if SMOKE else int(os.environ.get('REPS','5')); PAR=min(4,int(os.environ.get('PAR','4'))); DEADLINE=float(os.environ.get('DEADLINE','0') or 0)
 RULES=open(EV+'/rules/w54-base.txt').read().strip()
 S=[json.load(open(f)) for f in sorted(glob.glob(EV+'/cases/settled/*.json'))]+[json.loads(l) for l in open(EV+'/cases/settled/w54-audit.jsonl') if l.strip()]
 J=[json.loads(l) for l in open(EV+'/cases/j-all.jsonl') if l.strip()]
