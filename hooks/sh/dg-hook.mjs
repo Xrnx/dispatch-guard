@@ -8,6 +8,7 @@
 //   <sid>.log   append-only event log, one JSON line per event (fs.appendFileSync = one O_APPEND write); every run folds it into state on read.
 //   <sid>.card  marker created with the exclusive flag ('wx'): whoever creates it owns the once-per-session card; claimed BEFORE printing.
 //   <sid>.blk-<h>  same, per turn: the one Stop interruption of that turn.
+//   <digest dir>/<sid>.md  per-session digest (J's ask, the turn's tool calls, sent messages, agent launches, recent turns) for the agent-type Stop hook's judge; rewritten atomically (temp + rename) on UserPromptSubmit and PostToolUse.
 //   <sid>.json  snapshot written only by compaction (log over LOG_CAP): the log is renamed to <sid>.log.cmp-*, folded into the snapshot (temp + rename), then deleted.
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync, readdirSync, statSync, writeSync, renameSync, unlinkSync, rmSync, existsSync, openSync, closeSync, readSync, utimesSync } from 'node:fs'
 import { join, resolve, dirname } from 'node:path'
@@ -39,6 +40,16 @@ const HAY_CAP = 60_000 // chars of one act's evidence kept verbatim
 const HAY_TURN_CAP = 600_000 // chars of act evidence kept verbatim per turn
 const TOKEN_CAP = 20_000 // chars of distinct words kept for evidence past the verbatim cap
 const PRUNE_MS = 14 * 24 * 3600_000
+// The digest the judge reads. The agent prompt names this path, so it must not depend on placeholder substitution (the docs only document $ARGUMENTS in prompt strings).
+export const DIGEST_DIR = env.DG_SH_DIGEST_DIR ?? '/tmp/dispatch-guard-sh-digest'
+export const DIGEST_CAP = 12_000
+const DG_ASK_CAP = 2000
+const DG_PREV_CAP = 150
+const DG_PREV_N = 3
+const DG_CALL_FIELD = 300
+const DG_SENT_CAP = 3000 // chars for the sent-messages section
+const DG_AGENT_CAP = 1500
+const DG_KEEP = 150 // tool records kept per turn in state
 const ERR_CAP = 200 * 1024
 const ERR_KEEP = 100 * 1024
 const HEADER = '[dispatch-guard settings-hook] orchestrator card (live)'
@@ -48,9 +59,7 @@ const out = (s) => { try { writeSync(1, s) } catch { /* ignore */ } }
 const sleepMs = (ms) => { try { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms) } catch { /* ignore */ } }
 // The state dir exists, or false. Never mkdirSync(recursive): on a path the OS keeps refusing (e.g. under /proc) that call can spin forever.
 // Bounded by BOUND_TRIES attempts and BOUND_MS elapsed per directory level, with a sleep between attempts; the result is cached for the process.
-let dirOk
-const ensureDir = () => {
-  if (dirOk !== undefined) return dirOk
+const mkBounded = (target) => {
   const start = Date.now()
   const mk = (p, depth) => {
     for (let i = 0; i < BOUND_TRIES && Date.now() - start < BOUND_MS; i++) {
@@ -64,7 +73,12 @@ const ensureDir = () => {
     }
     return false
   }
-  dirOk = mk(STATE_BASE, 0)
+  return mk(target, 0)
+}
+let dirOk
+const ensureDir = () => {
+  if (dirOk !== undefined) return dirOk
+  dirOk = mkBounded(STATE_BASE)
   return dirOk
 }
 const logError = (e) => {
@@ -92,7 +106,7 @@ const base = (sid) => join(STATE_BASE, safeId(sid))
 const logPath = (sid) => `${base(sid)}.log`
 const snapPath = (sid) => `${base(sid)}.json`
 const freshState = () => ({ v: 2, prompts: [], nPrompts: 0, calls: [], said: '', own: [], web: '', corpusPrev: '', openLaunches: [], dark: [], turn: null, carry: [], carryKey: '', folded: {} })
-const newTurn = (pid, asked) => ({ pid, asked, corpus: '', hayLen: 0, anyTool: false, looked: false, wrote: false, acted: false, landed: false, saved: false, askTool: false, changed: false, launch: false, acts: [] })
+const newTurn = (pid, asked) => ({ pid, asked, corpus: '', hayLen: 0, anyTool: false, looked: false, wrote: false, acted: false, landed: false, saved: false, askTool: false, changed: false, launch: false, acts: [], ask: '', dg: [] })
 
 // Evidence kept for claim-ahead matching: the first `room` chars verbatim, and for the rest the distinct whitespace-delimited words
 // (each <= 200 chars, <= TOKEN_CAP chars in all). A key matches a word iff it matches inside the text, so word-level matching survives the cap.
@@ -118,14 +132,15 @@ function apply(st, ev) {
       const prev = st.turn
       st.nPrompts += 1
       if (prev?.early === true && (prev.pid === ev.pid || prev.pid === 'unknown')) { // a PostToolUse raced ahead of this prompt: keep what it recorded
-        prev.pid = ev.pid; prev.asked = ev.j; prev.corpus = `${ev.corpus} ${prev.corpus}`.slice(0, CORPUS_CAP + 50_000); delete prev.early
+        prev.pid = ev.pid; prev.asked = ev.j; prev.ask = ev.ask ?? ''; prev.corpus = `${ev.corpus} ${prev.corpus}`.slice(0, CORPUS_CAP + 50_000); delete prev.early
       } else {
         if (prev) st.corpusPrev = `${st.corpusPrev} ${prev.corpus}`.slice(-100_000)
         st.turn = newTurn(ev.pid, ev.j)
         st.turn.corpus = ev.corpus
+        st.turn.ask = ev.ask ?? ''
       }
       if (ev.j !== '') st.said = `${st.said}\n${ev.j}`.slice(-50_000)
-      st.prompts.push({ id: ev.pid, t: ev.t, text: ev.text })
+      st.prompts.push({ id: ev.pid, t: ev.t, text: ev.text, j: ev.j150 ?? '' })
       if (st.prompts.length > 50) st.prompts.splice(0, st.prompts.length - 50)
       if (ev.fin.length > 0) st.openLaunches = st.openLaunches.filter(x => !ev.fin.includes(x))
       if (ev.carryTaken > 0) st.carry = st.carry.slice(ev.carryTaken)
@@ -134,6 +149,7 @@ function apply(st, ev) {
     case 'post': {
       if (!st.turn) { st.turn = newTurn(ev.pid ?? 'unknown', ''); st.turn.early = true }
       const t = st.turn
+      if (ev.dg) { t.dg = Array.isArray(t.dg) ? t.dg : []; t.dg.push(ev.dg); if (t.dg.length > DG_KEEP) t.dg.splice(0, t.dg.length - DG_KEEP) }
       st.calls.push({ ...ev.call, t: ev.t, pid: t.pid })
       if (st.calls.length > MAX_CALLS) st.calls.splice(0, st.calls.length - MAX_CALLS)
       if (ev.err) return
@@ -244,6 +260,61 @@ const turnKey = (inp, st) => (inp.prompt_id !== undefined && inp.prompt_id !== n
 const short = (v, n = 300) => { let s; try { s = typeof v === 'string' ? v : JSON.stringify(v ?? '') } catch { s = String(v) } return s.length > n ? s.slice(0, n) : s }
 const respText = (r) => typeof r === 'string' ? r : short(r, 400_000)
 
+// ---- digest for the judge ----------------------------------------------------------------------------------------------
+const dgId = (sid) => String(sid).replace(/[^A-Za-z0-9_-]/g, '_')
+export const digestPath = (sid) => join(DIGEST_DIR, `${dgId(sid)}.md`)
+const oneLine = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n)
+// J's words only: no system-reminder or other non-J blocks (jText), no lines this hook injected itself.
+const dgAsk = (prompt) => C.jText(prompt).split('\n').filter(l => !/^\s*\[dispatch-guard/.test(l)).join('\n').trim()
+// Newest lines kept: lines (oldest first) are dropped from the front until the block fits `room` chars.
+const newest = (lines, room, what) => {
+  let kept = lines.slice()
+  const size = (a) => a.reduce((n, l) => n + l.length + 1, 0)
+  let dropped = 0
+  while (kept.length > 1 && size(kept) + (dropped > 0 ? 40 : 0) > room) { kept.shift(); dropped++ }
+  if (kept.length === 1 && kept[0].length > room) kept = [kept[0].slice(0, Math.max(0, room))]
+  return dropped > 0 ? [`(${dropped} earlier ${what} omitted)`, ...kept] : kept
+}
+export const buildDigest = (st) => {
+  const t = st.turn ?? newTurn('unknown', '')
+  const dg = Array.isArray(t.dg) ? t.dg : []
+  const head = ['dispatch-guard-sh digest (plain text; written by the command hooks; the tool calls are the evidence for this turn)']
+  const ask = ['== J ASK (this turn) ==', (t.ask ?? '').slice(0, DG_ASK_CAP) || '(none recorded)']
+  const prevs = st.prompts.slice(0, -1).slice(-DG_PREV_N).map((p, i, a) => `${i - a.length}: ${oneLine(p.j, DG_PREV_CAP)}`)
+  const prev = ['== PREVIOUS TURNS (oldest first, J prompt each) ==', ...(prevs.length > 0 ? prevs : ['(none)'])]
+  const sentAll = dg.filter(d => d.sent !== undefined).map(d => `- ${d.tool}: ${d.sent}`)
+  const sent = ['== SENT TO J THIS TURN ==', ...(sentAll.length > 0 ? newest(sentAll, DG_SENT_CAP, 'messages') : ['(none)'])]
+  const agAll = dg.filter(d => d.agent !== undefined).map(d => `- ${d.agent}`)
+  const agents = ['== AGENT LAUNCHES THIS TURN ==', ...(agAll.length > 0 ? newest(agAll, DG_AGENT_CAP, 'launches') : ['(none)'])]
+  const fixed = [head, ask, prev, sent, agents].map(b => b.join('\n')).join('\n\n')
+  const callLines = dg.map((d, i) => `${i + 1}. ${d.tool} | in: ${d.input} | ${d.ok} | out: ${d.res}`)
+  const room = DIGEST_CAP - fixed.length - 60
+  const calls = ['== TOOL CALLS THIS TURN (in order; newest kept) ==', ...(callLines.length > 0 ? newest(callLines, Math.max(0, room), 'calls') : ['(none)'])]
+  return `${fixed}\n\n${calls.join('\n')}\n`.slice(0, DIGEST_CAP)
+}
+// Atomic: temp file in the same dir, then rename. Any failure -> nothing left behind, no error to the user.
+const writeDigest = (sid) => {
+  let tmp
+  try {
+    if (!mkBounded(DIGEST_DIR)) return
+    const text = buildDigest(loadState(sid))
+    tmp = join(DIGEST_DIR, `${dgId(sid)}.md.tmp-${randomBytes(4).toString('hex')}`)
+    writeFileSync(tmp, text)
+    renameSync(tmp, digestPath(sid))
+  } catch (e) {
+    logError(e)
+    if (tmp !== undefined) { try { unlinkSync(tmp) } catch { /* ignore */ } }
+  }
+}
+const pruneDigests = () => {
+  try {
+    const now = Date.now()
+    for (const f of readdirSync(DIGEST_DIR)) {
+      try { if (/\.md(\.tmp-[0-9a-f]+)?$/.test(f) && now - statSync(join(DIGEST_DIR, f)).mtimeMs > PRUNE_MS) unlinkSync(join(DIGEST_DIR, f)) } catch { /* ignore */ }
+    }
+  } catch { /* ignore */ }
+}
+
 // ---- housekeeping ------------------------------------------------------------------------------------------------------
 function prune() {
   try {
@@ -292,6 +363,7 @@ function onPrompt(inp, sid) {
   const j = C.jText(prompt)
   const ev = {
     k: 'prompt', t: new Date().toISOString(), pid: String(inp.prompt_id ?? `p${Date.now()}`), j, text: prompt.slice(0, 500),
+    ask: dgAsk(prompt).slice(0, DG_ASK_CAP), j150: oneLine(dgAsk(prompt), DG_PREV_CAP),
     corpus: prompt.slice(0, 50_000), fin: C.finished(prompt), carryTaken: st.carry.length,
   }
   let card
@@ -301,6 +373,8 @@ function onPrompt(inp, sid) {
   const saved = appendEvent(sid, ev)
   if (saved && st.carry.length > 0) out(`${CARRY_PREFIX}${st.carry.join(' ')}\n`)
   prune()
+  if (saved) writeDigest(sid)
+  pruneDigests()
 }
 
 function onPost(inp, sid) {
@@ -310,6 +384,9 @@ function onPost(inp, sid) {
   const isError = !!(resp && typeof resp === 'object' && (resp.is_error === true || resp.isError === true || (resp.error !== undefined && resp.error !== null && resp.error !== '')))
   const rtext = respText(resp)
   const ev = { k: 'post', t: new Date().toISOString(), pid: inp.prompt_id === undefined || inp.prompt_id === null ? undefined : String(inp.prompt_id), err: isError, call: { tool, input: short(input, 300), ok: isError ? 'error' : 'ok' } }
+  ev.dg = { tool, input: short(input, DG_CALL_FIELD), ok: isError ? 'error' : 'ok', res: oneLine(rtext, DG_CALL_FIELD) }
+  if (/(SendUserMessage|SendUserFile)$/.test(tool)) ev.dg.sent = oneLine(short(input, 1500), 1500)
+  if (tool === 'Agent' || tool === 'Task') ev.dg.agent = `${oneLine(input.description, 120)} | model: ${oneLine(input.model ?? 'default', 40)} | background: ${input.run_in_background === true ? 'yes' : 'no'}`
   if (!isError) {
     const e = { tool, ...input }
     ev.f = {
@@ -321,7 +398,7 @@ function onPost(inp, sid) {
     ev.launchId = C.launched(tool, { result: resp, text: rtext, isError })
     ev.corpus = ` ${short(input, 20_000)} ${rtext.slice(0, 40_000)}`
   }
-  appendEvent(sid, ev)
+  if (appendEvent(sid, ev)) writeDigest(sid)
 }
 const WRITE_ACTED = new Set(['Edit', 'Write', 'NotebookEdit', 'Artifact'])
 const LANDING = /(^|__)propose_skills$|memory_(write|append|str_replace)$/
