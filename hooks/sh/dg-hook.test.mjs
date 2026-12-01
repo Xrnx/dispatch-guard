@@ -423,6 +423,42 @@ test('item 6: carry wording is the mod\'s message text', () => {
   assert.equal(prompt(sb, 'next', 'p2').out, `[dispatch-guard] carried from last reply: ${P['idle-guard'].messages.line}\n`)
 })
 
+// An agent launched in an earlier turn leaves an open launch id (nothing in the settings hooks reports it finished); Stop's background_tasks decides whether it still counts.
+const RUNNING_REPLY = `Planted synthetic line, not a real status: the build is (running, ETA 5 min).${PAD}`
+const oldLaunchSession = () => {
+  const sb = sandbox()
+  prompt(sb, 'first', 'p1')
+  tool(sb, 'Agent', { description: 'build thing', run_in_background: true }, { agentId: 'agentold1', status: 'async_launched' })
+  assert.deepEqual(sb.state().openLaunches, ['agentold1'])
+  stop(sb, 'Launched.' + PAD, { prompt_id: 'p1', background_tasks: [{ id: 'agentold1' }] })
+  prompt(sb, 'second', 'p2')
+  tool(sb, 'Bash', { command: 'git status' }, { stdout: 'clean' })
+  return sb
+}
+test('item 6: an earlier-turn launch never reported finished does not exempt a later turn when Stop lists no background task', () => {
+  const sb = oldLaunchSession()
+  assert.equal(stop(sb, RUNNING_REPLY, { prompt_id: 'p2', background_tasks: [] }).out, '')
+  const r = prompt(sb, 'third', 'p3')
+  assert.match(r.out, /^\[dispatch-guard\] carried from last reply: \(running\) claimed but nothing launched this turn/)
+  assert.equal(prompt(sb, 'fourth', 'p4').out, '') // printed once, then cleared
+})
+test('item 6: an earlier-turn launch with a non-empty background_tasks still exempts', () => {
+  const sb = oldLaunchSession()
+  stop(sb, RUNNING_REPLY, { prompt_id: 'p2', background_tasks: [{ id: 'agentold1' }] })
+  assert.equal(prompt(sb, 'third', 'p3').out, '')
+})
+test('item 6: a launch made in the current turn still exempts, whatever background_tasks says', () => {
+  const sb = oldLaunchSession()
+  tool(sb, 'Agent', { description: 'build other', run_in_background: true }, { agentId: 'agentnew2', status: 'async_launched' })
+  stop(sb, RUNNING_REPLY, { prompt_id: 'p2', background_tasks: [] })
+  assert.equal(prompt(sb, 'third', 'p3').out, '')
+})
+test('item 6: Stop input without a background_tasks field falls back to the recorded launch ids', () => {
+  const sb = oldLaunchSession()
+  sb.run('Stop', { stop_hook_active: false, last_assistant_message: RUNNING_REPLY, prompt_id: 'p2' })
+  assert.equal(prompt(sb, 'third', 'p3').out, '')
+})
+
 // ---- 7. Stop without prompt_id --------------------------------------------------------------------------------------------
 test('item 7: Stop with no prompt_id blocks once per prompt count; a second Stop before the next prompt is silent', () => {
   const sb = sandbox()
