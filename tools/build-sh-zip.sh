@@ -12,6 +12,8 @@ trap 'rc=$?; rm -rf "$tmp"; [ "$rc" = 0 ] && echo "RESULT: OK" || echo "RESULT: 
 ver() { python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["version"])' "$1"; }
 # The companion is versioned on its own (it can ship without a main-plugin release); CHANGELOG.md must carry its line.
 sj="$(ver "$here/sh-plugin/plugin.json")"
+# The claude.ai upload form rejects a plugin description over 500 characters.
+python3 -c 'import json,sys;n=len(json.load(open(sys.argv[1]))["description"]);sys.exit(0 if n<=500 else "description is "+str(n)+" chars; the upload limit is 500")' "$here/sh-plugin/plugin.json"
 grep -q -- "^- $sj companion: " "$here/CHANGELOG.md" || { echo "CHANGELOG.md has no line '- $sj companion: ...'" >&2; exit 1; }
 grep -q '"modules"' "$here/sh-plugin/hooks.json" && { echo "sh-plugin/hooks.json must not list modules" >&2; exit 1; }
 d="$tmp/dispatch-guard-sh"
