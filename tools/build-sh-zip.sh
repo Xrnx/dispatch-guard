@@ -10,9 +10,9 @@ out="$(realpath -m "${1:?usage: build-sh-zip.sh out.zip}")"
 tmp="$(mktemp -d)"
 trap 'rc=$?; rm -rf "$tmp"; [ "$rc" = 0 ] && echo "RESULT: OK" || echo "RESULT: FAILED (exit $rc)"' EXIT
 ver() { python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["version"])' "$1"; }
-pj="$(ver "$here/.claude-plugin/plugin.json")"
+# The companion is versioned on its own (it can ship without a main-plugin release); CHANGELOG.md must carry its line.
 sj="$(ver "$here/sh-plugin/plugin.json")"
-[ "$pj" = "$sj" ] || { echo "version mismatch: plugin.json $pj vs sh-plugin/plugin.json $sj" >&2; exit 1; }
+grep -q -- "^- $sj companion: " "$here/CHANGELOG.md" || { echo "CHANGELOG.md has no line '- $sj companion: ...'" >&2; exit 1; }
 grep -q '"modules"' "$here/sh-plugin/hooks.json" && { echo "sh-plugin/hooks.json must not list modules" >&2; exit 1; }
 d="$tmp/dispatch-guard-sh"
 mkdir -p "$d/.claude-plugin" "$d/hooks/sh"
