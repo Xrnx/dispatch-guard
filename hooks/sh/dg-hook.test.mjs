@@ -381,9 +381,9 @@ test('item 5: the main hooks.json lists the hooks module only (0.6.68); the comp
   assert.deepEqual(h.modules, ['./register.ts'])
   assert.deepEqual(Object.keys(h.hooks), [])
   const s = JSON.parse(readFileSync(join(HERE, '..', '..', 'sh-plugin', 'hooks.json'), 'utf8'))
-  assert.deepEqual(Object.keys(s.hooks).sort(), ['PostToolUse', 'Stop', 'UserPromptSubmit'])
+  assert.deepEqual(Object.keys(s.hooks).sort(), ['PostToolUse', 'PostToolUseFailure', 'Stop', 'UserPromptSubmit'])
   assert.equal(s.modules, undefined)
-  for (const ev of ['UserPromptSubmit', 'PostToolUse']) assert.match(s.hooks[ev][0].hooks[0].command, new RegExp(`dg-hook\\.mjs" ${ev}$`))
+  for (const ev of ['UserPromptSubmit', 'PostToolUse', 'PostToolUseFailure']) assert.match(s.hooks[ev][0].hooks[0].command, new RegExp(`dg-hook\\.mjs" ${ev}$`))
 })
 test('item 5: PreToolUse is ignored by the script (silent, no state) and the save-gate code is gone', () => {
   const sb = sandbox(); prompt(sb, 'go', 'p1')
@@ -649,4 +649,87 @@ test('hooks.json: the agent prompt has $ARGUMENTS, the digest path pattern, the 
   assert.match(a.prompt, /missing or unreadable, return \{"ok":true\}/)
   assert.ok(a.prompt.length < 2500, `len ${a.prompt.length}`)
   assert.equal(typeof a.timeout, 'number'); assert.equal(typeof a.model, 'string')
+})
+
+// ---- 0.6.70: failed calls recorded; the judge's own digest reads not recorded ---------------------------------------------
+const fail = (sb, name, input, error, extra = {}) => sb.run('PostToolUseFailure', { tool_name: name, tool_input: input, error, is_interrupt: false, tool_use_id: 't', duration_ms: 5, ...extra })
+test('0.6.70 failure: a failed Bash call is in the log and the digest as error plus its error text (<=300 chars), silent, exit 0', () => {
+  const { sb, read } = dgBox()
+  prompt(sb, 'do it', 'p1')
+  const r = fail(sb, 'Bash', { command: 'npm test' }, 'Exit code 1\nError: Cannot find module express ' + 'z'.repeat(500))
+  assert.equal(r.code, 0); assert.equal(r.out, ''); assert.equal(r.err, '')
+  const c = sb.state().calls
+  assert.equal(c.length, 1); assert.equal(c[0].tool, 'Bash'); assert.equal(c[0].ok, 'error'); assert.equal(c[0].failed, true)
+  const d = read()
+  assert.match(d, /1\. Bash \| in: \{"command":"npm test"\} \| error \| out: Exit code 1 Error: Cannot find module express /)
+  const line = d.split('\n').find(l => l.startsWith('1. Bash'))
+  assert.ok(line.split('| out: ')[1].length <= 300)
+})
+test('0.6.70 failure: a failed call is evidence like a recorded call (claim-ahead backed by a failed Bash), not by nothing', () => {
+  const line = `- **Prevention:** done in queue.md: every reported number says what it counts.${PAD}`
+  let sb = sandbox(); prompt(sb, 'go', 'p1')
+  assert.match(blocked(stop(sb, line)).reason, /Claim ahead of work/)
+  const cmd = `sed -i 's/a/every reported number says what it counts/' /home/claude/improve/queue.md`
+  sb = sandbox(); prompt(sb, 'go', 'p1'); tool(sb, 'Bash', { command: cmd })
+  assert.equal(stop(sb, line).out, '') // the successful twin
+  sb = sandbox(); prompt(sb, 'go', 'p1'); fail(sb, 'Bash', { command: cmd }, 'Exit code 1\nsed: no such file')
+  assert.equal(stop(sb, line).out, '')
+  const t = sb.state().turn
+  assert.equal(t.anyTool, true); assert.equal(t.looked, true)
+})
+test('0.6.70 failure: a failed Read counts as having looked (same flags as a successful Read)', () => {
+  const a = sandbox(); prompt(a, 'go', 'p1'); tool(a, 'Read', { file_path: '/x' }, 'text')
+  const b = sandbox(); prompt(b, 'go', 'p1'); fail(b, 'Read', { file_path: '/x' }, 'File does not exist')
+  const ta = a.state().turn, tb = b.state().turn
+  for (const k of ['anyTool', 'looked', 'wrote', 'changed', 'acted', 'landed']) assert.equal(tb[k], ta[k], k)
+})
+test('0.6.70 failure: malformed input -> exit 0, silent; no session_id -> silent, no state; mod active -> silent', () => {
+  const sb = sandbox()
+  for (const raw of ['{not json', '', 'null', '[]', '{"session_id":"s1"}', '{"session_id":"s1","tool_name":5,"tool_input":"x","error":{"a":1}}']) {
+    const r = sb.run('PostToolUseFailure', null, raw); assert.equal(r.code, 0, raw); assert.equal(r.out, '', raw)
+  }
+  const sb2 = sandbox()
+  const r2 = sb2.run('PostToolUseFailure', null, JSON.stringify({ tool_name: 'Bash', tool_input: {}, error: 'x', session_id: ' ' }))
+  assert.equal(r2.code, 0); assert.equal(r2.out, ''); assert.equal(existsSync(sb2.dirs.state), false)
+  const sb3 = sandbox(); writeFileSync(join(sb3.dirs.mod, 'dispatch-guard-state.json'), '{}')
+  const r3 = fail(sb3, 'Bash', { command: 'x' }, 'e'); assert.equal(r3.code, 0); assert.equal(r3.out, ''); assert.equal(existsSync(sb3.dirs.state), false)
+})
+test('0.6.70 digest-read: Read/Grep/Glob inside the digest dir are not recorded and do not rewrite the digest (PostToolUse and failure)', () => {
+  const { sb, dir, file, read } = dgBox()
+  prompt(sb, 'do it', 'p1')
+  const before = read(); const m0 = statSync(file()).mtimeMs
+  const n0 = readFileSync(join(sb.dirs.state, 's1.log'), 'utf8')
+  const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms)
+  sleep(30)
+  tool(sb, 'Read', { file_path: file() }, 'digest text')
+  tool(sb, 'Read', { file_path: join(dir, '..', 'digest', 's1.md') }, 'digest text') // path with ..
+  tool(sb, 'Grep', { pattern: 'x', path: dir }, 'm')
+  tool(sb, 'Glob', { pattern: '*.md', path: dir }, 'm')
+  tool(sb, 'Glob', { pattern: join(dir, '*.md') }, 'm')
+  fail(sb, 'Read', { file_path: file() }, 'File does not exist')
+  assert.equal(sb.state().calls.length, 0)
+  assert.equal(readFileSync(join(sb.dirs.state, 's1.log'), 'utf8'), n0)
+  assert.equal(read(), before); assert.equal(statSync(file()).mtimeMs, m0)
+})
+test('0.6.70 digest-read: a Read of another path (incl. a sibling dir sharing the prefix) is still recorded; Bash on the digest dir too', () => {
+  const { sb, dir, read } = dgBox()
+  prompt(sb, 'do it', 'p1')
+  tool(sb, 'Read', { file_path: '/a/b.txt' }, 'b')
+  tool(sb, 'Read', { file_path: dir + '-other/s1.md' }, 'b')
+  tool(sb, 'Grep', { pattern: 'x' }, 'm')
+  tool(sb, 'Bash', { command: `cat ${dir}/s1.md` }, 'text')
+  assert.equal(sb.state().calls.length, 4)
+  const d = read()
+  assert.match(d, /1\. Read \| in: \{"file_path":"\/a\/b.txt"\}/); assert.match(d, /4\. Bash/)
+})
+test('0.6.70 subagent: a call with agent_id/agent_type is recorded and tagged [subagent ...] in the digest; a main-session call is untagged', () => {
+  const { sb, read } = dgBox()
+  prompt(sb, 'do it', 'p1')
+  sb.run('PostToolUse', { tool_name: 'Read', tool_input: { file_path: '/s.txt' }, tool_response: 'x', agent_id: 'agent-abc', agent_type: 'Explore' })
+  fail(sb, 'Bash', { command: 'false' }, 'Exit code 1', { agent_id: 'agent-abc', agent_type: 'Explore' })
+  tool(sb, 'Read', { file_path: '/m.txt' }, 'y')
+  const d = read()
+  assert.match(d, /1\. Read \[subagent Explore\] \| in: /); assert.match(d, /2\. Bash \[subagent Explore\] \| in: .*\| error \| out: Exit code 1/)
+  assert.match(d, /3\. Read \| in: /)
+  const c = sb.state().calls; assert.equal(c.length, 3); assert.equal(c[0].agent_id, 'agent-abc'); assert.equal(c[0].agent_type, 'Explore')
 })

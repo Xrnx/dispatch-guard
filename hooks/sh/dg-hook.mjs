@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 // dispatch-guard settings-hook: runs the core checks as plain command hooks in chats where the plugin's hooks module (hooks/register.ts) does not load.
 // Medium mode only (no save gate: that is deep-mode only).
-// Usage: node "${CLAUDE_PLUGIN_ROOT}/hooks/sh/dg-hook.mjs" <UserPromptSubmit|PostToolUse|Stop>   (hook JSON on stdin)
+// Usage: node "${CLAUDE_PLUGIN_ROOT}/hooks/sh/dg-hook.mjs" <UserPromptSubmit|PostToolUse|PostToolUseFailure|Stop>   (hook JSON on stdin)
 // Never throws to the user: any error -> exit 0, silent, error appended to <state dir>/errors.log.
 //
 // State is safe under concurrent hook processes with no locking on the hot path:
 //   <sid>.log   append-only event log, one JSON line per event (fs.appendFileSync = one O_APPEND write); every run folds it into state on read.
 //   <sid>.card  marker created with the exclusive flag ('wx'): whoever creates it owns the once-per-session card; claimed BEFORE printing.
 //   <sid>.blk-<h>  same, per turn: the one Stop interruption of that turn.
-//   <digest dir>/<sid>.md  per-session digest (J's ask, the turn's tool calls, sent messages, agent launches, recent turns) for the agent-type Stop hook's judge; rewritten atomically (temp + rename) on UserPromptSubmit and PostToolUse.
+//   <digest dir>/<sid>.md  per-session digest (J's ask, the turn's tool calls, sent messages, agent launches, recent turns) for the agent-type Stop hook's judge; rewritten atomically (temp + rename) on UserPromptSubmit, PostToolUse and PostToolUseFailure.
 //   <sid>.json  snapshot written only by compaction (log over LOG_CAP): the log is renamed to <sid>.log.cmp-*, folded into the snapshot (temp + rename), then deleted.
-import { readFileSync, writeFileSync, appendFileSync, mkdirSync, readdirSync, statSync, writeSync, renameSync, unlinkSync, rmSync, existsSync, openSync, closeSync, readSync, utimesSync } from 'node:fs'
-import { join, resolve, dirname } from 'node:path'
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync, readdirSync, statSync, writeSync, renameSync, unlinkSync, rmSync, existsSync, openSync, closeSync, readSync, utimesSync, realpathSync } from 'node:fs'
+import { join, resolve, dirname, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash, randomBytes } from 'node:crypto'
 import { Worker } from 'node:worker_threads'
@@ -287,7 +287,7 @@ export const buildDigest = (st) => {
   const agAll = dg.filter(d => d.agent !== undefined).map(d => `- ${d.agent}`)
   const agents = ['== AGENT LAUNCHES THIS TURN ==', ...(agAll.length > 0 ? newest(agAll, DG_AGENT_CAP, 'launches') : ['(none)'])]
   const fixed = [head, ask, prev, sent, agents].map(b => b.join('\n')).join('\n\n')
-  const callLines = dg.map((d, i) => `${i + 1}. ${d.tool} | in: ${d.input} | ${d.ok} | out: ${d.res}`)
+  const callLines = dg.map((d, i) => `${i + 1}. ${d.tool}${d.sub !== undefined ? ` [${d.sub}]` : ''} | in: ${d.input} | ${d.ok} | out: ${d.res}`)
   const room = DIGEST_CAP - fixed.length - 60
   const calls = ['== TOOL CALLS THIS TURN (in order; newest kept) ==', ...(callLines.length > 0 ? newest(callLines, Math.max(0, room), 'calls') : ['(none)'])]
   return `${fixed}\n\n${calls.join('\n')}\n`.slice(0, DIGEST_CAP)
@@ -377,17 +377,39 @@ function onPrompt(inp, sid) {
   pruneDigests()
 }
 
-function onPost(inp, sid) {
+// The judge's own reads: Read/Grep/Glob aimed inside the digest dir are not the assistant's evidence (resolved path; symlinks followed where they exist).
+const realOr = (p) => { try { return realpathSync(p) } catch { return p } }
+const inDigestDir = (p) => { const d = resolve(DIGEST_DIR); return p === d || p.startsWith(d + sep) }
+const isDigestRead = (tool, input, cwd) => {
+  if (!/^(Read|Grep|Glob)$/.test(tool)) return false
+  const cands = [input.file_path, input.path, tool === 'Glob' && typeof input.pattern === 'string' && input.pattern.startsWith('/') ? input.pattern : undefined].filter(x => typeof x === 'string' && x !== '')
+  const root = typeof cwd === 'string' && cwd !== '' ? cwd : process.cwd()
+  for (const c of cands) {
+    const r = resolve(root, c)
+    if (inDigestDir(r) || inDigestDir(realOr(r))) return true
+    const d = realOr(resolve(DIGEST_DIR)) // the dir itself may sit behind a symlink
+    if (r === d || r.startsWith(d + sep) || realOr(r).startsWith(d + sep)) return true
+  }
+  return false
+}
+
+// failed: PostToolUseFailure (input.error is the error text). Recorded like a PostToolUse call, marked failed; counts as evidence like any recorded call.
+function onPost(inp, sid, failed = false) {
   const tool = String(inp.tool_name ?? '')
   const input = inp.tool_input && typeof inp.tool_input === 'object' ? inp.tool_input : {}
-  const resp = inp.tool_response
-  const isError = !!(resp && typeof resp === 'object' && (resp.is_error === true || resp.isError === true || (resp.error !== undefined && resp.error !== null && resp.error !== '')))
+  if (isDigestRead(tool, input, inp.cwd)) return
+  const resp = failed ? (typeof inp.error === 'string' ? inp.error : short(inp.error ?? '', 400_000)) : inp.tool_response
+  const isError = failed || !!(resp && typeof resp === 'object' && (resp.is_error === true || resp.isError === true || (resp.error !== undefined && resp.error !== null && resp.error !== '')))
   const rtext = respText(resp)
-  const ev = { k: 'post', t: new Date().toISOString(), pid: inp.prompt_id === undefined || inp.prompt_id === null ? undefined : String(inp.prompt_id), err: isError, call: { tool, input: short(input, 300), ok: isError ? 'error' : 'ok' } }
+  const sub = [inp.agent_id, inp.agent_type].some(x => typeof x === 'string' && x !== '') ? `subagent${typeof inp.agent_type === 'string' && inp.agent_type !== '' ? ` ${oneLine(inp.agent_type, 40)}` : ''}` : undefined
+  const ev = { k: 'post', t: new Date().toISOString(), pid: inp.prompt_id === undefined || inp.prompt_id === null ? undefined : String(inp.prompt_id), err: failed ? false : isError, call: { tool, input: short(input, 300), ok: isError ? 'error' : 'ok' } }
+  if (failed) ev.call.failed = true
+  if (sub !== undefined) { ev.call.agent_id = oneLine(inp.agent_id, 80); ev.call.agent_type = oneLine(inp.agent_type, 80) }
   ev.dg = { tool, input: short(input, DG_CALL_FIELD), ok: isError ? 'error' : 'ok', res: oneLine(rtext, DG_CALL_FIELD) }
+  if (sub !== undefined) ev.dg.sub = sub
   if (/(SendUserMessage|SendUserFile)$/.test(tool)) ev.dg.sent = oneLine(short(input, 1500), 1500)
   if (tool === 'Agent' || tool === 'Task') ev.dg.agent = `${oneLine(input.description, 120)} | model: ${oneLine(input.model ?? 'default', 40)} | background: ${input.run_in_background === true ? 'yes' : 'no'}`
-  if (!isError) {
+  if (!isError || failed) {
     const e = { tool, ...input }
     ev.f = {
       looked: C.looksUp(tool), wrote: C.writes(tool), changed: C.realChange(e), acted: WRITE_ACTED.has(tool),
@@ -462,6 +484,7 @@ export async function main(event, raw) {
   switch (event) {
     case 'UserPromptSubmit': return onPrompt(inp, sid)
     case 'PostToolUse': return onPost(inp, sid)
+    case 'PostToolUseFailure': return onPost(inp, sid, true)
     case 'Stop': return onStop(inp, sid)
     default: return
   }
