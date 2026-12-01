@@ -397,7 +397,8 @@ const isDigestRead = (tool, input, cwd) => {
 function onPost(inp, sid, failed = false) {
   const tool = String(inp.tool_name ?? '')
   const input = inp.tool_input && typeof inp.tool_input === 'object' ? inp.tool_input : {}
-  if (isDigestRead(tool, input, inp.cwd)) return
+  // A read inside the digest dir is the judge at work: leave a marker (so a silent judge run is traceable), but no evidence and no digest rewrite.
+  if (isDigestRead(tool, input, inp.cwd)) { appendEvent(sid, { k: 'judge-read', t: new Date().toISOString(), pid: inp.prompt_id === undefined || inp.prompt_id === null ? undefined : String(inp.prompt_id), tool, failed }); return }
   const resp = failed ? (typeof inp.error === 'string' ? inp.error : short(inp.error ?? '', 400_000)) : inp.tool_response
   const isError = failed || !!(resp && typeof resp === 'object' && (resp.is_error === true || resp.isError === true || (resp.error !== undefined && resp.error !== null && resp.error !== '')))
   const rtext = respText(resp)

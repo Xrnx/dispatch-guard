@@ -694,7 +694,7 @@ test('0.6.70 failure: malformed input -> exit 0, silent; no session_id -> silent
   const sb3 = sandbox(); writeFileSync(join(sb3.dirs.mod, 'dispatch-guard-state.json'), '{}')
   const r3 = fail(sb3, 'Bash', { command: 'x' }, 'e'); assert.equal(r3.code, 0); assert.equal(r3.out, ''); assert.equal(existsSync(sb3.dirs.state), false)
 })
-test('0.6.70 digest-read: Read/Grep/Glob inside the digest dir are not recorded and do not rewrite the digest (PostToolUse and failure)', () => {
+test('0.6.70 digest-read: Read/Grep/Glob inside the digest dir are not recorded as evidence and do not rewrite the digest; 0.6.71: each leaves a judge-read marker', () => {
   const { sb, dir, file, read } = dgBox()
   prompt(sb, 'do it', 'p1')
   const before = read(); const m0 = statSync(file()).mtimeMs
@@ -708,7 +708,10 @@ test('0.6.70 digest-read: Read/Grep/Glob inside the digest dir are not recorded 
   tool(sb, 'Glob', { pattern: join(dir, '*.md') }, 'm')
   fail(sb, 'Read', { file_path: file() }, 'File does not exist')
   assert.equal(sb.state().calls.length, 0)
-  assert.equal(readFileSync(join(sb.dirs.state, 's1.log'), 'utf8'), n0)
+  const added = readFileSync(join(sb.dirs.state, 's1.log'), 'utf8').slice(n0.length).split('\n').filter(l => l.trim() !== '').map(l => JSON.parse(l))
+  assert.equal(added.length, 6) // 0.6.71: each judge read leaves one marker, and nothing else
+  assert.ok(added.every(e => e.k === 'judge-read' && typeof e.t === 'string'))
+  assert.deepEqual(added.map(e => e.tool), ['Read', 'Read', 'Grep', 'Glob', 'Glob', 'Read'])
   assert.equal(read(), before); assert.equal(statSync(file()).mtimeMs, m0)
 })
 test('0.6.70 digest-read: a Read of another path (incl. a sibling dir sharing the prefix) is still recorded; Bash on the digest dir too', () => {
