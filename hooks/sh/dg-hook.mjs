@@ -406,7 +406,9 @@ function onPost(inp, sid, failed = false) {
   const ev = { k: 'post', t: new Date().toISOString(), pid: inp.prompt_id === undefined || inp.prompt_id === null ? undefined : String(inp.prompt_id), err: failed ? false : isError, call: { tool, input: short(input, 300), ok: isError ? 'error' : 'ok' } }
   if (failed) ev.call.failed = true
   if (sub !== undefined) { ev.call.agent_id = oneLine(inp.agent_id, 80); ev.call.agent_type = oneLine(inp.agent_type, 80) }
-  ev.dg = { tool, input: short(input, DG_CALL_FIELD), ok: isError ? 'error' : 'ok', res: oneLine(rtext, DG_CALL_FIELD) }
+  // Head and tail of each field: the end of a long command or result (a push, a read-back) is evidence too.
+  const headTail = (v) => { const t = oneLine(short(v, 400_000), 400_000); return t.length <= 2 * DG_CALL_FIELD ? t : `${t.slice(0, DG_CALL_FIELD)} … ${t.slice(-DG_CALL_FIELD)}` }
+  ev.dg = { tool, input: headTail(input), ok: isError ? 'error' : 'ok', res: headTail(rtext) }
   if (sub !== undefined) ev.dg.sub = sub
   if (/(SendUserMessage|SendUserFile)$/.test(tool)) ev.dg.sent = oneLine(short(input, 1500), 1500)
   if (tool === 'Agent' || tool === 'Task') ev.dg.agent = `${oneLine(input.description, 120)} | model: ${oneLine(input.model ?? 'default', 40)} | background: ${input.run_in_background === true ? 'yes' : 'no'}`

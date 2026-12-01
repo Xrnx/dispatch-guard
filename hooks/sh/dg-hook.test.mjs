@@ -607,7 +607,7 @@ test('digest: a new prompt resets the turn lists and keeps the previous 3 turns 
   assert.match(prev[0], /turn 3 /); assert.match(prev[2], /turn 5 /)
   for (const l of prev) assert.ok(l.length <= 150 + 4)
 })
-test('digest: caps hold (ask 2000, per-call fields 300, total 12000, newest calls kept)', () => {
+test('digest: caps hold (ask 2000, per-call fields head 300 + tail 300, total 12000, newest calls kept)', () => {
   const { sb, read } = dgBox()
   prompt(sb, 'A'.repeat(5000), 'p1')
   let d = read()
@@ -616,10 +616,22 @@ test('digest: caps hold (ask 2000, per-call fields 300, total 12000, newest call
   for (let i = 0; i < 6; i++) tool(sb, 'SendUserMessage', { message: 'm'.repeat(2000) + i })
   d = read()
   assert.ok(d.length <= 12_000, `len ${d.length}`)
-  assert.ok(!d.includes('r'.repeat(301))); assert.ok(!d.includes('c'.repeat(301)))
+  assert.ok(!d.includes('r'.repeat(301))); assert.ok(!d.includes('c'.repeat(601))) // 0.6.73: a field up to 600 chars is shown whole; longer ones as head 300 + tail 300
   assert.match(d, /\(\d+ earlier calls omitted\)/)
   assert.match(d, /\d+\. Bash \|/); assert.ok(d.includes('146. SendUserMessage'))
   assert.ok(!d.includes('1. Bash | in: {"command":"echo 1 '))
+})
+test('0.6.73 digest: a long command and a long result keep their tail as well as their head', () => {
+  const { sb, read } = dgBox()
+  prompt(sb, 'push it', 'p1')
+  tool(sb, 'Bash', { command: 'run-tests ' + 'x'.repeat(900) + ' && git push origin work:refs/heads/work' }, 'y'.repeat(900) + ' abc1234 refs/heads/work')
+  tool(sb, 'Bash', { command: 'ls' }, 'short result')
+  const d = read()
+  const line = d.split('\n').find(l => l.startsWith('1. Bash'))
+  assert.ok(line.includes('{"command":"run-tests xxx')); assert.ok(line.includes('git push origin work:refs/heads/work'))
+  assert.ok(line.includes('abc1234 refs/heads/work')); assert.ok(line.includes(' … '))
+  assert.ok(!line.includes('x'.repeat(301))); assert.ok(!line.includes('y'.repeat(301)))
+  assert.ok(d.includes('2. Bash | in: {"command":"ls"} | ok | out: short result'))
 })
 test('digest: atomic write leaves no temp file', () => {
   const { sb, dir } = dgBox()
@@ -709,7 +721,7 @@ test('0.6.70 failure: a failed Bash call is in the log and the digest as error p
   const d = read()
   assert.match(d, /1\. Bash \| in: \{"command":"npm test"\} \| error \| out: Exit code 1 Error: Cannot find module express /)
   const line = d.split('\n').find(l => l.startsWith('1. Bash'))
-  assert.ok(line.split('| out: ')[1].length <= 300)
+  assert.ok(line.split('| out: ')[1].length <= 603) // 0.6.73: head 300 + " … " + tail 300
 })
 test('0.6.70 failure: a failed call is evidence like a recorded call (claim-ahead backed by a failed Bash), not by nothing', () => {
   const line = `- **Prevention:** done in queue.md: every reported number says what it counts.${PAD}`
