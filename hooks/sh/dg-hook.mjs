@@ -397,7 +397,8 @@ const isDigestRead = (tool, input, cwd) => {
 function onPost(inp, sid, failed = false) {
   const tool = String(inp.tool_name ?? '')
   const input = inp.tool_input && typeof inp.tool_input === 'object' ? inp.tool_input : {}
-  if (isDigestRead(tool, input, inp.cwd)) return
+  // A read inside the digest dir is the judge at work: leave a marker (so a silent judge run is traceable), but no evidence and no digest rewrite.
+  if (isDigestRead(tool, input, inp.cwd)) { appendEvent(sid, { k: 'judge-read', t: new Date().toISOString(), pid: inp.prompt_id === undefined || inp.prompt_id === null ? undefined : String(inp.prompt_id), tool, failed }); return }
   const resp = failed ? (typeof inp.error === 'string' ? inp.error : short(inp.error ?? '', 400_000)) : inp.tool_response
   const isError = failed || !!(resp && typeof resp === 'object' && (resp.is_error === true || resp.isError === true || (resp.error !== undefined && resp.error !== null && resp.error !== '')))
   const rtext = respText(resp)
@@ -458,13 +459,17 @@ async function onStop(inp, sid) {
   const t = st.turn ?? newTurn(String(inp.prompt_id ?? 'unknown'), '')
   const key = turnKey(inp, st)
   if (existsSync(join(STATE_BASE, blkName(sid, key)))) return // at most one interruption per turn
-  const bg = Array.isArray(inp.background_tasks) ? inp.background_tasks.length : 0
+  // Stop's background_tasks lists what is running now; the settings hooks never see the task notifications or subagent ends that close a launch in the mod,
+  // so when the field is an array it is the whole truth about open jobs and older launch ids (never reported finished here) are not consulted. Absent field: fall back to the launch ids.
+  const hasBg = Array.isArray(inp.background_tasks)
+  const bg = hasBg ? inp.background_tasks.length : 0
+  const openNow = hasBg ? bg > 0 : st.openLaunches.length > 0
   const facts = {
     asked: t.asked, corpus: `${st.corpusPrev} ${t.corpus}`, looked: t.looked, anyTool: t.anyTool, jTurn: true,
     acted: t.acted || t.landed || t.wrote, landed: t.landed, saved: t.saved, askTool: t.askTool, wrote: t.wrote,
-    launch: t.launch, changed: t.changed, acts: t.acts, open: bg > 0 || st.openLaunches.length > 0,
+    launch: t.launch, changed: t.changed, acts: t.acts, open: openNow,
   }
-  const r = await runChecks(text, { facts, said: st.said, own: st.own.join('\n'), web: st.web, openLaunch: bg > 0 || st.openLaunches.length > 0 })
+  const r = await runChecks(text, { facts, said: st.said, own: st.own.join('\n'), web: st.web, openLaunch: openNow })
   if (r === null) return
   appendEvent(sid, { k: 'stop', t: new Date().toISOString(), pid: t.pid, key, dark: r.dark, own: text.slice(0, 20_000), carry: r.carry.map(x => x.line) })
   if (r.live.length === 0) return

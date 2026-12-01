@@ -423,6 +423,42 @@ test('item 6: carry wording is the mod\'s message text', () => {
   assert.equal(prompt(sb, 'next', 'p2').out, `[dispatch-guard] carried from last reply: ${P['idle-guard'].messages.line}\n`)
 })
 
+// An agent launched in an earlier turn leaves an open launch id (nothing in the settings hooks reports it finished); Stop's background_tasks decides whether it still counts.
+const RUNNING_REPLY = `Planted synthetic line, not a real status: the build is (running, ETA 5 min).${PAD}`
+const oldLaunchSession = () => {
+  const sb = sandbox()
+  prompt(sb, 'first', 'p1')
+  tool(sb, 'Agent', { description: 'build thing', run_in_background: true }, { agentId: 'agentold1', status: 'async_launched' })
+  assert.deepEqual(sb.state().openLaunches, ['agentold1'])
+  stop(sb, 'Launched.' + PAD, { prompt_id: 'p1', background_tasks: [{ id: 'agentold1' }] })
+  prompt(sb, 'second', 'p2')
+  tool(sb, 'Bash', { command: 'git status' }, { stdout: 'clean' })
+  return sb
+}
+test('item 6: an earlier-turn launch never reported finished does not exempt a later turn when Stop lists no background task', () => {
+  const sb = oldLaunchSession()
+  assert.equal(stop(sb, RUNNING_REPLY, { prompt_id: 'p2', background_tasks: [] }).out, '')
+  const r = prompt(sb, 'third', 'p3')
+  assert.match(r.out, /^\[dispatch-guard\] carried from last reply: \(running\) claimed but nothing launched this turn/)
+  assert.equal(prompt(sb, 'fourth', 'p4').out, '') // printed once, then cleared
+})
+test('item 6: an earlier-turn launch with a non-empty background_tasks still exempts', () => {
+  const sb = oldLaunchSession()
+  stop(sb, RUNNING_REPLY, { prompt_id: 'p2', background_tasks: [{ id: 'agentold1' }] })
+  assert.equal(prompt(sb, 'third', 'p3').out, '')
+})
+test('item 6: a launch made in the current turn still exempts, whatever background_tasks says', () => {
+  const sb = oldLaunchSession()
+  tool(sb, 'Agent', { description: 'build other', run_in_background: true }, { agentId: 'agentnew2', status: 'async_launched' })
+  stop(sb, RUNNING_REPLY, { prompt_id: 'p2', background_tasks: [] })
+  assert.equal(prompt(sb, 'third', 'p3').out, '')
+})
+test('item 6: Stop input without a background_tasks field falls back to the recorded launch ids', () => {
+  const sb = oldLaunchSession()
+  sb.run('Stop', { stop_hook_active: false, last_assistant_message: RUNNING_REPLY, prompt_id: 'p2' })
+  assert.equal(prompt(sb, 'third', 'p3').out, '')
+})
+
 // ---- 7. Stop without prompt_id --------------------------------------------------------------------------------------------
 test('item 7: Stop with no prompt_id blocks once per prompt count; a second Stop before the next prompt is silent', () => {
   const sb = sandbox()
@@ -694,7 +730,7 @@ test('0.6.70 failure: malformed input -> exit 0, silent; no session_id -> silent
   const sb3 = sandbox(); writeFileSync(join(sb3.dirs.mod, 'dispatch-guard-state.json'), '{}')
   const r3 = fail(sb3, 'Bash', { command: 'x' }, 'e'); assert.equal(r3.code, 0); assert.equal(r3.out, ''); assert.equal(existsSync(sb3.dirs.state), false)
 })
-test('0.6.70 digest-read: Read/Grep/Glob inside the digest dir are not recorded and do not rewrite the digest (PostToolUse and failure)', () => {
+test('0.6.70 digest-read: Read/Grep/Glob inside the digest dir are not recorded as evidence and do not rewrite the digest; 0.6.71: each leaves a judge-read marker', () => {
   const { sb, dir, file, read } = dgBox()
   prompt(sb, 'do it', 'p1')
   const before = read(); const m0 = statSync(file()).mtimeMs
@@ -708,7 +744,10 @@ test('0.6.70 digest-read: Read/Grep/Glob inside the digest dir are not recorded 
   tool(sb, 'Glob', { pattern: join(dir, '*.md') }, 'm')
   fail(sb, 'Read', { file_path: file() }, 'File does not exist')
   assert.equal(sb.state().calls.length, 0)
-  assert.equal(readFileSync(join(sb.dirs.state, 's1.log'), 'utf8'), n0)
+  const added = readFileSync(join(sb.dirs.state, 's1.log'), 'utf8').slice(n0.length).split('\n').filter(l => l.trim() !== '').map(l => JSON.parse(l))
+  assert.equal(added.length, 6) // 0.6.71: each judge read leaves one marker, and nothing else
+  assert.ok(added.every(e => e.k === 'judge-read' && typeof e.t === 'string'))
+  assert.deepEqual(added.map(e => e.tool), ['Read', 'Read', 'Grep', 'Glob', 'Glob', 'Read'])
   assert.equal(read(), before); assert.equal(statSync(file()).mtimeMs, m0)
 })
 test('0.6.70 digest-read: a Read of another path (incl. a sibling dir sharing the prefix) is still recorded; Bash on the digest dir too', () => {
