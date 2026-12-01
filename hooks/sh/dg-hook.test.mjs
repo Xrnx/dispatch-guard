@@ -310,7 +310,7 @@ test('item 1: corrupt state (snapshot and log lines) never re-injects the card o
   assert.equal(prompt(sb, 'c', 'p3').out, '')
 })
 test('item 1: log over its cap is compacted into a snapshot; nothing recorded is lost; storage stays bounded', async () => {
-  const sb = sandbox({ DG_SH_LOG_CAP: '30000' }); prompt(sb, 'go', 'p1')
+  const sb = sandbox({ DG_SH_LOG_CAP: '30000', DG_SH_CMP_GRACE_MS: '0' }); prompt(sb, 'go', 'p1')
   for (let i = 0; i < 20; i++) tool(sb, 'Grep', { pattern: `s${i}` }, { ok: true, text: 'y'.repeat(4000) })
   await Promise.all(Array.from({ length: 30 }, (_, i) => sb.runAsync('PostToolUse', postIn('Grep', { pattern: `p${i}` }, { prompt_id: 'p1' }))))
   const calls = sb.state().calls
@@ -458,4 +458,73 @@ test('item 8: errors.log over 200 KB is cut to its last 100 KB', () => {
   const t = readFileSync(p, 'utf8')
   assert.equal(t.length, 100 * 1024); assert.ok(t.endsWith('END'))
   writeFileSync(p, 'small'); prompt(sb, 'again', 'p3'); assert.equal(readFileSync(p, 'utf8'), 'small')
+})
+
+// ======================================================================================================================
+// Fixes 1-6 (0.6.67)
+// ======================================================================================================================
+test('fix 1: 61 Edits, then an Edit to pricing-rule.md, then a Prevention claim about it -> backed, no block', () => {
+  const sb = sandbox(); prompt(sb, 'save the rule', 'p1')
+  for (let i = 0; i < 61; i++) tool(sb, 'Edit', { file_path: `/w/f${i}.ts`, old_string: 'a', new_string: `b${i}` })
+  tool(sb, 'Edit', { file_path: '/w/pricing-rule.md', old_string: 'x', new_string: 'Prevention: new section' })
+  const r = stop(sb, 'Prevention: saved in the pricing rule section.')
+  assert.equal(r.code, 0); assert.equal(r.out, '')
+  assert.equal(sb.state().turn.acts.length, 62)
+})
+test('fix 2: another run renaming the log between append and size check -> no errors.log entry', () => {
+  const sb = sandbox({ DG_SH_LOG_CAP: '1' })
+  // the hook script with statSync of the log made to throw ENOENT (what a concurrent compaction rename causes)
+  const r = spawnSync('node', ['--input-type=module', '-e', `
+    import { createRequire, syncBuiltinESMExports } from 'node:module'; const fs = createRequire(import.meta.url)('node:fs')
+    const orig = fs.statSync; fs.statSync = (p, ...a) => { if (String(p).endsWith('.log')) { const e = new Error('ENOENT: gone'); e.code = 'ENOENT'; throw e } return orig(p, ...a) }
+    syncBuiltinESMExports()
+    const m = await import(${JSON.stringify(SCRIPT_URL)})
+    await m.main('PostToolUse', JSON.stringify({ session_id: 's1', tool_name: 'Grep', tool_input: {}, tool_response: { ok: true } }))
+  `], { env: sb.env, encoding: 'utf8' })
+  assert.equal(r.status, 0, r.stderr)
+  assert.equal(existsSync(join(sb.dirs.state, 'errors.log')), false)
+  assert.equal(sb.state().calls.length, 1)
+})
+test('fix 3: a card marker 15 days old on a live session is refreshed, never pruned, never re-injected', () => {
+  const sb = sandbox(); assert.match(prompt(sb, 'a', 'p1').out, CARD_RE)
+  const m = join(sb.dirs.state, 's1.card'); const old = new Date(Date.now() - 15 * 86400_000); utimesSync(m, old, old)
+  assert.equal(prompt(sb, 'b', 'p2').out, ''); assert.equal(prompt(sb, 'c', 'p3').out, '')
+  assert.ok(Date.now() - statSync(m).mtimeMs < 60_000)
+  const idle = new Date(Date.now() - 15 * 86400_000); utimesSync(m, idle, idle); sb.setSid('other'); prompt(sb, 'z', 'q1') // another session's prompt prunes an idle marker
+  assert.equal(existsSync(m), false)
+})
+test('fix 4: no usable session_id -> every event exits 0, silent, writes nothing', () => {
+  for (const raw of ['[]', '{}', '{"session_id":""}', '{"session_id":"  "}', '{"session_id":null}', '{"session_id":5,"prompt":"x"}', '{"prompt":"hi","prompt_id":"p"}']) {
+    const sb = sandbox()
+    for (const ev of ['UserPromptSubmit', 'PostToolUse', 'Stop']) { const r = sb.run(ev, null, raw); assert.equal(r.code, 0, raw); assert.equal(r.out, '', raw) }
+    assert.equal(existsSync(sb.dirs.state), false, raw)
+  }
+})
+test('fix 5: state dir under /proc -> exit 0, silent, well under 2 s, for each event', () => {
+  const sb = sandbox()
+  for (const ev of ['UserPromptSubmit', 'PostToolUse', 'Stop']) {
+    const t0 = Date.now()
+    const r = spawnSync('node', [SCRIPT, ev], { input: JSON.stringify({ session_id: 's', prompt: 'x', prompt_id: 'p', tool_name: 'Edit', tool_input: {}, tool_response: { ok: true }, last_assistant_message: `Want me to push it if you like?${PAD}` }), env: { ...sb.env, DG_SH_STATE_DIR: '/proc/nope/x' }, encoding: 'utf8', timeout: 6000, killSignal: 'SIGKILL' })
+    assert.equal(r.status, 0, `${ev}: ${r.status} ${r.signal}`); assert.equal(r.stdout, ''); assert.ok(Date.now() - t0 < 2000, `${ev} took ${Date.now() - t0} ms`)
+  }
+})
+test('fix 5: hard exit timer is set at the top of the script (8 s, unref)', () => {
+  assert.match(readFileSync(SCRIPT, 'utf8'), /setTimeout\(\(\) => process\.exit\(0\), 8000\)\.unref\(\)/)
+})
+test('fix 6: tiny log cap, parallel events racing compaction -> every event recorded (5 runs)', async () => {
+  for (let run = 0; run < 5; run++) {
+    const sb = sandbox({ DG_SH_LOG_CAP: '400' }); prompt(sb, 'go', 'p1')
+    const N = 60
+    await Promise.all(Array.from({ length: N }, (_, i) => sb.runAsync('PostToolUse', postIn('Grep', { pattern: `n${i}` }, { prompt_id: 'p1' }))))
+    const calls = sb.state().calls
+    assert.equal(new Set(calls.map(c => c.input)).size, N, `run ${run}: ${calls.length} of ${N}`)
+    assert.equal(sb.run('UserPromptSubmit', { prompt: 'x', prompt_id: 'p2' }).out, '')
+    assert.equal(existsSync(join(sb.dirs.state, 'errors.log')), false, `run ${run}: errors.log`)
+  }
+})
+test('fix 6: a line appended to the old inode after the fold is still read', () => {
+  const sb = sandbox({ DG_SH_LOG_CAP: '1' }); prompt(sb, 'go', 'p1'); tool(sb, 'Grep', { pattern: 'a' })
+  const cmp = sb.files().find(f => f.includes('.log.cmp-')); assert.ok(cmp, sb.files().join())
+  appendFileSync(join(sb.dirs.state, cmp), `\n${JSON.stringify({ k: 'post', t: 'x', pid: 'p1', err: false, call: { tool: 'Late', input: '', ok: 'ok' }, f: {}, acts: [], corpus: '' })}\n`)
+  assert.ok(sb.state().calls.some(c => c.tool === 'Late'))
 })

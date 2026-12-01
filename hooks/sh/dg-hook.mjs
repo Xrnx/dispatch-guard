@@ -9,14 +9,17 @@
 //   <sid>.card  marker created with the exclusive flag ('wx'): whoever creates it owns the once-per-session card; claimed BEFORE printing.
 //   <sid>.blk-<h>  same, per turn: the one Stop interruption of that turn.
 //   <sid>.json  snapshot written only by compaction (log over LOG_CAP): the log is renamed to <sid>.log.cmp-*, folded into the snapshot (temp + rename), then deleted.
-import { readFileSync, writeFileSync, appendFileSync, mkdirSync, readdirSync, statSync, writeSync, renameSync, unlinkSync, rmSync, existsSync, openSync, closeSync, readSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { readFileSync, writeFileSync, appendFileSync, mkdirSync, readdirSync, statSync, writeSync, renameSync, unlinkSync, rmSync, existsSync, openSync, closeSync, readSync, utimesSync } from 'node:fs'
+import { join, resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash, randomBytes } from 'node:crypto'
 import { Worker } from 'node:worker_threads'
 import * as C from './checks.mjs'
 
 const env = process.env
+// Hard exit: no invocation may outlive the hook timeout (10 s), whatever blocks.
+const isMain = !!process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+if (isMain) setTimeout(() => process.exit(0), 8000).unref()
 // Overridable for tests.
 export const MOD_DIR = env.DG_SH_MOD_DIR ?? '/root/.claude/plugins/store'
 export const MOD_RE = /^dispatch-guard.*\.json$/
@@ -26,7 +29,10 @@ const STATE_BASE = env.DG_SH_STATE_DIR ?? (env.CLAUDE_PLUGIN_DATA && env.CLAUDE_
 const LOG_CAP = Number(env.DG_SH_LOG_CAP ?? 2_000_000) // bytes; over it the log is compacted into the snapshot
 const CHECK_BUDGET_MS = Number(env.DG_SH_CHECK_BUDGET_MS ?? 5000)
 const MAX_CALLS = 200
-const MAX_ACTS = 60
+const MAX_ACTS = 400 // same cap as the hooks module (register.ts)
+const BOUND_MS = 500 // every retry loop (mkdir, lock waits) is bounded by this much elapsed time and by BOUND_TRIES attempts
+const BOUND_TRIES = 8
+const CMP_GRACE_MS = Number(env.DG_SH_CMP_GRACE_MS ?? 60_000) // a compacted log file stays this long so a late append to its inode is still read
 const CORPUS_CAP = 200_000
 const STOP_TEXT_CAP = 20_000 // chars of the reply the checks see (the end of it)
 const HAY_CAP = 60_000 // chars of one act's evidence kept verbatim
@@ -39,9 +45,31 @@ const HEADER = '[dispatch-guard settings-hook] orchestrator card (live)'
 const CARRY_PREFIX = '[dispatch-guard] carried from last reply: '
 
 const out = (s) => { try { writeSync(1, s) } catch { /* ignore */ } }
+const sleepMs = (ms) => { try { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms) } catch { /* ignore */ } }
+// The state dir exists, or false. Never mkdirSync(recursive): on a path the OS keeps refusing (e.g. under /proc) that call can spin forever.
+// Bounded by BOUND_TRIES attempts and BOUND_MS elapsed per directory level, with a sleep between attempts; the result is cached for the process.
+let dirOk
+const ensureDir = () => {
+  if (dirOk !== undefined) return dirOk
+  const start = Date.now()
+  const mk = (p, depth) => {
+    for (let i = 0; i < BOUND_TRIES && Date.now() - start < BOUND_MS; i++) {
+      try { mkdirSync(p); return true } catch (e) {
+        if (e?.code === 'EEXIST') { try { return statSync(p).isDirectory() } catch { return false } }
+        if (e?.code !== 'ENOENT' || depth >= 32) return false
+        const up = dirname(p)
+        if (up === p || !mk(up, depth + 1)) return false
+      }
+      sleepMs(Math.min(10 * (i + 1), 100))
+    }
+    return false
+  }
+  dirOk = mk(STATE_BASE, 0)
+  return dirOk
+}
 const logError = (e) => {
   try {
-    mkdirSync(STATE_BASE, { recursive: true })
+    if (!ensureDir()) return
     appendFileSync(join(STATE_BASE, 'errors.log'), `${new Date().toISOString()} ${String(e?.stack ?? e).slice(0, 2000)}\n`)
   } catch { /* nothing more to do */ }
 }
@@ -63,7 +91,7 @@ const safeId = (s) => String(s ?? 'nosession').replace(/[^\w.-]/g, '_').slice(0,
 const base = (sid) => join(STATE_BASE, safeId(sid))
 const logPath = (sid) => `${base(sid)}.log`
 const snapPath = (sid) => `${base(sid)}.json`
-const freshState = () => ({ v: 2, prompts: [], nPrompts: 0, calls: [], said: '', own: [], web: '', corpusPrev: '', openLaunches: [], dark: [], turn: null, carry: [], carryKey: '', folded: [] })
+const freshState = () => ({ v: 2, prompts: [], nPrompts: 0, calls: [], said: '', own: [], web: '', corpusPrev: '', openLaunches: [], dark: [], turn: null, carry: [], carryKey: '', folded: {} })
 const newTurn = (pid, asked) => ({ pid, asked, corpus: '', hayLen: 0, anyTool: false, looked: false, wrote: false, acted: false, landed: false, saved: false, askTool: false, changed: false, launch: false, acts: [] })
 
 // Evidence kept for claim-ahead matching: the first `room` chars verbatim, and for the rest the distinct whitespace-delimited words
@@ -134,8 +162,8 @@ function apply(st, ev) {
   }
 }
 
-const readLines = (path, st) => {
-  for (const line of readFileSync(path, 'utf8').split('\n')) {
+const readText = (text, st) => {
+  for (const line of text.split('\n')) {
     if (line === '') continue
     let ev
     try { ev = JSON.parse(line) } catch { continue } // a torn or corrupt line costs only itself
@@ -150,22 +178,31 @@ function fold(sid, withLog = true) {
       const cmps = readdirSync(STATE_BASE).filter(f => f.startsWith(prefix)).sort()
       let st = freshState()
       try { st = { ...freshState(), ...JSON.parse(readFileSync(snapPath(sid), 'utf8')) } } catch { /* absent or corrupt snapshot: start empty; the card marker, not state, decides the card */ }
-      if (!Array.isArray(st.folded)) st.folded = []
-      for (const f of cmps) if (!st.folded.includes(f)) readLines(join(STATE_BASE, f), st)
-      if (withLog) { try { readLines(logPath(sid), st) } catch (e) { if (e?.code !== 'ENOENT') throw e } }
+      // folded: compaction file -> bytes already in the snapshot (an older snapshot kept a list of names: those are fully folded)
+      if (Array.isArray(st.folded)) st.folded = Object.fromEntries(st.folded.map(f => [f, Number.MAX_SAFE_INTEGER]))
+      else if (st.folded === null || typeof st.folded !== 'object') st.folded = {}
+      const rd = {}
+      for (const f of cmps) { // only what lies past the folded bytes: a line appended to the old inode after the fold is picked up here
+        const buf = readFileSync(join(STATE_BASE, f))
+        rd[f] = buf.length
+        const from = Number(st.folded[f] ?? 0)
+        if (buf.length > from) readText(buf.subarray(from).toString('utf8'), st)
+      }
+      if (withLog) { try { readText(readFileSync(logPath(sid), 'utf8'), st) } catch (e) { if (e?.code !== 'ENOENT') throw e } }
       st.cmps = cmps
+      st.rd = rd
       return st
     } catch (e) { if (e?.code === 'ENOENT' && attempt < 3) continue; throw e }
   }
 }
-export const loadState = (sid) => { try { const st = fold(sid); delete st.cmps; return st } catch { return freshState() } }
+export const loadState = (sid) => { try { const st = fold(sid); delete st.cmps; delete st.rd; return st } catch { return freshState() } }
 
 const appendEvent = (sid, ev) => {
   try {
-    mkdirSync(STATE_BASE, { recursive: true })
+    if (!ensureDir()) return false
     appendFileSync(logPath(sid), `\n${JSON.stringify(ev)}\n`)
   } catch (e) { logError(e); return false }
-  try { if (statSync(logPath(sid)).size > LOG_CAP) compact(sid) } catch (e) { logError(e) }
+  try { if (statSync(logPath(sid)).size > LOG_CAP) compact(sid) } catch (e) { if (e?.code !== 'ENOENT') logError(e) } // ENOENT: another run's compaction renamed the log; nothing to do
   return true
 }
 
@@ -178,21 +215,27 @@ function compact(sid) {
   }
   try {
     const cmp = `${safeId(sid)}.log.cmp-${String(Date.now()).padStart(15, '0')}-${randomBytes(3).toString('hex')}`
-    renameSync(logPath(sid), join(STATE_BASE, cmp))
+    try { renameSync(logPath(sid), join(STATE_BASE, cmp)) } catch (e) { if (e?.code === 'ENOENT') return; throw e } // already compacted by another run
     const st = fold(sid, false)
     const cmps = st.cmps
-    delete st.cmps
-    st.folded = [...st.folded.filter(f => cmps.includes(f)), ...cmps.filter(f => !st.folded.includes(f))]
+    const rd = st.rd
+    delete st.cmps; delete st.rd
+    st.folded = Object.fromEntries(cmps.map(f => [f, rd[f]]))
     const tmp = `${snapPath(sid)}.tmp-${randomBytes(3).toString('hex')}`
     writeFileSync(tmp, JSON.stringify(st))
     renameSync(tmp, snapPath(sid))
-    for (const f of cmps) { try { unlinkSync(join(STATE_BASE, f)) } catch { /* ignore */ } }
+    // A run that opened the old log just before the rename may still append to it. So a compaction file is kept for CMP_GRACE_MS and every read takes
+    // its bytes past the folded offset; only files older than the grace period are removed (their tail was folded by this or an earlier compaction).
+    for (const f of cmps) {
+      const ts = Number(f.slice(f.indexOf('.log.cmp-') + 9, f.indexOf('.log.cmp-') + 24))
+      if (!(Date.now() - ts < CMP_GRACE_MS)) { try { unlinkSync(join(STATE_BASE, f)) } catch { /* ignore */ } }
+    }
   } finally { try { rmSync(lock, { recursive: true, force: true }) } catch { /* ignore */ } }
 }
 
 // A marker: true only for the one process that creates it. Any failure (including an unwritable dir) -> false.
 const claim = (name) => {
-  try { mkdirSync(STATE_BASE, { recursive: true }); writeFileSync(join(STATE_BASE, name), new Date().toISOString(), { flag: 'wx' }); return true } catch { return false }
+  try { if (!ensureDir()) return false; writeFileSync(join(STATE_BASE, name), new Date().toISOString(), { flag: 'wx' }); return true } catch { return false }
 }
 const blkName = (sid, key) => `${safeId(sid)}.blk-${createHash('sha1').update(key).digest('hex').slice(0, 16)}`
 // "Once per turn": the prompt id when the event has one, else the number of prompts seen in the session.
@@ -241,6 +284,9 @@ export const cardText = () => {
 
 // ---- events ------------------------------------------------------------------------------------------------------------
 function onPrompt(inp, sid) {
+  // a live session is never pruned: refresh the card marker (and the snapshot) on every prompt, so only sessions idle for 14 days age out
+  const nowD = new Date()
+  for (const f of [`${safeId(sid)}.card`, `${safeId(sid)}.json`]) { try { utimesSync(join(STATE_BASE, f), nowD, nowD) } catch { /* absent */ } }
   const st = loadState(sid)
   const prompt = String(inp.prompt ?? '')
   const j = C.jText(prompt)
@@ -334,7 +380,8 @@ export async function main(event, raw) {
   let inp
   try { inp = JSON.parse(raw) } catch (e) { logError(e); return }
   if (inp === null || typeof inp !== 'object') return
-  const sid = String(inp.session_id ?? 'nosession')
+  if (typeof inp.session_id !== 'string' || inp.session_id.trim() === '') return // no usable session id: silent, writes nothing
+  const sid = inp.session_id
   switch (event) {
     case 'UserPromptSubmit': return onPrompt(inp, sid)
     case 'PostToolUse': return onPost(inp, sid)
@@ -344,7 +391,6 @@ export async function main(event, raw) {
 }
 
 // CLI entry
-const isMain = !!process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 if (isMain) {
   try {
     let raw = ''
