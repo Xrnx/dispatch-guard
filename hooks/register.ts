@@ -2365,9 +2365,9 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.67'
+export const PLUGIN_VERSION = '0.6.68'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'settings-hook path for chats where the hooks module does not load: command hooks (UserPromptSubmit, PostToolUse, Stop) run hooks/sh/dg-hook.mjs, which injects the orchestrator card once per session, records tool calls in its own per-session state, and at Stop runs the medium-mode rule checks (at most one block per turn; running-proof, idle-guard and eta-proof are carried to the next prompt; dark checks log only; no AI judge, no save gate, no deep mode); it exits silently when the hooks module is active; it keeps longer tool-input evidence than the module (which cuts each field at 3,000 chars); the hooks module itself is unchanged apart from this version stamp; 0.6.66 (a separate unreleased branch) is not included'
+export const CHANGELOG_LINE = 'the prompt-type Stop hook and the command hooks move out of this plugin into the companion plugin dispatch-guard-sh (sh-plugin/hooks.json), so hooks/hooks.json now lists the hooks module only; install dispatch-guard-sh alongside this plugin to keep the turn-end check, which then fires once per reply instead of twice where the module runs; the hooks module itself is unchanged apart from this version stamp; 0.6.66 (a separate unreleased branch) is not included'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'hook check'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued

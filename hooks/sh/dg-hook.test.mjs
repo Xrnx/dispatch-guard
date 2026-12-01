@@ -376,12 +376,14 @@ test('item 4: time guard -> checks over budget exit 0 silently', () => {
 })
 
 // ---- 5. no save gate / no PreToolUse ----------------------------------------------------------------------------------
-test('item 5: hooks.json has command hooks for UserPromptSubmit, PostToolUse, Stop only; modules and prompt Stop hook kept', () => {
+test('item 5: the main hooks.json lists the hooks module only (0.6.68); the companion manifest owns the command, prompt and agent hooks', () => {
   const h = JSON.parse(readFileSync(join(HERE, '..', 'hooks.json'), 'utf8'))
-  assert.deepEqual(Object.keys(h.hooks).sort(), ['PostToolUse', 'Stop', 'UserPromptSubmit'])
   assert.deepEqual(h.modules, ['./register.ts'])
-  assert.deepEqual(h.hooks.Stop.map(x => x.hooks[0].type), ['prompt', 'command'])
-  for (const ev of ['UserPromptSubmit', 'PostToolUse']) assert.match(h.hooks[ev][0].hooks[0].command, new RegExp(`dg-hook\\.mjs" ${ev}$`))
+  assert.deepEqual(Object.keys(h.hooks), [])
+  const s = JSON.parse(readFileSync(join(HERE, '..', '..', 'sh-plugin', 'hooks.json'), 'utf8'))
+  assert.deepEqual(Object.keys(s.hooks).sort(), ['PostToolUse', 'Stop', 'UserPromptSubmit'])
+  assert.equal(s.modules, undefined)
+  for (const ev of ['UserPromptSubmit', 'PostToolUse']) assert.match(s.hooks[ev][0].hooks[0].command, new RegExp(`dg-hook\\.mjs" ${ev}$`))
 })
 test('item 5: PreToolUse is ignored by the script (silent, no state) and the save-gate code is gone', () => {
   const sb = sandbox(); prompt(sb, 'go', 'p1')
