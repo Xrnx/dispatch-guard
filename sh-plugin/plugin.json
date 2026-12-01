@@ -1,7 +1,7 @@
 {
   "name": "dispatch-guard-sh",
-  "version": "0.6.71",
-  "description": "Companion to dispatch-guard for chats where its hooks module does not load. No hooks module: command hooks inject the orchestrator card once per session, record tool calls and run the medium-mode rule checks at Stop (at most one block per turn; clean turns silent); a prompt-type Stop hook checks for work left open; an agent-type Stop hook judges the reply against a per-session digest. The command hooks exit silently when the hooks module is active.",
+  "version": "0.6.72",
+  "description": "Companion to dispatch-guard for chats where its hooks module does not load. No hooks module: command hooks inject the orchestrator card once per session, record tool calls and run the medium-mode rule checks at Stop (at most one block per turn; clean turns silent); one agent-type Stop hook judges the reply against a per-session digest and runs the turn-end check for work left open (alone when there is no digest). The command hooks exit silently when the hooks module is active.",
   "author": {
     "name": "Xrnx"
   },
