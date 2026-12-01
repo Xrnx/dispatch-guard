@@ -1,0 +1,402 @@
+{
+ "running-proof": {
+  "patterns": {
+   "claim": {
+    "source": "\\(running|\\brunning \\([^)\\n]{1,20}\\)",
+    "flags": "i"
+   }
+  },
+  "messages": {
+   "line": "(running) claimed but nothing launched this turn — start it or say not started."
+  }
+ },
+ "idle-guard": {
+  "patterns": {
+   "claim": {
+    "source": "ledger cleared|queue empty|nothing (is )?(running|queued|due)|all (items )?blocked|(blocked|waiting) on J\\b|\\b(going|staying|remain(ing)?|now|am|i'm) idle\\b|\\bidle until\\b",
+    "flags": "i"
+   }
+  },
+  "messages": {
+   "line": "Idle guard: memory_read /areas/open-items.md and every *-backlog.md (account and /projects/*/ folders), dispatch what needs no J input, reply only \"Idle guard fired re: <≤5 words>\"."
+  }
+ },
+ "miss-landing": {
+  "patterns": {
+   "miss": {
+    "source": "^[ \\t]*(?:[-*+•][ \\t]+)?(?:\\*\\*|__)?[ \\t]*(?:miss|correction|gap)[ \\t]*:",
+    "flags": "im"
+   },
+   "ok": {
+    "source": "no fix|no rule change|already covers|existing rule|\\(needs you\\)",
+    "flags": "i"
+   }
+  },
+  "messages": {
+   "line": "Miss named but nothing landed — fix it this turn (memory/skill/code) or say which existing rule covers it."
+  }
+ },
+ "parked-fix": {
+  "patterns": {
+   "fix": {
+    "source": "\\b(should|could|would|will|can) be (a |an )?(cheap|quick|easy|small|simple|trivial|one-line|minor)\\b[^.\\n]{0,40}\\b(fix|change|patch|tweak|edit)\\b|\\b(worth|needs|needs to be|should be|could be|to be) (fixed|fixing|patched|adding|added|changed)\\b|\\bcheap (page |ui )?fix\\b|\\b(propos(e|ing)|suggest(ing)?) (that|this|it)\\b|\\bcheaper next time\\b|\\bnext time[:,]? (keep|use|do|add|run)\\b|\\b(could|should|would|will|next time|worth|I'?d|one option is to)\\b[^.\\n]{0,40}\\b(fix|change|add|update|patch|tweak|edit|rewrite|remove|rename|cache)(es|ed|ing|s)?\\b|🔶|\\b(?:partly|partial(?:ly)?|not yet built|not built|incomplete|half-?done|still missing)\\b",
+    "flags": "i"
+   }
+  },
+  "messages": {
+   "line": "Fix named but not started — dispatch it this turn (agent/edit/publish) or mark (needs you)."
+  }
+ },
+ "offer-guard": {
+  "patterns": {
+   "offer": {
+    "source": "\\b(want me to|shall I|should I|would you like|if you'?d like|say so\\b(?!\\s*[(\\[\"'“‘])|say the word|let me know if|just ping me|do you want)\\b|\\b(I|we) (can|could|will|'ll)\\b[^.?\\n]*\\b(if you|when you|should you)\\b|\\b(want|like)\\b[^.?\\n]{0,15}\\bme to\\b|\\b(happy|glad) to\\b(?! (report|say|see|hear|confirm))",
+    "flags": "i"
+   },
+   "decision": {
+    "source": "\\(needs you\\)|^\\s*\\**D\\d+\\b",
+    "flags": "im"
+   }
+  },
+  "messages": {
+   "line": "offer-guard: offer waiting on J — do it now if reversible, else mark it (needs you)."
+  }
+ },
+ "verify-proof": {
+  "patterns": {
+   "verified": {
+    "source": "(?<![\\w\"'`“‘])(?<!un)verified\\b(?![\"'`”’])",
+    "flags": "i"
+   },
+   "source": {
+    "source": "https?:\\/\\/|\\]\\(|(^|[\\s(`])\\/[\\w.-]+\\/|\\bsource:|\\b[\\w-]+\\.(?:com|org|net|gov|edu|io|sg)\\b|\\b(?:paras?|paragraphs?|cl|clauses?|ss?|sections?|sch|schedules?|arts?|articles?|regs?)\\.?\\s*\\d|\\b(?:against|in|per|from|on) the (?:pasted|attached|uploaded|provided|supplied|screenshot|draft)\\b",
+    "flags": "i"
+   },
+   "namedSite": {
+    "source": "https?:\\/\\/|\\]\\(|\\b[\\w-]+\\.(?:com|org|net|gov|edu|io|sg)\\b",
+    "flags": "i"
+   },
+   "inChat": {
+    "source": "\\bagainst the (?:pasted|attached|uploaded|provided|supplied)\\b",
+    "flags": "i"
+   },
+   "fileSrc": {
+    "source": "\\b[\\w-]+\\.(?:json|md|py|ts|tsx|js|jsx|yml|yaml|toml|txt|csv|xml|html|sh|ini|cfg|conf|lock)\\b|\\bthe [\\w.-]+ file\\b",
+    "flags": "i"
+   },
+   "unchecked": {
+    "source": "(?<![\\w\"'`“‘])(unverified|to be confirmed|TBC|\\[(confirm|check|verify)\\b)(?![\"'`”’])",
+    "flags": "i"
+   },
+   "sourcesLine": {
+    "source": "^[\\s>*_-]*(\\*\\*)?Sources?:",
+    "flags": "im"
+   },
+   "ruledOut": {
+    "source": "\\bchecked and (dropped|ruled out)\\b",
+    "flags": "i"
+   },
+   "quote": {
+    "source": "“[^”]{4,}”|\"[^\"\\n]{4,}\"|^\\s*>\\s*\\S",
+    "flags": "m"
+   }
+  },
+  "messages": {
+   "line": "verify-proof: {detail} — add the source or check it now with own tools.",
+   "verified": "{n} \"verified\" with no source and verbatim quote on its line",
+   "unchecked": "{n} unverified/TBC markers"
+  }
+ },
+ "promise-proof": {
+  "patterns": {
+   "promise": {
+    "source": "^[\\s>*_-]*(\\*\\*)?(Efficiency|Prevention):(\\*\\*)?\\s*(?!(\\*\\*)?none\\b)[^\\s*]|\\b(from now on|going forward|in future|next time|I'?ll (remember|make sure|always|never))\\b",
+    "flags": "im"
+   }
+  },
+  "messages": {
+   "line": "promise-proof: Efficiency/Prevention/\"from now on\" with no write or dispatch this turn — make the change now or delete the line."
+  }
+ },
+ "unsaved-promise": {
+  "patterns": {
+   "promise": {
+    "source": "\\b(?:from now on|going forward|in (?:the )?future|every future|(?:I'?ll|I will) (?:always|never)|the approach is|standing rule|applies to (?:all|every)|next time I)\\b",
+    "flags": "i"
+   }
+  },
+  "messages": {
+   "line": "Promise of a future way of working with no Claude-wide save this turn — save it to /preferences.md, the card or a skill, or drop the promise."
+  }
+ },
+ "answer-first": {
+  "patterns": {
+   "question": {
+    "source": "^(is|isn'?t|are|aren'?t|does|doesn'?t|do|don'?t|did|didn'?t|can|can'?t|will|should|was|were|has|have|so)\\b[^?]*\\?",
+    "flags": "i"
+   },
+   "request": {
+    "source": "^(can|could|would|will) you\\b",
+    "flags": "i"
+   },
+   "answered": {
+    "source": "\\b(yes|no|nope|verified|unverified|inferred|partly|partially|correct|incorrect|wrong|right|true|false|depends)\\b",
+    "flags": "i"
+   }
+  },
+  "numbers": {
+   "firstWords": 12
+  },
+  "messages": {
+   "line": "answer-first: J asked a yes/no question — open with confidence + yes/no, then anything else."
+  }
+ },
+ "eta-proof": {
+  "patterns": {
+   "eta": {
+    "source": "\\b(ETA|done)\\s*[:≈~]?\\s*~?\\d+(?:\\s?[–-]\\s?\\d+)?\\s?(min|mins|minutes|h|hrs?)\\b",
+    "flags": "i"
+   },
+   "scaled": {
+    "source": "×|\\(\\s*\\d+\\s?[x*]\\s?\\d",
+    "flags": ""
+   }
+  },
+  "messages": {
+   "line": "eta-proof: ETA not calibrated (minute ETA with no E×R) — scale by /areas/orchestrator-calibration.md before relaying."
+  }
+ },
+ "unbacked-absolute": {
+  "patterns": {
+   "claim": {
+    "source": "\\bonly\\s+(?:\\w+\\s+){0,2}(?:is|are|has|have|needs?|worth|matters?|works?)\\b|\\b(?:the|an?)\\s+only\\s+(?:\\w+\\s+)?(?:thing|way|option|one|real|true|difference|issue|reason|feature)\\b|\\b(?:all|everything|every\\s+\\w+)\\s+(?:\\w+\\s+){0,2}(?:checked|verified|confirmed|covered|ruled out|considered)\\b|^[\\s>*_#-]*(?:all\\s+)?checked\\b[^:\\n]{0,20}:|\\b(?:none|nothing|no\\s+\\w+)\\s+(?:of\\s+\\w+\\s+)?(?:is|are|has|have|exists?|works?|came up|found)\\b|\\b(?:never|always)\\b|\\bverified\\b|\\b(?:one|a|the)\\s+(?:distinct|unique|single|sole)\\s+\\w+|\\bevery\\s+(?:\\w+\\s+){0,2}(?:is|are|has|have|needs?)\\b",
+    "flags": "im"
+   },
+   "link": {
+    "source": "https?:\\/\\/|\\bsource:",
+    "flags": "i"
+   }
+  },
+  "messages": {
+   "line": "unbacked-absolute: exclusive/universal or coverage claim (\"only\", \"all checked\", \"never\") with no search or tool check this turn — run one now, or reword to what was checked."
+  }
+ },
+ "open-question": {
+  "patterns": {
+   "claim": {
+    "source": "\\bopen question\\b|\\b(?:unclear|unknown|not (?:yet )?(?:sure|certain|known|clear)|unsure|don'?t (?:yet )?know)\\s+(?:whether|if|why|how|what)\\b|\\bnot sure\\b|\\bisn'?t (?:yet )?(?:proof|evidence|enough)\\b|\\bno proof\\b|\\bremains? to be (?:seen|checked|confirmed|tested)\\b|\\(\\s*unknown\\s*\\)",
+    "flags": "i"
+   }
+  },
+  "messages": {
+   "line": "open-question: a checkable question left open with no tool run this turn — run the check now, then state the result."
+  }
+ },
+ "dangling-ref": {
+  "patterns": {
+   "dRef": {
+    "source": "((?<!^(?:[^`\\n]*`[^`\\n]*`)*[^`\\n]*`[^`\\n]*)(?<!^(?:[^\"\\n]*\"[^\"\\n]*\")*[^\"\\n]*\"[^\"\\n]*)(?<![\"'`“‘])(?:(?:\\b[DQ]\\d{1,2}(?!\\s*(?:19|20)\\d\\d))|\\b(?:step|option|item|decision|question)\\s?(?:\\d{1,2}|[A-H])\\b|(?<=\\b(?:see|per|under|answer|pick|choose|option|item)\\s)\\((?:[a-h]|\\d{1,2})\\)))(?![\\w])",
+    "flags": "i"
+   },
+   "dDef": {
+    "source": "^[\\s>*_#-]*(?:\\*\\*|__)?((?:[DQ]\\d{1,2})|(?:step|option|item|decision|question)\\s?(?:\\d{1,2}|[A-H])|\\((?:[a-h]|\\d{1,2})\\))(?:(?:\\*\\*|__)?\\s*[.:)\\]—–-]|.*\\?\\s*$|\\s+\\S)",
+    "flags": "i"
+   },
+   "listDef": {
+    "source": "^\\s*(?:[-*•]\\s+)?\\(?([a-h]|\\d{1,2})[.)]\\s",
+    "flags": "i"
+   },
+   "below": {
+    "source": "\\b(?:see|listed|set out|as|shown|detailed|questions?|decisions?|options?|choices?|items?|list|details?)\\s+below\\b|\\bbelow\\s*:|\\(below\\)",
+    "flags": "i"
+   },
+   "belowDecision": {
+    "source": "\\b(questions?|decisions?|options?|choices?|D\\d+)\\b[^.]*\\bbelow\\b|\\bbelow\\b[^.]*\\b(questions?|decisions?|options?|choices?)\\b",
+    "flags": "i"
+   },
+   "nextMsg": {
+    "source": "\\b(?:to follow|shortly|in a (?:moment|sec)|once [^.\\n]{0,30}?\\b(?:lands|finishes|returns|is done)|(?:next|following|separate|another) (?:message|reply|turn))\\b",
+    "flags": "i"
+   },
+   "listish": {
+    "source": "\\b(ask|questions?|decisions?|options?|choices?|list|items?|details|D\\d+|decide|approve|confirm|answer|choose)\\b",
+    "flags": "i"
+   },
+   "askNoun": {
+    "source": "\\b(decide|approve|confirm|answer|choose|sign off)\\b",
+    "flags": "i"
+   },
+   "link": {
+    "source": "https?:\\/\\/|\\]\\(",
+    "flags": "i"
+   },
+   "code": {
+    "source": "(?<![\\w$£€.#\\/-])(?![vV]\\d|[DQ]\\d|(?:s|ss|r|pr|reg|art|cl)\\d)([a-z]{1,2}\\d{1,3}[a-z]?|[A-Z]\\d{1,2})(?![\\w%$]|[./-]\\d|-[A-Z])",
+    "flags": ""
+   },
+   "workLabel": {
+    "source": "\\b((?:batch|test|run|wave|round|track|workstream|task|check|bucket|tier|group|slot|lane|job|queue)\\s?#?\\d{1,3})(?![.-]?\\w|\\s?[×x](?!\\w))",
+    "flags": "i"
+   },
+   "brand": {
+    "source": "(?:^|\\W)[A-Z][A-Za-z]+[ -]$",
+    "flags": ""
+   },
+   "product": {
+    "source": "^\\s?(?:[A-Z][a-z]|(?:model|chip|series|edition|version|kit|board|keyboard|phone|laptop|camera|lens|processor|cpu|gpu|switch(?:es)?)\\b)",
+    "flags": ""
+   },
+   "gloss": {
+    "source": "^\\s*(?:\\(|:|=|—|–| - |,\\s(?:the|a|an|i\\.e\\.|which|meaning|our|my)\\b)",
+    "flags": "i"
+   }
+  },
+  "messages": {
+   "line": "dangling reference: {refs} not in reply or J's words — define on first use"
+  }
+ },
+ "closure-line": {
+  "patterns": {
+   "label": {
+    "source": "^[ \\t>]*(?:[-*+\\u2022][ \\t]+)?(?:\\*\\*|__)?[ \\t]*(?:Efficiency|Prevention|Correction|Leap)\\b[^:\\n]{0,30}:(?:\\*\\*|__)?(.*)$",
+    "flags": "i"
+   },
+   "change": {
+    "source": "\\b(?:mak(?:e|es|ing)|add(?:s|ed|ing)?|chang(?:e|es|ed|ing)|fix(?:es|ed|ing)?|mov(?:e|es|ed|ing)|sav(?:e|es|ing)|updat(?:e|es|ed|ing)|switch(?:es|ed|ing)?|drop(?:s|ped|ping)?|cach(?:e|es|ed|ing)|batch(?:es|ed|ing)?|automat\\w*|script\\w*|merg(?:e|es|ed|ing)|remov(?:e|es|ed|ing)|replac(?:e|es|ed|ing)|rewrit\\w*|build(?:s|ing)?|built|ship(?:s|ped|ping)?|gate|hook|rule|check(?:s|ing)? (?:first|before)|(?:read|run|look)(?:ing)? \\w+(?: \\w+)? (?:first|before)|will|should(?! have)|from now on|next time|going forward|in future)\\b",
+    "flags": "i"
+   },
+   "done": {
+    "source": "\\b(?:done|landed|saved|added|changed|updated|fixed|filed|written|shipped|built|edited|published|pushed|committed|stored|set)\\b",
+    "flags": "i"
+   },
+   "where": {
+    "source": "\\b(?:in|to|at|into|on|via)\\s+\\S|https?:\\/\\/|`[^`]+`|\\/[\\w.-]+\\/[\\w./-]+|\\b[\\w-]+\\.(?:md|ts|json|js|py|sh|html)\\b",
+    "flags": "i"
+   },
+   "past": {
+    "source": "\\b(?:already|earlier|previously|last (?:turn|session|night)|yesterday)\\b|\\b(?:at|on) \\d{1,2}:\\d{2}\\b",
+    "flags": "i"
+   },
+   "needsJ": {
+    "source": "\\bneeds? (?:J|you|your)\\b|\\(needs you\\)|\\byour (?:call|decision|ok|upload)\\b|\\b(?:none yet|not (?:done|made)|held|left)\\b[^.\\n]{0,40}\\birreversible\\b",
+    "flags": "i"
+   },
+   "defer": {
+    "source": "\\bnone yet\\b|\\b(?:later|queued|queue|handoff|hand-off|next (?:build|zip|version|release|session|chat|plugin)|tomorrow|follow-?up|pending|parked|backlog|to-?do)\\b",
+    "flags": "i"
+   },
+   "running": {
+    "source": "\\b(?:running|launched|relaunched|dispatched|started|kicked off|in progress|ETA)\\b",
+    "flags": "i"
+   },
+   "hindsight": {
+    "source": "\\b(?:would|could|should|might)(?: have|'ve)\\b|\\bwould['\\u2019]ve\\b",
+    "flags": "i"
+   },
+   "modal": {
+    "source": "\\b(?:would|could|should|will|might|to be|once|until|when)\\s+(?:\\w+\\s+){0,2}$",
+    "flags": "i"
+   },
+   "noun": {
+    "source": "(?<!\\b(?:to|in|into|on|onto|for)\\s+(?:the\\s+|my\\s+|a\\s+|its\\s+)?)\\b(?:backlog|queue)\\s+(?=(?:work|merge|runner|items?|rows?|fixes)\\b)",
+    "flags": "i"
+   },
+   "reply": {
+    "source": "\\b(?:corrected|fixed|retracted|withdrawn|restated|amended)\\b[^.;\\n]{0,20}\\b(?:in|by) (?:this|the) (?:reply|message|answer)\\b",
+    "flags": "i"
+   },
+   "now": {
+    "source": "(?<!\\bfrom\\s)\\bnow\\b(?!\\s+on\\b)",
+    "flags": "i"
+   },
+   "whereNoun": {
+    "source": "\\b(?:the|this|my) [\\w-]+ (?:file|card|skill|pack|list|memory)\\b",
+    "flags": "i"
+   }
+  },
+  "numbers": {
+   "enforce": 2
+  },
+  "messages": {
+   "line": "Close each fix line: end it \"done in <where>\" (only if changed this turn) or \"needs J\". Later/queued/handoff/next build only with a job launched this turn; hindsight needs the change made now."
+  }
+ },
+ "claim-ahead": {
+  "patterns": {
+   "label": {
+    "source": "^[ \\t>]*(?:[-*+•][ \\t]+)?(?:\\*\\*|__)?[ \\t]*(?:Correction|Prevention|Efficiency|Status|Next)\\b(?=[^\\n]{0,80}:)(.*)$",
+    "flags": "i"
+   },
+   "place": {
+    "source": "\\b(?:done|saved|built|written)\\s+(?:in|to|into|at|under)\\s+(?!(?:this|the) (?:reply|message|answer|chat|thread|turn)\\b|chat\\b|(?:about|around|under|over|less|more|a few|an?|~|\\d)\\s*(?:\\d|min|minutes?|hours?|h\\b|secs?|seconds?|days?|than)|~?\\d)",
+    "flags": "i"
+   },
+   "write": {
+    "source": "\\b(?:built|saved|rebuilt)\\b(?!-in\\b)",
+    "flags": "i"
+   },
+   "launch": {
+    "source": "\\b(?:running|launched|relaunched|dispatched)\\b",
+    "flags": "i"
+   },
+   "send": {
+    "source": "\\bsent\\b",
+    "flags": "i"
+   },
+   "fresh": {
+    "source": "\\b(?:now|just|this turn|this round)\\b",
+    "flags": "i"
+   },
+   "exempt": {
+    "source": "\\b(?:(?:started|launched|dispatched|since|from)\\s+(?:at\\s+)?\\d{1,2}:\\d{2}|(?:last|earlier|previous|prior) (?:turn|reply|round|night)|requested|needs? (?:J|you|your)|\\(needs you\\)|not(?: yet)? (?:\\w+ )?(?:built|saved|done|sent|launched|running|started|made)|not yet|none yet|irreversible|J-only|your (?:call|decision|ok)|until|unless|once)\\b",
+    "flags": "i"
+   },
+   "before": {
+    "source": "\\b(?:if|whether|when|once|until|unless|before|after)\\b(?:[^\\w(),;:]+\\w+){0,4}[^\\w(),;:]+$|(?:\\b(?:not|never|no|nothing|none|neither|nor|with|without|confirm|check|verify|ensure|had|will|would|could|should|might|may|must|be|being|gets?|getting|needs?|asked|awaiting|pending|planned|proposed|due|yet|said|says|called|claimed|reported|stated|wrote|told|marked|listed|you|J|he|she|they)\\b|n['’]t|['’](?:ll|d))\\W*(?:\\w+\\W+){0,2}$|\\b(?:by|for|from|of|about|whenever|while|stop|start|still|already|earlier|previously|and not|a|an|the|my|its|their|our|his|her|whose)\\W+$|\\b(?:every|any|each|all|only)\\W+(?:\\w+\\W+){0,2}$",
+    "flags": "i"
+   },
+   "after": {
+    "source": "^\\W{0,3}(?:(?:at|on|since)\\s+)?\\d{1,2}:\\d{2}\\b|^\\s*(?:(?:it|them|this|that)\\s+)?back\\b|^\\s*(?:(?:this|the|my|a|that|its|first|earlier|previous|final)\\s+){0,2}(?:draft|answer|reply|version)\\b|^\\s*(?:you|me|us|J|him|her|them|time|rounds?|tokens?|turns?|minutes?|hours?|steps?|a (?:round|turn|step|call)|total|tally|count|sum|log|list|low|out|costs?|text|state|earlier|previously|before|already|yesterday|last)\\b|^\\s*(?:\\$|~)\\s*\\d|^\\s*\\d+(?:\\.\\d+)?\\s*(?:%|x|k|s|min|minutes?|hours?|rounds?|turns?|calls?|tokens?|steps?|messages?)\\b",
+    "flags": "i"
+   }
+  },
+  "numbers": {
+   "enforce": 2
+  },
+  "messages": {
+   "line": "Claim ahead of work: done/built/saved/running/launched/sent with no matching write or launch this turn (running: nor a live job on record). Do it now, or say \"requested\", \"needs J\" or \"not built\"."
+  }
+ },
+ "deep-judge": {
+  "patterns": {
+   "claim": {
+    "source": "\\b(?:correction|prevention|done|fixed|saved|verified|published|shipped|live|working|updated|changed|written|created|pass|passed|passes|complete|completed|sent|uploaded|deleted|booked|tested|confirmed|ran|merged|pushed|deployed|yes)\\b",
+    "flags": "i"
+   }
+  },
+  "numbers": {
+   "minWords": 60
+  },
+  "messages": {}
+ },
+ "stop-figures": {
+  "messages": {
+   "line": "stop-figures: figure(s) not found in your message or any tool output this turn: {list}. Check against the source or label unverified."
+  }
+ },
+ "stop-dates": {
+  "messages": {
+   "line": "stop-dates: weekday does not match the date: {list}. Re-check which is right from the source or the clock and correct it."
+  }
+ },
+ "stop-sources": {
+  "messages": {
+   "line": "stop-sources: {n} dated or amount bullets with no source or link — add the source, or label them unverified."
+  }
+ },
+ "stop-writes": {
+  "messages": {
+   "line": "stop-writes: reply says \"{list}\" but no write tool ran this turn — make the write or reword the claim."
+  }
+ }
+}
