@@ -1,0 +1,9 @@
+{
+  "name": "dispatch-guard-sh",
+  "version": "0.6.67",
+  "description": "Settings-hook companion to dispatch-guard for chats where its hooks module does not load. Command hooks only (no hooks module): injects the orchestrator card once per session, records tool calls, and at Stop runs dispatch-guard's medium-mode rule checks (at most one block per turn; clean turns silent). Exits silently when dispatch-guard's hooks module is active.",
+  "author": {
+    "name": "Xrnx"
+  },
+  "license": "MIT"
+}
