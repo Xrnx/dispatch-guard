@@ -1125,7 +1125,17 @@ async function noteFlush($: EngineInterface, f: Omit<LastFlush, 'at'>): Promise<
 export async function corrRelay($: EngineInterface): Promise<string | undefined> {
   const last = objOf<unknown>(await $.store.get(CORR_LAST_KEY))
   if (last.decision !== 'ask') return undefined
-  const queue = await corrQueue($)
+  // 0.6.66: a row relayed RELAY_DROP_AFTER times that never landed is dropped (logged as a count), so a stuck row can't pin the queue.
+  const relayN = objOf<number>(await $.store.get(CORR_RELAYN_KEY))
+  const all = await corrQueue($)
+  const stuck = all.filter(q => (relayN[q.id] ?? 0) >= RELAY_DROP_AFTER)
+  const queue = stuck.length === 0 ? all : all.filter(q => (relayN[q.id] ?? 0) < RELAY_DROP_AFTER)
+  if (stuck.length > 0) {
+    await $.store.set(CORR_KEY, queue)
+    for (const q of stuck) delete relayN[q.id]
+    await $.store.set(CORR_RELAYN_KEY, relayN)
+    await $.store.set(CORR_DROPPED_KEY, (Number(await $.store.get(CORR_DROPPED_KEY)) || 0) + stuck.length)
+  }
   if (queue.length === 0) return undefined
   const now = await nowMs($)
   const seen = objOf<number>(await $.store.get(CORR_SEEN_KEY))
@@ -1163,9 +1173,33 @@ export async function corrRelay($: EngineInterface): Promise<string | undefined>
   await $.store.set(CORR_RELAY_KEY, now)
   // 0.6.59: what each relayed upsert carried, so a confirmed write of it dequeues the row (unless the queue was upserted since).
   await $.store.set(CORR_RELAYED_KEY, { ...objOf<string>(await $.store.get(CORR_RELAYED_KEY)), ...Object.fromEntries(ups.map(u => [u.doc_id, canon(u.data)])) })
+  for (const w of [...writes, ...ups]) relayN[w.doc_id] = (relayN[w.doc_id] ?? 0) + 1
+  await $.store.set(CORR_RELAYN_KEY, relayN)
   const call = (ws: CorrWrite[]): string => JSON.stringify({ action: 'batch', url: SCOREBOARD_URL, writes: ws })
-  const head = `${GUARD_TAG} scoreboard-flush: ${queue.length} Scoreboard row(s) queued, oldest ${Math.round((now - oldest) / 60_000)} min; the hook can't write them (permission check says "ask"). Make ${ups.length === 0 ? 'this one ArtifactData call' : `these ${(writes.length > 0 ? 1 : 0) + ups.length} ArtifactData calls, one per line, each on its own (never merged into one batch)`} now, input as given; if one is refused for a missing or stale if_version, that doc already exists: resend that batch without the refused entry (repeat for each entry refused), and for a deepstats- row get that doc and retry once with its version. A refusal in one call never stops the others. It needs no mention in the reply.`
-  return [writes.length > 0 ? `${head} ${call(writes)}` : head, ...ups.map(u => `upsert call: ${call([u])}`)].join('\n')
+  const calls = [...(writes.length > 0 ? [call(writes)] : []), ...ups.map(u => call([u]))]
+  const age = Math.round((now - oldest) / 60_000)
+  // 0.6.66: each call goes to a local file and the relay line only lists the files (short prompt context); any write failure → inline, as before.
+  const files = await relayFiles($, calls)
+  if (files !== undefined) return `${GUARD_TAG} scoreboard-flush: ${queue.length} row(s) queued, oldest ${age} min; the hook gets "ask". Read each file and make the one ArtifactData call it holds, input as given, each on its own: ${files.join(' ')}. Refused for a missing or stale if_version: resend without that entry; a deepstats- row: get it, retry once with its version. No mention in the reply.`
+  const head = `${GUARD_TAG} scoreboard-flush: ${queue.length} Scoreboard row(s) queued, oldest ${age} min; the hook can't write them (permission check says "ask"). Make ${ups.length === 0 ? 'this one ArtifactData call' : `these ${(writes.length > 0 ? 1 : 0) + ups.length} ArtifactData calls, one per line, each on its own (never merged into one batch)`} now, input as given; if one is refused for a missing or stale if_version, that doc already exists: resend that batch without the refused entry (repeat for each entry refused), and for a deepstats- row get that doc and retry once with its version. A refusal in one call never stops the others. It needs no mention in the reply.`
+  return [writes.length > 0 ? `${head} ${calls[0]}` : head, ...ups.map(u => `upsert call: ${call([u])}`)].join('\n')
+}
+export const RELAY_DROP_AFTER = 3 // relays of one row before it is dropped
+const CORR_RELAYN_KEY = 'corrRelayN' // doc id -> times relayed while still queued
+export const CORR_DROPPED_KEY = 'corrDropped' // rows dropped after RELAY_DROP_AFTER relays (count)
+export const RELAY_FILE = (root: string, i: number): string => `${root}/cards/sb-relay-${i + 1}.json`
+async function relayFiles($: EngineInterface, calls: string[]): Promise<string[] | undefined> {
+  try {
+    const root = String($.plugin.root)
+    const out: string[] = []
+    for (const [i, c] of calls.entries()) {
+      const p = RELAY_FILE(root, i)
+      await $.fs.write(p, c)
+      if ((await $.fs.read(p)) !== c) return undefined
+      out.push(p)
+    }
+    return out.length > 0 ? out : undefined
+  } catch { return undefined }
 }
 // A main-thread ArtifactData write to the Scoreboard (the relayed flush, or one written by hand; batch, set or update): record its confirmed
 // versions and dequeue the rows it landed. 0.6.59: a one-shot row whose write is confirmed leaves the queue by id, whatever data or file_path
@@ -1213,6 +1247,7 @@ export async function corrAbsorb($: EngineInterface, input: Record<string, unkno
   await $.store.set(CORR_VER_KEY, pruneVers(vers, rest, now))
   await $.store.set(CORR_KEY, rest)
   await $.store.set(CORR_RELAYED_KEY, Object.fromEntries(Object.entries(relayed).filter(([id]) => live.has(id))))
+  await $.store.set(CORR_RELAYN_KEY, Object.fromEntries(Object.entries(objOf<number>(await $.store.get(CORR_RELAYN_KEY))).filter(([id]) => live.has(id))))
   if (existed > 0) await $.store.set(CORR_RELAY_KEY, 0) // W25: the queue is making progress, so the next prompt may relay again at once
   await noteFlush($, { decision: 'relay', error: isError || refused ? excerpt(text) : '', sent: landed.size, queued: rest.length })
   return landed.size
@@ -2365,9 +2400,9 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.68'
+export const PLUGIN_VERSION = '0.6.69'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'the prompt-type Stop hook and the command hooks move out of this plugin into the companion plugin dispatch-guard-sh (sh-plugin/hooks.json), so hooks/hooks.json now lists the hooks module only; install dispatch-guard-sh alongside this plugin to keep the turn-end check, which then fires once per reply instead of twice where the module runs; the hooks module itself is unchanged apart from this version stamp; 0.6.66 (a separate unreleased branch) is not included'
+export const CHANGELOG_LINE = 'scoreboard-flush relay writes each ArtifactData call to <plugin root>/cards/sb-relay-N.json and the relay line lists only the files (from up to 6000 chars of inline JSON to one short line; inline as before if a write fails); a queued row relayed 3 times without landing is dropped and counted (corrDropped), so a stuck row cannot pin the queue; no check added or loosened; first shipped as 0.6.69 (the 0.6.66 branch was never released); needs the companion plugin dispatch-guard-sh as 0.6.68 does'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'hook check'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
