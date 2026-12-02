@@ -1645,7 +1645,7 @@ export const postSendAsk = (o: { footers: boolean; prevention?: boolean; sleep?:
   // 0.6.61: the full Efficiency/Leap definitions live here (J's preferences, edited 30 Nov 12:58, no longer ask for them in the reply).
   if (o.footers) body.push(`Efficiency: one fact about what this reply or its work lacked, incl. whether it could have reached J sooner; cheap and reversible → fix it now, ending "done in <where>". Leap: one non-obvious idea beyond the next step (reframes the problem, links projects or removes a recurring cost), citing the event that shows the need; check /topics/leap-criteria.md first: a reversible leap matching an accepted pattern → do it and report it; else end it "(proposal, needs J)"; log J\'s accept or reject and reason there. Add **Efficiency:** or **Leap:** lines only if worth J\'s time.`)
   const parts: string[] = []
-  if (body.length > 0) parts.push(`Post-send: J already has your reply. Never repeat it. ${body.join(' ')} Send at most ONE short follow-up message with only these lines; it is not checked again. ${POSTSEND_NONE}`)
+  if (body.length > 0) parts.push(`Post-send: J already has your reply. Never repeat it. ${body.join(' ')} Send at most ONE short follow-up message with only these lines (the corrected line only, not the whole reply); it is not checked again. ${POSTSEND_NONE}`)
   if (o.sleep !== undefined) parts.push(`${body.length > 0 ? '' : 'Post-send: '}${o.sleep} Do this write now, silently.${body.length > 0 ? '' : ` ${POSTSEND_NONE}`}`)
   return parts.length === 0 ? undefined : parts.join(' ')
 }
@@ -2404,9 +2404,9 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.69'
+export const PLUGIN_VERSION = '0.6.74'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'scoreboard-flush relay writes each ArtifactData call to <plugin root>/cards/sb-relay-N.json and the relay line lists only the files (from up to 6000 chars of inline JSON to one short line; inline as before if a write fails); a queued row the server refuses by name 3 times for a reason other than its version or existence is dropped and counted (corrDropped), so it cannot pin the atomic batch; being relayed, or sharing a batch another row got refused, never counts; no check added or loosened; first shipped as 0.6.69 (the 0.6.66 branch was never released); needs the companion plugin dispatch-guard-sh as 0.6.68 does'
+export const CHANGELOG_LINE = 'the ending "Send at most ONE short follow-up message" in the post-send ask now reads "with only these lines (the corrected line only, not the whole reply)", matching the companion 0.6.74 send-backs; wording only, no check added or loosened; main plugin jumps from 0.6.69 to 0.6.74 to share the companion number'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'hook check'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
