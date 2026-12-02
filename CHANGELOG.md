@@ -2,6 +2,7 @@
 
 One line per version, newest first. Every version bump adds its line here in the same commit. Sources: version comments in hooks/*.ts, README 0.6.x sections, git log. "no record" = no comment, README text or commit names that version.
 
+- 0.6.74 companion: dispatch-guard-sh only: every Stop send-back (rule checks and the judge) ends "Reply with the corrected line only, not the whole reply.", so a correction is not followed by the full reply again.
 - 0.6.73 companion: dispatch-guard-sh only: the digest shows the head and the tail of each long tool input and result (300 chars each; up to 600 shown whole), so a push or read-back at the end of a long command is visible to the judge; includes 0.6.72.
 - 0.6.72 companion: dispatch-guard-sh only: the turn-end check (work left open: offers, unstarted fixes, Correction and Prevention follow-ups) moved from the prompt-type Stop hook into the agent-type Stop hook as its section B, with the evidence rules as section A; one model check per reply instead of two. In chats without a digest the judge applies the turn-end section alone instead of returning ok. The agent hook is untested offline.
 - 0.6.71 companion: dispatch-guard-sh only: a launch from an earlier turn no longer exempts every later (running) claim forever; at Stop the background_tasks list decides whether an earlier job is still open (the launch ids are used only when that field is absent), and a launch made in the current turn still exempts. each judge read of the digest leaves a judge-read marker in the event log, so a silent judge run is traceable.

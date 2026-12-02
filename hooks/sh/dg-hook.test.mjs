@@ -222,9 +222,9 @@ test('block reason: one line per miss, max 3, then "+N more"', () => {
   const text = ['Want me to push it if you like?', "I'd rewrite the loader.", 'See D2 below.', '- **Miss:** I skipped the read-back.', 'From now on I check first.', `Next: x (running, ETA 10:30).${PAD}`].join('\n')
   const b = blocked(stop(sb, text))
   assert.equal(b.decision, 'block'); assert.match(b.reason, /^\[dispatch-guard\] /)
-  assert.match(b.reason, /\| \+\d+ more$/)
+  assert.match(b.reason, /\| \+\d+ more \| Reply with the corrected line only, not the whole reply\.$/)
   assert.equal(b.reason.includes('\n'), false)
-  assert.equal(b.reason.split(' | ').length, 4)
+  assert.equal(b.reason.split(' | ').length, 5) // 3 misses, +N more, 0.6.74 tail
 })
 
 // ---- PostToolUse / PreToolUse ----------------------------------------------------------------------------------------------
@@ -793,4 +793,14 @@ test('0.6.70 subagent: a call with agent_id/agent_type is recorded and tagged [s
   assert.match(d, /1\. Read \[subagent Explore\] \| in: /); assert.match(d, /2\. Bash \[subagent Explore\] \| in: .*\| error \| out: Exit code 1/)
   assert.match(d, /3\. Read \| in: /)
   const c = sb.state().calls; assert.equal(c.length, 3); assert.equal(c[0].agent_id, 'agent-abc'); assert.equal(c[0].agent_type, 'Explore')
+})
+
+test('0.6.74 send-back tail: the judge prompt and the rule-check send-back both ask for the corrected line only', () => {
+  const TAIL = 'Reply with the corrected line only, not the whole reply.'
+  const hooks = JSON.parse(readFileSync(new URL('../../sh-plugin/hooks.json', import.meta.url), 'utf8'))
+  const agent = hooks.hooks.Stop.flatMap(h => h.hooks).find(h => h.type === 'agent')
+  assert.ok(agent.prompt.endsWith(TAIL))
+  const src = readFileSync(new URL('./dg-hook.mjs', import.meta.url), 'utf8')
+  assert.ok(src.includes(`const DG_SENDBACK_TAIL = '${TAIL}'`))
+  assert.ok(src.includes("${lines.join(' | ')} | ${DG_SENDBACK_TAIL}`"))
 })
