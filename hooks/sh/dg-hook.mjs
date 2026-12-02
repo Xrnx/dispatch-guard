@@ -49,6 +49,8 @@ const DG_PREV_N = 3
 const DG_CALL_FIELD = 300
 const DG_SENT_CAP = 3000 // chars for the sent-messages section
 const DG_AGENT_CAP = 1500
+// 0.6.74: every send-back ends with this, so the model answers with the fix alone (J 3 Dec)
+const DG_SENDBACK_TAIL = 'Reply with the corrected line only, not the whole reply.'
 const DG_KEEP = 150 // tool records kept per turn in state
 const ERR_CAP = 200 * 1024
 const ERR_KEEP = 100 * 1024
@@ -407,7 +409,7 @@ function onPost(inp, sid, failed = false) {
   if (failed) ev.call.failed = true
   if (sub !== undefined) { ev.call.agent_id = oneLine(inp.agent_id, 80); ev.call.agent_type = oneLine(inp.agent_type, 80) }
   // Head and tail of each field: the end of a long command or result (a push, a read-back) is evidence too.
-  const headTail = (v) => { const t = oneLine(short(v, 400_000), 400_000); return t.length <= 2 * DG_CALL_FIELD ? t : `${t.slice(0, DG_CALL_FIELD)} … ${t.slice(-DG_CALL_FIELD)}` }
+const headTail = (v) => { const t = oneLine(short(v, 400_000), 400_000); return t.length <= 2 * DG_CALL_FIELD ? t : `${t.slice(0, DG_CALL_FIELD)} … ${t.slice(-DG_CALL_FIELD)}` }
   ev.dg = { tool, input: headTail(input), ok: isError ? 'error' : 'ok', res: headTail(rtext) }
   if (sub !== undefined) ev.dg.sub = sub
   if (/(SendUserMessage|SendUserFile)$/.test(tool)) ev.dg.sent = oneLine(short(input, 1500), 1500)
@@ -478,7 +480,7 @@ async function onStop(inp, sid) {
   const lines = r.live.slice(0, 3).map(x => x.line)
   if (r.live.length > 3) lines.push(`+${r.live.length - 3} more`)
   if (!claim(blkName(sid, key))) return // already interrupted this turn (or the marker cannot be written): stay silent
-  out(JSON.stringify({ decision: 'block', reason: `[dispatch-guard] ${lines.join(' | ')}` }))
+  out(JSON.stringify({ decision: 'block', reason: `[dispatch-guard] ${lines.join(' | ')} | ${DG_SENDBACK_TAIL}` }))
 }
 
 export async function main(event, raw) {
