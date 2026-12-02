@@ -49,6 +49,9 @@ const DG_PREV_N = 3
 const DG_CALL_FIELD = 300
 const DG_SENT_CAP = 3000 // chars for the sent-messages section
 const DG_AGENT_CAP = 1500
+const DG_SENT_NOTE = '[dispatch-guard] J now has that message on screen. The final reply adds only what is new; never write it again, in the same or other words.'
+const DG_REPEAT_MIN_WORDS = 25
+const DG_REPEAT_SHARE = 0.6
 // 0.6.74: every send-back ends with this, so the model answers with the fix alone (J 3 Dec)
 const DG_SENDBACK_TAIL = 'Reply with the corrected line only, not the whole reply.'
 const DG_KEEP = 150 // tool records kept per turn in state
@@ -426,6 +429,16 @@ const headTail = (v) => { const t = oneLine(short(v, 400_000), 400_000); return 
     ev.corpus = ` ${short(input, 20_000)} ${rtext.slice(0, 40_000)}`
   }
   if (appendEvent(sid, ev)) writeDigest(sid)
+  // 0.6.75 (J 3 Dec): text sent mid-turn was written again in the final reply. Say so at the moment it is sent; never blocks.
+  if (!failed && !isError && sub === undefined && /(^|__)SendUserMessage$/.test(tool)) out(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: DG_SENT_NOTE } }))
+}
+// 0.6.75 dark measure: share of the final reply's distinct words (4+ letters) already in this turn's sent messages.
+export const repeatShare = (text, sent) => {
+  const w = (x) => new Set(String(x).toLowerCase().match(/[a-z0-9][a-z0-9'.-]{3,}/g) ?? [])
+  const a = w(text); if (a.size < DG_REPEAT_MIN_WORDS) return 0
+  const b = w(sent); let n = 0
+  for (const x of a) if (b.has(x)) n += 1
+  return n / a.size
 }
 const WRITE_ACTED = new Set(['Edit', 'Write', 'NotebookEdit', 'Artifact'])
 const LANDING = /(^|__)propose_skills$|memory_(write|append|str_replace)$/
@@ -473,6 +486,11 @@ async function onStop(inp, sid) {
     acted: t.acted || t.landed || t.wrote, landed: t.landed, saved: t.saved, askTool: t.askTool, wrote: t.wrote,
     launch: t.launch, changed: t.changed, acts: t.acts, open: openNow,
   }
+  try { // 0.6.75 dark: logged only, never sent back
+    const sentTxt = (Array.isArray(t.dg) ? t.dg : []).filter(d => d.sent !== undefined && /SendUserMessage$/.test(d.tool)).map(d => d.sent).join(' ')
+    const share = sentTxt === '' ? 0 : repeatShare(text, sentTxt)
+    if (share >= DG_REPEAT_SHARE) appendEvent(sid, { k: 'repeat-dark', t: new Date().toISOString(), pid: t.pid, share: Math.round(share * 100) / 100 })
+  } catch (e) { logError(e) }
   const r = await runChecks(text, { facts, said: st.said, own: st.own.join('\n'), web: st.web, openLaunch: openNow })
   if (r === null) return
   appendEvent(sid, { k: 'stop', t: new Date().toISOString(), pid: t.pid, key, dark: r.dark, own: text.slice(0, 20_000), carry: r.carry.map(x => x.line) })

@@ -804,3 +804,28 @@ test('0.6.74 send-back tail: the judge prompt and the rule-check send-back both 
   assert.ok(src.includes(`const DG_SENDBACK_TAIL = '${TAIL}'`))
   assert.ok(src.includes("${lines.join(' | ')} | ${DG_SENDBACK_TAIL}`"))
 })
+
+test('0.6.75 sent note: SendUserMessage gets the one-line context; other tools, failures and subagents get none', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  const r = sb.run('PostToolUse', postIn('SendUserMessage', { message: 'hello' }, { prompt_id: 'p1' }))
+  const o = JSON.parse(r.out)
+  assert.equal(o.hookSpecificOutput.hookEventName, 'PostToolUse')
+  assert.match(o.hookSpecificOutput.additionalContext, /^\[dispatch-guard\] J now has that message on screen\. The final reply adds only what is new/)
+  assert.equal(sb.run('PostToolUse', postIn('mcp__x__SendUserMessage', { message: 'hello' }, { prompt_id: 'p1' })).out, r.out)
+  assert.equal(sb.run('PostToolUse', postIn('Bash', { command: 'ls' }, { prompt_id: 'p1' })).out, '')
+  assert.equal(sb.run('PostToolUse', postIn('SendUserFile', { files: ['a'] }, { prompt_id: 'p1' })).out, '')
+  assert.equal(sb.run('PostToolUseFailure', { tool_name: 'SendUserMessage', tool_input: { message: 'x' }, error: 'boom', prompt_id: 'p1' }).out, '')
+  assert.equal(sb.run('PostToolUse', postIn('SendUserMessage', { message: 'hello' }, { prompt_id: 'p1', agent_id: 'a1', agent_type: 'general-purpose' })).out, '')
+})
+test('0.6.75 repeat-dark: a final reply that mostly repeats a sent message is logged, never sent back; a new one is not logged', async () => {
+  const { repeatShare } = await import('./dg-hook.mjs')
+  const msg = 'Both cards rate average against your buy bar: the Weapon Gold pads cost 1,400 gems at 1.12x and the Common Gold pads cost 3,000 gems at 1.00x, both repeats from the earlier store rotation at tier two pricing levels. Reaching another gust through those boards needs twenty thousand points each, which means fourteen thousand gems through weapon pads or nine thousand through common pads plus extra purchases elsewhere.'
+  assert.equal(repeatShare(msg, msg), 1)
+  assert.equal(repeatShare('Short note.', msg), 0)
+  assert.ok(repeatShare('The valuer artifact now records the last seen date on each card, and the skill file carries the updated instruction for future store screenshots you send over for checking purposes when another rotation arrives.', msg) < 0.6)
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  sb.run('PostToolUse', postIn('SendUserMessage', { message: msg }, { prompt_id: 'p1' }))
+  assert.equal(stop(sb, msg, { prompt_id: 'p1' }).out, '')
+  const log = readdirSync(sb.dirs.state).filter(f => f.endsWith('.log')).map(f => readFileSync(join(sb.dirs.state, f), 'utf8')).join('')
+  assert.match(log, /"k":"repeat-dark"/)
+})
