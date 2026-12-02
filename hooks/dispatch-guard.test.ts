@@ -3155,7 +3155,7 @@ test('0.6.19 deep-stats: fail -> fail -> pass counts 1 prompt, 0 first-draft pas
   expect(rows[0].id).toBe(`deepstats-session-D-${d.date}`)
   expect(d).toMatchObject({ source: 'deep-stats', session: 'session-D', plugin_version: PLUGIN_VERSION, prompts_judged: 1, first_draft_pass: 0, rounds_total: 3, judge_calls: 1, judge_ok: 1, judge_unavailable: 0, tokens_in: 100, tokens_out: 20, tokens_cache: 50 })
   expect(Object.values(d.fail_checks).reduce((a: number, b: any) => a + b, 0)).toBeGreaterThanOrEqual(2) // 0.6.22: the two failed BADC rounds are counted by check id
-  expect(PLUGIN_VERSION).toBe('0.6.69')
+  expect(PLUGIN_VERSION).toBe('0.6.74')
 })
 test('0.6.19 deep-stats: pass-first counts a first-draft pass; a second prompt upserts the same doc id (one row, set not append)', async ($, on) => {
   const { mem } = deepEngine(on, true)
@@ -5291,7 +5291,7 @@ test('0.6.61 medium post-send: a judge problem asks for a one-line Correction (w
   expect(b).toMatch(/"\*\*Correction:\*\*" naming the fix only/)
   expect(b).toMatch(/three paragraphs with a blank line between them/)
   expect(b).toMatch(/one fact about what this reply or its work lacked/) // substantive: footers ride the same follow-up
-  expect(b).toMatch(/Send at most ONE short follow-up message with only these lines; it is not checked again/)
+  expect(b).toMatch(/Send at most ONE short follow-up message with only these lines \(the corrected line only, not the whole reply\); it is not checked again/)
   expect(((await ($ as any).classic.Stop({ stop_hook_active: true, last_assistant_message: 'Correction: the amount is 2.' })) as any).block).toBeUndefined()
   expect(judge.calls.length).toBe(1) // the follow-up is never judged
   await $.turn.complete(end('m2', 'Correction: the amount is 2.'))
