@@ -1,5 +1,5 @@
 {
-  "note": "Eval cases for the prompt-type Stop hook in sh-plugin/hooks.json (moved out of hooks/hooks.json in 0.6.68). Prompt hooks cannot run in unit tests (claude plugin test): run these in a replay/eval run (feed `input` as the hook input, compare the returned ok). 0.6.25: cases with \"layer\": \"module\" are decided by hooks/register.ts before the prompt hook runs (classic.Stop and check_reply); their unit tests are in hooks/dispatch-guard.test.ts ('0.6.25 Stop hook', '0.6.25 Stop-hook continuation').",
+  "note": "Eval cases for the turn-end check, which since 0.6.72 lives in the agent-type Stop hook's prompt (section B) in sh-plugin/hooks.json (it was the prompt-type Stop hook, moved out of hooks/hooks.json in 0.6.68). Model hooks cannot run in unit tests (claude plugin test): run these in a replay/eval run (feed `input` as the hook input, compare the returned ok). 0.6.25: cases with \"layer\": \"module\" are decided by hooks/register.ts before the model hook runs (classic.Stop and check_reply); their unit tests are in hooks/dispatch-guard.test.ts ('0.6.25 Stop hook', '0.6.25 Stop-hook continuation').",
   "cases": [
     {
       "id": "S1-recommendations-not-built",

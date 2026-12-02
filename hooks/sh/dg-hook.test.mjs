@@ -376,7 +376,7 @@ test('item 4: time guard -> checks over budget exit 0 silently', () => {
 })
 
 // ---- 5. no save gate / no PreToolUse ----------------------------------------------------------------------------------
-test('item 5: the main hooks.json lists the hooks module only (0.6.68); the companion manifest owns the command, prompt and agent hooks', () => {
+test('item 5: the main hooks.json lists the hooks module only (0.6.68); the companion manifest owns the command and agent hooks', () => {
   const h = JSON.parse(readFileSync(join(HERE, '..', 'hooks.json'), 'utf8'))
   assert.deepEqual(h.modules, ['./register.ts'])
   assert.deepEqual(Object.keys(h.hooks), [])
@@ -607,7 +607,7 @@ test('digest: a new prompt resets the turn lists and keeps the previous 3 turns 
   assert.match(prev[0], /turn 3 /); assert.match(prev[2], /turn 5 /)
   for (const l of prev) assert.ok(l.length <= 150 + 4)
 })
-test('digest: caps hold (ask 2000, per-call fields 300, total 12000, newest calls kept)', () => {
+test('digest: caps hold (ask 2000, per-call fields head 300 + tail 300, total 12000, newest calls kept)', () => {
   const { sb, read } = dgBox()
   prompt(sb, 'A'.repeat(5000), 'p1')
   let d = read()
@@ -616,10 +616,22 @@ test('digest: caps hold (ask 2000, per-call fields 300, total 12000, newest call
   for (let i = 0; i < 6; i++) tool(sb, 'SendUserMessage', { message: 'm'.repeat(2000) + i })
   d = read()
   assert.ok(d.length <= 12_000, `len ${d.length}`)
-  assert.ok(!d.includes('r'.repeat(301))); assert.ok(!d.includes('c'.repeat(301)))
+  assert.ok(!d.includes('r'.repeat(301))); assert.ok(!d.includes('c'.repeat(601))) // 0.6.73: a field up to 600 chars is shown whole; longer ones as head 300 + tail 300
   assert.match(d, /\(\d+ earlier calls omitted\)/)
   assert.match(d, /\d+\. Bash \|/); assert.ok(d.includes('146. SendUserMessage'))
   assert.ok(!d.includes('1. Bash | in: {"command":"echo 1 '))
+})
+test('0.6.73 digest: a long command and a long result keep their tail as well as their head', () => {
+  const { sb, read } = dgBox()
+  prompt(sb, 'push it', 'p1')
+  tool(sb, 'Bash', { command: 'run-tests ' + 'x'.repeat(900) + ' && git push origin work:refs/heads/work' }, 'y'.repeat(900) + ' abc1234 refs/heads/work')
+  tool(sb, 'Bash', { command: 'ls' }, 'short result')
+  const d = read()
+  const line = d.split('\n').find(l => l.startsWith('1. Bash'))
+  assert.ok(line.includes('{"command":"run-tests xxx')); assert.ok(line.includes('git push origin work:refs/heads/work'))
+  assert.ok(line.includes('abc1234 refs/heads/work')); assert.ok(line.includes(' … '))
+  assert.ok(!line.includes('x'.repeat(301))); assert.ok(!line.includes('y'.repeat(301)))
+  assert.ok(d.includes('2. Bash | in: {"command":"ls"} | ok | out: short result'))
 })
 test('digest: atomic write leaves no temp file', () => {
   const { sb, dir } = dgBox()
@@ -666,25 +678,35 @@ test('digest: Stop writes nothing to the digest dir; prune removes digests older
 // ---- 0.6.69: static checks on sh-plugin/hooks.json -----------------------------------------------------------------------
 const SHJ = JSON.parse(readFileSync(join(HERE, '..', '..', 'sh-plugin', 'hooks.json'), 'utf8'))
 const stopHooks = SHJ.hooks.Stop[0].hooks
-test('hooks.json: Stop has exactly one prompt hook (byte-identical to 109cebe), one command hook, one agent hook', () => {
-  assert.equal(stopHooks.filter(h => h.type === 'prompt').length, 1)
+test('hooks.json: Stop has exactly one agent hook and one command hook (byte-identical to 176d718), no prompt hook', () => {
+  assert.equal(stopHooks.filter(h => h.type === 'prompt').length, 0)
   assert.equal(stopHooks.filter(h => h.type === 'command').length, 1)
   assert.equal(stopHooks.filter(h => h.type === 'agent').length, 1)
-  assert.equal(stopHooks.length, 3)
-  const r = spawnSync('git', ['show', '109cebe:sh-plugin/hooks.json'], { cwd: HERE, encoding: 'utf8' })
+  assert.equal(stopHooks.length, 2)
+  const r = spawnSync('git', ['show', '176d718:sh-plugin/hooks.json'], { cwd: HERE, encoding: 'utf8' })
   if (r.status !== 0) return // no history here (e.g. a shallow checkout)
   const old = JSON.parse(r.stdout).hooks.Stop[0].hooks
-  assert.equal(JSON.stringify(stopHooks.find(h => h.type === 'prompt')), JSON.stringify(old.find(h => h.type === 'prompt')))
   assert.equal(JSON.stringify(stopHooks.find(h => h.type === 'command')), JSON.stringify(old.find(h => h.type === 'command')))
 })
-test('hooks.json: the agent prompt has $ARGUMENTS, the digest path pattern, the stop_hook_active short-circuit, and stays under 2500 chars', () => {
+test('hooks.json: the agent prompt has $ARGUMENTS, the digest path pattern, the stop_hook_active short-circuit, the missing-digest rule, and stays under 5000 chars', () => {
   const a = stopHooks.find(h => h.type === 'agent')
   assert.ok(a.prompt.includes('$ARGUMENTS'))
   assert.ok(a.prompt.includes('/tmp/dispatch-guard-sh-digest/<S>.md'))
   assert.match(a.prompt, /If stop_hook_active is true, return \{"ok":true\} now and read nothing/)
-  assert.match(a.prompt, /missing or unreadable, return \{"ok":true\}/)
-  assert.ok(a.prompt.length < 2500, `len ${a.prompt.length}`)
-  assert.equal(typeof a.timeout, 'number'); assert.equal(typeof a.model, 'string')
+  assert.match(a.prompt, /missing or unreadable, apply SECTION B only, to last_assistant_message alone/)
+  assert.doesNotMatch(a.prompt, /missing or unreadable, return \{"ok":true\}/)
+  assert.ok(a.prompt.length < 5000, `len ${a.prompt.length}`)
+  assert.equal(a.model, 'haiku'); assert.equal(a.timeout, 60)
+})
+test('hooks.json: section B (turn-end check) is verbatim from the approved prompt hook at 109cebe', () => {
+  const r = spawnSync('git', ['show', '109cebe:sh-plugin/hooks.json'], { cwd: HERE, encoding: 'utf8' })
+  if (r.status !== 0) return // no history here (e.g. a shallow checkout)
+  const old = JSON.parse(r.stdout).hooks.Stop[0].hooks.find(h => h.type === 'prompt').prompt
+  const start = 'Return {"ok":false,"reason":"<exact action(s) the assistant must do now, before ending>"} only if the reply leaves work'
+  assert.ok(old.includes(start))
+  const want = old.slice(old.indexOf(start))
+  assert.ok(want.endsWith('Otherwise return {"ok":true}.'))
+  assert.ok(stopHooks.find(h => h.type === 'agent').prompt.includes(want))
 })
 
 // ---- 0.6.70: failed calls recorded; the judge's own digest reads not recorded ---------------------------------------------
@@ -699,7 +721,7 @@ test('0.6.70 failure: a failed Bash call is in the log and the digest as error p
   const d = read()
   assert.match(d, /1\. Bash \| in: \{"command":"npm test"\} \| error \| out: Exit code 1 Error: Cannot find module express /)
   const line = d.split('\n').find(l => l.startsWith('1. Bash'))
-  assert.ok(line.split('| out: ')[1].length <= 300)
+  assert.ok(line.split('| out: ')[1].length <= 603) // 0.6.73: head 300 + " … " + tail 300
 })
 test('0.6.70 failure: a failed call is evidence like a recorded call (claim-ahead backed by a failed Bash), not by nothing', () => {
   const line = `- **Prevention:** done in queue.md: every reported number says what it counts.${PAD}`
