@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"**Efficiency:** reading the config before the first reply would have saved a round.\" is a claim about what would have prevented the extra rounds, but the evidence only records three check rounds and no config read or test showing that reading it would have changed the outcome; the claim is unsu"]}, "ms": 2723, "tok": 3013}

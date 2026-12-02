@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'm holding results until 08:15 while you sleep\" states a hold time and reason that appear nowhere in the evidence or hook results. Remove the 08:15 hold claim, or state only what the evidence shows: the search is running and results will come back via notification."]}, "ms": 6665, "tok": 7194}

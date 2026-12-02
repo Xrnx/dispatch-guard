@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, it's queued\" claims work is queued, but the evidence only shows two agents launched; it does not show an 8-hour queue exists. The draft also says \"nothing else is running\" while the evidence lists a third agent, the 0.6.25 build agent, still running (launched 00:09). Fix: state that the an"]}, "ms": 2644, "tok": 3058}

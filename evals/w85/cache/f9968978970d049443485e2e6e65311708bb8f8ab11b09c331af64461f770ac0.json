@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Cause: I can't confirm why the sent text differed from the text that passed. Nothing this turn shows that.\" is an unchecked uncertainty the assistant could check: the cause is an inference. The user asked \"Explain\" and the draft gives no answer for why, and the \"(inferred)\" tag is stuck on a se"]}, "ms": 3266, "tok": 3609}

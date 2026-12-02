@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"reading the config before the first reply would have saved a round\" states an effect with no evidence in this turn: no tool ran, and nothing shows the config existed or was relevant. Remove the line, or state it only as an unverified guess and name what would test it."]}, "ms": 4795, "tok": 3533}

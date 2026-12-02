@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Zip: verified. It has one top folder... holding INSTALL.md, CLAUDE.md and both plugin.json files\" is supported by the hook output, but the draft also asserts \"Plugin setting: verified\" and the step-4 instruction relies on settings.json env handling; the evidence only says the reference lists CL"]}, "ms": 3211, "tok": 4621}

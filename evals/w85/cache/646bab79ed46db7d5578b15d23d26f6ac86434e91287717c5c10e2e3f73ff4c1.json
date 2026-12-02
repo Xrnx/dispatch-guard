@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"**Noted:** you recall fewer queued corrections since the guard changes\" states the guard changes caused the drop as a consequence; the user only said they felt the guard improvements helped, and the assistant's reply treats that as established. Fix: restate as the user's perception without endo"]}, "ms": 2814, "tok": 3237}

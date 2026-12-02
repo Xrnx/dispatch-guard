@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction lacks a check: the draft says 'Why you caught it: I skipped the log read' but the saved rule is a memory note, not a check that fires; the Prevention line states a rule that would have to be enforced by the deploy-watch hook in register.ts, yet no evidence shows that hook was changed."]}, "ms": 2511, "tok": 3034}

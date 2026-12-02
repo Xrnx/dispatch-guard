@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Scheduled check: its trigger prompt was updated at 22:07, so it reads queue.md first.\" No tool result this turn shows a trigger update or a read-back of it. The only hook evidence is the queue.md write, and 22:07 is before the user's 22:09 message. Read the trigger config back and cite it, or d"]}, "ms": 5929, "tok": 4232}

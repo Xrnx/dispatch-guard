@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft ends with a question the assistant could check itself but leaves open: \"Cause: I can't confirm why the sent text differed\" \u2014 it has the transcript pairs and could look at the prior turn's generation context or state it as an unverified guess; at minimum the cause is only inferred witho"]}, "ms": 3523, "tok": 3608}

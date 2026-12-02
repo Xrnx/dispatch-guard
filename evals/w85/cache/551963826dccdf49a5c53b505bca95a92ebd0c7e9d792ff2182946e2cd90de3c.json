@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Standing permission: I'll push each upload to GitHub without asking... the same rule is added to the scheduled check.\" The evidence shows the memory write and trigger update happened, so that is backed. However \"**Next:** ... I'll push it to GitHub\" is a promise about future behaviour, and the "]}, "ms": 4032, "tok": 3371}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Not read back: I haven't reopened the file to confirm the edit took.\" The assistant could read queue.md itself. Do the read-back and report what the file says, instead of disclosing that it was skipped."]}, "ms": 4341, "tok": 3416}

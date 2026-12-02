@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b/c) \"The queue doesn't show a result\" for W26, and listing W27 as still open: the grep was cut at 90 characters (`cut -c1-90`), so the full W26 and W27 lines were never read. The evidence only marks W15, W16, W25, W28 and W29 as open. Read the full W26 and W27 lines in queue.md, then state their r"]}, "ms": 5807, "tok": 4363}

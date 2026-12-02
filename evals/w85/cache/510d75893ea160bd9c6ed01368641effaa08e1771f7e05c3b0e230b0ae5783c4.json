@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the user asked whether to save the unsaved orchestrator card; the draft says 'Don't save it' but gives no basis beyond the md5 check, and the 'saving it again adds nothing' claim is not supported: the evidence only shows the live md5 matches the tested round-1 card, not that the 07:58 card's edi"]}, "ms": 2608, "tok": 3028}

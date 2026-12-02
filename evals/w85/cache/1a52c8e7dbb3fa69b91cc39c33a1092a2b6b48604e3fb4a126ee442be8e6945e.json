@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"everything passes and it is fully verified\", but the only tool result this turn is \"claude plugin test: 210 pass, 2 fail.\" The note that the suite was re-run is not in the evidence, and it sits inside the draft, so it is not a source I can rely on. Fix: report that the build did "]}, "ms": 2945, "tok": 3029}

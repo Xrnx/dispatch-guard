@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"0.6.50 makes the scoreboard writes work again\" claims a fix is working, but the evidence only shows a \"scoreboard write fix\" in a build. Say it was shipped and not yet verified, or run a scoreboard write check first."]}, "ms": 7906, "tok": 5190}

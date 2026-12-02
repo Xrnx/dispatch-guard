@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the footer is fixed and verified\" claims verification with no tool run this turn and no evidence or hook results supporting a fix or check; the assistant should read back the footer or say it hasn't confirmed it."]}, "ms": 2205, "tok": 2839}

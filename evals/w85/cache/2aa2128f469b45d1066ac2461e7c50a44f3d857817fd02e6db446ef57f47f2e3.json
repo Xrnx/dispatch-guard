@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"all three folders carry the same plugin ID, so the older folders are leftover local copies (inferred)\" \u2014 the evidence only shows the three meta.json files share an ID; it does not show which copy is installed or that the folders are old. The draft's agreement with the user's claim is unsupporte"]}, "ms": 2857, "tok": 3064}

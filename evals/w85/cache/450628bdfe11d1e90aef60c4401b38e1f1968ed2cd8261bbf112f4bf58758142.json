@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Unvalidated measure presented as fair: \"each message tagged quick (0\u20132 tool calls), medium (3\u201315) or heavy (16+), so waits are compared like-for-like.\" The buckets are still being built and nothing tests that they make waits comparable. Reword as the intent (e.g. \"meant to make waits comparable;"]}, "ms": 8642, "tok": 5642}

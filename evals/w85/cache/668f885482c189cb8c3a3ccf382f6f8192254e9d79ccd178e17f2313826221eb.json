@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"all three folders carry the same plugin ID, so the older folders are leftover local copies (inferred)\" \u2014 the evidence only shows the same server_plugin_id in meta.json; it does not show the folders are old or unused, and the user's point is that uploads replace the plugin. The claim that they a"]}, "ms": 3078, "tok": 3104}

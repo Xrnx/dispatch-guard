@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) W26 is called \"unverified whether it finished\" but the assistant could check whether the judge effort test completed (its result file or the queue entry) rather than leaving it open. Read the test's status and report the result."]}, "ms": 6118, "tok": 4877}

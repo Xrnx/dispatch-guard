@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 21:20 scheduled check confirms 0.6.35 arrives and that stats start uploading.\" Nothing in the evidence shows a check scheduled for 21:20 or what it would do. It also states the outcome as certain. Say only what was verified (0.6.34 is installed), or set up the check this turn and show it."]}, "ms": 6238, "tok": 3514}

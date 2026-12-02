@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Versions: ... I expect 0.6.40 and 0.3.3\" is presented as a prediction backed only by plugin.json files built this session, but the evidence never shows which version belongs to which plugin; this is a bit overstated but minor. More serious: \"Zip: verified\" and \"Plugin setting: verified\" rest on"]}, "ms": 3509, "tok": 4571}

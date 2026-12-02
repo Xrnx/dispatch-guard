@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction gives no admitted-miss detail beyond \"I did not re-read the list\" and does not say why the user caught it rather than the assistant; the Prevention line is a general principle but the rule saved only covers counting, so similar cases (e.g. other list-based numbers) are not covered. Fi"]}, "ms": 2836, "tok": 3030}

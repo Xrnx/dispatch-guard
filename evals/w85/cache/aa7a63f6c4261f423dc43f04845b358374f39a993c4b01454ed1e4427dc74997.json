@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Verified: yes\" and \"Ready to upload\" overreach the evidence: the tests and scan ran but nothing shows the build itself was checked as a build, and \"Ready to upload\" is a readiness claim with no evidence about the upload target. Fix: state only that the test run gave 212 pass / 0 fail and the sc"]}, "ms": 3027, "tok": 2998}

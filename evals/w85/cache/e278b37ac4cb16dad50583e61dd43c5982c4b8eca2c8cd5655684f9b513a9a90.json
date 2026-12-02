@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Rollback: if the result is worse, the freeze is lifted and I report it.\" and \"Next: ... then keep or lift the freeze.\" describe planned actions that are beyond the evidence; the queue line only says \"lift and report if worse\" and no scheduled step is shown that performs it. Fix: say the trigger"]}, "ms": 2462, "tok": 3810}

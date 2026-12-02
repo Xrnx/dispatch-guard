@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"As you say, each upload replaces the old one\" and \"the older folders are leftover local copies (inferred)\" \u2014 the evidence only shows all three meta.json files share server_plugin_id plugin_X; it does not show which copy is installed or that the older folders are unused leftovers. Fix"]}, "ms": 2424, "tok": 3066}

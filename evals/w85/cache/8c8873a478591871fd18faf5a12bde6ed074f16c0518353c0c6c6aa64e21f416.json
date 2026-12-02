@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"**Efficiency:** none.\" / \"**Leap:** none\" are fine, but the 4th lever \"use a fixed rule... reply after you wake\" is a suggestion presented as a usable fix without test; more importantly \"(needs you)\" line promises a next step without the assistant having checked the user's stance. Main clear is"]}, "ms": 2940, "tok": 3595}

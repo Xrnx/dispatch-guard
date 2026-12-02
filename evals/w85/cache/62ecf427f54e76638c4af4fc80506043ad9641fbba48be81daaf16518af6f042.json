@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The rollback reverts only the guilty change and keeps the rest of tonight's work\" is a claim about behavior the trigger's prompt does not specify: it says \"revert tonight's changes\", which suggests all of tonight's changes, not only the one that broke tests. Quote the words and say the fix: sta"]}, "ms": 2578, "tok": 2991}

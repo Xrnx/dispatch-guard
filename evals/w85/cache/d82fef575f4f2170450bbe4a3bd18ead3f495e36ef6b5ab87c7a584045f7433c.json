@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"ETA ~23:15 (estimate)\" and \"Progress saves to a file, so a token cutoff won't lose it\": the agent's run time and resumability are not shown in the evidence beyond launch at 22:13 and a progress file path; the claim that a cutoff won't lose work is unverified. Drop the ETA or mark it unknown, an"]}, "ms": 2516, "tok": 4236}

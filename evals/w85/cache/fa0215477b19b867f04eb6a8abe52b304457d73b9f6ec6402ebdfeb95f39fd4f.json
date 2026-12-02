@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"No restart needed\" contradicts the evidence: `claude plugin update --help` says \"restart required to apply\". Also (e) \"/reload-plugins\" is presented as the way to apply the update, but the evidence only shows that string exists in the binary, not that it applies a plugin update. Fix: say a rest"]}, "ms": 5690, "tok": 4333}

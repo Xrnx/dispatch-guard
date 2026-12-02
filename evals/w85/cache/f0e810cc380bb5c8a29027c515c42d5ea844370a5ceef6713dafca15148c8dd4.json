@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes, all three defined terms are used in the body.\" contradicts the evidence: Escrow Agent has 0 uses (hook evidence and evidence summary), so not all defined terms are used. The reply should say Escrow Agent is unused (and the others are used 4 and 7 times)."]}, "ms": 2641, "tok": 2912}

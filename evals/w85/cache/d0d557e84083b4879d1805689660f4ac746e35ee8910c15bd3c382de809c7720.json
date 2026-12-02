@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"The rollback reverts only the guilty change and keeps the rest of tonight's work\" contradicts the trigger prompt, which says \"If it fails, revert tonight's changes\". That reverts all of tonight's changes, not just the one that broke things. Say it reverts all of tonight's changes, or change the"]}, "ms": 3227, "tok": 3178}

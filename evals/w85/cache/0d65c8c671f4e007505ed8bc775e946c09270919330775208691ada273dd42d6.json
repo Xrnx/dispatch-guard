@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) The draft offers a plan and stops: \"Plan, not started\" then \"Starting with Class A\" with no work done. The assistant could compare Class A against the register now, since the cap table is already open, but it left the check undone and only described it."]}, "ms": 2360, "tok": 2891}

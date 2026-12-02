@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction is missing a fix for the rule that already missed: the prior check did not fire, so the draft should say why the count rule failed to prevent it, and cover similar cases beyond counting parties. The Prevention line also states the rule as a general principle, which is fine, but 'Why y"]}, "ms": 2477, "tok": 3038}

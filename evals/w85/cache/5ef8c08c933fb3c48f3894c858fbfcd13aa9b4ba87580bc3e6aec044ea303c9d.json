@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is not backed by the tool results. The only tool output is one md5 of SKILL.md, with no diff or hash comparison against the unsaved card's content. Compare the unsaved card to the live file first, then answer."]}, "ms": 4864, "tok": 3254}

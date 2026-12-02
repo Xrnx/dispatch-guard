@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Whether local Claude Code already has them is unverified\" leaves a checkable question open. The Anthropic built-in skills claim (pdf, docx, xlsx, pptx, docs) is also absent from the evidence. Either verify the built-in skill list and whether local Claude Code has them, or drop the bullet."]}, "ms": 7472, "tok": 7601}

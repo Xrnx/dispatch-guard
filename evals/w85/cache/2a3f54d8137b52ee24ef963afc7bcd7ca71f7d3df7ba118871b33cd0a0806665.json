@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"each one has a cause I can fix\" and \"tonight's two tests are aimed at this\" present the fix as addressing the user's loop, but the judge tests measure checker accuracy, not how often the user intervenes, and the goals pickup is \"untested\" in the evidence. Say the tests are aimed at checker accu"]}, "ms": 11078, "tok": 8414}

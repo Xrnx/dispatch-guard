@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"End lines: missing Efficiency/Leap lines make up 44% of the top fails\" contradicts the evidence, which says \"footers 44%\" (the hook shows 11/20 denials were a left-out footer). Efficiency-line and leap-line are 28 and 24 separately. Fix: attribute the 44% to missing footers and list the efficie"]}, "ms": 8567, "tok": 5788}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Your OK covers only that version; future builds still can't make the rules longer.\" is a promise about future builds with no change in the evidence making it happen beyond the queue note; the queue edit only records the scope, and the rule enforcement isn't shown as done."]}, "ms": 2490, "tok": 3153}

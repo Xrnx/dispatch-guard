@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is a projection from 2,000 files in 240s; the draft presents it as an estimate with a hedge, but the rate (500/min) is only from one interval and the evidence doesn't show it is steady. Fix: note the rate is from a single run so far, or state the timin"]}, "ms": 2550, "tok": 2965}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"**Noted:** you recall fewer queued corrections since the guard changes\" attributes a causal effect to the guard changes, which the user only suggested; the draft states it as a noted fact without the assistant having any evidence the guards caused the drop. Fix: frame it as the user's impressio"]}, "ms": 2269, "tok": 3243}

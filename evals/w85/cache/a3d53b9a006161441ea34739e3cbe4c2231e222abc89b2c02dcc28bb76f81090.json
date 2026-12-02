@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Your OK covers only that version; future builds still can't make the rules longer.\" asserts a rule the assistant has not enforced this turn; the only change was a queue note edit, so the guard's future behavior is unverified. Fix: state only that the queue note was updated, or show the guard ru"]}, "ms": 2465, "tok": 3163}

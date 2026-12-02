@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Prevention covers only the scheduled-check prompt: \"Each run now reschedules itself... and launches any named next step.\" The miss was a chat reply that named a lever without launching it (\"My 20:24 reply named the next lever but didn't launch it\"), and that same-turn case isn't covered. Add a r"]}, "ms": 10389, "tok": 6349}

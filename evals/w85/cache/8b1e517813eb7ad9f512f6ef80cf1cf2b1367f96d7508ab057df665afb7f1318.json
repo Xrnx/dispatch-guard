@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Progress saves to a file, so a token cutoff won't lose it\" is a guess worded as fact. The hook shows only a queue note saying to resume from w27/progress.md. Nothing in the evidence shows the file is written as the agent goes or that a cutoff would be recoverable. Say the progress file exists a"]}, "ms": 6525, "tok": 5060}

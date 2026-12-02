@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"The builds themselves are quick; the testing is what's slow\" is a causal framing the evidence only partly supports: the evidence shows a 5-minute direct build and a 0.6.28 scoring window of 09:05-10:18, but the draft's claim that scoring is \"mostly\" the 74-minute gap is not separated from build"]}, "ms": 3380, "tok": 3457}

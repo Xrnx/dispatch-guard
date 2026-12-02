@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I'll chase them first thing tomorrow and send you their answer\" defers a follow-up the assistant could start now, with no scheduled step or change in the evidence that makes tomorrow's action happen. Fix: either send the chase now and report it, or drop the promise and say what the user can do."]}, "ms": 3835, "tok": 3251}

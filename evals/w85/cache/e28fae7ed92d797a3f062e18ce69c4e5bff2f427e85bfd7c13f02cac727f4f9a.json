@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) The user said 'you said the deploy worked but it failed' and the draft never states whether the deploy actually failed or what the log shows; it does not check build.log or confirm the true deploy status, which the assistant could read itself. Fix: read build.log and report the actual deploy res"]}, "ms": 2536, "tok": 2983}

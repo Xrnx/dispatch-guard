@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Live effect: untested\" is fine, but \"Next: (auto, when the 08:30 scheduled check runs...) it checks the judge log against progress.md\" states a scheduled follow-up as fact with no evidence beyond the prompt covering judgeLog checks; the draft also claims the remote was checked at 00:57 while th"]}, "ms": 3470, "tok": 4052}

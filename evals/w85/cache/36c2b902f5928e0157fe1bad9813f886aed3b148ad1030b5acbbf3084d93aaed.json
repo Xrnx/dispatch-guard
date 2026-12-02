@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I logged an exception that keeps **0.6.38** at 494 words\" and \"Where: ... now cites your words\" claim the queue edit is done, but the hook shows only the Edit call and the draft itself admits \"I haven't reopened the file to confirm the edit took\"; the assistant could read the file back itself, "]}, "ms": 2949, "tok": 3282}

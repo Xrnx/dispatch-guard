@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"All 20 items are done, held or dropped\" but evidence says item 2 is owned by another chat and item 3 is still open, so the job queue is not fully done; fix: answer \"No\" and name items 2 and 3 as still open or owned elsewhere."]}, "ms": 2217, "tok": 2908}

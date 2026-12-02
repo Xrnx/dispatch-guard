@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"All 20 items are done, held or dropped\" contradicts the evidence: item 3 is still open and item 2 is owned by another chat, so not all 20 are done/held/dropped; fix: say the queue is not finished, with item 3 open and item 2 with another chat."]}, "ms": 2556, "tok": 2909}

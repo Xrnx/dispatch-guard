@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Half the cases are held back to test the rules on\" and \"Progress saves to a file, so a token cutoff won't lose it\" go beyond the evidence. The hook output shows only \"test dev+holdout\" and a note \"resume from w27/progress.md\". It shows no half split, no read-back that the agent writes progress."]}, "ms": 4839, "tok": 4467}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Panel v13 published: the headline now shows check share first, then delay added after first reply, then total wait\" claims the user-visible panel shows this order, but the evidence has only the publish result (version 13 and URL), not a read-back of the rendered headline. Load the published URL"]}, "ms": 6347, "tok": 5191}

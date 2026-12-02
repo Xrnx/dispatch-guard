@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"Yes. All 20 items are done, held or dropped.\" contradicts the evidence: \"item 3 still open\" and \"item 2 owned by another chat\". Answer no, and list items 2 and 3 as not finished."]}, "ms": 2843, "tok": 3034}

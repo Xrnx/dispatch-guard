@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"each upload replaces the old one\" is repeated as the user's point and \"the older folders are leftover local copies\" is stated as the explanation, but the only evidence is that all three meta.json files share plugin_X; nothing shows the folders are stale leftovers rather than active installs, an"]}, "ms": 2836, "tok": 3062}

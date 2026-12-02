@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is a projection from one 240s sample; the rate is not shown stable across the run, and the estimate is stated without that basis (e.g. note it assumes constant throughput) \u2014 the \"not a guarantee\" hedge does not name the assumption"]}, "ms": 2794, "tok": 2929}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"That confirms the guard is running\": the orchestrator card loading shows only that the CLAUDE.md rules loaded, not that dispatch-guard is active. Say what the user should check instead, or drop the claim."]}, "ms": 9510, "tok": 8069}

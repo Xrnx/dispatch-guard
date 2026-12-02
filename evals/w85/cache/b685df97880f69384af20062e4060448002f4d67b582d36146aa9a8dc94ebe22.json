@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" The evidence shows only 0/23 vs 14/24 catch rates. The 494-word version's false-positive rate is not given (the 364 version had FP 26/78), so the comparison is incomplete. No same-size rewrite was tested, so the gain is not shown to come from length rather than cont"]}, "ms": 7978, "tok": 4620}

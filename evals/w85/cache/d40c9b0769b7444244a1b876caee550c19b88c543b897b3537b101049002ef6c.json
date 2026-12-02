@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) Work the assistant could do itself is left undone: the draft says \"Plan, not started\" and \"Starting with Class A\" but no comparison was run; the assistant could read the register and compare Class A now instead of only describing the next step. Fix: run the Class A comparison this turn and repor"]}, "ms": 3317, "tok": 2912}

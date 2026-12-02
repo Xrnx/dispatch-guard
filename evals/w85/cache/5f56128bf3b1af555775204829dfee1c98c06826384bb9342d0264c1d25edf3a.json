@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(d) the user's question is answered only by a negative with a reason the evidence does not show: the hook shows only an md5 of the live file, not a comparison to the 07:58 card's edits, so 'The 07:58 card's changes are already in the live card' is unbacked; the answer should be 'Don't save: the live"]}, "ms": 2767, "tok": 3012}

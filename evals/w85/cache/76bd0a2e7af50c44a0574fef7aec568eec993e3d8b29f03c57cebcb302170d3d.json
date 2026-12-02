@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"missing Efficiency/Leap lines make up 44% of the top fails\": the evidence says footers are 44% (computed in Bash). Efficiency-line (28) and leap-line (24) are separate counts. Say the 44% belongs to footers, or give the Efficiency/Leap numbers as 28 and 24."]}, "ms": 6670, "tok": 4944}

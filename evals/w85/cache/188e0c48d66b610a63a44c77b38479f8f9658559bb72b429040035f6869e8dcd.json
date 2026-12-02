@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b/e) \"Not too big to install, since you uploaded 0.6.28 fine\" \u2014 the user's upload shows it installs, but the draft's \"carrying dead weight\" and the 0.6.29 fix are not in question; the substantive issue is that the draft answers the size question only partially. Fix: state whether 0.6.28's size is a"]}, "ms": 2733, "tok": 3488}

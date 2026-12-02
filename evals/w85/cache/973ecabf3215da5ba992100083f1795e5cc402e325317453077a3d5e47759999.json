@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"about 16 more minutes at the current rate\" is an estimate from 2,000 files in 240s (500/min); the draft's rate is simple arithmetic, but it assumes constant throughput with no evidence of steady rate. The draft does hedge with \"not a guarantee,\" so the fix is to name the assumption: state that "]}, "ms": 2708, "tok": 2977}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction line lacks a fix covering similar cases: the Prevention saved is a generic count rule, but no check that fires before writing; the draft says 'I did not re-read the list after drafting' as the reason but doesn't state whether this rule would have caught it, and the saved rule's effect"]}, "ms": 2878, "tok": 3089}

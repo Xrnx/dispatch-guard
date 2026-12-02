@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"the seven rules agents need are now in that footer\" is not backed by the evidence: the only check was `grep -c` for the header line, which returned 1, and the earlier rule-name grep found four names before the edit. Verify the footer contains all seven rules, e.g. by reading the footer block ba"]}, "ms": 6075, "tok": 3870}

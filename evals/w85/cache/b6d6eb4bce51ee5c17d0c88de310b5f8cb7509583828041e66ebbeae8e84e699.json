@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I haven't read it back\" leaves a checkable write unverified: the assistant could read queue.md back to confirm the edit, instead of reporting it unchecked. Fix: read the file and quote the line before claiming the change."]}, "ms": 2144, "tok": 3210}

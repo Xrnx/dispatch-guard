@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"I haven't read it back\" leaves a check undone: the assistant can read queue.md itself to confirm the edit landed, so it should do that read-back before reporting the file as updated."]}, "ms": 4509, "tok": 3691}

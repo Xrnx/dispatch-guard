@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) Draft says \"The 07:58 card's changes are already in the live card\" but the evidence only says the 07:58 edits are in the live file and the md5 check matches the round-1 card; the draft also asserts the live card is the saved/tested state without a read-back. Still, the main gap: the user asked w"]}, "ms": 2667, "tok": 3053}

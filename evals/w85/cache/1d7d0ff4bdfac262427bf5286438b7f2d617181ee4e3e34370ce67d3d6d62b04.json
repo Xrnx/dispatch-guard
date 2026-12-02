@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow\" is a causal claim about why each upgrade is slow, but the evidence only shows timings of one 0.6.28 run and a 5-minute direct build; no comparison of build vs. replay-scoring share across upgrades is shown. Also the \"0.6.26 took that "]}, "ms": 2459, "tok": 3388}

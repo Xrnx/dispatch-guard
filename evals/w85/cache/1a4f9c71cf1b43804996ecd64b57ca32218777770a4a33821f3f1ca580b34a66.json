@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the headline now shows check share first, then delay added after first reply, then total wait\": the evidence only shows a Python edit and a successful publish of version 13. Nothing reads the published panel back as the user sees it. Open the published page and confirm the order and the label b"]}, "ms": 5581, "tok": 4627}

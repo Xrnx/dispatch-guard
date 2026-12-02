@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(f) Prevention names specific tools and files (\"the deploy-watch hook in register.ts\", \"build.log\", \"Project X\"). Restate it as a general principle, e.g. \"Read the build or deploy log before reporting a deploy as successful\", and move any names into a trailing \"e.g.\"."]}, "ms": 5809, "tok": 3651}

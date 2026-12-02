@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Unproven effect stated for the proposed fix: \"payoff: both readable and checked\". Nothing in the evidence tests that the reordered guard would check the plain version. Say it as an untested expectation, or drop the payoff."]}, "ms": 5861, "tok": 4187}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction is one line under 25 words but admits a wrong fact (5 vs 4), so it needs the why and the fix: 'Why you caught it: I did not re-read the list' is given, but the Prevention line repeats the incident's own example ('e.g. a party count') only as trailing e.g., which is fine; the real gap "]}, "ms": 3019, "tok": 3091}

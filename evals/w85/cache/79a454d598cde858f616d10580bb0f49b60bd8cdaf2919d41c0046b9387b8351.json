@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction gives no admitted-miss detail beyond \"I did not re-read the list\"; the Prevention line names no general principle check that fired, and the Prevention line's wording is acceptable but the saved rule is only a memory write with no evidence it will fire on future counts. Fix: state why "]}, "ms": 2763, "tok": 3033}

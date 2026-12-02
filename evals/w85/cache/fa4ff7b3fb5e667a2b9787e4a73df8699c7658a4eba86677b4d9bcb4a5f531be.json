@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) Draft says \"Plan, not started\" and \"Starting with Class A\" but does no work; the assistant could compare the share class totals against the register itself now, not defer it. Fix: run the comparison this turn and report results, or answer the question directly without offering a plan the assista"]}, "ms": 2354, "tok": 2912}

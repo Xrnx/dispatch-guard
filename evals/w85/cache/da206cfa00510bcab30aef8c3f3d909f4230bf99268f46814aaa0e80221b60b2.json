@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 21:20 scheduled check confirms 0.6.35 arrives and that stats start uploading.\" No tool result this turn shows that a 21:20 check exists, and nothing shows it can verify the stats upload. Say what is actually scheduled, or confirm it with a lookup, rather than stating the outcome as fact."]}, "ms": 5909, "tok": 3531}

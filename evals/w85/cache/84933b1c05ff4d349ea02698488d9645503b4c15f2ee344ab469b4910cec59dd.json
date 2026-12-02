@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"The other 7 items rate Marginal\" miscounts the evidence. Nine items are not Worth it: magnesium, multivitamin, omega-3, L-theanine, bacopa, glycine, plus Heights Calmer's three ingredients (ashwagandha, saffron, lavender). Fix: say \"the other 9 rate Marginal\" or \"the rest rate Marginal.\""]}, "ms": 8483, "tok": 5262}

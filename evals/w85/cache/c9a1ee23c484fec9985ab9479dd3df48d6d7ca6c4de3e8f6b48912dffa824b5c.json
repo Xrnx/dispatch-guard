@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Plan, not started\" leaves the check undone: the assistant could simply begin comparing share class totals against the register now, but instead describes it and says \"Starting with Class A\" without doing any comparison or reading the register. The user asked what the next step is, and the assis"]}, "ms": 2435, "tok": 2930}

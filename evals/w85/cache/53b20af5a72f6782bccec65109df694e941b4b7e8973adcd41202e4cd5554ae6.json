@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) The Correction admits a miss ('answered from memory instead of reading the version file') but gives no fix for future work, and 'Prevention: none yet.' leaves it undone. Add a general rule such as 'verify a live state against its source before stating it', and save it where it persists. Otherwis"]}, "ms": 5695, "tok": 3369}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Prevention (done now): added a gate to the next build\" claims a gate was added, but the evidence only shows a plan-file note saying \"3. Ship in the next build: a gate...\", i.e. a planned item, not an implemented gate. Reword to say the gate is planned, not added."]}, "ms": 2463, "tok": 2960}

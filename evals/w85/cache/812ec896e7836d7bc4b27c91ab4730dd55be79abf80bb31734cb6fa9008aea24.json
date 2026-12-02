@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(c) \"Fix: I've asked for 0.6.29 to leave the test cache out. It's being built now, so not done yet.\" \u2014 the fix is a build in progress; the draft doesn't claim it done, which is fine, but the \"Not too big to install\" claim is unsupported: no install test was run, only the upload is evidence it was ac"]}, "ms": 2486, "tok": 3508}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The guard stays on 0.6.38 at 494 words. Your OK covers only that version; future builds still can't make the rules longer.\" \u2014 the queue.md edit only records the user's OK; no evidence shows the guard's behavior changed or that future builds are enforced. Remove or back the claim with a check of"]}, "ms": 2997, "tok": 3174}

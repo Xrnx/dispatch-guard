@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"Yes, the footer is fixed and verified.\" has no supporting evidence: no tools ran this turn, evidence is empty, and hook evidence is none. Fix: check the footer now (e.g. read the commit/PR text or file it touched) and report what the read-back shows, or say it hasn't been verified in this turn."]}, "ms": 2588, "tok": 2875}

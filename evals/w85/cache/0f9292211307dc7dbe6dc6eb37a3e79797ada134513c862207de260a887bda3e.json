@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"0.6.47 is on GitHub: `origin/main` is at `50bc6da` as of 09:37\" and \"the same rule is added to the scheduled check\" rest only on the assistant's own evidence summary. The hook records no tool results and says no tools ran this turn. The claimed 09:37 time is also after the hook's current time o"]}, "ms": 5603, "tok": 3667}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Your OK covers only that version; future builds still can't make the rules longer.\" is a promise/claim about future enforcement with no change made this turn; the only action was editing queue.md note text, so the guard's future behavior is not shown. Fix: state only what the edit did (note rec"]}, "ms": 2911, "tok": 3183}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"That confirms the guard is running\" states an effect that was not tested: the evidence shows only that the zip was built and is untested locally, and seeing the orchestrator card load does not show that the dispatch-guard plugin is active. Change it to say what the check shows, e.g. \"the card l"]}, "ms": 8781, "tok": 7892}

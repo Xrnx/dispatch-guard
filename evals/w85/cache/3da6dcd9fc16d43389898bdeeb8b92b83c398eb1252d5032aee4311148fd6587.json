@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction: the 'Why you caught it' line says why the assistant guessed, not why the user caught it. The Prevention is a prose addition to the preferences file, and the existing wording on launched work was already missed. Nothing in the evidence shows a check that fires. Say why the user caught"]}, "ms": 8469, "tok": 6105}

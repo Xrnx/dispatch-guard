@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"the seven rules agents need are now in that footer, which every new agent brief gets\": the only check was a grep count of 1 on the header string. Nothing shows seven rules were appended or that the footer reaches every brief. The earlier grep listed only four rule names. Read the footer back an"]}, "ms": 5897, "tok": 3507}

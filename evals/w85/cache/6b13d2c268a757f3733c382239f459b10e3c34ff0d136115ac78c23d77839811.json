@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(g) Correction/Prevention: the Prevention rule is a memory write, but the Correction line's 'Why you caught it' admits a miss without checking whether the same rule would have caught this; the draft's Prevention is fine, but the user's question 'why did the summary say 5' is answered only partially:"]}, "ms": 2467, "tok": 3063}

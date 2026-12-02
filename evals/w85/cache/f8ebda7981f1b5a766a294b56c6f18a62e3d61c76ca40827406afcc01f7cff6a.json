@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"the footer is fixed and verified\" is asserted with no tool runs, evidence, or read-back this turn; check the footer (read the file/page) before confirming, or say it isn't verified."]}, "ms": 2547, "tok": 2814}

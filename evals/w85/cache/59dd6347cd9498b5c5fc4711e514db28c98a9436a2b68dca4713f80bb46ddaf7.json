@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b/d) The hook shows the assistant already ran an ArtifactData update that committed (version 35), which directly answers the question of whether this Claude can update artifacts; the draft says \"Probably not, though I haven't checked\" and calls it \"inferred\", contradicting the evidence. Fix: answer"]}, "ms": 2465, "tok": 3269}

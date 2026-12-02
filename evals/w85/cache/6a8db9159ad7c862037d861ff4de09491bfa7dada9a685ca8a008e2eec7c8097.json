@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(b) \"The 07:58 card's changes are already in the live card\" is not backed by the tool output. The only result is one `md5sum SKILL.md` hash, with no diff or comparison against the unsaved card or the 07:58 card. The assistant's own evidence summary can't back this. Compare the unsaved card's text wi"]}, "ms": 6136, "tok": 3376}

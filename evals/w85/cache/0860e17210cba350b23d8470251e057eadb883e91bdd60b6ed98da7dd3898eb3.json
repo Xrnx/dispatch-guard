@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"nothing else is running\" contradicts the evidence: the 0.6.25 build agent (launched 00:09) is still running. Say the build agent is running too, or verify it has finished before claiming nothing else is running."]}, "ms": 3580, "tok": 3267}

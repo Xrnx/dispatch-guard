@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"I'll push each upload to GitHub without asking\" and \"the same rule is added to the scheduled check\" are fine as recorded actions, but \"Next: ... I'll push it to GitHub\" promises future behavior; the evidence only shows a memory write and trigger update, not a tested mechanism that will fire on "]}, "ms": 2353, "tok": 3350}

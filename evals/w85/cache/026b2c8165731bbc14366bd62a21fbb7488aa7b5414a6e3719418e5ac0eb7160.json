@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"No restart needed: type `/reload-plugins` from your phone\" contradicts the evidence: `claude plugin update --help` says \"restart required to apply\". The evidence only shows the string `/reload-plugins` exists in the binary, not that it applies a plugin update. Fix: say a restart may still be re"]}, "ms": 4901, "tok": 4268}

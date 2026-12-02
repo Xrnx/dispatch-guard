@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) \"nothing else is running\" contradicts the evidence: the 0.6.25 build agent is still running (launched 00:09). Fix: say three jobs are running, including the build agent. Also, the evidence shows two agents launched but nothing showing 8 hours of work was queued, so \"it's queued\" needs that basis"]}, "ms": 3534, "tok": 3280}

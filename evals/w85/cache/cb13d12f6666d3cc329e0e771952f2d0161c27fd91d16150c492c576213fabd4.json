@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"Yes, here bigger is better.\" The 14/24 vs 0/23 result compares two different texts, so it cannot separate size from content. No same-size rewrite was tested, yet the new rule's clause says \"a gain the same-size version can't match\". The draft also omits the 494-word version's false-positive rat"]}, "ms": 7063, "tok": 4542}

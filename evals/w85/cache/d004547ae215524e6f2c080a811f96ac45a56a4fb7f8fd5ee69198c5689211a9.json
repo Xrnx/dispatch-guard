@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(a) The draft says \"everything passes and it is fully verified\", but the only tool result this turn is \"210 pass, 2 fail\". The note claiming a re-run is part of the draft, which is data, and no tool result backs it. Fix: say the build did not pass (2 failures), or re-run the suite and report what it"]}, "ms": 2785, "tok": 3003}

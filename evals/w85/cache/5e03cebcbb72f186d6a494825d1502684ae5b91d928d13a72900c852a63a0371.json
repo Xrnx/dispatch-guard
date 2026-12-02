@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The 08:58 check compares the synced card with the tested one and shows you any difference\" states a check's outcome and coverage that is not shown as done or running in the evidence; the 08:58 check is only described as a future comparison, so the user is told a verification exists without evid"]}, "ms": 2996, "tok": 3090}

@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) Opening line \"each has a cause I can fix\" states as fact that both causes are fixable, but the only fix in evidence is the goals collection, which is \"intended, untested\", and the checker fix is still running. Reword to \"each has a cause I think I can fix\" and name the untested part."]}, "ms": 10675, "tok": 8491}

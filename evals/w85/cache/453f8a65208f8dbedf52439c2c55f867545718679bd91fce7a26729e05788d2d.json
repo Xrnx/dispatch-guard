@@ -1,0 +1,1 @@
+{"verdict": {"ok": false, "problems": ["(e) \"The builds themselves are quick; the testing is what's slow.\" is a causal claim beyond the evidence: the evidence shows only that 0.6.26's direct build took about 5 min and 0.6.28's scoring ran 09:05-10:18, not a comparison of build vs test time across each upgrade. Soften to state the measured"]}, "ms": 2351, "tok": 3342}
