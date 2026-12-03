@@ -95,6 +95,69 @@ test('card: other sessions get their own once-only card', () => {
   sb.setSid('s2'); assert.notEqual(prompt(sb, 'a', 'p1').out, '')
 })
 
+const SPLIT_CARD = '# Orchestrator\nCore line. Dir: `{SKILL_DIR}`; sections `dispatch.md`, `ship.md`, `handover.md`.\n\n<!-- section: dispatch.md -->\n# Orchestrator: dispatch (agents)\nD body.\n\n<!-- section: ship.md -->\n# Orchestrator: ship\nS body.\n\n<!-- section: handover.md -->\n# Orchestrator: handover\nH body.\n'
+const skillCard = (sb, body) => { const d = join(sb.dirs.skills, 'a', 'orchestrator'); mkdirSync(d, { recursive: true }); writeFileSync(join(d, 'SKILL.md'), `---\nname: "orchestrator"\n---\n\n${body}`) }
+test('0.6.79 card split: each section marker starts its own section; core and section files end with no marker', async () => {
+  const { splitCard } = await import(SCRIPT_URL)
+  const sp = splitCard(SPLIT_CARD)
+  assert.ok(sp !== undefined)
+  assert.doesNotMatch(sp.core, /<!-- section:/)
+  assert.deepEqual(Object.keys(sp.sections), ['dispatch', 'ship', 'handover'])
+  for (const [n, t] of Object.entries(sp.sections)) {
+    assert.ok(t.startsWith(`<!-- section: ${n}.md -->\n# Orchestrator: ${n}`), n)
+    assert.equal(t.trimEnd().split('\n').pop().includes('<!-- section:'), false, n)
+  }
+  assert.equal(sp.sections.handover, '<!-- section: handover.md -->\n# Orchestrator: handover\nH body.\n')
+  // a marker naming another section -> not split (the full card is injected)
+  assert.equal(splitCard(SPLIT_CARD.replace('<!-- section: ship.md -->', '<!-- section: other.md -->')), undefined)
+  // the shipped fallback card splits cleanly too
+  const fb = readFileSync(join(HERE, 'card-fallback.txt'), 'utf8').replace(/^---\n[\s\S]*?\n---\n/, '')
+  const fsp = splitCard(fb)
+  assert.ok(fsp !== undefined); assert.doesNotMatch(fsp.core, /<!-- section:/)
+  for (const t of Object.values(fsp.sections)) assert.equal(/<!-- section:[^\n]*-->\s*$/.test(t), false)
+  // e2e: the injected core and the written files carry no trailing marker
+  const sb = sandbox(); skillCard(sb, SPLIT_CARD)
+  const r = prompt(sb, 'hi', 'p1')
+  assert.doesNotMatch(r.out, /<!-- section:/); assert.match(r.out, /Core line/); assert.doesNotMatch(r.out, /D body/)
+  for (const n of ['dispatch', 'ship', 'handover']) {
+    const t = readFileSync(join(sb.dirs.state, 'cards', `${n}.md`), 'utf8')
+    assert.ok(t.startsWith(`<!-- section: ${n}.md -->`)); assert.equal(/<!-- section:[^\n]*-->\s*$/.test(t), false)
+  }
+})
+test('0.6.79 compaction: PreCompact frees the card marker silently; SessionStart compact re-injects once; the next prompt is silent', () => {
+  const sb = sandbox()
+  assert.match(prompt(sb, 'a', 'p1').out, /# Orchestrator/)
+  assert.equal(prompt(sb, 'b', 'p2').out, '')
+  const pc = sb.run('PreCompact', { trigger: 'auto', custom_instructions: '' })
+  assert.equal(pc.out, ''); assert.equal(pc.code, 0)
+  assert.equal(existsSync(join(sb.dirs.state, 's1.card')), false)
+  const ss = sb.run('SessionStart', { source: 'compact' })
+  assert.match(ss.out, /^\[dispatch-guard settings-hook\] orchestrator card \(live\)\n# Orchestrator/)
+  assert.equal(sb.run('SessionStart', { source: 'compact' }).out, '') // a second run: no double card
+  assert.equal(prompt(sb, 'c', 'p3').out, '') // same turn as the SessionStart card: no second card
+})
+test('0.6.79 compaction fallback: no SessionStart -> the first prompt after PreCompact re-injects the card, once', () => {
+  const sb = sandbox()
+  prompt(sb, 'a', 'p1')
+  sb.run('PreCompact', { trigger: 'manual' })
+  assert.match(prompt(sb, 'b', 'p2').out, /# Orchestrator/)
+  assert.equal(prompt(sb, 'c', 'p3').out, '')
+})
+test('0.6.79 SessionStart: only source "compact" acts (startup/resume/clear/missing -> silent, no marker); mod active -> silent', () => {
+  const sb = sandbox()
+  for (const source of ['startup', 'resume', 'clear', undefined]) assert.equal(sb.run('SessionStart', { source }).out, '')
+  assert.equal(existsSync(join(sb.dirs.state, 's1.card')), false)
+  writeFileSync(join(sb.dirs.mod, 'dispatch-guard-x.json'), '{}')
+  assert.equal(sb.run('SessionStart', { source: 'compact' }).out, '')
+  assert.equal(sb.run('PreCompact', { trigger: 'auto' }).out, '')
+})
+test('0.6.79 manifest: SessionStart matcher "compact" and PreCompact run dg-hook.mjs; neither is blocking-capable output', () => {
+  const s = JSON.parse(readFileSync(join(HERE, '..', '..', 'sh-plugin', 'hooks.json'), 'utf8'))
+  assert.equal(s.hooks.SessionStart.length, 1); assert.equal(s.hooks.SessionStart[0].matcher, 'compact')
+  assert.match(s.hooks.SessionStart[0].hooks[0].command, /dg-hook\.mjs" SessionStart$/)
+  assert.match(s.hooks.PreCompact[0].hooks[0].command, /dg-hook\.mjs" PreCompact$/)
+})
+
 // ---- stop: silence rules -----------------------------------------------------------------------------------------------
 test('stop_hook_active true -> silent even on a live miss', () => {
   const sb = sandbox(); prompt(sb, 'go', 'p1')
@@ -381,7 +444,7 @@ test('item 5: the main hooks.json lists the hooks module only (0.6.68); the comp
   assert.deepEqual(h.modules, ['./register.ts'])
   assert.deepEqual(Object.keys(h.hooks), [])
   const s = JSON.parse(readFileSync(join(HERE, '..', '..', 'sh-plugin', 'hooks.json'), 'utf8'))
-  assert.deepEqual(Object.keys(s.hooks).sort(), ['PostToolUse', 'PostToolUseFailure', 'Stop', 'UserPromptSubmit'])
+  assert.deepEqual(Object.keys(s.hooks).sort(), ['PostToolUse', 'PostToolUseFailure', 'PreCompact', 'SessionStart', 'Stop', 'UserPromptSubmit'])
   assert.equal(s.modules, undefined)
   for (const ev of ['UserPromptSubmit', 'PostToolUse', 'PostToolUseFailure']) assert.match(s.hooks[ev][0].hooks[0].command, new RegExp(`dg-hook\\.mjs" ${ev}$`))
 })
@@ -888,5 +951,5 @@ test('0.6.78 card core: the embedded fallback card is cut the same way and its s
   const out = prompt(sb, 'hi', 'p1').out
   assert.doesNotMatch(out, /^# Orchestrator: /m)
   assert.ok(out.length < 6000, String(out.length))
-  for (const n of ['dispatch', 'ship', 'handover']) assert.match(readFileSync(join(sb.dirs.state, 'cards', `${n}.md`), 'utf8'), new RegExp(`^# Orchestrator: ${n}`))
+  for (const n of ['dispatch', 'ship', 'handover']) assert.match(readFileSync(join(sb.dirs.state, 'cards', `${n}.md`), 'utf8'), new RegExp(`^<!-- section: ${n}\\.md -->\\n# Orchestrator: ${n}`)) // 0.6.79: the marker starts its section
 })

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 // dispatch-guard settings-hook: runs the core checks as plain command hooks in chats where the plugin's hooks module (hooks/register.ts) does not load.
 // Medium mode only (no save gate: that is deep-mode only).
-// Usage: node "${CLAUDE_PLUGIN_ROOT}/hooks/sh/dg-hook.mjs" <UserPromptSubmit|PostToolUse|PostToolUseFailure|Stop>   (hook JSON on stdin)
+// Usage: node "${CLAUDE_PLUGIN_ROOT}/hooks/sh/dg-hook.mjs" <UserPromptSubmit|PostToolUse|PostToolUseFailure|Stop|SessionStart|PreCompact>   (hook JSON on stdin)
 // Never throws to the user: any error -> exit 0, silent, error appended to <state dir>/errors.log.
 //
 // State is safe under concurrent hook processes with no locking on the hot path:
 //   <sid>.log   append-only event log, one JSON line per event (fs.appendFileSync = one O_APPEND write); every run folds it into state on read.
-//   <sid>.card  marker created with the exclusive flag ('wx'): whoever creates it owns the once-per-session card; claimed BEFORE printing.
+//   <sid>.card  marker created with the exclusive flag ('wx'): whoever creates it owns the once-per-session card; claimed BEFORE printing; PreCompact deletes it so the card returns after compaction.
 //   <sid>.blk-<h>  same, per turn: the one Stop interruption of that turn.
 //   <digest dir>/<sid>.md  per-session digest (J's ask, the turn's tool calls, sent messages, agent launches, recent turns) for the agent-type Stop hook's judge; rewritten atomically (temp + rename) on UserPromptSubmit, PostToolUse and PostToolUseFailure.
 //   <sid>.json  snapshot written only by compaction (log over LOG_CAP): the log is renamed to <sid>.log.cmp-*, folded into the snapshot (temp + rename), then deleted.
@@ -369,15 +369,21 @@ const stripFrontmatter = (t) => t.replace(/^﻿?---\r?\n[\s\S]*?\r?\n---\r?\n?/,
 // 0.6.78 (J 3 Dec, token use): the card's own text says its sections are read from files when needed; only the core is put in
 // context and the sections ("# Orchestrator: <name> ...") are written to CARD_DIR as <name>.md. Anything unexpected -> the full card.
 const CARD_DIR = join(STATE_BASE, 'cards')
+const SECTION_MARK_TAIL = /(?:^|\r?\n)[ \t]*(<!-- section: [a-z][a-z0-9-]*\.md -->)[ \t]*\s*$/
 export const splitCard = (t) => {
   if (!t.includes('{SKILL_DIR}')) return undefined
   const parts = t.split(/^(?=# Orchestrator: )/m)
   if (parts.length < 2) return undefined
+  // 0.6.79: a "<!-- section: <name>.md -->" line just above a section heading starts that section; it never stays at the end of the chunk before it
+  for (let i = 0; i < parts.length - 1; i++) {
+    const mk = SECTION_MARK_TAIL.exec(parts[i])
+    if (mk !== null) { parts[i] = parts[i].slice(0, mk.index); parts[i + 1] = `${mk[1]}\n${parts[i + 1]}` }
+  }
   const sections = {}
   for (const part of parts.slice(1)) {
-    const m = /^# Orchestrator: ([a-z][a-z0-9-]*)/.exec(part)
-    if (m === null || sections[m[1]] !== undefined) return undefined
-    sections[m[1]] = `${part.trim()}\n`
+    const m = /^(?:<!-- section: ([a-z][a-z0-9-]*)\.md -->\r?\n)?# Orchestrator: ([a-z][a-z0-9-]*)/.exec(part)
+    if (m === null || sections[m[2]] !== undefined || (m[1] !== undefined && m[1] !== m[2])) return undefined
+    sections[m[2]] = `${part.trim()}\n`
   }
   const core = parts[0].trim()
   const need = [...core.matchAll(/`([a-z][a-z0-9-]*)\.md`/g)].map(m => m[1])
@@ -434,6 +440,19 @@ function onPrompt(inp, sid) {
   prune()
   if (saved) writeDigest(sid)
   pruneDigests()
+}
+
+// 0.6.79: after compaction the card is gone from context. Fallback first: PreCompact frees the card marker (prints nothing: its stdout
+// would become compaction instructions; never blocks), so the next prompt injects the card again. Preferred: SessionStart with source
+// "compact" claims the freed marker and prints the card itself; the next prompt then finds the marker taken and stays silent (one card).
+function onPreCompact(sid) {
+  try { unlinkSync(join(STATE_BASE, `${safeId(sid)}.card`)) } catch { /* absent */ }
+}
+function onSessionStart(inp, sid) {
+  if (inp.source !== 'compact') return
+  let card
+  try { card = cardText() } catch (e) { logError(e) }
+  if (card !== undefined && claim(`${safeId(sid)}.card`)) out(card)
 }
 
 // The judge's own reads: Read/Grep/Glob aimed inside the digest dir are not the assistant's evidence (resolved path; symlinks followed where they exist).
@@ -568,6 +587,8 @@ export async function main(event, raw) {
     case 'PostToolUse': return onPost(inp, sid)
     case 'PostToolUseFailure': return onPost(inp, sid, true)
     case 'Stop': return onStop(inp, sid)
+    case 'SessionStart': return onSessionStart(inp, sid)
+    case 'PreCompact': return onPreCompact(sid)
     default: return
   }
 }
