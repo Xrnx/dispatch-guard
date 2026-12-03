@@ -8,6 +8,7 @@
 //   <sid>.log   append-only event log, one JSON line per event (fs.appendFileSync = one O_APPEND write); every run folds it into state on read.
 //   <sid>.card  marker created with the exclusive flag ('wx'): whoever creates it owns the once-per-session card; claimed BEFORE printing; PreCompact deletes it so the card returns after compaction.
 //   <sid>.blk-<h>  same, per turn: the one Stop interruption of that turn.
+//   <digest dir>/<sid>.hist.md  earlier turns' tool calls for the judge (0.6.80), appended at each prompt, bounded; <sid>.web.md  full recent search and fetch results (0.6.76).
 //   <digest dir>/<sid>.md  per-session digest (J's ask, the turn's tool calls, sent messages, agent launches, recent turns) for the agent-type Stop hook's judge; rewritten atomically (temp + rename) on UserPromptSubmit, PostToolUse and PostToolUseFailure.
 //   <sid>.json  snapshot written only by compaction (log over LOG_CAP): the log is renamed to <sid>.log.cmp-*, folded into the snapshot (temp + rename), then deleted.
 import { readFileSync, writeFileSync, appendFileSync, mkdirSync, readdirSync, statSync, writeSync, renameSync, unlinkSync, rmSync, existsSync, openSync, closeSync, readSync, utimesSync, realpathSync } from 'node:fs'
@@ -283,7 +284,7 @@ const newest = (lines, room, what) => {
 export const buildDigest = (st) => {
   const t = st.turn ?? newTurn('unknown', '')
   const dg = Array.isArray(t.dg) ? t.dg : []
-  const head = ['dispatch-guard-sh digest (plain text; written by the command hooks; the tool calls are the evidence for this turn)', 'Each "in" and "out" below is cut to its first and last 300 characters. Full text of this session\'s recent search and fetch results: the file beside this one ending .web.md (absent when there were none).']
+  const head = ['dispatch-guard-sh digest (plain text; written by the command hooks; the tool calls are the evidence for this turn)', 'Each "in" and "out" below is cut to its first and last 300 characters. Full text of this session\'s recent search and fetch results: the file beside this one ending .web.md (absent when there were none). Earlier turns\' tool calls: the file beside this one ending .hist.md (absent when there were none).']
   const ask = ['== J ASK (this turn) ==', (t.ask ?? '').slice(0, DG_ASK_CAP) || '(none recorded)']
   const prevs = st.prompts.slice(0, -1).slice(-DG_PREV_N).map((p, i, a) => `${i - a.length}: ${oneLine(p.j, DG_PREV_CAP)}`)
   const prev = ['== PREVIOUS TURNS (oldest first, J prompt each) ==', ...(prevs.length > 0 ? prevs : ['(none)'])]
@@ -317,6 +318,37 @@ const appendLookup = (sid, tool, input, rtext, sub) => {
     if (at > 0) tail = tail.slice(at)
     const tmp = `${p}.tmp-${randomBytes(4).toString('hex')}`
     writeFileSync(tmp, `(older lookups dropped)${tail}`)
+    renameSync(tmp, p)
+  } catch (e) { logError(e) }
+}
+// 0.6.80 (J 3 Dec, "D2 ok"): about 3 of 4 judge send-backs on 3 Dec were false "unsourced" flags on claims an EARLIER turn's tool call
+// had sourced (the digest lists only this turn's calls). At each new prompt, the ending turn's calls go to <sid>.hist.md (same line
+// format as the digest: head and tail of input and result); search and fetch results point to .web.md instead of repeating it.
+// Bounded: past HIST_CAP the newest HIST_KEEP chars are kept, cut at a turn header.
+const DG_HIST_CAP = 30_000
+const DG_HIST_KEEP = 20_000
+const DG_HIST_MARK = '\n=== TURN '
+const DG_HIST_READ = /^Read$|memory_read$|read_file$|read_artifact$/
+const DG_HIST_READ_FIELD = 1000
+export const histPath = (sid) => join(DIGEST_DIR, `${dgId(sid)}.hist.md`)
+export const histBlock = (turn, when) => {
+  const dg = Array.isArray(turn?.dg) ? turn.dg : []
+  if (dg.length === 0) return ''
+  const lines = dg.map((d, i) => `${i + 1}. ${d.tool}${d.sub !== undefined ? ` [${d.sub}]` : ''} | in: ${d.input} | ${d.ok} | out: ${DG_LOOKUP.test(d.tool) && d.ok === 'ok' ? '(full text in the .web.md file while kept there)' : (d.wide ?? d.res)}`)
+  return `${DG_HIST_MARK}${when} | J asked: ${oneLine(turn.ask, DG_PREV_CAP) || '(none recorded)'} ===\n${lines.join('\n')}\n`
+}
+const appendHist = (sid, turn) => {
+  try {
+    const block = histBlock(turn, new Date().toISOString())
+    if (block === '' || !mkBounded(DIGEST_DIR)) return
+    const p = histPath(sid)
+    appendFileSync(p, block)
+    if (statSync(p).size <= DG_HIST_CAP) return
+    let tail = readFileSync(p, 'utf8').slice(-DG_HIST_KEEP)
+    const at = tail.indexOf(DG_HIST_MARK)
+    if (at > 0) tail = tail.slice(at)
+    const tmp = `${p}.tmp-${randomBytes(4).toString('hex')}`
+    writeFileSync(tmp, `(older turns dropped)${tail}`)
     renameSync(tmp, p)
   } catch (e) { logError(e) }
 }
@@ -436,6 +468,9 @@ function onPrompt(inp, sid) {
   // the card slot is claimed before anything is printed; if it cannot be claimed or written, nothing is printed
   if (card !== undefined && claim(`${safeId(sid)}.card`)) out(card)
   const saved = appendEvent(sid, ev)
+  // the turn that just ended goes to the history file; an "early" turn (a PostToolUse that raced this prompt) is this prompt's own
+  const prev = st.turn
+  if (saved && prev && !(prev.early === true && (prev.pid === ev.pid || prev.pid === 'unknown'))) appendHist(sid, prev)
   if (saved && st.carry.length > 0) out(`${CARRY_PREFIX}${st.carry.join(' ')}\n`)
   prune()
   if (saved) writeDigest(sid)
@@ -488,6 +523,8 @@ function onPost(inp, sid, failed = false) {
 const headTail = (v) => { const t = oneLine(short(v, 400_000), 400_000); return t.length <= 2 * DG_CALL_FIELD ? t : `${t.slice(0, DG_CALL_FIELD)} … ${t.slice(-DG_CALL_FIELD)}` }
   ev.dg = { tool, input: headTail(input), ok: isError ? 'error' : 'ok', res: headTail(rtext) }
   if (sub !== undefined) ev.dg.sub = sub
+  // 0.6.80: a read's result is kept wider for the history file (head and tail 1,000 chars), since a later reply often re-states the middle of it
+  if (DG_HIST_READ.test(tool) && !isError) { const t = oneLine(short(rtext, 400_000), 400_000); if (t.length > 2 * DG_CALL_FIELD) ev.dg.wide = t.length <= 2 * DG_HIST_READ_FIELD ? t : `${t.slice(0, DG_HIST_READ_FIELD)} … ${t.slice(-DG_HIST_READ_FIELD)}` }
   if (/(SendUserMessage|SendUserFile)$/.test(tool)) ev.dg.sent = oneLine(short(input, 1500), 1500)
   if (tool === 'Agent' || tool === 'Task') ev.dg.agent = `${oneLine(input.description, 120)} | model: ${oneLine(input.model ?? 'default', 40)} | background: ${input.run_in_background === true ? 'yes' : 'no'}`
   if (!isError || failed) {

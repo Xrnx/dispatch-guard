@@ -910,7 +910,7 @@ test('0.6.76 lookup file: full search and fetch results go to <sid>.web.md, othe
   assert.ok(!dg.includes('MIDDLE-FACT')); assert.match(dg, /ending \.web\.md/)
   const hooks = JSON.parse(readFileSync(new URL('../../sh-plugin/hooks.json', import.meta.url), 'utf8'))
   const agent = hooks.hooks.Stop.flatMap(h => h.hooks).find(h => h.type === 'agent')
-  assert.match(agent.prompt, /Read the same path ending <S>\.web\.md/)
+  assert.match(agent.prompt, /Read the same path ending <S>\.hist\.md[^.]*<S>\.web\.md/) // 0.6.80: one sentence names both files
 })
 test('0.6.76 lookup file: stays bounded, newest results kept from an entry start', () => {
   const sb = sandbox(); prompt(sb, 'go', 'p1')
@@ -952,4 +952,94 @@ test('0.6.78 card core: the embedded fallback card is cut the same way and its s
   assert.doesNotMatch(out, /^# Orchestrator: /m)
   assert.ok(out.length < 6000, String(out.length))
   for (const n of ['dispatch', 'ship', 'handover']) assert.match(readFileSync(join(sb.dirs.state, 'cards', `${n}.md`), 'utf8'), new RegExp(`^<!-- section: ${n}\\.md -->\\n# Orchestrator: ${n}`)) // 0.6.79: the marker starts its section
+})
+
+// ---- 0.6.80: earlier turns' tool calls for the judge (<sid>.hist.md) ---------------------------------------------------
+const histOf = (dir, sid = 's1') => { const p = join(dir, `${sid}.hist.md`); return existsSync(p) ? readFileSync(p, 'utf8') : '' }
+test('0.6.80 history: a new prompt moves the ending turn\'s calls to <sid>.hist.md (head/tail in and out, turn header with J ask); the digest points to it; prompts stay silent', () => {
+  const { sb, dir, read } = dgBox()
+  prompt(sb, 'check the release steps', 'p1')
+  tool(sb, 'mcp__memory__memory_read', { path: '/areas/x.md' }, 'Release steps: build zip, HASHMATCH-42 compare by hash')
+  tool(sb, 'Read', { file_path: '/work/notes.txt' }, 'NOTES-BODY')
+  assert.equal(histOf(dir), '') // the turn is still open: its calls are in the digest only
+  const r = prompt(sb, 'and the next one?', 'p2')
+  assert.equal(r.out, '') // no card twice, nothing printed for the history
+  const h = histOf(dir)
+  assert.match(h, /^\n=== TURN \S+ \| J asked: check the release steps ===\n1\. mcp__memory__memory_read \| in: \{"path":"\/areas\/x\.md"\} \| ok \| out: Release steps: build zip, HASHMATCH-42/)
+  assert.match(h, /2\. Read \| in: \{"file_path":"\/work\/notes\.txt"\} \| ok \| out: NOTES-BODY/)
+  const d = read()
+  assert.match(d, /== TOOL CALLS THIS TURN[^\n]*\n\(none\)/); assert.match(d, /ending \.hist\.md/)
+  prompt(sb, 'third', 'p3') // a turn with no calls adds nothing
+  assert.equal(histOf(dir), h)
+})
+test('0.6.80 history: search and fetch results are not repeated (pointer to .web.md); failed calls and subagent tags kept', () => {
+  const { sb, dir } = dgBox()
+  prompt(sb, 'look it up', 'p1')
+  tool(sb, 'WebSearch', { query: 'q1' }, 'WEB-RESULT-BODY '.repeat(50))
+  sb.run('PostToolUseFailure', { tool_name: 'Bash', tool_input: { command: 'make' }, error: 'BUILD-ERR' })
+  sb.run('PostToolUse', { tool_name: 'Grep', tool_input: { pattern: 'x' }, tool_response: 'SUB-OUT', agent_id: 'a1', agent_type: 'Explore' })
+  prompt(sb, 'next', 'p2')
+  const h = histOf(dir)
+  assert.ok(!h.includes('WEB-RESULT-BODY')); assert.match(h, /1\. WebSearch \| in: \{"query":"q1"\} \| ok \| out: \(full text in the \.web\.md file/)
+  assert.match(h, /2\. Bash \| .*\| error \| out: BUILD-ERR/)
+  assert.match(h, /3\. Grep \[subagent Explore\] \| .*SUB-OUT/)
+})
+test('0.6.80 history: the judge\'s own digest reads are not recorded', () => {
+  const { sb, dir } = dgBox()
+  prompt(sb, 'go', 'p1')
+  tool(sb, 'Read', { file_path: join(dir, 's1.md') }, 'DIGEST-SELF')
+  tool(sb, 'Read', { file_path: join(dir, 's1.hist.md') }, 'HIST-SELF')
+  prompt(sb, 'next', 'p2')
+  assert.equal(histOf(dir), '')
+})
+test('0.6.80 history: bounded at 30,000 chars, newest turns kept from a turn header', () => {
+  const { sb, dir } = dgBox()
+  for (let i = 1; i <= 25; i++) { prompt(sb, `turn ${i}`, `p${i}`); for (let k = 0; k < 2; k++) tool(sb, 'Bash', { command: `T${i}-${k} ${'c'.repeat(700)}` }, 'r'.repeat(700)) }
+  prompt(sb, 'last', 'p99')
+  const h = histOf(dir)
+  assert.ok(h.length <= 30_000, String(h.length))
+  assert.match(h, /^\(older turns dropped\)\n=== TURN /)
+  assert.ok(h.includes('T25-1')); assert.ok(!h.includes('T1-0 '))
+  assert.ok(!readdirSync(dir).some(f => f.includes('.tmp-')))
+})
+test('0.6.80 history: unwritable digest dir -> silent, exit 0, the prompt still recorded', () => {
+  const sb = sandbox({ DG_SH_DIGEST_DIR: '/proc/nope/dg' })
+  prompt(sb, 'a', 'p1'); tool(sb, 'Read', { file_path: '/x' }, 'y')
+  const r = prompt(sb, 'b', 'p2')
+  assert.equal(r.code, 0); assert.equal(r.out, ''); assert.equal(r.err, '')
+  assert.equal(sb.state().nPrompts, 2)
+})
+// Replay of the 3 Dec false-flag pattern: a claim sourced only by an EARLIER turn's tool output must be findable by the judge in the
+// files it is told to Read; a claim with no evidence anywhere must still be absent from all of them (so the judge still flags it).
+test('0.6.80 replay (3 Dec pattern): prior-turn-only evidence is in the judge\'s files; an unsourced claim is in none; SECTION A says so', () => {
+  const { sb, dir, read } = dgBox()
+  prompt(sb, 'what are the release steps?', 'p1')
+  tool(sb, 'mcp__memory__memory_read', { path: '/areas/orchestrator-skill.md' }, `${'m'.repeat(800)} companion zip via build-sh-zip.sh after node --test ${'n'.repeat(800)}`)
+  prompt(sb, 'ok, summarise them', 'p2') // turn 2: no tool calls; the reply re-states turn 1's finding
+  const sourced = 'build-sh-zip.sh after node --test'
+  const unsourced = 'released to 412 installs'
+  const files = [read(), histOf(dir), existsSync(join(dir, 's1.web.md')) ? readFileSync(join(dir, 's1.web.md'), 'utf8') : '']
+  assert.ok(!files[0].includes(sourced)) // the digest alone (this turn) would have flagged it: the 3 Dec false flag
+  assert.ok(files[1].includes(sourced)) // from the middle of a 1,650-char read: a read keeps head and tail 1,000 each in the history
+  for (const f of files) assert.ok(!f.includes(unsourced))
+  const agent = JSON.parse(readFileSync(new URL('../../sh-plugin/hooks.json', import.meta.url), 'utf8')).hooks.Stop.flatMap(h => h.hooks).find(h => h.type === 'agent')
+  const a = agent.prompt.split('SECTION B (turn-end check)')[0]
+  assert.match(a, /<S>\.hist\.md/)
+  assert.match(a, /A call there backs a claim as one this turn would/)
+  assert.match(a, /never Read any other path to check a claim/)
+  assert.match(a, /never treat a file or memory as read unless a recorded call read it/)
+  assert.match(a, /never flag because you cannot open a source yourself/)
+  assert.match(a, /flag only what none of them backs/) // the check is not loosened: no evidence anywhere -> still flagged
+})
+test('0.6.80 history: a read keeps head and tail 1,000 chars each; other tools keep 300 each (as the digest)', () => {
+  const { sb, dir, read } = dgBox()
+  prompt(sb, 'go', 'p1')
+  tool(sb, 'Read', { file_path: '/f' }, `${'a'.repeat(700)} READ-MID ${'b'.repeat(700)}`)
+  tool(sb, 'Bash', { command: 'cat /f' }, `${'a'.repeat(700)} BASH-MID ${'b'.repeat(700)}`)
+  tool(sb, 'mcp__memory__memory_read', { path: '/p' }, `${'x'.repeat(3000)} FAR-MID ${'y'.repeat(3000)}`)
+  assert.ok(!read().includes('READ-MID')) // the digest is unchanged: 300 + 300
+  prompt(sb, 'next', 'p2')
+  const h = histOf(dir)
+  assert.ok(h.includes('READ-MID')); assert.ok(!h.includes('BASH-MID')); assert.ok(!h.includes('FAR-MID'))
+  assert.ok(h.includes('x'.repeat(1000))); assert.ok(!h.includes('x'.repeat(1001)))
 })
