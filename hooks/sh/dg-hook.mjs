@@ -348,7 +348,7 @@ function prune() {
   try {
     const now = Date.now()
     for (const f of readdirSync(STATE_BASE)) {
-      if (f === 'errors.log') continue
+      if (f === 'errors.log' || f === 'cards') continue
       try { if (now - statSync(join(STATE_BASE, f)).mtimeMs > PRUNE_MS) rmSync(join(STATE_BASE, f), { recursive: true, force: true }) } catch { /* ignore */ }
     }
   } catch { /* ignore */ }
@@ -366,6 +366,37 @@ function prune() {
 
 // ---- card ------------------------------------------------------------------------------------------------------------
 const stripFrontmatter = (t) => t.replace(/^﻿?---\r?\n[\s\S]*?\r?\n---\r?\n?/, '')
+// 0.6.78 (J 3 Dec, token use): the card's own text says its sections are read from files when needed; only the core is put in
+// context and the sections ("# Orchestrator: <name> ...") are written to CARD_DIR as <name>.md. Anything unexpected -> the full card.
+const CARD_DIR = join(STATE_BASE, 'cards')
+export const splitCard = (t) => {
+  if (!t.includes('{SKILL_DIR}')) return undefined
+  const parts = t.split(/^(?=# Orchestrator: )/m)
+  if (parts.length < 2) return undefined
+  const sections = {}
+  for (const part of parts.slice(1)) {
+    const m = /^# Orchestrator: ([a-z][a-z0-9-]*)/.exec(part)
+    if (m === null || sections[m[1]] !== undefined) return undefined
+    sections[m[1]] = `${part.trim()}\n`
+  }
+  const core = parts[0].trim()
+  const need = [...core.matchAll(/`([a-z][a-z0-9-]*)\.md`/g)].map(m => m[1])
+  if (core === '' || need.length === 0 || !need.every(n => sections[n] !== undefined)) return undefined
+  return { core, sections }
+}
+const coreCard = (t) => {
+  try {
+    const sp = splitCard(t)
+    if (sp === undefined || !mkBounded(CARD_DIR)) return t
+    for (const [name, text] of Object.entries(sp.sections)) {
+      const f = join(CARD_DIR, `${name}.md`)
+      let same = false
+      try { same = readFileSync(f, 'utf8') === text } catch { /* absent */ }
+      if (!same) { const tmp = `${f}.tmp-${randomBytes(4).toString('hex')}`; writeFileSync(tmp, text); renameSync(tmp, f) }
+    }
+    return sp.core.replaceAll('{SKILL_DIR}', CARD_DIR)
+  } catch (e) { logError(e); return t }
+}
 export const cardText = () => {
   let best
   try {
@@ -375,10 +406,10 @@ export const cardText = () => {
     }
   } catch { /* no skills dir */ }
   if (best !== undefined) {
-    try { const t = stripFrontmatter(readFileSync(best.p, 'utf8')).trim(); if (t !== '') return `${HEADER}\n${t}\n` } catch { /* fall through */ }
+    try { const t = stripFrontmatter(readFileSync(best.p, 'utf8')).trim(); if (t !== '') return `${HEADER}\n${coreCard(t)}\n` } catch { /* fall through */ }
   }
   const fb = stripFrontmatter(readFileSync(C.cardFallbackPath, 'utf8')).trim()
-  return `${HEADER}\n${fb}\n`
+  return `${HEADER}\n${coreCard(fb)}\n`
 }
 
 // ---- events ------------------------------------------------------------------------------------------------------------

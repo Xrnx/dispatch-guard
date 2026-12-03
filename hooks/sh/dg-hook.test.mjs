@@ -268,7 +268,7 @@ test('e2e: UserPromptSubmit -> PostToolUse -> Stop', () => {
   assert.equal(tool(sb, 'Edit', { file_path: '/a.ts', old_string: 'a', new_string: 'b' }).out, '')
   assert.equal(stop(sb, `Fixed the loader in /a.ts; tests pass.${PAD}`).out, '')
   assert.match(blocked(stop(sb, `Want me to also push it if you like?${PAD}`)).reason, /offer-guard/)
-  assert.deepEqual(sb.files().map(f => f.replace(/blk-\w+/, 'blk')), ['s1.blk', 's1.card', 's1.log'])
+  assert.deepEqual(sb.files().map(f => f.replace(/blk-\w+/, 'blk')), ['cards', 's1.blk', 's1.card', 's1.log']) // 0.6.78: the fallback card's section files
 })
 
 // ======================================================================================================================
@@ -857,4 +857,36 @@ test('0.6.76 lookup file: stays bounded, newest results kept from an entry start
   assert.ok(w.length <= 40_000, String(w.length))
   assert.ok(w.includes('PAGE-5')); assert.ok(!w.includes('PAGE-0'))
   assert.match(w, /^\(older lookups dropped\)\n=== LOOKUP /)
+})
+
+test('0.6.78 card core: a card with section files named in its core is cut to the core; sections are written as files and {SKILL_DIR} points to them', () => {
+  const sb = sandbox()
+  const d = join(sb.dirs.skills, 'a', 'orchestrator'); mkdirSync(d, { recursive: true })
+  const core = '# Orchestrator\nCORE RULES. Dir: `{SKILL_DIR}`\n- agents -> `dispatch.md` + `ship.md`\n- handover -> `handover.md`\n\n## Never block\nCORE END'
+  const full = `---\nname: "orchestrator"\ndescription: "x"\n---\n\n${core}\n\n# Orchestrator: dispatch (agents, board)\nDISPATCH BODY\n\n# Orchestrator: ship (edits)\nSHIP BODY\n\n# Orchestrator: handover\nHANDOVER BODY\n`
+  writeFileSync(join(d, 'SKILL.md'), full)
+  const out = prompt(sb, 'first', 'p1').out
+  assert.match(out, /CORE RULES/); assert.match(out, /CORE END/)
+  assert.doesNotMatch(out, /DISPATCH BODY|SHIP BODY|HANDOVER BODY|\{SKILL_DIR\}/)
+  const cards = join(sb.dirs.state, 'cards')
+  assert.ok(out.includes(`Dir: \`${cards}\``))
+  assert.equal(readFileSync(join(cards, 'dispatch.md'), 'utf8'), '# Orchestrator: dispatch (agents, board)\nDISPATCH BODY\n')
+  assert.match(readFileSync(join(cards, 'ship.md'), 'utf8'), /SHIP BODY/)
+  assert.match(readFileSync(join(cards, 'handover.md'), 'utf8'), /HANDOVER BODY/)
+})
+test('0.6.78 card core: a card missing a named section, or without {SKILL_DIR}, is injected whole', () => {
+  for (const body of ['# Orchestrator\nDir: `{SKILL_DIR}` `dispatch.md` `ship.md`\n\n# Orchestrator: dispatch\nDISPATCH BODY\n', '# Orchestrator\nsee `dispatch.md`\n\n# Orchestrator: dispatch\nDISPATCH BODY\n']) {
+    const sb = sandbox()
+    const d = join(sb.dirs.skills, 'a', 'orchestrator'); mkdirSync(d, { recursive: true })
+    writeFileSync(join(d, 'SKILL.md'), `---\nname: "orchestrator"\ndescription: "x"\n---\n\n${body}`)
+    assert.match(prompt(sb, 'first', 'p1').out, /DISPATCH BODY/)
+    assert.equal(existsSync(join(sb.dirs.state, 'cards')), false)
+  }
+})
+test('0.6.78 card core: the embedded fallback card is cut the same way and its sections land as files', () => {
+  const sb = sandbox()
+  const out = prompt(sb, 'hi', 'p1').out
+  assert.doesNotMatch(out, /^# Orchestrator: /m)
+  assert.ok(out.length < 6000, String(out.length))
+  for (const n of ['dispatch', 'ship', 'handover']) assert.match(readFileSync(join(sb.dirs.state, 'cards', `${n}.md`), 'utf8'), new RegExp(`^# Orchestrator: ${n}`))
 })
