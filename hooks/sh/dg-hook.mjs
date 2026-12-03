@@ -53,8 +53,8 @@ const DG_AGENT_CAP = 1500
 const DG_SENT_NOTE = '[dispatch-guard] J now has that message on screen. The final reply adds only what is new; never write it again, in the same or other words.'
 const DG_REPEAT_MIN_WORDS = 25
 const DG_REPEAT_SHARE = 0.6
-// 0.6.74: every send-back ends with this, so the model answers with the fix alone (J 3 Dec)
-const DG_SENDBACK_TAIL = 'Reply with the corrected line only, not the whole reply.'
+// 0.6.74/0.6.82: every send-back ends with this, so the model answers with the changed words alone, never a line J already read (J 3 Dec)
+const DG_SENDBACK_TAIL = 'Reply with only the words that change, one short line per flag; never repeat a line already sent.'
 const DG_KEEP = 150 // tool records kept per turn in state
 const ERR_CAP = 200 * 1024
 const ERR_KEEP = 100 * 1024

@@ -285,7 +285,7 @@ test('block reason: one line per miss, max 3, then "+N more"', () => {
   const text = ['Want me to push it if you like?', "I'd rewrite the loader.", 'See D2 below.', '- **Miss:** I skipped the read-back.', 'From now on I check first.', `Next: x (running, ETA 10:30).${PAD}`].join('\n')
   const b = blocked(stop(sb, text))
   assert.equal(b.decision, 'block'); assert.match(b.reason, /^\[dispatch-guard\] /)
-  assert.match(b.reason, /\| \+\d+ more \| Reply with the corrected line only, not the whole reply\.$/)
+  assert.match(b.reason, /\| \+\d+ more \| Reply with only the words that change, one short line per flag; never repeat a line already sent\.$/)
   assert.equal(b.reason.includes('\n'), false)
   assert.equal(b.reason.split(' | ').length, 5) // 3 misses, +N more, 0.6.74 tail
 })
@@ -751,14 +751,14 @@ test('hooks.json: Stop has exactly one agent hook and one command hook (byte-ide
   const old = JSON.parse(r.stdout).hooks.Stop[0].hooks
   assert.equal(JSON.stringify(stopHooks.find(h => h.type === 'command')), JSON.stringify(old.find(h => h.type === 'command')))
 })
-test('hooks.json: the agent prompt has $ARGUMENTS, the digest path pattern, the stop_hook_active short-circuit, the missing-digest rule, and stays under 5000 chars', () => {
+test('hooks.json: the agent prompt has $ARGUMENTS, the digest path pattern, the stop_hook_active short-circuit, the missing-digest rule, and stays under 5100 chars', () => {
   const a = stopHooks.find(h => h.type === 'agent')
   assert.ok(a.prompt.includes('$ARGUMENTS'))
   assert.ok(a.prompt.includes('/tmp/dispatch-guard-sh-digest/<S>.md'))
   assert.match(a.prompt, /If stop_hook_active is true, return \{"ok":true\} now and read nothing/)
   assert.match(a.prompt, /missing or unreadable, apply SECTION B only, to last_assistant_message alone/)
   assert.doesNotMatch(a.prompt, /missing or unreadable, return \{"ok":true\}/)
-  assert.ok(a.prompt.length < 5000, `len ${a.prompt.length}`)
+  assert.ok(a.prompt.length < 5100, `len ${a.prompt.length}`)
   assert.equal(a.model, 'haiku'); assert.equal(a.timeout, 60)
 })
 test('hooks.json: section B (turn-end check) is verbatim from the approved prompt hook at 109cebe', () => {
@@ -858,8 +858,8 @@ test('0.6.70 subagent: a call with agent_id/agent_type is recorded and tagged [s
   const c = sb.state().calls; assert.equal(c.length, 3); assert.equal(c[0].agent_id, 'agent-abc'); assert.equal(c[0].agent_type, 'Explore')
 })
 
-test('0.6.74 send-back tail: the judge prompt and the rule-check send-back both ask for the corrected line only', () => {
-  const TAIL = 'Reply with the corrected line only, not the whole reply.'
+test('0.6.74 send-back tail: the judge prompt and the rule-check send-back both ask for the changed words only', () => {
+  const TAIL = 'Reply with only the words that change, one short line per flag; never repeat a line already sent.'
   const hooks = JSON.parse(readFileSync(new URL('../../sh-plugin/hooks.json', import.meta.url), 'utf8'))
   const agent = hooks.hooks.Stop.flatMap(h => h.hooks).find(h => h.type === 'agent')
   assert.ok(agent.prompt.endsWith(TAIL))
@@ -1070,7 +1070,7 @@ test('0.6.81 follow-up: silent when there is nothing to add (short reply, or bot
 test('0.6.81 follow-up: never blocks or redoes the reply; rides the one send-back when checks also fire', () => {
   const sb = sandbox(); prompt(sb, 'go', 'p1')
   const r = blocked(stop(sb, `${LONG}\nWant me to push it if you like?${PAD}`, { prompt_id: 'p1' }))
-  assert.match(r.reason, /offer-guard[\s\S]*Reply with the corrected line only, not the whole reply\. \| \[?Post-send: J already has your reply\. Never repeat it\./)
+  assert.match(r.reason, /offer-guard[\s\S]*Reply with only the words that change, one short line per flag; never repeat a line already sent\. \| \[?Post-send: J already has your reply\. Never repeat it\./)
   assert.ok(!/rewrite|redo|resend|whole reply again/i.test(r.reason.replace('not the whole reply', '')))
   assert.equal(stop(sb, LONG, { prompt_id: 'p1' }).out, '') // one interruption per turn, whatever its kind
   const sbm = sandbox(); writeFileSync(join(sbm.dirs.mod, 'dispatch-guard_synced-x.json'), '{}'); prompt(sbm, 'go', 'p1')
