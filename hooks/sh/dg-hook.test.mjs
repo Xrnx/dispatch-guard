@@ -285,7 +285,7 @@ test('block reason: one line per miss, max 3, then "+N more"', () => {
   const text = ['Want me to push it if you like?', "I'd rewrite the loader.", 'See D2 below.', '- **Miss:** I skipped the read-back.', 'From now on I check first.', `Next: x (running, ETA 10:30).${PAD}`].join('\n')
   const b = blocked(stop(sb, text))
   assert.equal(b.decision, 'block'); assert.match(b.reason, /^\[dispatch-guard\] /)
-  assert.match(b.reason, /\| \+\d+ more \| Reply with the corrected line only, not the whole reply\.$/)
+  assert.match(b.reason, /\| \+\d+ more \| Reply with only the words that change, one short line per flag; never repeat a line already sent\.$/)
   assert.equal(b.reason.includes('\n'), false)
   assert.equal(b.reason.split(' | ').length, 5) // 3 misses, +N more, 0.6.74 tail
 })
@@ -425,7 +425,7 @@ test('item 4: only the last 20,000 chars (from a line start) are checked', () =>
   const bad = 'Want me to push it if you like?'
   const filler = Array.from({ length: 3000 }, (_, i) => `Merged item ${i} and ran its tests fine.`).join('\n')
   let sb = sandbox(); prompt(sb, 'go', 'p1')
-  assert.equal(stop(sb, `${bad}\n${filler}\n${PAD}`).out, '') // the miss is before the last 20,000 chars
+  assert.doesNotMatch(stop(sb, `${bad}\n${filler}\n${PAD}`).out, /offer-guard/) // the miss is before the last 20,000 chars (0.6.81: the reply is long, so only the follow-up ask may come)
   sb = sandbox(); prompt(sb, 'go', 'p1')
   assert.match(blocked(stop(sb, `${filler}\n${bad}\n${PAD}`)).reason, /offer-guard/)
   assert.ok(sb.state().own.every(o => o.length <= 20_000))
@@ -751,14 +751,14 @@ test('hooks.json: Stop has exactly one agent hook and one command hook (byte-ide
   const old = JSON.parse(r.stdout).hooks.Stop[0].hooks
   assert.equal(JSON.stringify(stopHooks.find(h => h.type === 'command')), JSON.stringify(old.find(h => h.type === 'command')))
 })
-test('hooks.json: the agent prompt has $ARGUMENTS, the digest path pattern, the stop_hook_active short-circuit, the missing-digest rule, and stays under 5000 chars', () => {
+test('hooks.json: the agent prompt has $ARGUMENTS, the digest path pattern, the stop_hook_active short-circuit, the missing-digest rule, and stays under 5100 chars', () => {
   const a = stopHooks.find(h => h.type === 'agent')
   assert.ok(a.prompt.includes('$ARGUMENTS'))
   assert.ok(a.prompt.includes('/tmp/dispatch-guard-sh-digest/<S>.md'))
   assert.match(a.prompt, /If stop_hook_active is true, return \{"ok":true\} now and read nothing/)
   assert.match(a.prompt, /missing or unreadable, apply SECTION B only, to last_assistant_message alone/)
   assert.doesNotMatch(a.prompt, /missing or unreadable, return \{"ok":true\}/)
-  assert.ok(a.prompt.length < 5000, `len ${a.prompt.length}`)
+  assert.ok(a.prompt.length < 5100, `len ${a.prompt.length}`)
   assert.equal(a.model, 'haiku'); assert.equal(a.timeout, 60)
 })
 test('hooks.json: section B (turn-end check) is verbatim from the approved prompt hook at 109cebe', () => {
@@ -858,8 +858,8 @@ test('0.6.70 subagent: a call with agent_id/agent_type is recorded and tagged [s
   const c = sb.state().calls; assert.equal(c.length, 3); assert.equal(c[0].agent_id, 'agent-abc'); assert.equal(c[0].agent_type, 'Explore')
 })
 
-test('0.6.74 send-back tail: the judge prompt and the rule-check send-back both ask for the corrected line only', () => {
-  const TAIL = 'Reply with the corrected line only, not the whole reply.'
+test('0.6.74 send-back tail: the judge prompt and the rule-check send-back both ask for the changed words only', () => {
+  const TAIL = 'Reply with only the words that change, one short line per flag; never repeat a line already sent.'
   const hooks = JSON.parse(readFileSync(new URL('../../sh-plugin/hooks.json', import.meta.url), 'utf8'))
   const agent = hooks.hooks.Stop.flatMap(h => h.hooks).find(h => h.type === 'agent')
   assert.ok(agent.prompt.endsWith(TAIL))
@@ -888,7 +888,7 @@ test('0.6.75 repeat-dark: a final reply that mostly repeats a sent message is lo
   assert.ok(repeatShare('The valuer artifact now records the last seen date on each card, and the skill file carries the updated instruction for future store screenshots you send over for checking purposes when another rotation arrives.', msg) < 0.6)
   const sb = sandbox(); prompt(sb, 'go', 'p1')
   sb.run('PostToolUse', postIn('SendUserMessage', { message: msg }, { prompt_id: 'p1' }))
-  assert.equal(stop(sb, msg, { prompt_id: 'p1' }).out, '')
+  assert.doesNotMatch(stop(sb, msg, { prompt_id: 'p1' }).out, /repeat-dark|repeats|already sent/i) // 0.6.81: sent + final text is substantive, so only the follow-up ask may come
   const log = readdirSync(sb.dirs.state).filter(f => f.endsWith('.log')).map(f => readFileSync(join(sb.dirs.state, f), 'utf8')).join('')
   assert.match(log, /"k":"repeat-dark"/)
 })
@@ -1042,4 +1042,57 @@ test('0.6.80 history: a read keeps head and tail 1,000 chars each; other tools k
   const h = histOf(dir)
   assert.ok(h.includes('READ-MID')); assert.ok(!h.includes('BASH-MID')); assert.ok(!h.includes('FAR-MID'))
   assert.ok(h.includes('x'.repeat(1000))); assert.ok(!h.includes('x'.repeat(1001)))
+})
+
+// 0.6.81 post-send Efficiency/Leap follow-up (ported from the mod's postSendAsk, medium mode).
+const LONG = Array.from({ length: 12 }, (_, i) => `Line ${i}: checked the clause numbering and cross references in schedule ${i} against the base draft.`).join('\n')
+test('0.6.81 follow-up: a substantive reply gets one Efficiency/Leap ask, once per turn', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  const r = blocked(stop(sb, LONG, { prompt_id: 'p1' }))
+  assert.match(r.reason, /^\[dispatch-guard\] Post-send: J already has your reply\. Never repeat it\. Efficiency: /)
+  assert.match(r.reason, /Add \*\*Efficiency:\*\* or \*\*Leap:\*\* lines only if worth J's time\./)
+  assert.match(r.reason, /at most ONE short follow-up message/)
+  assert.equal(stop(sb, LONG, { prompt_id: 'p1' }).out, '') // second Stop of the same turn: silent
+  assert.equal(stop(sb, LONG, { prompt_id: 'p1', stop_hook_active: true }).out, '') // the follow-up itself is never re-asked
+  prompt(sb, 'next', 'p2')
+  assert.match(blocked(stop(sb, LONG, { prompt_id: 'p2' })).reason, /Post-send/) // a new J turn asks again
+})
+test('0.6.81 follow-up: silent when there is nothing to add (short reply, or both lines already there)', async () => {
+  const { followUpAsk } = await import('./dg-hook.mjs')
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  assert.equal(stop(sb, 'Done: pushed.\nNothing else open.', { prompt_id: 'p1' }).out, '')
+  assert.equal(stop(sb, `${LONG}\n**Efficiency:** none.\n**Leap:** none.`, { prompt_id: 'p2' }).out, '')
+  assert.equal(followUpAsk('One line only, however long it runs on and on.'), undefined)
+  assert.equal(followUpAsk('```\n' + LONG + '\n```\nok'), undefined) // code blocks do not count
+  assert.ok(followUpAsk(Array.from({ length: 5 }, (_, i) => `- item ${i}`).join('\n'))) // 5 list lines count
+  assert.match(followUpAsk(`${LONG}\n**Leap:** x`), /Post-send/) // one line present: still asked
+})
+test('0.6.81 follow-up: never blocks or redoes the reply; rides the one send-back when checks also fire', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1')
+  const r = blocked(stop(sb, `${LONG}\nWant me to push it if you like?${PAD}`, { prompt_id: 'p1' }))
+  assert.match(r.reason, /offer-guard[\s\S]*Reply with only the words that change, one short line per flag; never repeat a line already sent\. \| \[?Post-send: J already has your reply\. Never repeat it\./)
+  assert.ok(!/rewrite|redo|resend|whole reply again/i.test(r.reason.replace('not the whole reply', '')))
+  assert.equal(stop(sb, LONG, { prompt_id: 'p1' }).out, '') // one interruption per turn, whatever its kind
+  const sbm = sandbox(); writeFileSync(join(sbm.dirs.mod, 'dispatch-guard_synced-x.json'), '{}'); prompt(sbm, 'go', 'p1')
+  assert.equal(stop(sbm, LONG, { prompt_id: 'p1' }).out, '') // the mod is live: the companion stays silent
+  const bad = sandbox(); prompt(bad, 'go', 'p1')
+  const rb = bad.run('Stop', { stop_hook_active: false, last_assistant_message: LONG, prompt_id: 'p1', background_tasks: 'x' })
+  assert.equal(rb.code, 0)
+})
+test('0.6.81 one interruption per turn: a command-hook send-back leaves the marker the agent hook checks before any ok false; a new prompt clears it', () => {
+  const hooks = JSON.parse(readFileSync(new URL('../../sh-plugin/hooks.json', import.meta.url), 'utf8'))
+  const a = hooks.hooks.Stop.flatMap(h => h.hooks).find(h => h.type === 'agent')
+  assert.ok(a.prompt.includes('SECTION C: before any ok false, Read <S>.stop.md beside the digest; if it exists, return {"ok":true}.'))
+  assert.ok(a.prompt.indexOf('SECTION C') < a.prompt.indexOf('SECTION A (evidence rules)'))
+  const sb = sandbox(); sb.setSid('s/1'); prompt(sb, 'go', 'p1')
+  const mark = join(sb.dirs.state + '-digest', 's_1.stop.md') // <S> as the agent prompt derives it
+  // both would fire: the rule check (offer) and the agent's section B (an offer is work left open)
+  const r = blocked(stop(sb, `${LONG}\nWant me to push it if you like?${PAD}`, { prompt_id: 'p1' }))
+  assert.match(r.reason, /offer-guard/)
+  assert.ok(existsSync(mark), 'marker written with the send-back')
+  assert.equal(stop(sb, LONG, { prompt_id: 'p1' }).out, '') // and the command hook itself stays silent for the rest of the turn
+  prompt(sb, 'next', 'p2')
+  assert.ok(!existsSync(mark), 'a new J prompt clears it')
+  assert.equal(stop(sb, 'Done: pushed.\nNothing else open.', { prompt_id: 'p2' }).out, '')
+  assert.ok(!existsSync(mark), 'a silent Stop writes no marker, so the agent hook may still speak')
 })

@@ -53,8 +53,8 @@ const DG_AGENT_CAP = 1500
 const DG_SENT_NOTE = '[dispatch-guard] J now has that message on screen. The final reply adds only what is new; never write it again, in the same or other words.'
 const DG_REPEAT_MIN_WORDS = 25
 const DG_REPEAT_SHARE = 0.6
-// 0.6.74: every send-back ends with this, so the model answers with the fix alone (J 3 Dec)
-const DG_SENDBACK_TAIL = 'Reply with the corrected line only, not the whole reply.'
+// 0.6.74/0.6.82: every send-back ends with this, so the model answers with the changed words alone, never a line J already read (J 3 Dec)
+const DG_SENDBACK_TAIL = 'Reply with only the words that change, one short line per flag; never repeat a line already sent.'
 const DG_KEEP = 150 // tool records kept per turn in state
 const ERR_CAP = 200 * 1024
 const ERR_KEEP = 100 * 1024
@@ -269,6 +269,9 @@ const respText = (r) => typeof r === 'string' ? r : short(r, 400_000)
 // ---- digest for the judge ----------------------------------------------------------------------------------------------
 const dgId = (sid) => String(sid).replace(/[^A-Za-z0-9_-]/g, '_')
 export const digestPath = (sid) => join(DIGEST_DIR, `${dgId(sid)}.md`)
+// 0.6.81 one interruption per turn: written when this hook sends anything at Stop; the agent Stop hook (SECTION C) reads it before any ok:false; each prompt clears it.
+export const stopMarkPath = (sid) => join(DIGEST_DIR, `${dgId(sid)}.stop.md`)
+const markStop = (sid, key) => { try { if (mkBounded(DIGEST_DIR)) writeFileSync(stopMarkPath(sid), `${key} ${new Date().toISOString()}\n`) } catch (e) { logError(e) } }
 const oneLine = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n)
 // J's words only: no system-reminder or other non-J blocks (jText), no lines this hook injected itself.
 const dgAsk = (prompt) => C.jText(prompt).split('\n').filter(l => !/^\s*\[dispatch-guard/.test(l)).join('\n').trim()
@@ -456,6 +459,7 @@ function onPrompt(inp, sid) {
   const nowD = new Date()
   for (const f of [`${safeId(sid)}.card`, `${safeId(sid)}.json`]) { try { utimesSync(join(STATE_BASE, f), nowD, nowD) } catch { /* absent */ } }
   const st = loadState(sid)
+  try { unlinkSync(stopMarkPath(sid)) } catch { /* absent */ }
   const prompt = String(inp.prompt ?? '')
   const j = C.jText(prompt)
   const ev = {
@@ -578,6 +582,29 @@ const runChecks = (text, ctx) => new Promise((resolveP) => {
   } catch (e) { logError(e); fin(null) }
 })
 
+// 0.6.81 post-send follow-up (J 30 Nov: "reply goes out without Efficiency/Leap footers; post-send guard asks once for an efficiency/leap follow-up
+// (sent only if there is one)"): ported from the mod's postSendAsk (register.ts, medium mode). A substantive reply (deep-leap: >=80 words or >=5 list
+// lines, more than one line) gets one ask, riding this turn's one Stop interruption; J already has the reply, so it is never redone.
+const FOLLOW_MIN_WORDS = 80
+const FOLLOW_MIN_BULLETS = 5
+export const substantive = (text) => {
+  let fenced = false
+  const lines = String(text ?? '').split('\n').filter(raw => { if (/^\s*(```|~~~)/.test(raw)) { fenced = !fenced; return false } return !fenced }).filter(l => l.trim() !== '')
+  if (lines.length < 2) return false
+  const bullets = lines.filter(l => /^\s*([-*+\u2022]|\d+[.)])\s+\S/.test(l)).length
+  const words = lines.filter(l => !l.trim().startsWith('>')).join(' ').split(/\s+/).filter(Boolean).length
+  return bullets >= FOLLOW_MIN_BULLETS || words >= FOLLOW_MIN_WORDS
+}
+const EFF_LINE = /^[\s>*_-]*(?:\*\*|__)?Efficiency\b[^:\n]{0,20}:/im
+const LEAP_LINE = /^[\s>*_-]*(?:\*\*|__)?Leap\s*:/im
+export const POSTSEND_NONE = 'If nothing is worth sending, end the turn with no text, not even "none". If the app then asks for visible output, write one line of 8 words or fewer with no claims, e.g. "Nothing to add."'
+export const FOOTERS_ASK = `Efficiency: one fact about what this reply or its work lacked, incl. whether it could have reached J sooner; cheap and reversible → fix it now, ending "done in <where>". Leap: one non-obvious idea beyond the next step (reframes the problem, links projects or removes a recurring cost), citing the event that shows the need; check /topics/leap-criteria.md first: a reversible leap matching an accepted pattern → do it and report it; else end it "(proposal, needs J)"; log J's accept or reject and reason there. Add **Efficiency:** or **Leap:** lines only if worth J's time.`
+// The ask, or undefined when the turn's text is not substantive or already carries both lines.
+export const followUpAsk = (text) => {
+  if (!substantive(text) || (EFF_LINE.test(text) && LEAP_LINE.test(text))) return undefined
+  return `Post-send: J already has your reply. Never repeat it. ${FOOTERS_ASK} Send at most ONE short follow-up message with only these lines; it is not checked again. ${POSTSEND_NONE}`
+}
+
 async function onStop(inp, sid) {
   if (inp.stop_hook_active === true) return
   const raw = String(inp.last_assistant_message ?? '')
@@ -603,13 +630,21 @@ async function onStop(inp, sid) {
     if (share >= DG_REPEAT_SHARE) appendEvent(sid, { k: 'repeat-dark', t: new Date().toISOString(), pid: t.pid, share: Math.round(share * 100) / 100 })
   } catch (e) { logError(e) }
   const r = await runChecks(text, { facts, said: st.said, own: st.own.join('\n'), web: st.web, openLaunch: openNow })
-  if (r === null) return
-  appendEvent(sid, { k: 'stop', t: new Date().toISOString(), pid: t.pid, key, dark: r.dark, own: text.slice(0, 20_000), carry: r.carry.map(x => x.line) })
-  if (r.live.length === 0) return
-  const lines = r.live.slice(0, 3).map(x => x.line)
-  if (r.live.length > 3) lines.push(`+${r.live.length - 3} more`)
+  let follow
+  try { // the whole turn's J-facing text: mid-turn sends plus the final reply
+    const sentAll = (Array.isArray(t.dg) ? t.dg : []).filter(d => d.sent !== undefined && /SendUserMessage$/.test(d.tool)).map(d => String(d.sent))
+    follow = followUpAsk([...sentAll, text].join('\n\n'))
+  } catch (e) { logError(e) }
+  const live = r === null ? [] : r.live
+  if (r !== null) appendEvent(sid, { k: 'stop', t: new Date().toISOString(), pid: t.pid, key, dark: r.dark, own: text.slice(0, 20_000), carry: r.carry.map(x => x.line), follow: follow !== undefined })
+  if (live.length === 0 && follow === undefined) return
   if (!claim(blkName(sid, key))) return // already interrupted this turn (or the marker cannot be written): stay silent
-  out(JSON.stringify({ decision: 'block', reason: `[dispatch-guard] ${lines.join(' | ')} | ${DG_SENDBACK_TAIL}` }))
+  markStop(sid, key)
+  if (live.length === 0) { out(JSON.stringify({ decision: 'block', reason: `[dispatch-guard] ${follow}` })); return }
+  const lines = live.slice(0, 3).map(x => x.line)
+  if (live.length > 3) lines.push(`+${live.length - 3} more`)
+  const back = `[dispatch-guard] ${lines.join(' | ')} | ${DG_SENDBACK_TAIL}`
+  out(JSON.stringify({ decision: 'block', reason: follow === undefined ? back : `${back} | ${follow}` }))
 }
 
 export async function main(event, raw) {
