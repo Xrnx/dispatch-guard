@@ -1645,7 +1645,7 @@ export const postSendAsk = (o: { footers: boolean; prevention?: boolean; sleep?:
   // 0.6.61: the full Efficiency/Leap definitions live here (J's preferences, edited 30 Nov 12:58, no longer ask for them in the reply).
   if (o.footers) body.push(`Efficiency: one fact about what this reply or its work lacked, incl. whether it could have reached J sooner; cheap and reversible → fix it now, ending "done in <where>". Leap: one non-obvious idea beyond the next step (reframes the problem, links projects or removes a recurring cost), citing the event that shows the need; check /topics/leap-criteria.md first: a reversible leap matching an accepted pattern → do it and report it; else end it "(proposal, needs J)"; log J\'s accept or reject and reason there. Add **Efficiency:** or **Leap:** lines only if worth J\'s time.`)
   const parts: string[] = []
-  if (body.length > 0) parts.push(`Post-send: J already has your reply. Never repeat it. ${body.join(' ')} Send at most ONE short follow-up message with only these lines (the corrected line only, not the whole reply); it is not checked again. ${POSTSEND_NONE}`)
+  if (body.length > 0) parts.push(`Post-send: J already has your reply. Never repeat it. ${body.join(' ')} Send at most ONE short follow-up message with only these lines (only the words that change; never repeat a line already sent); it is not checked again. ${POSTSEND_NONE}`)
   if (o.sleep !== undefined) parts.push(`${body.length > 0 ? '' : 'Post-send: '}${o.sleep} Do this write now, silently.${body.length > 0 ? '' : ` ${POSTSEND_NONE}`}`)
   return parts.length === 0 ? undefined : parts.join(' ')
 }
@@ -2404,7 +2404,7 @@ async function upsertRows($: EngineInterface, rows: { id: string; data: unknown 
 export const STATS_KEY = 'deepStats'
 // 0.6.22: tools whose calls change nothing (left out of the auto-evidence digest).
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
-export const PLUGIN_VERSION = '0.6.75'
+export const PLUGIN_VERSION = '0.6.76'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
 export const CHANGELOG_LINE = 'the scoreboard-flush relay line (both the file form and the inline form) adds "Send every entry, even one you know is already on the Scoreboard: its refusal is what clears it from the queue", because a row left out of every resend was never refused and so never left the queue (f-auto-dg0651, queued since 27 Nov); wording only, no check added or loosened'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
