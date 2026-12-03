@@ -2406,7 +2406,7 @@ export const STATS_KEY = 'deepStats'
 export const READ_ONLY_TOOL = /^(?:Read|Glob|Grep|ToolSearch|TaskGet|TaskList|WebSearch|WebFetch)$|(?:^|__)memory_(?:read|list)$/
 export const PLUGIN_VERSION = '0.6.76'
 // 0.6.29 version row: this version's CHANGELOG line (tools/build-zip.sh fails unless CHANGELOG.md has "- <PLUGIN_VERSION>: <CHANGELOG_LINE>").
-export const CHANGELOG_LINE = 'the scoreboard-flush relay line (both the file form and the inline form) adds "Send every entry, even one you know is already on the Scoreboard: its refusal is what clears it from the queue", because a row left out of every resend was never refused and so never left the queue (f-auto-dg0651, queued since 27 Nov); wording only, no check added or loosened'
+export const CHANGELOG_LINE = 'the post-send ask now reads "with only these lines (only the words that change; never repeat a line already sent)", matching the companion 0.6.82 send-backs (J 3 Dec, "D4 yes"); wording only, no check added or loosened; main plugin only'
 // 0.6.54: set per release to the category its main fix targets (problemLabel names). It sat at 'unchecked reply' from 0.6.36 to 0.6.53, so flush and judge releases were filed as unchecked-reply fixes.
 export const FIX_CATEGORY = 'hook check'
 export const VERSION_ROW_KEY = 'fixesRowVersion' // the last PLUGIN_VERSION whose fixes row was queued
