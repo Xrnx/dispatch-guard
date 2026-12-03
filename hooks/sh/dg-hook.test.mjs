@@ -1066,17 +1066,11 @@ test('0.6.83 post-send ask: a rule flag blocks with the flag only; the ask goes 
   assert.ok(existsSync(pendingFile(sb))); assert.ok(existsSync(join(sb.dirs.state + '-digest', 's1.stop.md')))
   assert.match(prompt(sb, 'next', 'p2').out, /Post-send/)
 })
-test('0.6.83 post-send ask: none on a turn with no calls or only read-only calls; still set after a Bash write', () => {
+test('0.6.85 post-send ask: also set on a turn with no calls or only read-only calls, and never blocks', () => {
   const none = sandbox(); prompt(none, 'go', 'p1')
-  assert.equal(stop(none, LONG, { prompt_id: 'p1' }).out, ''); assert.equal(existsSync(pendingFile(none)), false)
-  const ro = sandbox(); prompt(ro, 'go', 'p1')
-  for (const [n, i] of [['Read', { file_path: '/f' }], ['Glob', { pattern: '*' }], ['Grep', { pattern: 'x' }], ['ToolSearch', { query: 'q' }], ['TaskGet', {}], ['TaskList', {}], ['Skill', { skill: 'x' }], ['mcp__memory__memory_read', { path: '/p' }], ['mcp__memory__memory_list', {}], ['mcp__claude_ai__conversation_search', { query: 'q' }], ['mcp__claude_ai__recent_chats', {}], ['mcp__claude_ai__read_conversation', {}]]) tool(ro, n, i)
-  assert.equal(stop(ro, LONG, { prompt_id: 'p1' }).out, ''); assert.equal(existsSync(pendingFile(ro)), false)
-  assert.equal(prompt(ro, 'next', 'p2').out, '')
-  tool(ro, 'Bash', { command: 'git commit -m x' }) // a write
-  stop(ro, LONG, { prompt_id: 'p2' }); assert.ok(existsSync(pendingFile(ro)))
-  const w = sandbox(); prompt(w, 'go', 'p1'); tool(w, 'Edit', { file_path: '/f' }); tool(w, 'Read', { file_path: '/g' })
-  stop(w, LONG, { prompt_id: 'p1' }); assert.ok(existsSync(pendingFile(w)))
+  assert.equal(stop(none, LONG, { prompt_id: 'p1' }).out, ''); assert.ok(existsSync(pendingFile(none)))
+  const ro = sandbox(); prompt(ro, 'go', 'p1'); tool(ro, 'Read', { file_path: '/f' }); tool(ro, 'mcp__memory__memory_read', { path: '/p' })
+  assert.equal(stop(ro, LONG, { prompt_id: 'p1' }).out, ''); assert.ok(existsSync(pendingFile(ro)))
 })
 test('0.6.81 follow-up: silent when there is nothing to add (short reply, or both lines already there)', async () => {
   const { followUpAsk } = await import('./dg-hook.mjs')
