@@ -444,16 +444,14 @@ test('item 5: the main hooks.json lists the hooks module only (0.6.68); the comp
   assert.deepEqual(h.modules, ['./register.ts'])
   assert.deepEqual(Object.keys(h.hooks), [])
   const s = JSON.parse(readFileSync(join(HERE, '..', '..', 'sh-plugin', 'hooks.json'), 'utf8'))
-  assert.deepEqual(Object.keys(s.hooks).sort(), ['PostToolUse', 'PostToolUseFailure', 'PreCompact', 'SessionStart', 'Stop', 'UserPromptSubmit'])
+  assert.deepEqual(Object.keys(s.hooks).sort(), ['PostToolUse', 'PostToolUseFailure', 'PreCompact', 'PreToolUse', 'SessionStart', 'Stop', 'UserPromptSubmit'])
   assert.equal(s.modules, undefined)
-  for (const ev of ['UserPromptSubmit', 'PostToolUse', 'PostToolUseFailure']) assert.match(s.hooks[ev][0].hooks[0].command, new RegExp(`dg-hook\\.mjs" ${ev}$`))
+  for (const ev of ['UserPromptSubmit', 'PreToolUse', 'PostToolUse', 'PostToolUseFailure']) assert.match(s.hooks[ev][0].hooks[0].command, new RegExp(`dg-hook\\.mjs" ${ev}$`))
 })
-test('item 5: PreToolUse is ignored by the script (silent, no state) and the save-gate code is gone', () => {
+test('item 5: PreToolUse is silent (never blocks, prints nothing; 0.6.83 records the attempt) and the save-gate code is gone', () => {
   const sb = sandbox(); prompt(sb, 'go', 'p1')
-  const before = sb.files().map(f => statSync(join(sb.dirs.state, f)).size)
   const r = sb.run('PreToolUse', { tool_name: 'mcp__memory__memory_write', tool_input: { path: '/preferences.md', content: 'x' } })
-  assert.equal(r.out, ''); assert.equal(r.code, 0)
-  assert.deepEqual(sb.files().map(f => statSync(join(sb.dirs.state, f)).size), before)
+  assert.equal(r.out, ''); assert.equal(r.code, 0); assert.equal(r.err, '')
   assert.equal(C.saveGateHit, undefined); assert.equal(C.SAVE_GATE_MATCHER, undefined)
   assert.equal(readFileSync(join(HERE, 'dg-hook.mjs'), 'utf8').includes('save-gate'), false)
 })
@@ -699,12 +697,12 @@ test('0.6.73 digest: a long command and a long result keep their tail as well as
 test('digest: atomic write leaves no temp file', () => {
   const { sb, dir } = dgBox()
   prompt(sb, 'hi', 'p1'); for (let i = 0; i < 5; i++) tool(sb, 'Read', { file_path: `/x${i}` })
-  assert.deepEqual(readdirSync(dir), ['s1.md'])
+  assert.deepEqual(readdirSync(dir), ['s1.hist.md', 's1.md']) // 0.6.83: J's message goes to the history file
 })
 test('digest: session_id is sanitised in the file name', () => {
   const { sb, dir } = dgBox()
   sb.setSid('a/b.c d'); prompt(sb, 'hi', 'p1')
-  assert.deepEqual(readdirSync(dir), ['a_b_c_d.md'])
+  assert.deepEqual(readdirSync(dir), ['a_b_c_d.hist.md', 'a_b_c_d.md'])
 })
 test('digest: silent and no file with the mod active, no session_id, or an unwritable dir', () => {
   const { sb, dir } = dgBox()
@@ -906,11 +904,11 @@ test('0.6.76 lookup file: full search and fetch results go to <sid>.web.md, othe
   assert.match(w, /=== LOOKUP \S+ WebSearch \| in: \{"query":"titanium keycaps"\} ===/)
   assert.ok(w.includes('MIDDLE-FACT titanium TC4'))
   assert.ok(!w.includes('NOT-A-LOOKUP')); assert.ok(!w.includes('FAILED-FETCH'))
-  const dg = readFileSync(join(sb.dirs.state + '-digest', files.find(f => f.endsWith('.md') && !f.endsWith('.web.md'))), 'utf8')
+  const dg = readFileSync(join(sb.dirs.state + '-digest', files.find(f => f.endsWith('.md') && !f.endsWith('.web.md') && !f.endsWith('.hist.md'))), 'utf8')
   assert.ok(!dg.includes('MIDDLE-FACT')); assert.match(dg, /ending \.web\.md/)
   const hooks = JSON.parse(readFileSync(new URL('../../sh-plugin/hooks.json', import.meta.url), 'utf8'))
   const agent = hooks.hooks.Stop.flatMap(h => h.hooks).find(h => h.type === 'agent')
-  assert.match(agent.prompt, /Read the same path ending <S>\.hist\.md[^.]*<S>\.web\.md/) // 0.6.80: one sentence names both files
+  assert.match(agent.prompt, /Read <S>\.hist\.md beside it[^.]*<S>\.web\.md/) // 0.6.80: one sentence names both files
 })
 test('0.6.76 lookup file: stays bounded, newest results kept from an entry start', () => {
   const sb = sandbox(); prompt(sb, 'go', 'p1')
@@ -961,16 +959,16 @@ test('0.6.80 history: a new prompt moves the ending turn\'s calls to <sid>.hist.
   prompt(sb, 'check the release steps', 'p1')
   tool(sb, 'mcp__memory__memory_read', { path: '/areas/x.md' }, 'Release steps: build zip, HASHMATCH-42 compare by hash')
   tool(sb, 'Read', { file_path: '/work/notes.txt' }, 'NOTES-BODY')
-  assert.equal(histOf(dir), '') // the turn is still open: its calls are in the digest only
+  assert.ok(!histOf(dir).includes('NOTES-BODY')) // the turn is still open: its calls are in the digest only (J's message is already in the history)
   const r = prompt(sb, 'and the next one?', 'p2')
   assert.equal(r.out, '') // no card twice, nothing printed for the history
   const h = histOf(dir)
-  assert.match(h, /^\n=== TURN \S+ \| J asked: check the release steps ===\n1\. mcp__memory__memory_read \| in: \{"path":"\/areas\/x\.md"\} \| ok \| out: Release steps: build zip, HASHMATCH-42/)
+  assert.match(h, /\n=== TURN \S+ \| J asked: check the release steps ===\n1\. mcp__memory__memory_read \| in: \{"path":"\/areas\/x\.md"\} \| ok \| out: Release steps: build zip, HASHMATCH-42/)
   assert.match(h, /2\. Read \| in: \{"file_path":"\/work\/notes\.txt"\} \| ok \| out: NOTES-BODY/)
   const d = read()
   assert.match(d, /== TOOL CALLS THIS TURN[^\n]*\n\(none\)/); assert.match(d, /ending \.hist\.md/)
   prompt(sb, 'third', 'p3') // a turn with no calls adds nothing
-  assert.equal(histOf(dir), h)
+  assert.equal((histOf(dir).match(/=== TURN /g) ?? []).length, 1) // a turn with no calls adds no TURN block
 })
 test('0.6.80 history: search and fetch results are not repeated (pointer to .web.md); failed calls and subagent tags kept', () => {
   const { sb, dir } = dgBox()
@@ -990,7 +988,7 @@ test('0.6.80 history: the judge\'s own digest reads are not recorded', () => {
   tool(sb, 'Read', { file_path: join(dir, 's1.md') }, 'DIGEST-SELF')
   tool(sb, 'Read', { file_path: join(dir, 's1.hist.md') }, 'HIST-SELF')
   prompt(sb, 'next', 'p2')
-  assert.equal(histOf(dir), '')
+  assert.ok(!histOf(dir).includes('=== TURN ') && !histOf(dir).includes('SELF'))
 })
 test('0.6.80 history: bounded at 30,000 chars, newest turns kept from a turn header', () => {
   const { sb, dir } = dgBox()
@@ -998,7 +996,7 @@ test('0.6.80 history: bounded at 30,000 chars, newest turns kept from a turn hea
   prompt(sb, 'last', 'p99')
   const h = histOf(dir)
   assert.ok(h.length <= 30_000, String(h.length))
-  assert.match(h, /^\(older turns dropped\)\n=== TURN /)
+  assert.match(h, /^\(older turns dropped\)\n=== (TURN|J MESSAGE) /)
   assert.ok(h.includes('T25-1')); assert.ok(!h.includes('T1-0 '))
   assert.ok(!readdirSync(dir).some(f => f.includes('.tmp-')))
 })
@@ -1025,11 +1023,11 @@ test('0.6.80 replay (3 Dec pattern): prior-turn-only evidence is in the judge\'s
   const agent = JSON.parse(readFileSync(new URL('../../sh-plugin/hooks.json', import.meta.url), 'utf8')).hooks.Stop.flatMap(h => h.hooks).find(h => h.type === 'agent')
   const a = agent.prompt.split('SECTION B (turn-end check)')[0]
   assert.match(a, /<S>\.hist\.md/)
-  assert.match(a, /A call there backs a claim as one this turn would/)
-  assert.match(a, /never Read any other path to check a claim/)
-  assert.match(a, /never treat a file or memory as read unless a recorded call read it/)
-  assert.match(a, /never flag because you cannot open a source yourself/)
-  assert.match(a, /flag only what none of them backs/) // the check is not loosened: no evidence anywhere -> still flagged
+  assert.match(a, /A call there counts like one this turn/)
+  assert.match(a, /never Read other paths to check a claim/)
+  assert.match(a, /treat a file or memory as read unless a call read it/)
+  assert.match(a, /flag for a source you cannot open/)
+  assert.match(a, /flag only what none backs/) // the check is not loosened: no evidence anywhere -> still flagged
 })
 test('0.6.80 history: a read keeps head and tail 1,000 chars each; other tools keep 300 each (as the digest)', () => {
   const { sb, dir, read } = dgBox()
@@ -1046,16 +1044,39 @@ test('0.6.80 history: a read keeps head and tail 1,000 chars each; other tools k
 
 // 0.6.81 post-send Efficiency/Leap follow-up (ported from the mod's postSendAsk, medium mode).
 const LONG = Array.from({ length: 12 }, (_, i) => `Line ${i}: checked the clause numbering and cross references in schedule ${i} against the base draft.`).join('\n')
-test('0.6.81 follow-up: a substantive reply gets one Efficiency/Leap ask, once per turn', () => {
-  const sb = sandbox(); prompt(sb, 'go', 'p1')
-  const r = blocked(stop(sb, LONG, { prompt_id: 'p1' }))
-  assert.match(r.reason, /^\[dispatch-guard\] Post-send: J already has your reply\. Never repeat it\. Efficiency: /)
-  assert.match(r.reason, /Add \*\*Efficiency:\*\* or \*\*Leap:\*\* lines only if worth J's time\./)
-  assert.match(r.reason, /at most ONE short follow-up message/)
-  assert.equal(stop(sb, LONG, { prompt_id: 'p1' }).out, '') // second Stop of the same turn: silent
-  assert.equal(stop(sb, LONG, { prompt_id: 'p1', stop_hook_active: true }).out, '') // the follow-up itself is never re-asked
-  prompt(sb, 'next', 'p2')
-  assert.match(blocked(stop(sb, LONG, { prompt_id: 'p2' })).reason, /Post-send/) // a new J turn asks again
+const work = (sb) => tool(sb, 'Bash', { command: 'make build' }, 'built') // a non-read-only call
+const pendingFile = (sb, sid = 's1') => join(sb.dirs.state, `${sid}.postask`)
+test('0.6.83 post-send ask: a substantive reply after tool work never blocks; it waits in a marker and rides the next prompt once', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1'); work(sb)
+  assert.equal(stop(sb, LONG, { prompt_id: 'p1' }).out, '') // no block, no forced turn
+  assert.ok(existsSync(pendingFile(sb)))
+  assert.equal(existsSync(join(sb.dirs.state + '-digest', 's1.stop.md')), false) // SECTION C marker only when the hook blocks: the agent judge still runs
+  const n = prompt(sb, 'next', 'p2')
+  assert.match(n.out, /^\[dispatch-guard\] Post-send: J already has your previous reply\. Never repeat it\. Efficiency: /)
+  assert.match(n.out, /put it as an \*\*Efficiency:\*\* or \*\*Leap:\*\* line at the end of your reply to this message; otherwise add nothing and do not mention it\./)
+  assert.doesNotMatch(n.out, /follow-up message|visible output|Nothing to add/)
+  assert.equal(existsSync(pendingFile(sb)), false) // cleared: delivered once
+  assert.equal(prompt(sb, 'third', 'p3').out, '') // a second prompt carries no ask
+})
+test('0.6.83 post-send ask: a rule flag blocks with the flag only; the ask goes to the marker', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1'); work(sb)
+  const r = blocked(stop(sb, `${LONG}\nWant me to push it if you like?${PAD}`, { prompt_id: 'p1' }))
+  assert.match(r.reason, /offer-guard/); assert.doesNotMatch(r.reason, /Post-send/)
+  assert.match(r.reason, /Reply with only the words that change, one short line per flag; never repeat a line already sent\.$/)
+  assert.ok(existsSync(pendingFile(sb))); assert.ok(existsSync(join(sb.dirs.state + '-digest', 's1.stop.md')))
+  assert.match(prompt(sb, 'next', 'p2').out, /Post-send/)
+})
+test('0.6.83 post-send ask: none on a turn with no calls or only read-only calls; still set after a Bash write', () => {
+  const none = sandbox(); prompt(none, 'go', 'p1')
+  assert.equal(stop(none, LONG, { prompt_id: 'p1' }).out, ''); assert.equal(existsSync(pendingFile(none)), false)
+  const ro = sandbox(); prompt(ro, 'go', 'p1')
+  for (const [n, i] of [['Read', { file_path: '/f' }], ['Glob', { pattern: '*' }], ['Grep', { pattern: 'x' }], ['ToolSearch', { query: 'q' }], ['TaskGet', {}], ['TaskList', {}], ['Skill', { skill: 'x' }], ['mcp__memory__memory_read', { path: '/p' }], ['mcp__memory__memory_list', {}], ['mcp__claude_ai__conversation_search', { query: 'q' }], ['mcp__claude_ai__recent_chats', {}], ['mcp__claude_ai__read_conversation', {}]]) tool(ro, n, i)
+  assert.equal(stop(ro, LONG, { prompt_id: 'p1' }).out, ''); assert.equal(existsSync(pendingFile(ro)), false)
+  assert.equal(prompt(ro, 'next', 'p2').out, '')
+  tool(ro, 'Bash', { command: 'git commit -m x' }) // a write
+  stop(ro, LONG, { prompt_id: 'p2' }); assert.ok(existsSync(pendingFile(ro)))
+  const w = sandbox(); prompt(w, 'go', 'p1'); tool(w, 'Edit', { file_path: '/f' }); tool(w, 'Read', { file_path: '/g' })
+  stop(w, LONG, { prompt_id: 'p1' }); assert.ok(existsSync(pendingFile(w)))
 })
 test('0.6.81 follow-up: silent when there is nothing to add (short reply, or both lines already there)', async () => {
   const { followUpAsk } = await import('./dg-hook.mjs')
@@ -1067,17 +1088,53 @@ test('0.6.81 follow-up: silent when there is nothing to add (short reply, or bot
   assert.ok(followUpAsk(Array.from({ length: 5 }, (_, i) => `- item ${i}`).join('\n'))) // 5 list lines count
   assert.match(followUpAsk(`${LONG}\n**Leap:** x`), /Post-send/) // one line present: still asked
 })
-test('0.6.81 follow-up: never blocks or redoes the reply; rides the one send-back when checks also fire', () => {
-  const sb = sandbox(); prompt(sb, 'go', 'p1')
-  const r = blocked(stop(sb, `${LONG}\nWant me to push it if you like?${PAD}`, { prompt_id: 'p1' }))
-  assert.match(r.reason, /offer-guard[\s\S]*Reply with only the words that change, one short line per flag; never repeat a line already sent\. \| \[?Post-send: J already has your reply\. Never repeat it\./)
-  assert.ok(!/rewrite|redo|resend|whole reply again/i.test(r.reason.replace('not the whole reply', '')))
-  assert.equal(stop(sb, LONG, { prompt_id: 'p1' }).out, '') // one interruption per turn, whatever its kind
-  const sbm = sandbox(); writeFileSync(join(sbm.dirs.mod, 'dispatch-guard_synced-x.json'), '{}'); prompt(sbm, 'go', 'p1')
-  assert.equal(stop(sbm, LONG, { prompt_id: 'p1' }).out, '') // the mod is live: the companion stays silent
+test('0.6.83 post-send ask: no marker when the reply is short or already has both lines; the mod live -> silent', () => {
+  const sb = sandbox(); prompt(sb, 'go', 'p1'); work(sb)
+  stop(sb, 'Done: pushed.\nNothing else open.', { prompt_id: 'p1' }); assert.equal(existsSync(pendingFile(sb)), false)
+  const sbm = sandbox(); writeFileSync(join(sbm.dirs.mod, 'dispatch-guard_synced-x.json'), '{}'); prompt(sbm, 'go', 'p1'); work(sbm)
+  assert.equal(stop(sbm, LONG, { prompt_id: 'p1' }).out, ''); assert.equal(existsSync(pendingFile(sbm)), false)
   const bad = sandbox(); prompt(bad, 'go', 'p1')
   const rb = bad.run('Stop', { stop_hook_active: false, last_assistant_message: LONG, prompt_id: 'p1', background_tasks: 'x' })
   assert.equal(rb.code, 0)
+})
+test('0.6.83 item 1: a call with PreToolUse but no result is listed as attempted, no result recorded; a call with a result is not', () => {
+  const { sb, dir, read } = dgBox()
+  prompt(sb, 'release it', 'p1')
+  const cmd = { command: 'git push origin release-sh-0.6.82' }
+  assert.equal(sb.run('PreToolUse', { tool_name: 'Bash', tool_input: cmd, prompt_id: 'p1' }).out, '')
+  sb.run('PreToolUse', { tool_name: 'Read', tool_input: { file_path: '/ok.txt' }, prompt_id: 'p1' })
+  tool(sb, 'Read', { file_path: '/ok.txt' }, 'fine')
+  const d = read()
+  assert.match(d, /\d+\. attempted: Bash \{"command":"git push origin release-sh-0\.6\.82"\} \| no result recorded \(refused or failed\)/)
+  assert.ok(!/attempted: Read/.test(d)); assert.match(d, /Read \| in: \{"file_path":"\/ok\.txt"\} \| ok/)
+  sb.run('PreToolUse', { tool_name: 'Agent', tool_input: { description: 'build' }, prompt_id: 'p1' })
+  fail(sb, 'Agent', { description: 'build' }, 'Permission for this action was denied by the Claude Code auto mode classifier')
+  assert.match(read(), /Agent \| in: \{"description":"build"\} \| error \| out: Permission for this action was denied/) // a failed call keeps tool, input and the error text
+  prompt(sb, 'next', 'p2')
+  assert.match(histOf(dir), /attempted: Bash .*release-sh-0\.6\.82.* \| no result recorded \(refused or failed\)/) // earlier turns keep it too
+})
+test('0.6.83 item 2: each J message goes to the history file at UserPromptSubmit (3,000 chars, head and tail), for any later turn', () => {
+  const { sb, dir } = dgBox()
+  prompt(sb, 'measured: 11,095,261 cached tokens over 48 requests', 'p1')
+  prompt(sb, 'what per step?', 'p2'); prompt(sb, 'and now?', 'p3')
+  const h = histOf(dir)
+  assert.match(h, /\n=== J MESSAGE \S+ [^\n]*===\nmeasured: 11,095,261 cached tokens over 48 requests\n/)
+  assert.ok(h.includes('what per step?'))
+  const big = `HEADWORD ${'m'.repeat(5000)} TAILWORD`
+  prompt(sb, big, 'p4')
+  const h2 = histOf(dir)
+  assert.ok(h2.includes('HEADWORD') && h2.includes('TAILWORD') && h2.includes('[... cut ...]'))
+  assert.ok(!h2.includes('m'.repeat(1600)))
+  assert.ok(h2.length <= 30_000)
+})
+test('0.6.83 item 3 + 1 + 2: SECTION A wording (labelled claims, attempted lines, J figures) is in the agent prompt, which stays under 5100 chars', () => {
+  const agent = JSON.parse(readFileSync(new URL('../../sh-plugin/hooks.json', import.meta.url), 'utf8')).hooks.Stop.flatMap(h => h.hooks).find(h => h.type === 'agent')
+  const a = agent.prompt.split('SECTION B (turn-end check)')[0]
+  assert.match(a, /or a claim the reply labels inferred, unverified, an estimate or its own count\/read-back \(\(a\) still applies\)/)
+  assert.match(a, /An "attempted:" line backs only that the call was attempted and refused or failed\./)
+  assert.match(a, /A figure or fact in any J message this chat is sourced, as is arithmetic on them\./)
+  assert.match(a, /\(earlier turns' calls, J's messages\)/)
+  assert.ok(agent.prompt.length < 5100, String(agent.prompt.length))
 })
 test('0.6.81 one interruption per turn: a command-hook send-back leaves the marker the agent hook checks before any ok false; a new prompt clears it', () => {
   const hooks = JSON.parse(readFileSync(new URL('../../sh-plugin/hooks.json', import.meta.url), 'utf8'))
