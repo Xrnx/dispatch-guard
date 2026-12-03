@@ -269,6 +269,9 @@ const respText = (r) => typeof r === 'string' ? r : short(r, 400_000)
 // ---- digest for the judge ----------------------------------------------------------------------------------------------
 const dgId = (sid) => String(sid).replace(/[^A-Za-z0-9_-]/g, '_')
 export const digestPath = (sid) => join(DIGEST_DIR, `${dgId(sid)}.md`)
+// 0.6.81 one interruption per turn: written when this hook sends anything at Stop; the agent Stop hook (SECTION C) reads it before any ok:false; each prompt clears it.
+export const stopMarkPath = (sid) => join(DIGEST_DIR, `${dgId(sid)}.stop.md`)
+const markStop = (sid, key) => { try { if (mkBounded(DIGEST_DIR)) writeFileSync(stopMarkPath(sid), `${key} ${new Date().toISOString()}\n`) } catch (e) { logError(e) } }
 const oneLine = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n)
 // J's words only: no system-reminder or other non-J blocks (jText), no lines this hook injected itself.
 const dgAsk = (prompt) => C.jText(prompt).split('\n').filter(l => !/^\s*\[dispatch-guard/.test(l)).join('\n').trim()
@@ -456,6 +459,7 @@ function onPrompt(inp, sid) {
   const nowD = new Date()
   for (const f of [`${safeId(sid)}.card`, `${safeId(sid)}.json`]) { try { utimesSync(join(STATE_BASE, f), nowD, nowD) } catch { /* absent */ } }
   const st = loadState(sid)
+  try { unlinkSync(stopMarkPath(sid)) } catch { /* absent */ }
   const prompt = String(inp.prompt ?? '')
   const j = C.jText(prompt)
   const ev = {
@@ -635,6 +639,7 @@ async function onStop(inp, sid) {
   if (r !== null) appendEvent(sid, { k: 'stop', t: new Date().toISOString(), pid: t.pid, key, dark: r.dark, own: text.slice(0, 20_000), carry: r.carry.map(x => x.line), follow: follow !== undefined })
   if (live.length === 0 && follow === undefined) return
   if (!claim(blkName(sid, key))) return // already interrupted this turn (or the marker cannot be written): stay silent
+  markStop(sid, key)
   if (live.length === 0) { out(JSON.stringify({ decision: 'block', reason: `[dispatch-guard] ${follow}` })); return }
   const lines = live.slice(0, 3).map(x => x.line)
   if (live.length > 3) lines.push(`+${live.length - 3} more`)

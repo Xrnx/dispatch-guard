@@ -1079,3 +1079,20 @@ test('0.6.81 follow-up: never blocks or redoes the reply; rides the one send-bac
   const rb = bad.run('Stop', { stop_hook_active: false, last_assistant_message: LONG, prompt_id: 'p1', background_tasks: 'x' })
   assert.equal(rb.code, 0)
 })
+test('0.6.81 one interruption per turn: a command-hook send-back leaves the marker the agent hook checks before any ok false; a new prompt clears it', () => {
+  const hooks = JSON.parse(readFileSync(new URL('../../sh-plugin/hooks.json', import.meta.url), 'utf8'))
+  const a = hooks.hooks.Stop.flatMap(h => h.hooks).find(h => h.type === 'agent')
+  assert.ok(a.prompt.includes('SECTION C: before any ok false, Read <S>.stop.md beside the digest; if it exists, return {"ok":true}.'))
+  assert.ok(a.prompt.indexOf('SECTION C') < a.prompt.indexOf('SECTION A (evidence rules)'))
+  const sb = sandbox(); sb.setSid('s/1'); prompt(sb, 'go', 'p1')
+  const mark = join(sb.dirs.state + '-digest', 's_1.stop.md') // <S> as the agent prompt derives it
+  // both would fire: the rule check (offer) and the agent's section B (an offer is work left open)
+  const r = blocked(stop(sb, `${LONG}\nWant me to push it if you like?${PAD}`, { prompt_id: 'p1' }))
+  assert.match(r.reason, /offer-guard/)
+  assert.ok(existsSync(mark), 'marker written with the send-back')
+  assert.equal(stop(sb, LONG, { prompt_id: 'p1' }).out, '') // and the command hook itself stays silent for the rest of the turn
+  prompt(sb, 'next', 'p2')
+  assert.ok(!existsSync(mark), 'a new J prompt clears it')
+  assert.equal(stop(sb, 'Done: pushed.\nNothing else open.', { prompt_id: 'p2' }).out, '')
+  assert.ok(!existsSync(mark), 'a silent Stop writes no marker, so the agent hook may still speak')
+})
