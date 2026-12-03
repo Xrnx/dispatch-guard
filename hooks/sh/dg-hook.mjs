@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // dispatch-guard settings-hook: runs the core checks as plain command hooks in chats where the plugin's hooks module (hooks/register.ts) does not load.
 // Medium mode only (no save gate: that is deep-mode only).
-// Usage: node "${CLAUDE_PLUGIN_ROOT}/hooks/sh/dg-hook.mjs" <UserPromptSubmit|PostToolUse|PostToolUseFailure|Stop|SessionStart|PreCompact>   (hook JSON on stdin)
+// Usage: node "${CLAUDE_PLUGIN_ROOT}/hooks/sh/dg-hook.mjs" <UserPromptSubmit|PreToolUse|PostToolUse|PostToolUseFailure|Stop|SessionStart|PreCompact>   (hook JSON on stdin)
 // Never throws to the user: any error -> exit 0, silent, error appended to <state dir>/errors.log.
 //
 // State is safe under concurrent hook processes with no locking on the hot path:
@@ -152,9 +152,18 @@ function apply(st, ev) {
       if (ev.carryTaken > 0) st.carry = st.carry.slice(ev.carryTaken)
       return
     }
+    case 'pre': { // 0.6.83: a call attempted; removed again when its result (PostToolUse or PostToolUseFailure) is recorded
+      if (!st.turn) { st.turn = newTurn(ev.pid ?? 'unknown', ''); st.turn.early = true }
+      const t = st.turn
+      t.pre = Array.isArray(t.pre) ? t.pre : []
+      t.pre.push({ tool: ev.tool, in: ev.in })
+      if (t.pre.length > DG_KEEP) t.pre.splice(0, t.pre.length - DG_KEEP)
+      return
+    }
     case 'post': {
       if (!st.turn) { st.turn = newTurn(ev.pid ?? 'unknown', ''); st.turn.early = true }
       const t = st.turn
+      if (Array.isArray(t.pre) && ev.call) { const i = t.pre.findIndex(x => x.tool === ev.call.tool && x.in === ev.call.input); if (i >= 0) t.pre.splice(i, 1) }
       if (ev.dg) { t.dg = Array.isArray(t.dg) ? t.dg : []; t.dg.push(ev.dg); if (t.dg.length > DG_KEEP) t.dg.splice(0, t.dg.length - DG_KEEP) }
       st.calls.push({ ...ev.call, t: ev.t, pid: t.pid })
       if (st.calls.length > MAX_CALLS) st.calls.splice(0, st.calls.length - MAX_CALLS)
@@ -270,6 +279,8 @@ const respText = (r) => typeof r === 'string' ? r : short(r, 400_000)
 const dgId = (sid) => String(sid).replace(/[^A-Za-z0-9_-]/g, '_')
 export const digestPath = (sid) => join(DIGEST_DIR, `${dgId(sid)}.md`)
 // 0.6.81 one interruption per turn: written when this hook sends anything at Stop; the agent Stop hook (SECTION C) reads it before any ok:false; each prompt clears it.
+// 0.6.83 (J 3 Dec "D1 yes"): the post-send ask never blocks a Stop; it waits in this marker and rides J's next prompt (once).
+export const pendingAskPath = (sid) => join(STATE_BASE, `${safeId(sid)}.postask`)
 export const stopMarkPath = (sid) => join(DIGEST_DIR, `${dgId(sid)}.stop.md`)
 const markStop = (sid, key) => { try { if (mkBounded(DIGEST_DIR)) writeFileSync(stopMarkPath(sid), `${key} ${new Date().toISOString()}\n`) } catch (e) { logError(e) } }
 const oneLine = (s, n) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n)
@@ -284,6 +295,9 @@ const newest = (lines, room, what) => {
   if (kept.length === 1 && kept[0].length > room) kept = [kept[0].slice(0, Math.max(0, room))]
   return dropped > 0 ? [`(${dropped} earlier ${what} omitted)`, ...kept] : kept
 }
+// 0.6.83 (J 3 Dec "Yes"): a call refused by a permission check before it ran fires neither PostToolUse nor PostToolUseFailure (this session's event log
+// holds no event for the refused calls), so PreToolUse records each attempt; an attempt with no later result is listed here.
+export const attemptLines = (turn, n = 0) => (Array.isArray(turn?.pre) ? turn.pre : []).map((x, i) => `${n + i + 1}. attempted: ${x.tool} ${x.in} | no result recorded (refused or failed)`)
 export const buildDigest = (st) => {
   const t = st.turn ?? newTurn('unknown', '')
   const dg = Array.isArray(t.dg) ? t.dg : []
@@ -297,6 +311,7 @@ export const buildDigest = (st) => {
   const agents = ['== AGENT LAUNCHES THIS TURN ==', ...(agAll.length > 0 ? newest(agAll, DG_AGENT_CAP, 'launches') : ['(none)'])]
   const fixed = [head, ask, prev, sent, agents].map(b => b.join('\n')).join('\n\n')
   const callLines = dg.map((d, i) => `${i + 1}. ${d.tool}${d.sub !== undefined ? ` [${d.sub}]` : ''} | in: ${d.input} | ${d.ok} | out: ${d.res}`)
+  callLines.push(...attemptLines(t, dg.length))
   const room = DIGEST_CAP - fixed.length - 60
   const calls = ['== TOOL CALLS THIS TURN (in order; newest kept) ==', ...(callLines.length > 0 ? newest(callLines, Math.max(0, room), 'calls') : ['(none)'])]
   return `${fixed}\n\n${calls.join('\n')}\n`.slice(0, DIGEST_CAP)
@@ -331,24 +346,36 @@ const appendLookup = (sid, tool, input, rtext, sub) => {
 const DG_HIST_CAP = 30_000
 const DG_HIST_KEEP = 20_000
 const DG_HIST_MARK = '\n=== TURN '
+// 0.6.83 (J 3 Dec "Yes"): each J message goes to the history file at UserPromptSubmit, so a figure J stated in any earlier message is checkable.
+// Chosen: 3,000 chars per message (head 1,500 + tail 1,500, cut marked), inside the same 30,000 cap / 20,000 keep; a trim cuts at either header.
+const DG_HIST_JMARK = '\n=== J MESSAGE '
+const DG_HIST_JMSG = 3000
+const DG_HIST_HEAD = /\n=== (TURN|J MESSAGE) /
 const DG_HIST_READ = /^Read$|memory_read$|read_file$|read_artifact$/
 const DG_HIST_READ_FIELD = 1000
 export const histPath = (sid) => join(DIGEST_DIR, `${dgId(sid)}.hist.md`)
 export const histBlock = (turn, when) => {
   const dg = Array.isArray(turn?.dg) ? turn.dg : []
-  if (dg.length === 0) return ''
+  if (dg.length === 0 && attemptLines(turn).length === 0) return ''
   const lines = dg.map((d, i) => `${i + 1}. ${d.tool}${d.sub !== undefined ? ` [${d.sub}]` : ''} | in: ${d.input} | ${d.ok} | out: ${DG_LOOKUP.test(d.tool) && d.ok === 'ok' ? '(full text in the .web.md file while kept there)' : (d.wide ?? d.res)}`)
+  lines.push(...attemptLines(turn, dg.length))
   return `${DG_HIST_MARK}${when} | J asked: ${oneLine(turn.ask, DG_PREV_CAP) || '(none recorded)'} ===\n${lines.join('\n')}\n`
 }
-const appendHist = (sid, turn) => {
+export const jMessageBlock = (text, when) => {
+  const t = String(text ?? '').trim()
+  if (t === '') return ''
+  const body = t.length <= DG_HIST_JMSG ? t : `${t.slice(0, DG_HIST_JMSG / 2)} [... cut ...] ${t.slice(-DG_HIST_JMSG / 2)}`
+  return `${DG_HIST_JMARK}${when} (J's words, any figure or fact in it is sourced) ===\n${body}\n`
+}
+const appendHist = (sid, turn, jMsg) => {
   try {
-    const block = histBlock(turn, new Date().toISOString())
+    const block = jMsg !== undefined ? jMessageBlock(jMsg, new Date().toISOString()) : histBlock(turn, new Date().toISOString())
     if (block === '' || !mkBounded(DIGEST_DIR)) return
     const p = histPath(sid)
     appendFileSync(p, block)
     if (statSync(p).size <= DG_HIST_CAP) return
     let tail = readFileSync(p, 'utf8').slice(-DG_HIST_KEEP)
-    const at = tail.indexOf(DG_HIST_MARK)
+    const at = tail.search(DG_HIST_HEAD)
     if (at > 0) tail = tail.slice(at)
     const tmp = `${p}.tmp-${randomBytes(4).toString('hex')}`
     writeFileSync(tmp, `(older turns dropped)${tail}`)
@@ -461,6 +488,8 @@ function onPrompt(inp, sid) {
   const st = loadState(sid)
   try { unlinkSync(stopMarkPath(sid)) } catch { /* absent */ }
   const prompt = String(inp.prompt ?? '')
+  let pendingAsk = false
+  try { unlinkSync(pendingAskPath(sid)); pendingAsk = true } catch { /* none pending */ } // cleared here, so it is delivered once
   const j = C.jText(prompt)
   const ev = {
     k: 'prompt', t: new Date().toISOString(), pid: String(inp.prompt_id ?? `p${Date.now()}`), j, text: prompt.slice(0, 500),
@@ -471,10 +500,12 @@ function onPrompt(inp, sid) {
   try { card = cardText() } catch (e) { logError(e) }
   // the card slot is claimed before anything is printed; if it cannot be claimed or written, nothing is printed
   if (card !== undefined && claim(`${safeId(sid)}.card`)) out(card)
+  if (pendingAsk) out(`[dispatch-guard] ${POSTSEND_ASK}\n`) // plain stdout, the route the card uses (UserPromptSubmit stdout reaches the model as context)
   const saved = appendEvent(sid, ev)
   // the turn that just ended goes to the history file; an "early" turn (a PostToolUse that raced this prompt) is this prompt's own
   const prev = st.turn
   if (saved && prev && !(prev.early === true && (prev.pid === ev.pid || prev.pid === 'unknown'))) appendHist(sid, prev)
+  if (saved) appendHist(sid, undefined, dgAsk(prompt)) // 0.6.83: J's message itself, for any later turn's judge
   if (saved && st.carry.length > 0) out(`${CARRY_PREFIX}${st.carry.join(' ')}\n`)
   prune()
   if (saved) writeDigest(sid)
@@ -510,6 +541,14 @@ const isDigestRead = (tool, input, cwd) => {
   return false
 }
 
+// 0.6.83: PreToolUse records the attempt (see attemptLines). Prints nothing, never blocks.
+function onPre(inp, sid) {
+  const tool = String(inp.tool_name ?? '')
+  const input = inp.tool_input && typeof inp.tool_input === 'object' ? inp.tool_input : {}
+  if (tool === '' || isDigestRead(tool, input, inp.cwd)) return
+  const pid = inp.prompt_id === undefined || inp.prompt_id === null ? undefined : String(inp.prompt_id)
+  appendEvent(sid, { k: 'pre', t: new Date().toISOString(), pid, tool, in: short(input, 300) })
+}
 // failed: PostToolUseFailure (input.error is the error text). Recorded like a PostToolUse call, marked failed; counts as evidence like any recorded call.
 function onPost(inp, sid, failed = false) {
   const tool = String(inp.tool_name ?? '')
@@ -584,7 +623,7 @@ const runChecks = (text, ctx) => new Promise((resolveP) => {
 
 // 0.6.81 post-send follow-up (J 30 Nov: "reply goes out without Efficiency/Leap footers; post-send guard asks once for an efficiency/leap follow-up
 // (sent only if there is one)"): ported from the mod's postSendAsk (register.ts, medium mode). A substantive reply (deep-leap: >=80 words or >=5 list
-// lines, more than one line) gets one ask, riding this turn's one Stop interruption; J already has the reply, so it is never redone.
+// lines, more than one line) gets one ask; 0.6.83: only after a turn with a non-read-only tool call, and it no longer blocks the Stop: it waits in a marker and rides J's next prompt.
 const FOLLOW_MIN_WORDS = 80
 const FOLLOW_MIN_BULLETS = 5
 export const substantive = (text) => {
@@ -595,14 +634,17 @@ export const substantive = (text) => {
   const words = lines.filter(l => !l.trim().startsWith('>')).join(' ').split(/\s+/).filter(Boolean).length
   return bullets >= FOLLOW_MIN_BULLETS || words >= FOLLOW_MIN_WORDS
 }
+// 0.6.83 (J 3 Dec "Yes"): no post-send ask on a turn with no tool work: at least one recorded call must be other than read-only.
+const READ_ONLY_TOOL = /^(Read|Glob|Grep|ToolSearch|TaskGet|TaskList|Skill)$|(memory_read|memory_list)$|(^|__)(conversation_search|recent_chats|read_conversation)$/
+export const hadToolWork = (turn) => (Array.isArray(turn?.dg) ? turn.dg : []).some(d => !READ_ONLY_TOOL.test(String(d.tool)))
 const EFF_LINE = /^[\s>*_-]*(?:\*\*|__)?Efficiency\b[^:\n]{0,20}:/im
 const LEAP_LINE = /^[\s>*_-]*(?:\*\*|__)?Leap\s*:/im
-export const POSTSEND_NONE = 'If nothing is worth sending, end the turn with no text, not even "none". If the app then asks for visible output, write one line of 8 words or fewer with no claims, e.g. "Nothing to add."'
-export const FOOTERS_ASK = `Efficiency: one fact about what this reply or its work lacked, incl. whether it could have reached J sooner; cheap and reversible → fix it now, ending "done in <where>". Leap: one non-obvious idea beyond the next step (reframes the problem, links projects or removes a recurring cost), citing the event that shows the need; check /topics/leap-criteria.md first: a reversible leap matching an accepted pattern → do it and report it; else end it "(proposal, needs J)"; log J's accept or reject and reason there. Add **Efficiency:** or **Leap:** lines only if worth J's time.`
+export const FOOTERS_ASK = `Efficiency: one fact about what this reply or its work lacked, incl. whether it could have reached J sooner; cheap and reversible → fix it now, ending "done in <where>". Leap: one non-obvious idea beyond the next step (reframes the problem, links projects or removes a recurring cost), citing the event that shows the need; check /topics/leap-criteria.md first: a reversible leap matching an accepted pattern → do it and report it; else end it "(proposal, needs J)"; log J's accept or reject and reason there. If either is worth J's time, put it as an **Efficiency:** or **Leap:** line at the end of your reply to this message; otherwise add nothing and do not mention it.`
 // The ask, or undefined when the turn's text is not substantive or already carries both lines.
+export const POSTSEND_ASK = `Post-send: J already has your previous reply. Never repeat it. ${FOOTERS_ASK}`
 export const followUpAsk = (text) => {
   if (!substantive(text) || (EFF_LINE.test(text) && LEAP_LINE.test(text))) return undefined
-  return `Post-send: J already has your reply. Never repeat it. ${FOOTERS_ASK} Send at most ONE short follow-up message with only these lines; it is not checked again. ${POSTSEND_NONE}`
+  return POSTSEND_ASK
 }
 
 async function onStop(inp, sid) {
@@ -633,18 +675,20 @@ async function onStop(inp, sid) {
   let follow
   try { // the whole turn's J-facing text: mid-turn sends plus the final reply
     const sentAll = (Array.isArray(t.dg) ? t.dg : []).filter(d => d.sent !== undefined && /SendUserMessage$/.test(d.tool)).map(d => String(d.sent))
-    follow = followUpAsk([...sentAll, text].join('\n\n'))
+    if (hadToolWork(t)) follow = followUpAsk([...sentAll, text].join('\n\n'))
   } catch (e) { logError(e) }
   const live = r === null ? [] : r.live
   if (r !== null) appendEvent(sid, { k: 'stop', t: new Date().toISOString(), pid: t.pid, key, dark: r.dark, own: text.slice(0, 20_000), carry: r.carry.map(x => x.line), follow: follow !== undefined })
-  if (live.length === 0 && follow === undefined) return
+  // 0.6.83: the post-send ask never blocks. It is saved for the next UserPromptSubmit (once); only rule flags block, and the
+  // one-interruption marker (SECTION C) is written only when this hook actually blocks.
+  const savePending = () => { try { if (follow !== undefined && ensureDir()) writeFileSync(pendingAskPath(sid), new Date().toISOString()) } catch (e) { logError(e) } }
+  if (live.length === 0) { savePending(); return }
   if (!claim(blkName(sid, key))) return // already interrupted this turn (or the marker cannot be written): stay silent
   markStop(sid, key)
-  if (live.length === 0) { out(JSON.stringify({ decision: 'block', reason: `[dispatch-guard] ${follow}` })); return }
+  savePending()
   const lines = live.slice(0, 3).map(x => x.line)
   if (live.length > 3) lines.push(`+${live.length - 3} more`)
-  const back = `[dispatch-guard] ${lines.join(' | ')} | ${DG_SENDBACK_TAIL}`
-  out(JSON.stringify({ decision: 'block', reason: follow === undefined ? back : `${back} | ${follow}` }))
+  out(JSON.stringify({ decision: 'block', reason: `[dispatch-guard] ${lines.join(' | ')} | ${DG_SENDBACK_TAIL}` }))
 }
 
 export async function main(event, raw) {
@@ -656,6 +700,7 @@ export async function main(event, raw) {
   const sid = inp.session_id
   switch (event) {
     case 'UserPromptSubmit': return onPrompt(inp, sid)
+    case 'PreToolUse': return onPre(inp, sid)
     case 'PostToolUse': return onPost(inp, sid)
     case 'PostToolUseFailure': return onPost(inp, sid, true)
     case 'Stop': return onStop(inp, sid)
