@@ -854,7 +854,7 @@ test('0.6.76 lookup file: stays bounded, newest results kept from an entry start
   for (let i = 0; i < 6; i++) sb.run('PostToolUse', { tool_name: 'WebFetch', tool_input: { url: `https://x.test/${i}` }, tool_response: `PAGE-${i} ${'z'.repeat(25_000)}`, prompt_id: 'p1' })
   const web = readdirSync(sb.dirs.state + '-digest').find(f => f.endsWith('.web.md'))
   const w = readFileSync(join(sb.dirs.state + '-digest', web), 'utf8')
-  assert.ok(w.length <= 80_000, String(w.length))
+  assert.ok(w.length <= 40_000, String(w.length))
   assert.ok(w.includes('PAGE-5')); assert.ok(!w.includes('PAGE-0'))
   assert.match(w, /^\(older lookups dropped\)\n=== LOOKUP /)
 })

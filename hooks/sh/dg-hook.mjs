@@ -300,9 +300,9 @@ export const buildDigest = (st) => {
 // 0.6.76 (J 3 Dec): the digest shows only the head and tail of each result, so a claim taken from the middle of a search result looked
 // unsourced to the judge. The full text of the session's recent search and fetch results goes to a side file the judge can Read.
 const DG_LOOKUP = /^(WebSearch|WebFetch)$|__(get_page_text|read_page)$/
-const DG_LOOKUP_EACH = 30_000
-const DG_LOOKUP_CAP = 80_000
-const DG_LOOKUP_KEEP = 50_000
+const DG_LOOKUP_EACH = 20_000
+const DG_LOOKUP_CAP = 40_000 // J 3 Dec: halved to bound the judge's reading
+const DG_LOOKUP_KEEP = 25_000
 const DG_LOOKUP_MARK = '\n=== LOOKUP '
 export const lookupPath = (sid) => join(DIGEST_DIR, `${dgId(sid)}.web.md`)
 const appendLookup = (sid, tool, input, rtext, sub) => {
