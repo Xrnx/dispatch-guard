@@ -283,7 +283,7 @@ const newest = (lines, room, what) => {
 export const buildDigest = (st) => {
   const t = st.turn ?? newTurn('unknown', '')
   const dg = Array.isArray(t.dg) ? t.dg : []
-  const head = ['dispatch-guard-sh digest (plain text; written by the command hooks; the tool calls are the evidence for this turn)']
+  const head = ['dispatch-guard-sh digest (plain text; written by the command hooks; the tool calls are the evidence for this turn)', 'Each "in" and "out" below is cut to its first and last 300 characters. Full text of this session\'s recent search and fetch results: the file beside this one ending .web.md (absent when there were none).']
   const ask = ['== J ASK (this turn) ==', (t.ask ?? '').slice(0, DG_ASK_CAP) || '(none recorded)']
   const prevs = st.prompts.slice(0, -1).slice(-DG_PREV_N).map((p, i, a) => `${i - a.length}: ${oneLine(p.j, DG_PREV_CAP)}`)
   const prev = ['== PREVIOUS TURNS (oldest first, J prompt each) ==', ...(prevs.length > 0 ? prevs : ['(none)'])]
@@ -296,6 +296,29 @@ export const buildDigest = (st) => {
   const room = DIGEST_CAP - fixed.length - 60
   const calls = ['== TOOL CALLS THIS TURN (in order; newest kept) ==', ...(callLines.length > 0 ? newest(callLines, Math.max(0, room), 'calls') : ['(none)'])]
   return `${fixed}\n\n${calls.join('\n')}\n`.slice(0, DIGEST_CAP)
+}
+// 0.6.76 (J 3 Dec): the digest shows only the head and tail of each result, so a claim taken from the middle of a search result looked
+// unsourced to the judge. The full text of the session's recent search and fetch results goes to a side file the judge can Read.
+const DG_LOOKUP = /^(WebSearch|WebFetch)$|__(get_page_text|read_page)$/
+const DG_LOOKUP_EACH = 30_000
+const DG_LOOKUP_CAP = 80_000
+const DG_LOOKUP_KEEP = 50_000
+const DG_LOOKUP_MARK = '\n=== LOOKUP '
+export const lookupPath = (sid) => join(DIGEST_DIR, `${dgId(sid)}.web.md`)
+const appendLookup = (sid, tool, input, rtext, sub) => {
+  try {
+    if (!mkBounded(DIGEST_DIR)) return
+    const p = lookupPath(sid)
+    appendFileSync(p, `${DG_LOOKUP_MARK}${new Date().toISOString()} ${tool}${sub !== undefined ? ` [${sub}]` : ''} | in: ${oneLine(short(input, 400), 400)} ===\n${String(rtext).slice(0, DG_LOOKUP_EACH)}\n`)
+    if (statSync(p).size <= DG_LOOKUP_CAP) return
+    const all = readFileSync(p, 'utf8')
+    let tail = all.slice(-DG_LOOKUP_KEEP)
+    const at = tail.indexOf(DG_LOOKUP_MARK)
+    if (at > 0) tail = tail.slice(at)
+    const tmp = `${p}.tmp-${randomBytes(4).toString('hex')}`
+    writeFileSync(tmp, `(older lookups dropped)${tail}`)
+    renameSync(tmp, p)
+  } catch (e) { logError(e) }
 }
 // Atomic: temp file in the same dir, then rename. Any failure -> nothing left behind, no error to the user.
 const writeDigest = (sid) => {
@@ -425,6 +448,7 @@ const headTail = (v) => { const t = oneLine(short(v, 400_000), 400_000); return 
     }
     ev.acts = C.actsOf(e, rtext).slice(0, 3).map(a => ({ ...a, hay: squeeze(a.hay) }))
     if (/^(WebSearch|WebFetch)$|__(get_page_text|read_page)$/.test(tool)) ev.web = rtext.slice(0, 20_000)
+    if (DG_LOOKUP.test(tool) && !failed) appendLookup(sid, tool, input, rtext, sub)
     ev.launchId = C.launched(tool, { result: resp, text: rtext, isError })
     ev.corpus = ` ${short(input, 20_000)} ${rtext.slice(0, 40_000)}`
   }
