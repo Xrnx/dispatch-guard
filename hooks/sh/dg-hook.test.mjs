@@ -1053,7 +1053,7 @@ test('0.6.83 post-send ask: a substantive reply after tool work never blocks; it
   assert.equal(existsSync(join(sb.dirs.state + '-digest', 's1.stop.md')), false) // SECTION C marker only when the hook blocks: the agent judge still runs
   const n = prompt(sb, 'next', 'p2')
   assert.match(n.out, /^\[dispatch-guard\] Post-send: J already has your previous reply\. Never repeat it\. Efficiency: /)
-  assert.match(n.out, /put it as an \*\*Efficiency:\*\* or \*\*Leap:\*\* line at the end of your reply to this message; otherwise add nothing and do not mention it\./)
+  assert.match(n.out, /giving a line is the default\. Put it as an \*\*Efficiency:\*\* or \*\*Leap:\*\* line at the end of your reply to this message; add nothing, and do not mention it, only when you have looked and there is none\./)
   assert.doesNotMatch(n.out, /follow-up message|visible output|Nothing to add/)
   assert.equal(existsSync(pendingFile(sb)), false) // cleared: delivered once
   assert.equal(prompt(sb, 'third', 'p3').out, '') // a second prompt carries no ask

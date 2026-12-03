@@ -1,6 +1,6 @@
 {
   "name": "dispatch-guard-sh",
-  "version": "0.6.83",
+  "version": "0.6.84",
   "description": "Companion to dispatch-guard for chats where its hooks module does not load. Command hooks inject the orchestrator card once per session and again after compaction, record tool calls and run the medium-mode rule checks at Stop (at most one block per turn; clean turns silent); one agent-type Stop hook judges the reply against a per-session digest and runs the turn-end check for work left open (alone when there is no digest). The command hooks exit silently when the hooks module is active.",
   "author": {
     "name": "Xrnx"
