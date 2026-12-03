@@ -675,7 +675,7 @@ async function onStop(inp, sid) {
   let follow
   try { // the whole turn's J-facing text: mid-turn sends plus the final reply
     const sentAll = (Array.isArray(t.dg) ? t.dg : []).filter(d => d.sent !== undefined && /SendUserMessage$/.test(d.tool)).map(d => String(d.sent))
-    if (hadToolWork(t)) follow = followUpAsk([...sentAll, text].join('\n\n'))
+    follow = followUpAsk([...sentAll, text].join('\n\n')) // 0.6.85 (J 3 Dec "ok"): no tool-work condition; plain answers get the ask too
   } catch (e) { logError(e) }
   const live = r === null ? [] : r.live
   if (r !== null) appendEvent(sid, { k: 'stop', t: new Date().toISOString(), pid: t.pid, key, dark: r.dark, own: text.slice(0, 20_000), carry: r.carry.map(x => x.line), follow: follow !== undefined })
