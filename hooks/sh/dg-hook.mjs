@@ -6,7 +6,7 @@
 //
 // State is safe under concurrent hook processes with no locking on the hot path:
 //   <sid>.log   append-only event log, one JSON line per event (fs.appendFileSync = one O_APPEND write); every run folds it into state on read.
-//   <sid>.card  marker created with the exclusive flag ('wx'): whoever creates it owns the once-per-session card; claimed BEFORE printing; PreCompact deletes it so the card returns after compaction.
+//   <sid>.card  marker created with the exclusive flag ('wx'): whoever creates it owns the once-per-session card; it holds the hash of the card last injected, a changed card is injected again (0.6.86); claimed BEFORE printing; PreCompact deletes it so the card returns after compaction.
 //   <sid>.blk-<h>  same, per turn: the one Stop interruption of that turn.
 //   <digest dir>/<sid>.hist.md  earlier turns' tool calls for the judge (0.6.80), appended at each prompt, bounded; <sid>.web.md  full recent search and fetch results (0.6.76).
 //   <digest dir>/<sid>.md  per-session digest (J's ask, the turn's tool calls, sent messages, agent launches, recent turns) for the agent-type Stop hook's judge; rewritten atomically (temp + rename) on UserPromptSubmit, PostToolUse and PostToolUseFailure.
@@ -265,8 +265,23 @@ function compact(sid) {
 }
 
 // A marker: true only for the one process that creates it. Any failure (including an unwritable dir) -> false.
-const claim = (name) => {
-  try { if (!ensureDir()) return false; writeFileSync(join(STATE_BASE, name), new Date().toISOString(), { flag: 'wx' }); return true } catch { return false }
+const claim = (name, body = new Date().toISOString()) => {
+  try { if (!ensureDir()) return false; writeFileSync(join(STATE_BASE, name), body, { flag: 'wx' }); return true } catch { return false }
+}
+// 0.6.86 (J 4 Dec, token use): the card marker also holds the hash of the card last injected in this session ("h:<16 hex>").
+// The card is printed when the marker is new (first prompt, or freed by PreCompact) or holds a different hash (the card changed);
+// otherwise nothing. A marker without a hash (written by 0.6.85 or earlier) adopts the current hash silently: no extra card on upgrade.
+const cardHash = (card) => `h:${createHash('sha256').update(card).digest('hex').slice(0, 16)}`
+const cardDue = (sid, card) => {
+  const name = `${safeId(sid)}.card`; const h = cardHash(card)
+  if (claim(name, h)) return true
+  try {
+    const f = join(STATE_BASE, name)
+    const cur = readFileSync(f, 'utf8')
+    if (cur === h) return false
+    const tmp = `${f}.tmp-${randomBytes(4).toString('hex')}`; writeFileSync(tmp, h); renameSync(tmp, f)
+    return /^h:[0-9a-f]{16}$/.test(cur)
+  } catch { return false }
 }
 const blkName = (sid, key) => `${safeId(sid)}.blk-${createHash('sha1').update(key).digest('hex').slice(0, 16)}`
 // "Once per turn": the prompt id when the event has one, else the number of prompts seen in the session.
@@ -499,7 +514,7 @@ function onPrompt(inp, sid) {
   let card
   try { card = cardText() } catch (e) { logError(e) }
   // the card slot is claimed before anything is printed; if it cannot be claimed or written, nothing is printed
-  if (card !== undefined && claim(`${safeId(sid)}.card`)) out(card)
+  if (card !== undefined && cardDue(sid, card)) out(card)
   if (pendingAsk) out(`[dispatch-guard] ${POSTSEND_ASK}\n`) // plain stdout, the route the card uses (UserPromptSubmit stdout reaches the model as context)
   const saved = appendEvent(sid, ev)
   // the turn that just ended goes to the history file; an "early" turn (a PostToolUse that raced this prompt) is this prompt's own
@@ -522,7 +537,7 @@ function onSessionStart(inp, sid) {
   if (inp.source !== 'compact') return
   let card
   try { card = cardText() } catch (e) { logError(e) }
-  if (card !== undefined && claim(`${safeId(sid)}.card`)) out(card)
+  if (card !== undefined && cardDue(sid, card)) out(card)
 }
 
 // The judge's own reads: Read/Grep/Glob aimed inside the digest dir are not the assistant's evidence (resolved path; symlinks followed where they exist).

@@ -136,6 +136,31 @@ test('0.6.79 compaction: PreCompact frees the card marker silently; SessionStart
   assert.equal(sb.run('SessionStart', { source: 'compact' }).out, '') // a second run: no double card
   assert.equal(prompt(sb, 'c', 'p3').out, '') // same turn as the SessionStart card: no second card
 })
+test('0.6.86 card once per chat: first prompt injects (a); unchanged card is skipped (skip case)', () => {
+  const sb = sandbox()
+  assert.match(prompt(sb, 'a', 'p1').out, CARD_RE)
+  assert.match(readFileSync(join(sb.dirs.state, 's1.card'), 'utf8'), /^h:[0-9a-f]{16}$/)
+  for (const n of [2, 3, 4]) assert.equal(prompt(sb, 'x', `p${n}`).out, '')
+})
+test('0.6.86 card changed (b): a different card hash re-injects once, then silent; a pre-0.6.86 marker adopts the hash silently', () => {
+  const sb = sandbox()
+  const skill = (body) => { const d = join(sb.dirs.skills, 'a', 'orchestrator'); mkdirSync(d, { recursive: true }); writeFileSync(join(d, 'SKILL.md'), `---\nname: "orchestrator"\n---\n# Orchestrator\n${body}\n`) }
+  skill('CARD ONE'); assert.match(prompt(sb, 'a', 'p1').out, /CARD ONE/)
+  assert.equal(prompt(sb, 'b', 'p2').out, '')
+  skill('CARD TWO'); const r = prompt(sb, 'c', 'p3'); assert.match(r.out, /CARD TWO/); assert.doesNotMatch(r.out, /CARD ONE/)
+  assert.equal(prompt(sb, 'd', 'p4').out, '')
+  writeFileSync(join(sb.dirs.state, 's1.card'), new Date().toISOString()) // 0.6.85 marker, no hash
+  assert.equal(prompt(sb, 'e', 'p5').out, '')
+  assert.match(readFileSync(join(sb.dirs.state, 's1.card'), 'utf8'), /^h:/)
+  assert.equal(prompt(sb, 'f', 'p6').out, '')
+})
+test('0.6.86 compaction (c): PreCompact then SessionStart(compact) re-injects once, and a hash-matching marker stays silent after', () => {
+  const sb = sandbox()
+  prompt(sb, 'a', 'p1'); sb.run('PreCompact', {})
+  assert.match(sb.run('SessionStart', { source: 'compact' }).out, CARD_RE)
+  assert.equal(sb.run('SessionStart', { source: 'compact' }).out, '')
+  assert.equal(prompt(sb, 'b', 'p2').out, '')
+})
 test('0.6.79 compaction fallback: no SessionStart -> the first prompt after PreCompact re-injects the card, once', () => {
   const sb = sandbox()
   prompt(sb, 'a', 'p1')
